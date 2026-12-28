@@ -44,8 +44,11 @@ function makeRecoveryCode() {
   return raw.match(/.{1,4}/g)?.join("-") ?? raw;
 }
 async function consumeRateLimit(req, action, identity, max, windowSeconds) {
-  const forwarded = req.headers.get("x-forwarded-for");
-  const ip = forwarded?.split(",").map((part) => part.trim()).filter(Boolean)[0] || req.headers.get("cf-connecting-ip") || "unknown";
+  // Supabase-hosted Edge Functions sit behind Cloudflare. Never trust the
+  // leftmost X-Forwarded-For entry: callers can prepend arbitrary values.
+  // Fail closed when the trusted ingress IP header is unavailable.
+  const ip = req.headers.get("cf-connecting-ip")?.trim();
+  if (!ip || ip.length > 64) throw new Error("trusted_client_ip_unavailable");
   const fingerprint = await sha256(ip + "|" + action + "|" + identity);
   const { data, error } = await admin.rpc("consume_ochre_auth_rate_limit", { p_fingerprint: fingerprint, p_action: action, p_max_attempts: max, p_window_seconds: windowSeconds });
   if (error) throw new Error("rate_limit_store_unavailable");
