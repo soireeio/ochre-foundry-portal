@@ -316,3 +316,11 @@ Updated: 2026-12-29
 - Security Advisor still reports leaked-password protection disabled; this must be enabled before production rollout.
 - Supabase documentation confirms that requests using the new `sb_publishable_` key cannot rely on the gateway's JWT verification. Added `supabase/config.toml` on the PR branch with `[functions.ochre-id-auth]` and `verify_jwt = false`; the function remains responsible for handling signed-out registration/login. This is a source configuration change only and has not been applied to the hosted project.
 - Config commit: `cee14e422ada4607591df0e231283daee03c9ef9`. No SQL migration, Edge Function deployment, PR merge, Cloudflare deployment, Actions workflow, or live account test was performed.
+
+
+## 2026-12-29 — Production database migration applied (Ochre ID backend)
+- With owner approval, additive migration `ochre_id_username_auth` was applied to Supabase project `uwzkkwzchgqrbhpgaott`. Supabase recorded migration version `20261228221740`.
+- Created `ochre_auth_handles`, `ochre_recovery_codes`, and `ochre_auth_rate_limits`, plus `consume_ochre_auth_rate_limit` and `consume_ochre_recovery_code`. Existing `auth.users` rows and user IDs were not modified; no existing player data was migrated or deleted.
+- Post-migration SQL verification passed: all three tables have RLS enabled; anon and authenticated roles have no SELECT privilege; service_role has SELECT; both RPCs are SECURITY INVOKER (not SECURITY DEFINER), cannot be executed by anon/authenticated, and are executable by service_role.
+- The `ochre-id-auth` Edge Function has NOT been deployed. Production rollout remains blocked until Supabase Auth leaked-password protection is enabled; the connected Supabase tools expose no Auth configuration update action. The function must later be deployed with gateway JWT verification disabled as declared in `supabase/config.toml`, then registration/login/recovery must be tested before the website PR is merged/deployed.
+- No PR merge, Cloudflare deployment, GitHub Actions run, or live account creation/login was performed.
