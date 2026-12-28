@@ -266,3 +266,9 @@ The site is an information, account and release portal, NOT a browser-playable g
 - The workflow is hard-gated to `corporate-portal-migration`; it does not deploy the production branch and does not merge to `main`. It requires GitHub Actions repository secrets `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit permission) and `CLOUDFLARE_ACCOUNT_ID`.
 - README documents the one-time secret setup and manual preview run. This replaces the prior dead end of having no web deployment workflow.
 - Deployment has NOT yet run: secrets are not readable or writable through the available GitHub connector, and this connector has no workflow-dispatch operation. Once the two secrets exist, the owner must start the workflow from GitHub Actions on `corporate-portal-migration`; resulting preview URL and route/auth behavior still require validation. Production `main` and the live site remain untouched.
+
+
+## 2026-12-28 — Preview workflow görünürlük düzeltmesi
+- Kullanıcı GitHub Actions sayfasında önizleme dağıtım workflow'unu göremedi. Kök neden: `workflow_dispatch` tanımlı dosya yalnızca `corporate-portal-migration` dalındaydı; GitHub manuel çalıştırma için workflow dosyasının varsayılan dalda da bulunmasını gerektirir.
+- Aynı izole preview workflow'u `.github/workflows/deploy-cloudflare-pages-preview.yml` yoluyla `main` dalına eklendi (commit `944d23aea0a6841e55ad59729ce99cd075a34ace`). Bu yalnızca manuel çalıştırma girişini görünür kılar; job yalnızca `corporate-portal-migration` dalı seçildiğinde çalışır ve Pages'in `migration-preview` dalına dağıtır. Ana site içeriği, production Pages dalı ve canlı site değiştirilmez.
+- Workflow tetikleme işlemi mevcut GitHub bağlantısında desteklenmiyor; kullanıcı Actions sayfasından Run workflow seçmelidir. İki Cloudflare secret kullanıcı tarafından eklendiği bildirildi; secret değerleri okunamaz ve doğrulanamaz. Preview dağıtımı henüz gerçekleşmiş sayılmaz.
