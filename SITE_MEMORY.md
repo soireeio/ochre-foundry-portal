@@ -6,11 +6,11 @@ Updated: 2026-12-26
 - Intended central portal: https://ochrefoundry.pages.dev/ (Cloudflare Pages project provisioning and live verification remain pending).
 - Existing live KOKVARA OATH site https://kokvara-oath.pages.dev/ must remain intact until migration is verified.
 - Source repository is historically named `soireeio/Veyrath-Web`; repository name is legacy metadata only.
-- Portal work is isolated on branch `ochre-foundry-portal`; do not merge to `main` until the separate Pages project is configured and approved.
+- The current complete portal/player-platform candidate is on branch `ochre-platform-desktop`. Do not merge to `main` until the separate `ochre-foundry` Pages target and its production routing are verified.
 
 ## Product architecture and truth
 - Central studio homepage focuses on the studio, its worlds, the Kokvara Oath showcase, development journal/social channels, founder and contact.
-- Homepage no longer displays Ochre Player Services / Ochre ID, account registration, or an official downloads center.
+- Homepage remains a corporate studio page rather than an account form, but its main navigation must expose `/account/` (Ochre ID) and `/platform/` (player hub). Registration/sign-in UI stays on the dedicated account route.
 - Kokvara Oath is clearly marked **In Development**; visitors are directed to the game page and development/social channels.
 - Existing KOKVARA OATH page/assets are preserved at `/games/kokvara-oath/`.
 - Never claim unimplemented authentication, friends, rankings, achievements, saves or account features are operational.
@@ -282,3 +282,4 @@ Updated: 2026-12-26
 - Workflow summary explicitly reports `MSI smoke test: success` and `NSIS smoke test: success`. No installer, launch, protocol-dispatch, or uninstall failure appeared in the completed job logs.
 - **Test boundary:** this is a successful Windows CI runner smoke test, not a real user-device installation or real Ochre ID authentication test. The custom URI used an `error=access_denied` callback to verify protocol dispatch/single-instance handling; it did not receive a magic link, exchange a PKCE code, establish an authenticated session, or validate a real account login. Code signing and public production release are also not established by this run.
 - Run URL: https://github.com/soireeio/Veyrath-Web/actions/runs/51872381670
+NaN
