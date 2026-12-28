@@ -25,11 +25,23 @@ jobs:
           git fetch --depth 1 origin $env:GITHUB_SHA
           git checkout --detach FETCH_HEAD
 
-      - name: Checkout game source
+      - name: Verify cross-repository read token
         shell: pwsh
+        env:
+          KOKVARA_OATH_READ_TOKEN: ${{ secrets.KOKVARA_OATH_READ_TOKEN }}
         run: |
-          git clone --depth 1 https://github.com/soireeio/Kokvara-Oath.git "$env:RUNNER_TEMP\Kokvara-Oath"
-          if ($LASTEXITCODE -ne 0) { throw "Kokvara-Oath kaynak deposu alınamadı." }
+          if ([string]::IsNullOrWhiteSpace($env:KOKVARA_OATH_READ_TOKEN)) {
+            throw "KOKVARA_OATH_READ_TOKEN secret eksik. ochre-foundry-portal deposuna Kokvara-Oath için salt-okunur erişimli fine-grained token ekleyin."
+          }
+
+      - name: Checkout game source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: soireeio/Kokvara-Oath
+          ref: main
+          token: ${{ secrets.KOKVARA_OATH_READ_TOKEN }}
+          path: Kokvara-Oath
+          persist-credentials: false
 
       - name: Install pinned Godot 4.3 and Windows export templates
         shell: pwsh
@@ -63,7 +75,7 @@ jobs:
       - name: Export Windows x64 game
         shell: pwsh
         run: |
-          $game = Join-Path $env:RUNNER_TEMP "Kokvara-Oath"
+          $game = Join-Path $env:GITHUB_WORKSPACE "Kokvara-Oath"
           $build = Join-Path $game "build"
           New-Item -ItemType Directory -Force $build | Out-Null
           & $env:GODOT_EXE --headless --path $game --export-release "Windows Desktop" "build/KokvaraOath.exe"
