@@ -49,8 +49,7 @@ public static class ManifestRules
         if (!manifest.Channels.TryGetValue("stable", out var channel)) throw new InvalidDataException("Stable kanalı bulunamadı.");
         if (string.IsNullOrWhiteSpace(channel.LatestVersion) || !Version.TryParse(NormalizeVersion(channel.LatestVersion), out _))
             throw new InvalidDataException("Geçerli bir kararlı sürüm yayımlanmamış.");
-        if (!manifest.Channels.TryGetValue("stable", out _) ||
-            !channel.Platforms.TryGetValue(WindowsPlatform, out var platform))
+        if (!channel.Platforms.TryGetValue(WindowsPlatform, out var platform))
             throw new InvalidDataException("Windows x64 paketi bulunamadı.");
         if (!string.Equals(platform.Architecture, "x86_64", StringComparison.OrdinalIgnoreCase) ||
             !string.Equals(platform.PackageType, "full", StringComparison.OrdinalIgnoreCase))

@@ -1,1 +1,10 @@
 .netlify
+
+# .NET / Visual Studio build output
+**/bin/
+**/obj/
+**/.vs/
+**/TestResults/
+**/publish/
+*.user
+*.suo

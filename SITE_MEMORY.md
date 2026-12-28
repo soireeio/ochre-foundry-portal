@@ -194,4 +194,4 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - **Fail-closed:** Ed25519 açık anahtarı henüz oluşturulup launcher'a gömülmedi; imza yokken indirme/kurulum çalışmaz. Gerçek Godot Windows export EXE adı doğrulanmadı; manifest `entryExecutable` null bırakıldı. Mevcut kaynak üretimden oyun indiremez/kuramaz.
 - İlk prototip yalnızca tam ZIP paketini destekler; delta paketleri, arka plan güncellemesi, launcher self-update, Android istemcisi ve oyun açılış sağlık kontrolü henüz yoktur.
 - Ortamda .NET SDK bulunmadığından `dotnet test` ve Windows build çalıştırılamadı. Kaynak/testler commit edildi; compile/runtime doğrulaması yapılmış sayılmaz.
-- Commit `[skip ci]` ile oluşturulacak. Actions/Cloudflare deploy/APK/release başlatılmadı.
+- Kaynak commiti `bcd8122c4bd331edec88d6444b7acdd8a4cf9cd5` (`[skip ci]`) ile oluşturuldu. .NET SDK bulunmadığından derleme/test çalıştırılamadı; Actions/Cloudflare deploy/APK/release başlatılmadı.
