@@ -1,5 +1,5 @@
 # OCHRE FOUNDRY — WEBSITE PROJECT MEMORY
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 ## Identity
 - Official studio brand: **Ochre Foundry**. Public copy must not use the legacy VeyRath/Veyrath identity.
