@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import { isPwnedPassword } from "./password-check.mjs";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? "";
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -91,6 +92,7 @@ Deno.serve(async (req) => {
       const displayName = String(body.display_name ?? username).trim() || username;
       if (displayName.length < 2 || displayName.length > 24) return json({ error: "invalid_input" }, 400, origin);
       if (!await consumeRateLimit(req, "register", "all", 5, 86400)) return json({ error: "rate_limited" }, 429, origin);
+      if (await isPwnedPassword(body.password)) return json({ error: "password_compromised" }, 400, origin);
       const email = loginEmail(username);
       const { data: created, error: createError } = await admin.auth.admin.createUser({ email, password: body.password, email_confirm: true, user_metadata: { username }, app_metadata: { auth_mode: "ochre_username_password", email_is_synthetic: true } });
       if (createError || !created.user) return json({ error: "username_unavailable" }, 409, origin);
@@ -116,6 +118,7 @@ Deno.serve(async (req) => {
       const user = await currentUserFromRequest(req);
       if (!user) return json({ error: "session_required" }, 401, origin);
       if (!await consumeRateLimit(req, "claim", username, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
+      if (await isPwnedPassword(body.password)) return json({ error: "password_compromised" }, 400, origin);
       const { data: existingUserHandle } = await admin.from("ochre_auth_handles").select("user_id").eq("user_id", user.id).maybeSingle();
       if (existingUserHandle) return json({ error: "account_already_linked" }, 409, origin);
       const { data: existingName } = await admin.from("ochre_auth_handles").select("user_id").eq("username", username).maybeSingle();
@@ -140,6 +143,8 @@ Deno.serve(async (req) => {
       const code = normalizeCode(body.recovery_code);
       if (!validRecoveryCode(code)) return json({ error: "recovery_invalid" }, 400, origin);
       if (!await consumeRateLimit(req, "recover", username, 5, 900)) return json({ error: "rate_limited" }, 429, origin);
+      // Check before consuming the one-time recovery code so a compromised password does not burn it.
+      if (await isPwnedPassword(body.new_password)) return json({ error: "password_compromised" }, 400, origin);
       const codeHash = await sha256(code);
       const { data: userId, error: consumeError } = await admin.rpc("consume_ochre_recovery_code", { p_username: username, p_code_hash: codeHash });
       if (consumeError || !userId) return json({ error: "recovery_invalid" }, 400, origin);
@@ -149,6 +154,18 @@ Deno.serve(async (req) => {
       if (passwordError) return json({ error: "password_update_failed" }, 503, origin);
       const session = await issueSession(handle.login_email, String(body.new_password));
       return json({ ok: true, password_reset: true, session }, 200, origin);
+    }
+    if (action === "change_password") {
+      if (!validPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
+      const user = await currentUserFromRequest(req);
+      if (!user) return json({ error: "session_required" }, 401, origin);
+      if (!await consumeRateLimit(req, "change_password", user.id, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
+      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("user_id").eq("user_id", user.id).maybeSingle();
+      if (handleError || !handle) return json({ error: "account_handle_required" }, 409, origin);
+      if (await isPwnedPassword(body.new_password)) return json({ error: "password_compromised" }, 400, origin);
+      const { error: passwordError } = await admin.auth.admin.updateUserById(user.id, { password: body.new_password });
+      if (passwordError) return json({ error: "password_update_failed" }, 503, origin);
+      return json({ ok: true }, 200, origin);
     }
     if (action === "generate_recovery_codes") {
       const user = await currentUserFromRequest(req);
@@ -168,7 +185,10 @@ Deno.serve(async (req) => {
       return json({ ok: true, codes }, 200, origin);
     }
     return json({ error: "unknown_action" }, 400, origin);
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === "password_check_unavailable") {
+      return json({ error: "password_check_unavailable" }, 503, origin);
+    }
     return json({ error: "service_unavailable" }, 503, origin);
   }
 });
