@@ -309,3 +309,10 @@ Updated: 2026-12-29
 - Değişiklikler yalnızca `site/visual-presence-cta-refinement` PR dalında hazırlanıyor. Merge, production deploy, Supabase değişikliği ve Actions çalıştırılmadı. Tarayıcı/cihaz görsel QA henüz yapılmadı.
 
 - Sadeleştirme doğrulaması: 9/9 kaynak kontrolleri geçti (hesap sayfasında Platform bağlantısı ve ayrı ürün rayı yok; hesap bölümleri korunuyor; Passport ürün markalaması kaldırıldı; eski `/platform/` rotası `/account/` adresine 301 yönleniyor; sitemap temiz; ana sitede hesap bağlantısı korunuyor). İlgili hesap arayüzü commit'i `833b8a1`; yönlendirme commit'i `db79e9f`. Bu doğrulama kaynak düzeyindedir; gerçek tarayıcı ekran görüntüsü/cihaz QA, Pages deploy ve Actions çalıştırması yapılmadı.
+
+
+## 2026-12-29 — Edge Function gateway configuration audit
+- Supabase project `uwzkkwzchgqrbhpgaott` was inspected read-only. The new Ochre ID auth tables and RPCs are absent from production; migration `20261229183000_ochre_id_username_auth` is not applied. No Edge Functions are currently deployed in the project.
+- Security Advisor still reports leaked-password protection disabled; this must be enabled before production rollout.
+- Supabase documentation confirms that requests using the new `sb_publishable_` key cannot rely on the gateway's JWT verification. Added `supabase/config.toml` on the PR branch with `[functions.ochre-id-auth]` and `verify_jwt = false`; the function remains responsible for handling signed-out registration/login. This is a source configuration change only and has not been applied to the hosted project.
+- Config commit: `cee14e422ada4607591df0e231283daee03c9ef9`. No SQL migration, Edge Function deployment, PR merge, Cloudflare deployment, Actions workflow, or live account test was performed.
