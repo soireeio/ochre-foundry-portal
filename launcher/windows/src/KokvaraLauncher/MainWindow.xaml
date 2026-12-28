@@ -31,7 +31,7 @@
      <Button x:Name="CheckButton" Content="GÜNCELLEMELERİ DENETLE" Click="CheckUpdates_Click"/>
      <Button x:Name="InstallButton" Content="GÜNCELLE / YÜKLE" Click="InstallUpdate_Click" IsEnabled="False"/>
      <Button x:Name="LaunchButton" Content="OYUNU BAŞLAT" Click="Launch_Click" Background="#8C673B" BorderBrush="#B58A50"/>
-     <TextBlock Text="Güvenli güncelleme • Dosya doğrulama • Geri alma" Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,22,0,0"/>
+     <TextBlock Text="İmzalı güncelleme • İlk açılış kontrolü • Geri alma" Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,22,0,0"/>
     </StackPanel>
    </Border>
   </Grid>
