@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0b">
+<meta name="description" content="Ochre Foundry resmî iletişim kanalları.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ochre-foundry.pages.dev/contact/">
+<link rel="icon" href="/assets/ochre-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/shared-layout.css">
+<link rel="stylesheet" href="/assets/design-tokens.css">
+<title>İletişim | Ochre Foundry</title>
+<style>
+.contact-main{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:clamp(72px,11vw,150px) 0 110px;min-height:70vh}
+.contact-kicker{color:var(--accent-soft);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.contact-main h1{font:500 clamp(44px,8vw,82px)/1.02 var(--font-display);letter-spacing:-.04em;margin:20px 0 24px;color:var(--text)}
+.contact-lead{max-width:620px;color:var(--text-muted);font-size:17px;line-height:1.7}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:52px}
+.contact-card{display:block;padding:26px;border:1px solid var(--line);background:var(--surface);text-decoration:none;transition:border-color .2s,transform .2s}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.contact-card strong{display:block;font:24px var(--font-display);color:var(--text);margin-bottom:8px}
+.contact-card span{color:var(--text-muted);font-size:14px}
+.contact-note{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);color:var(--text-muted);font-size:14px}
+.contact-footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--text-muted);font-size:12px;letter-spacing:.1em}
+@media(max-width:600px){.contact-main{padding-top:76px}.contact-grid{grid-template-columns:1fr;gap:10px}.contact-card{padding:22px}}
+</style>
+</head>
+<body>
+<div id="of-site-header"></div>
+<script src="/assets/shared-layout.js"></script>
+<main class="contact-main">
+<p class="contact-kicker" data-tr="OCHRE FOUNDRY / İLETİŞİM" data-en="OCHRE FOUNDRY / CONTACT">OCHRE FOUNDRY / İLETİŞİM</p>
+<h1 data-tr="Bağlantıda kalalım." data-en="Stay connected.">Bağlantıda kalalım.</h1>
+<p class="contact-lead" data-tr="Stüdyo duyuruları, oyun geliştirme haberleri ve topluluk paylaşımları için resmî kanallarımızı kullanabilirsin. Şu anda yayımlanmış ayrı bir destek e-posta adresimiz bulunmuyor." data-en="Use our official channels for studio announcements, game development updates, and community news. We do not currently publish a separate support email address.">Stüdyo duyuruları, oyun geliştirme haberleri ve topluluk paylaşımları için resmî kanallarımızı kullanabilirsin. Şu anda yayımlanmış ayrı bir destek e-posta adresimiz bulunmuyor.</p>
+<div class="contact-grid">
+<a class="contact-card" href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer"><strong>Instagram ↗</strong><span data-tr="Stüdyo duyuruları ve doğrudan sosyal iletişim." data-en="Studio announcements and direct social contact.">Stüdyo duyuruları ve doğrudan sosyal iletişim.</span></a>
+<a class="contact-card" href="https://www.youtube.com/@ochrefoundryy" target="_blank" rel="noopener noreferrer"><strong>YouTube ↗</strong><span data-tr="Video içerikleri ve geliştirme paylaşımları." data-en="Videos and development updates.">Video içerikleri ve geliştirme paylaşımları.</span></a>
+<a class="contact-card" href="https://x.com/OchreFoundryDev" target="_blank" rel="noopener noreferrer"><strong>X ↗</strong><span data-tr="Kısa duyurular ve stüdyo haberleri." data-en="Short announcements and studio news.">Kısa duyurular ve stüdyo haberleri.</span></a>
+<a class="contact-card" href="https://www.threads.com/@ochrefoundry" target="_blank" rel="noopener noreferrer"><strong>Threads ↗</strong><span data-tr="Stüdyo paylaşımları ve topluluk sohbeti." data-en="Studio posts and community conversation.">Stüdyo paylaşımları ve topluluk sohbeti.</span></a>
+</div>
+<p class="contact-note"><span data-tr="Oyunla ilgili genel bilgiler için" data-en="For general game information, visit">Oyunla ilgili genel bilgiler için</span> <a href="/games/kokvara-oath/" data-tr="KOKVARA OATH sayfasını" data-en="the KOKVARA OATH page">KOKVARA OATH sayfasını</a> <span data-tr="ziyaret edebilirsin." data-en=".">ziyaret edebilirsin.</span></p>
+</main>
+<footer class="contact-footer">© <span id="contact-year"></span> OCHRE FOUNDRY</footer>
+<script src="/assets/static-page-language.js"></script>
+<script>document.getElementById("contact-year").textContent=String(new Date().getFullYear());</script>
+</body>
+</html>
