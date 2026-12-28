@@ -5,7 +5,7 @@ Updated: 2026-12-28
 - Official studio brand: **Ochre Foundry**. Public copy must not use the legacy VeyRath/Veyrath identity.
 - Official central portal: https://ochre-foundry.pages.dev/ (user-confirmed existing domain; do not create a second Pages project).
 - Existing live KOKVARA OATH site https://kokvara-oath.pages.dev/ must remain intact until migration is verified.
-- Source repository is historically named `soireeio/Veyrath-Web`; repository name is legacy metadata only.
+- Source repository is historically named `ufukyusufbukuk/Veyrath-Web`; repository name is legacy metadata only.
 - Portal work is isolated on branch `ochre-foundry-portal`; do not merge to `main` until the separate Pages project is configured and approved.
 
 ## Product architecture and truth
@@ -62,7 +62,7 @@ Updated: 2026-12-28
 - Ortak Godot kimliği için hesap sayfasına oyun parolası oluşturma alanı eklendi. Web hesabı magic-link kullanır; Kokvara Oath'ın mevcut e-posta/parola girişi aynı Supabase Auth kullanıcısını kullanır. Parola tarayıcı uygulamasında saklanmaz; yalnızca Supabase Auth'a iletilir.
 - Godot bulut kayıt entegrasyonu için `ochre_upsert_cloud_save` RPC migration'ı hazırlandı; Supabase veritabanı bağlantısı zaman aşımı nedeniyle bu aşamada uygulanıp doğrulanamadı. RPC uygulanmadan Godot tarafındaki yeni kayıt yazımı etkin kabul edilmez.
 
-- Godot istemci entegrasyonu kaynak commit'i: `soireeio/Kokvara-Oath` main `4add7d1c23dcc4b218cff86dd02e974740a781a9`. Aktif istemci artık eski Veyrath tablo/RPC adlarını kullanmıyor; JSONB yükleme ve oyun/slot kapsamı eklendi. Gerçek bulut bağlantısı RPC migration uygulanana kadar BEKLİYOR.
+- Godot istemci entegrasyonu kaynak commit'i: `ufukyusufbukuk/Kokvara-Oath` main `4add7d1c23dcc4b218cff86dd02e974740a781a9`. Aktif istemci artık eski Veyrath tablo/RPC adlarını kullanmıyor; JSONB yükleme ve oyun/slot kapsamı eklendi. Gerçek bulut bağlantısı RPC migration uygulanana kadar BEKLİYOR.
 
 - Geçiş güvenliği: game repo commit 9ec76dd9d7e6a33150b1a79a5d75c463bc1807f8 ile yeni ortak cloud storage yolu doğrulanana kadar kapalı tutuldu; mevcut eski bulut kayıt senkronizasyonu korundu.
 
@@ -121,7 +121,7 @@ Updated: 2026-12-28
 
 ## 2026-12-25 — Ochre Foundry amblem düzeltmesi
 - Kullanıcı, önceki SVG amblemin kesik/eksik olduğunu ve site paletiyle uyumsuz göründüğünü bildirdi.
-- Orijinal marka referansı `soireeio/Kokvara-Oath/assets/branding/image_4be26606.jpg` doğrudan incelendi. Önceki `ochre-mark.svg` çiziminin halka ve iç monogramı eksik temsil ettiği doğrulandı.
+- Orijinal marka referansı `ufukyusufbukuk/Kokvara-Oath/assets/branding/image_4be26606.jpg` doğrudan incelendi. Önceki `ochre-mark.svg` çiziminin halka ve iç monogramı eksik temsil ettiği doğrulandı.
 - `site/assets/ochre-mark.svg` tam kare 1024×1024 görünüm kutusuyla yeniden oluşturuldu; tam halka ve iç monogram tek parça, kırık beyaz `#eeeae2` olarak tanımlandı. Arka plan şeffaf bırakıldı.
 - Site ana sayfası, hesap ve kurucu stillerinde kullanılan kırık beyaz marka tonu mevcut koyu kömür zeminle eşleştirildi; bakır/kehribar yalnızca vurgu rengi olarak korunuyor.
 - Kaynak kod güncellemesi yapıldı; canlı dağıtım ve tarayıcı ekran görüntüsü doğrulaması yapılmadı. Actions başlatılmadı.
@@ -228,4 +228,6 @@ Updated: 2026-12-28
 - Added Google-supported `ProfilePage` structured data to `/founder/`, with the existing `Person` as its `mainEntity`. This accurately identifies the page as a single-person founder profile; no personal social URLs or unsupported credentials were invented.
 
 
-- 2026-12-28: Verified the authenticated GitHub developer account `https://github.com/soireeio` (account ID 361752753) belongs to the connected project owner. Added it to the founder `Person.sameAs` graph on the homepage and founder profile, and added a visible GitHub link to the founder profile. Kept studio-owned social profiles exclusively under `Organization.sameAs`. Changes are isolated on `ochre-founder-entity`; no merge, deployment, indexing request, or Actions workflow was started.
+- 2026-12-28: Verified the authenticated GitHub developer account `https://github.com/ufukyusufbukuk` (account ID 361752753) belongs to the connected project owner. Added it to the founder `Person.sameAs` graph on the homepage and founder profile, and added a visible GitHub link to the founder profile. Kept studio-owned social profiles exclusively under `Organization.sameAs`. Changes are isolated on `ochre-founder-entity`; no merge, deployment, indexing request, or Actions workflow was started.
+
+- 2026-12-28: The connected GitHub account login was changed to `ufukyusufbukuk` (same account ID 361752753). Updated the founder's personal GitHub `sameAs` URL on both homepage and founder profile, and updated repository-owner references in this memory. Existing GitHub repository/profile URLs redirect automatically; no Actions workflow, PR merge, production deployment, or Search Console request was started.
