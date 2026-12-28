@@ -284,3 +284,7 @@ Updated: 2026-12-28
 ## 2026-12-29 — Kayıt/kurtarma kötüye kullanım sınırı
 - Kayıt hızı artık kullanıcı adı başına değil, kaynak IP parmak izi başına sınırlandırılır: aynı kaynaktan 24 saatte en fazla 5 yeni hesap. Giriş ve kurtarma denemeleri kullanıcı adı + IP parmak iziyle ayrı sınırlandırılır.
 - Kurtarma kodu yenilemede yeni grup başarıyla yazılmadan eski kodlar silinmez; eski grubun temizliği başarısız olursa yeni grup da geri alınır. Böylece kullanıcıya gösterilmeyen kodların etkin kalması önlenir.
+
+
+## 2026-12-29 — Ochre ID stil katmanı sıralaması
+- Yeni Ochre ID form ve güvenlik stilleri, sayfanın genel portal ve motion katmanlarından sonra yüklenerek hesap ekranında son söz sahibi olacak şekilde sıralandı. Diğer sayfa ve menü stilleri korunur.
