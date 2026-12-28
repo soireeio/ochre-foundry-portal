@@ -46,7 +46,9 @@ jobs:
           Invoke-WebRequest "https://github.com/godotengine/godot/releases/download/$tag/Godot_v$version-stable_win64.exe.zip" -OutFile $editorZip
           Invoke-WebRequest "https://github.com/godotengine/godot/releases/download/$tag/Godot_v$version-stable_export_templates.tpz" -OutFile $templateArchive
           Expand-Archive -LiteralPath $editorZip -DestinationPath $editorDir -Force
-          Expand-Archive -LiteralPath $templateArchive -DestinationPath $templateDir -Force
+          $templateZip = Join-Path $download "godot-templates.zip"
+          Copy-Item $templateArchive $templateZip
+          Expand-Archive -LiteralPath $templateZip -DestinationPath $templateDir -Force
 
           $godot = Join-Path $editorDir "Godot_v$version-stable_win64_console.exe"
           if (-not (Test-Path $godot)) { throw "Godot 4.3 console editor bulunamadı." }
