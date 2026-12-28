@@ -239,3 +239,12 @@ Updated: 2026-12-28
 - CTA butonlarına daha belirgin bakır/kehribar yüzey, iç çerçeve, sol ışık çizgisi, derinlik gölgesi ve kontrollü hover geçişi eklendi. Navigasyondaki oyuncu hesabı bağlantısı görsel CTA olarak ayrıştırıldı.
 - Mevcut TR/EN metinler, SEO/JSON-LD, mevcut sayfa rotaları, hesap bağlantısı ve oyun sayfası korunmuştur. Yeni ücretli varlık veya takip betiği eklenmedi.
 - Değişiklikler `site/visual-presence-cta-refinement` dalında hazırlanıyor. Henüz PR açılmadı/merge edilmedi; Cloudflare dağıtımı ve canlı görsel QA yapılmadı. Actions başlatılmadı.
+
+
+## 2026-12-28 — Motion, navigation and Ochre ID email diagnostics
+- Kullanıcı geri bildirimi: ana sayfa ve menüler daha hareketli/premium olmalı; Ochre ID girişinde e-posta ulaşmıyor ve giriş tamamlanamıyor.
+- Supabase Auth logları incelendi. 2026-12-28 16:20:11Z ve 17:36:51Z isteklerinde `POST /auth/v1/otp` HTTP 500 / `unexpected_failure` kaydedildi; SMTP sunucusu `535 5.7.8 Username and Password not accepted` yanıtı verdi. Bu, frontend formundan ziyade Gmail SMTP kimlik doğrulama ayarının bozuk olduğunu kanıtlıyor. Mevcut Supabase connector'ında SMTP secret/config güncelleme işlemi bulunmadığından parola değiştirilmedi; gizli bilgi istenmedi veya repoya yazılmadı.
+- `site/assets/ochre-id.js`: Supabase CDN yüklenemezse artık form sessizce bozulmak yerine açık durum mesajı gösterir. OTP isteği try/catch ile korunur; 429, redirect allowlist ve 5xx/SMTP hataları farklı ve doğru kullanıcı mesajları verir. Başarısız isteklerde e-postanın gönderildiği iddia edilmez.
+- Yeni `site/assets/ochre-motion-menu.css`: açılış atmosferi, logo watermark, başlık/içerik girişleri ve showcase görseline düşük yoğunluklu hareket; CTA ışık geçişi; mobil fullscreen menüde kademeli bağlantı animasyonları; masaüstü navigasyon alt çizgileri; hesap ve Passport menülerinde iyileştirilmiş etkileşimler. Reduced-motion tercihi korunur.
+- Ana sayfa mobil menüsüne klavye odak döngüsü, Escape ile kapatma, ilk bağlantıya odaklanma ve odak geri yükleme eklendi. Hesap sayfasına aynı motion/navigation katmanı bağlandı.
+- Değişiklikler PR #13 dalında kaynak düzeyinde hazırlanıyor. Gerçek SMTP gönderimi, tarayıcı/cihaz QA, canlı Pages dağıtımı ve e-posta teslim testi henüz yapılmadı. Actions başlatılmadı.
