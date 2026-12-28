@@ -74,7 +74,7 @@
 
   <section class="passport-card" id="passport-panel" hidden aria-labelledby="passport-title">
     <div class="passport-top">
-      <div><div class="card-kicker">02 / OCHRE PASSPORT</div><h2 id="passport-title" data-tr="Oyuncu pasaportun." data-en="Your player passport.">Oyuncu pasaportun.</h2></div>
+      <div><div class="card-kicker">02 / PLAYER PROFILE</div><h2 id="passport-title" data-tr="Oyuncu profilin." data-en="Your player profile.">Oyuncu profilin.</h2></div>
       <button class="button subtle" id="sign-out" type="button" data-tr="Çıkış yap" data-en="Sign out">Çıkış yap</button>
     </div>
     <nav class="passport-nav" aria-label="Hesap bölümleri"><a href="#identity-section" data-tr="Genel bakış" data-en="Overview">Genel bakış</a><a href="#profile-form" data-tr="Profil" data-en="Profile">Profil</a><a href="#games-section" data-tr="Oyunlar" data-en="Games">Oyunlar</a><a href="#purchases-section" data-tr="Satın alımlar" data-en="Purchases">Satın alımlar</a><a href="#cloud-section" data-tr="Bulut kayıtları" data-en="Cloud saves">Bulut kayıtları</a><a href="#friends-section" data-tr="Arkadaşlar" data-en="Friends">Arkadaşlar</a><a href="#achievements-section" data-tr="Başarımlar" data-en="Achievements">Başarımlar</a><a href="#history-section" data-tr="Oyun geçmişi" data-en="Game history">Oyun geçmişi</a></nav>
@@ -178,9 +178,6 @@
     <p data-tr="Tek bir Ochre ID, farklı Ochre oyunlarında ortak oyuncu kimliğini kullanmanı sağlar. Arkadaşlar, başarımlar ve oyun geçmişi hesapta toplanır. Oyun istemcisinden gelen veriler doğrulanana kadar ayrıca işaretlenir." data-en="One Ochre ID lets you use the same player identity across different games. Each game's save data is isolated; one game cannot access another game's data.">Tek bir Ochre ID, farklı oyunlarda aynı oyuncu kimliğini kullanmanı sağlar. Her oyunun kayıt verisi birbirinden ayrı tutulur; bir oyunun kaydı başka bir oyunun verisine erişemez.</p>
   </aside>
 </main>
-<script>
-(()=>{const passport=document.querySelector('#passport-panel');document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#auth-username')?.focus({preventScroll:true});}}));})();
-</script>
 <footer class="account-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="year"></span> · PLAYER ACCOUNT</span><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></footer>
 </body>
 </html>
