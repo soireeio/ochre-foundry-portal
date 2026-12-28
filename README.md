@@ -8,6 +8,7 @@ Bilingual Turkish/English corporate website and player ecosystem for Ochre Found
 - `/games/kokvara-oath/` — KOKVARA OATH game page; the current main-branch game homepage is preserved here.
 - `/founder/` — founder profile.
 - `/account/` — Ochre ID and Ochre Passport account surface.
+- `/launcher/` — Ochre Launcher and secure update-system status.
 - `/platform/` — authenticated player hub/PWA surface.
 
 ## Player identity and services

@@ -14,7 +14,7 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Do not invent download URLs or claim builds are available until verified.
 
 ## Hosting and build
-- Cloudflare Pages site repository: soireeio/Veyrath-Web, default branch main.
+- Cloudflare Pages site repository: soireeio/ochre-foundry-portal (repository renamed from Veyrath-Web), default branch main.
 - wrangler.toml publishes ./site.
 - Migration branch homepage: site/index.html (Ochre Foundry); KOKVARA OATH page: site/games/kokvara-oath/index.html.
 - Styling: site/assets/*.css.
@@ -358,3 +358,9 @@ The site is an information, account and release portal, NOT a browser-playable g
 - MFA follow-up: unsupported/failed factor states now block the account dashboard while retaining a sign-out action; incomplete unverified TOTP enrollments are cleaned before a new enrollment; removing an authenticator starts a fresh AAL2 challenge when needed.
 - Remaining verification gates: real browser/mobile visual QA, live email magic-link/password-reset/email-change round trips, real TOTP enrollment/login and AAL1/AAL2 RLS integration tests, Windows launcher build/tests, Godot Windows export, Android store release and signed manifest/package round-trip. Supabase Security Advisor still reports leaked-password protection disabled; the available integration cannot change this Auth setting.
 - No Actions workflow, pipeline, release, package build, Cloudflare preview deployment, merge to `main`, or production cutover was started. Production `main` remains unchanged.
+
+
+## 2026-12-28 — MFA assurance recheck and release-source alignment
+- Moved the AAL check ahead of the cached-user early return in Ochre ID. Every auth-state refresh now rechecks the session assurance level before the player dashboard can remain visible; this prevents a stale cached dashboard from bypassing an expired/changed AAL2 session.
+- Aligned the update-system docs with the actual public release feed: game ZIP/APK release assets are published from `soireeio/Kokvara-Oath`; the corporate portal repo hosts the website, signed manifest and launcher sources. Added the `/launcher/` route to the README route list.
+- Supabase's current official MFA guide confirms the exact opt-in restrictive RLS pattern used in the migration: verified factors require AAL2; users without verified factors retain AAL1/AAL2. <https://supabase.com/docs/guides/auth/auth-mfa>

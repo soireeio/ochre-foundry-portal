@@ -352,10 +352,11 @@
   }
 
   async function loadPassport(user, force = false) {
-    if (passwordRecoveryActive || !user || (activeUserId === user.id && !force)) return;
+    if (passwordRecoveryActive || !user) return;
     const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel();
     if (assurance.error) { setStatus("#auth-status", "Hesap güvenlik seviyesi doğrulanamadı. Giriş durduruldu.", "Could not verify account security level. Sign-in paused."); return; }
     if (assurance.data.nextLevel === "aal2" && assurance.data.currentLevel !== "aal2") { await beginLoginMfa(user); return; }
+    if (activeUserId === user.id && !force) return;
     activeUserId = user.id;
     currentUser = user;
     $("#auth-panel").hidden = true;

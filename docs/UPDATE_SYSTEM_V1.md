@@ -6,7 +6,7 @@ Bu depo, resmî siteyi ve ortak güncelleme manifestini barındırır. Manifesti
 
 `https://ochre-foundry.pages.dev/data/update-manifest.json`
 
-Oyun kaynak kodu `soireeio/Kokvara-Oath` deposunda kalır. İndirilebilir imzalı paketler `soireeio/ochre-foundry-portal` GitHub Releases alanında tutulur. Yeni depo oluşturulmaz.
+Oyun kaynak kodu `soireeio/Kokvara-Oath` deposunda kalır. İndirilebilir imzalı oyun paketleri `soireeio/Kokvara-Oath` GitHub Releases alanında tutulur. Manifest ve launcher kaynakları bu portal deposunda kalır. Yeni depo oluşturulmaz.
 
 ## Manifest sözleşmesi
 
