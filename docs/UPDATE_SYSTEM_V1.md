@@ -47,3 +47,15 @@ SHA-256, indirilen dosyanın bozulmasını tespit eder; tek başına yayıncın�
 - İmza veya hash doğrulaması başarısızsa kurulum kesinlikle durdurulmalı.
 
 Bu depo değişikliği yalnızca veri sözleşmesini ve yayın noktasını hazırlar. Windows launcher, Android istemci entegrasyonu, imzalama anahtarı üretimi, paket üretimi ve gerçek cihaz testleri bu commit ile tamamlanmış sayılmaz.
+
+
+## Windows launcher prototipi (2026-12-28)
+
+İlk Windows x64 WPF launcher kaynakları `launcher/windows/` altındadır. .NET 8, ayrı bir platformdan bağımsız Core kütüphanesi ve xUnit test projesi kullanılır.
+
+- Manifest ham JSON baytları `update-manifest.json.sig` Base64 Ed25519 imzasıyla doğrulanır; açık anahtar launcher içine gömülmelidir.
+- İmza anahtarı henüz oluşturulmadı/yerleştirilmediği için launcher fail-closed durumundadır; imza yokken indirme/kurulum çalışmaz.
+- Windows tam paket biçimi ZIP'tir. Paket boyutu, SHA-256, HTTPS, güvenli arşiv yolları ve beklenen oyun EXE yolu doğrulanır.
+- Kurulum staging dizininde hazırlanır; mevcut kurulum yedeklenerek dizin değişimi yapılır. Önceki sürüm rollback için saklanır.
+- İlk prototip delta paketleri ve Android istemcisini uygulamaz.
+- Gerçek Godot Windows export EXE adı/klasör yapısı henüz doğrulanmadığından manifest `entryExecutable` değeri null kalır.

@@ -13,7 +13,8 @@
           "architecture": "x86_64",
           "packageType": "full",
           "asset": null,
-          "deltaPackages": []
+          "deltaPackages": [],
+          "entryExecutable": null
         },
         "android-arm64": {
           "architecture": "arm64-v8a",

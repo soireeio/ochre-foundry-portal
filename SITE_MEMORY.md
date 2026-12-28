@@ -183,3 +183,15 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - `site/data/releases.json` içindeki eski `Veyrath` ürün etiketi KOKVARA OATH olarak düzeltildi. Mevcut GitHub Releases tabanlı web indirme akışı korunuyor.
 - **Durum: DEVAM EDİYOR.** Bu commit bir launcher veya Android otomatik kurulum istemcisi değildir. Windows launcher, manifest imza üretimi/doğrulaması, release paketleme, istemci entegrasyonu ve PC/Android runtime testleri bekliyor.
 - Kaynak değişiklikleri `[skip ci]` ile kaydedildi. GitHub Actions, APK build, release veya Cloudflare deploy başlatılmadı. Canlı endpoint/HTTP cache ve cihaz doğrulaması yapılmadı.
+
+
+## 2026-12-28 — Windows Ochre Launcher ilk kaynak prototipi
+
+- Her iki deponun proje belleği ve son commitleri okundu. Oyun deposundaki son çalışmalar Kara Arvış V5 dokümantasyonuydu; launcher web deposunda geliştiriliyor.
+- `launcher/windows/` altında .NET 8 WPF Windows x64 launcher, platformdan bağımsız Core güncelleme kütüphanesi ve xUnit test projesi eklendi.
+- Çekirdek: HTTPS manifest alma, Ed25519 detached signature doğrulama, ürün/şema/platform kontrolleri, sürüm karşılaştırma, ZIP boyut/SHA-256 kontrolü, güvenli ZIP çıkarma ve staging/backup klasör değişimi.
+- Arayüz: kurulum klasörü seçimi, güncelleme denetimi, tam paket kurulum ve oyunu başlatma kabuğu.
+- **Fail-closed:** Ed25519 açık anahtarı henüz oluşturulup launcher'a gömülmedi; imza yokken indirme/kurulum çalışmaz. Gerçek Godot Windows export EXE adı doğrulanmadı; manifest `entryExecutable` null bırakıldı. Mevcut kaynak üretimden oyun indiremez/kuramaz.
+- İlk prototip yalnızca tam ZIP paketini destekler; delta paketleri, arka plan güncellemesi, launcher self-update, Android istemcisi ve oyun açılış sağlık kontrolü henüz yoktur.
+- Ortamda .NET SDK bulunmadığından `dotnet test` ve Windows build çalıştırılamadı. Kaynak/testler commit edildi; compile/runtime doğrulaması yapılmış sayılmaz.
+- Commit `[skip ci]` ile oluşturulacak. Actions/Cloudflare deploy/APK/release başlatılmadı.
