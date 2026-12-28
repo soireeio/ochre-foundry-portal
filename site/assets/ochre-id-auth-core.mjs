@@ -18,8 +18,8 @@ export function formatRecoveryCode(value) {
 }
 
 export function normalizeTotpCode(value) {
-  return String(value ?? "").replace(/\\D/g, "").slice(0, 6);
+  return String(value ?? "").replace(/\D/g, "").slice(0, 6);
 }
 export function isTotpCode(value) {
-  return /^\\d{6}$/.test(normalizeTotpCode(value));
+  return /^\d{6}$/.test(normalizeTotpCode(value));
 }

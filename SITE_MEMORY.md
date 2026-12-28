@@ -296,3 +296,6 @@ Updated: 2026-12-28
 - Diğer cihazlardaki yenileme oturumlarını kapatma (scope=others) ve yalnızca mevcut cihazdan çıkış (scope=local) eklendi.
 - MFA doğrulaması Supabase Auth TOTP API'siyle yapılır; SMS/e-posta sağlayıcısı gerekmez. Kurulum başarılı olduğunda Supabase'in diğer oturumları kapatma davranışı kullanıcıya bildirilir.
 - Supabase belgelerine göre TOTP MFA ücretsiz ve varsayılan olarak etkin; gerçek projede MFA sağlayıcı ayarları ve canlı enrollment/login testleri henüz doğrulanmadı.
+
+- İlk doğrulama akışında geçici Auth/MFA servis hataları için güvenlik kontrolünü yeniden deneme seçeneği eklendi; hata durumunda Passport açılmaz ve koruma kilidi korunur.
+- TOTP kodu normalizasyonundaki regex kaçışları düzeltilip saf fonksiyon testleriyle doğrulandı.

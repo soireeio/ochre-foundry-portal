@@ -143,6 +143,8 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
         $("#recovery-form").hidden = true;
         $("#legacy-form").hidden = true;
         $("#auth-mfa-form").hidden = false;
+        $("#auth-mfa-retry").hidden = true;
+        $("#auth-mfa-submit").disabled = false;
         const select = $("#auth-mfa-factor");
         select.replaceChildren();
         pendingMfaFactors.forEach((factor, index) => {
@@ -167,6 +169,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       $("#legacy-form").hidden = true;
       $("#auth-mfa-form").hidden = false;
       $("#auth-mfa-submit").disabled = true;
+      $("#auth-mfa-retry").hidden = false;
       setStatus("#auth-status", "Güvenlik doğrulaması yüklenemedi. Hesabın koruma amacıyla kilitli kaldı; bağlantını kontrol edip yeniden dene.", "Security verification could not be loaded. Your account remains locked for protection; check your connection and retry.");
     }
   }
@@ -281,6 +284,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     enrollmentFactorId = null;
     $("#auth-mfa-form").hidden = true;
     $("#auth-mfa-submit").disabled = false;
+    $("#auth-mfa-retry").hidden = true;
     $("#mfa-enrollment").hidden = true;
     recoveryCodes = [];
     $("#recovery-codes-output").hidden = true;
@@ -643,6 +647,13 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       $("#auth-mfa-code").value = "";
       setStatus("#auth-status", "Kod doğrulanamadı. Süresi dolmamış yeni kodu kontrol edip tekrar dene.", "Code could not be verified. Check the current code and try again.");
     } finally { setButtonBusy(button, false, idleText); }
+  });
+
+  $("#auth-mfa-retry").addEventListener("click", async () => {
+    $("#auth-mfa-retry").disabled = true;
+    const { data, error } = await client.auth.getSession();
+    if (!error && data.session) await routeAuthenticatedSession(data.session);
+    $("#auth-mfa-retry").disabled = false;
   });
 
   $("#auth-mfa-cancel").addEventListener("click", async () => {

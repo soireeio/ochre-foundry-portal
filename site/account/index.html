@@ -87,6 +87,7 @@
       <div class="auth-field"><label for="auth-mfa-factor" data-tr="Doğrulama cihazı" data-en="Authenticator device">Doğrulama cihazı</label><select id="auth-mfa-factor" required></select></div>
       <div class="auth-field"><label for="auth-mfa-code" data-tr="6 haneli doğrulama kodu" data-en="6-digit verification code">6 haneli doğrulama kodu</label><input id="auth-mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></div>
       <button class="button primary" id="auth-mfa-submit" type="submit" data-tr="Güvenli giriş yap" data-en="Complete secure sign-in">Güvenli giriş yap</button>
+      <button class="button subtle" id="auth-mfa-retry" type="button" data-tr="Güvenlik kontrolünü yenile" data-en="Retry security check" hidden>Güvenlik kontrolünü yenile</button>
       <button class="button subtle" id="auth-mfa-cancel" type="button" data-tr="Bu oturumu kapat" data-en="Sign out">Bu oturumu kapat</button>
     </form>
     <p class="status-message" id="auth-status" role="status" aria-live="polite"></p>
