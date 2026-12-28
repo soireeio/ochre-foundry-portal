@@ -1,8 +1,17 @@
 name: Ochre ID and Portal Tests
-# Runs on PR updates and can also be started manually.
+# Runs on PR updates, target-branch workflow installation, and manual dispatch.
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ochre-foundry-portal
+    paths:
+      - "site/**"
+      - "supabase/**"
+      - "tests/**"
+      - ".github/workflows/ochre-id-tests.yml"
+      - "SITE_MEMORY.md"
   pull_request:
     branches:
       - ochre-foundry-portal

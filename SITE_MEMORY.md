@@ -362,3 +362,22 @@ Updated: 2026-12-29
 - Ayrı hedef dal push run `52401044964` da başarılıdır; ancak PR kodunu doğrulayan çalışma `52400634669` numaralı PR run'ıdır.
 - PR #13 açık ve birleştirilmemiştir; GitHub son kontrolde `mergeable=false` döndürdü. Bu doğrulama merge onayı değildir. Supabase Edge Function deploy, Cloudflare Pages production deploy veya PR merge yapılmadı.
 - Supabase Auth `Allow new users to sign up` ayarı doğrulanmadığı için public auth Edge Function deploy kapalı kalmalıdır.
+
+## 2026-12-29 — Actions regression workflow activated on portal branch
+- Installed `.github/workflows/ochre-id-tests.yml` directly on `ochre-foundry-portal` so GitHub can recognize the workflow for PR updates targeting this branch. The workflow supports manual dispatch, PR changes, and pushes to the portal branch.
+- Workflow installation commit: `02449452ed6bc38fcf24fb8ab094dd36ae97e53b`.
+- GitHub confirmed workflow ID `472195095` is active. Push run `52401044964` completed with conclusion `success`; its only job, `Node.js regression suite`, passed all steps including `node --test tests/*.test.mjs`. The Actions API exposed step-level success but not the test count/output log, so no test count is recorded.
+- PR #13 remains open and unmerged. No merge, Cloudflare Pages deployment, Supabase Edge Function deployment, or production auth rollout was performed.
+
+
+## 2026-12-29 — PR #13 regression CI result
+- PR workflow run `52400634669` completed successfully for `pull_request`. Job `Node.js regression suite`, Node.js `22.24.0`, command `node --test tests/*.test.mjs`: **21 passed, 0 failed, 0 skipped**. All job steps succeeded.
+- The tested checkout was merge ref `cd1a59c56cd168233bc7bb363e9eabe400783ec8`, combining PR head `d30eae6b0b00741c360cce6f1e743e2e34ef006c` with base `0d8de1883fb0970d30f046e6f83e264addcd032c`. The later PR head `06d22560995743de8ce0c1134f8ea2d99433aef5` changed only `SITE_MEMORY.md`; application/test source remained unchanged.
+- Separate target-branch push run `52401044964` also succeeded. PR #13 remains open/unmerged; GitHub currently reports `mergeable=false`. No merge, Cloudflare production deployment, or Supabase Edge Function deployment occurred. Public auth function remains blocked until Supabase Auth `Allow new users to sign up` is verified OFF.
+
+
+## 2026-12-29 — Portal branch synchronization and conflict resolution
+- PR #13 branch was synchronized with target branch commit `80eb9e6ede3d97ca73ed6e6bbaae5c610c1cb72f` using a two-parent merge commit. No production branch was changed by this operation.
+- Resolved the duplicate-add conflict in `.github/workflows/ochre-id-tests.yml` by retaining the target branch workflow, including its push, pull_request and workflow_dispatch triggers.
+- Preserved the PR branch's existing project history and memory, and incorporated the target branch's Actions/CI result records into this file.
+- This synchronization is not a PR merge. The PR must run its regression workflow again and GitHub mergeability must be rechecked. No Cloudflare deployment or Supabase Edge Function deployment was performed.
