@@ -18,7 +18,7 @@
     document.documentElement.lang = locale;
     document.querySelectorAll("[data-tr][data-en]").forEach((node) => { node.innerHTML = node.dataset[locale]; });
     $("#language-toggle").textContent = locale === "tr" ? "EN" : "TR";
-    $("#language-toggle").setAttribute("aria-label", locale === "tr" ? "Switch language" : "Türkçe'ye geç");
+    $("#language-toggle").setAttribute("aria-label", $("#language-toggle").textContent);
     const active = document.querySelector(".side-nav a.active");
     if (active) setSectionTitle(active.dataset.view);
     renderAll();
