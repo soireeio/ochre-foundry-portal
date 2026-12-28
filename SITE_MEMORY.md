@@ -226,3 +226,6 @@ Updated: 2026-12-28
 - Source changes prepared on branch `ochre-founder-entity`. Search Console indexing requests still require an authenticated owner/full-user session; no such request, production deployment, or Actions workflow was performed in this change.
 
 - Added Google-supported `ProfilePage` structured data to `/founder/`, with the existing `Person` as its `mainEntity`. This accurately identifies the page as a single-person founder profile; no personal social URLs or unsupported credentials were invented.
+
+
+- 2026-12-28: Verified the authenticated GitHub developer account `https://github.com/soireeio` (account ID 361752753) belongs to the connected project owner. Added it to the founder `Person.sameAs` graph on the homepage and founder profile, and added a visible GitHub link to the founder profile. Kept studio-owned social profiles exclusively under `Organization.sameAs`. Changes are isolated on `ochre-founder-entity`; no merge, deployment, indexing request, or Actions workflow was started.
