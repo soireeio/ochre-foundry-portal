@@ -152,8 +152,10 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display)}
   text-transform:uppercase;clip-path:none;cursor:pointer;
 }
 :is(.btn-ghost,.text-link,.text-action,.roadmap-link,.hero-scroll)::before{content:none}
-:is(.btn-ghost,.text-link,.text-action,.roadmap-link,.hero-scroll)::after{content:"↗";display:inline-block;transition:transform .2s}
-:is(.btn-ghost,.text-link,.text-action,.roadmap-link,.hero-scroll):hover::after{transform:translate(3px,-2px)}
+:is(.btn-ghost,.text-action,.hero-scroll)::after{content:"↗";display:inline-block;transition:transform .2s}
+:is(.btn-ghost,.text-action,.hero-scroll):hover::after{transform:translate(3px,-2px)}
+:is(.button,.btn,.catalog-button,.launcher-button,.founder-button,.btn-primary,.btn-secondary) span[aria-hidden="true"]{display:inline-block;transition:transform .2s ease}
+:is(.button,.btn,.catalog-button,.launcher-button,.founder-button,.btn-primary,.btn-secondary):hover span[aria-hidden="true"]{transform:translateX(3px)}
 
 /* Shared mobile type scale and overflow guard. */
 @media(max-width:767px){
