@@ -199,3 +199,14 @@ Updated: 2026-12-25
 - Native Steamworks ticket and Android Google Play BillingClient bridges are still absent; this client accepts real provider proofs but does not fabricate them.
 - Five source-contract tests were added to the game repository but have not been executed. No Godot parser/runtime, device, Steam, purchase, or live Edge Function test is claimed.
 - Game repo commits: `77ef94f0` service, `ba4706e3` account UI, `ded9c7e5` autoload, `64b6b157` project memory. Portal Edge Function remains undeployed; Supabase function listing was empty at the latest check.
+
+
+## 2026-12-28 — SEO audit correction batch
+- OpenSEO audit reviewed: 5 pages crawled, Lighthouse desktop/mobile completed. The audit found canonical/sitemap hostname mismatches, a stale games redirect, a legacy Veyrath 404 page, short founder profile copy, homepage contrast and language-toggle naming issues, a Kokvara hero image LCP bottleneck, and an unindexed platform entry page.
+- Canonical production hostname is the user-confirmed `https://ochre-foundry.pages.dev/`. Updated sitemap, robots sitemap directive, Kokvara Oath canonical/Open Graph/Twitter/JSON-LD URLs, founder canonical/structured data, platform canonical/metadata, and README references to this exact host.
+- Removed the obsolete `/games/` sitemap entry and corrected its redirect target from the nonexistent homepage `#games` anchor to the existing `#worlds` section.
+- Made the public platform entry page indexable with canonical and social metadata; the private `/account/` page remains `noindex,nofollow`.
+- Expanded founder profile copy using only the confirmed Founder & Game Director role and existing studio/game direction. Rebranded the 404 page to Ochre Foundry and removed its legacy Veyrath styles/canonical.
+- Improved homepage footer text contrast, matched visible EN/TR labels to their accessible names on the homepage and platform, added intrinsic logo dimensions on the homepage, and preloaded the Kokvara hero background image at high priority to reduce discovery delay.
+- Source changes are isolated on branch `seo/complete-audit-fixes`; all commits use `[skip ci]`. No GitHub Actions run, Cloudflare deployment, or production merge was started.
+- Remaining validation: live deployment and refreshed Lighthouse/SEO crawl are pending approval; image bytes have not been recompressed (the current PNG remains approximately 1.4 MB); the Supabase SDK/BroadcastChannel findings require a separate runtime-safe optimization and were not changed without browser verification. `AGENTS.md` and `PROJECT_MEMORY.md` were not present at the repository root; this website's existing project memory is `SITE_MEMORY.md`.
