@@ -77,3 +77,29 @@ test("fails closed when the compromised-password service is unavailable or malfo
     /password_check_unavailable/
   );
 });
+
+
+test("Edge Function screens every new or replacement password", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.equal((source.match(/isPwnedPassword\(body\.password\)/g) || []).length, 2);
+  assert.equal((source.match(/isPwnedPassword\(body\.new_password\)/g) || []).length, 2);
+  assert.match(source, /action === "change_password"/);
+  assert.match(source, /password_check_unavailable/);
+});
+
+test("recovery checks the proposed password before consuming its one-time code", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  const recoveryStart = source.indexOf('if (action === "recover")');
+  const recoveryEnd = source.indexOf('if (action === "change_password")', recoveryStart);
+  const recoveryBlock = source.slice(recoveryStart, recoveryEnd);
+  assert.ok(recoveryBlock.indexOf("isPwnedPassword(body.new_password)") < recoveryBlock.indexOf('admin.rpc("consume_ochre_recovery_code"'));
+});
+
+test("account password changes use the server-side screened action", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
+  assert.match(source, /invokeAuth\("change_password", \{ new_password: password \}, true\)/);
+  assert.doesNotMatch(source, /client\.auth\.updateUser\(\{ password \}\)/);
+});
