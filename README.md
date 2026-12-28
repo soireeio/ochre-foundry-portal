@@ -2,7 +2,7 @@
 
 Bilingual Turkish/English studio portal. Cloudflare Pages static output: `site/`.
 
-- Intended Pages project: `ochre-foundry` at https://ochrefoundry.pages.dev/.
+- Intended Pages project: `ochre-foundry` at https://ochre-foundry.pages.dev/.
 - The central homepage introduces the studio, its worlds, the Kokvara Oath showcase, development journal, founder and official social channels.
 - The existing KOKVARA OATH companion page is preserved at `/games/kokvara-oath/`.
 - The separate `/account/` route contains the Ochre ID magic-link interface, Ochre Passport profile/game overview, and a password setup option for the existing Godot game login. It is intentionally not linked from the homepage and is marked `noindex,nofollow`.
