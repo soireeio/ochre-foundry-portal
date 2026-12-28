@@ -74,8 +74,6 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display)}
 }
 :is(.btn-ghost,.text-link,.roadmap-link,.hero-scroll)::before{content:none}
 :is(.btn-ghost,.text-link,.roadmap-link,.hero-scroll):hover{color:var(--text);transform:none}
-:is(.btn-ghost,.text-link,.roadmap-link,.hero-scroll)::after{content:"↗";display:inline-block;transition:transform .2s}
-:is(.btn-ghost,.text-link,.roadmap-link,.hero-scroll):hover::after{transform:translate(3px,-2px)}
 :is(.button,.btn,.catalog-button,.launcher-button,.founder-button,.of-account-link,.btn-primary,.btn-secondary,.btn-ghost):active{transform:scale(.98)}
 :is(.button,.btn,.catalog-button,.launcher-button,.founder-button,.of-account-link,.btn-primary,.btn-secondary,.btn-ghost):focus-visible{
   outline:2px solid var(--accent-soft);outline-offset:4px;
