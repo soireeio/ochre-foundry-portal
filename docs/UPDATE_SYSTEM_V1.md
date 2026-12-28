@@ -4,9 +4,9 @@
 
 Bu depo, resmî siteyi ve ortak güncelleme manifestini barındırır. Manifestin herkese açık adresi:
 
-`https://kokvara-oath.pages.dev/data/update-manifest.json`
+`https://ochre-foundry.pages.dev/data/update-manifest.json`
 
-Oyun kaynak kodu `soireeio/Kokvara-Oath` deposunda kalır. İndirilebilir imzalı paketler `soireeio/Veyrath-Web` GitHub Releases alanında tutulur. Yeni depo oluşturulmaz.
+Oyun kaynak kodu `soireeio/Kokvara-Oath` deposunda kalır. İndirilebilir imzalı paketler `soireeio/ochre-foundry-portal` GitHub Releases alanında tutulur. Yeni depo oluşturulmaz.
 
 ## Manifest sözleşmesi
 
@@ -87,3 +87,11 @@ Bu komut henüz çalıştırılmadı; Godot 4.3 Windows export template'i ve ger
 `.github/workflows/windows-launcher-validation.yml` yalnızca `workflow_dispatch` ile çalışır; push, pull request, Cloudflare deploy veya release tetiklemez. Windows Server 2022 runner üzerinde sabit Godot 4.3 editor/export template paketlerini indirir, oyun deposunu klonlar, Windows x64 EXE+PCK export eder, ZIP boyut/SHA-256 bilgisini workflow özetine yazar, .NET 8 xUnit testlerini çalıştırır ve launcher'ı win-x64 self-contained olarak yayımlar.
 
 Bu doğrulama workflow'u **artifact yüklemez, GitHub Release yayımlamaz ve manifesti değiştirmez**. Böylece imza anahtarı ve gerçek paket kabul kapıları tamamlanmadan public download açılamaz. Workflow bu commitlerde çalıştırılmadı; çalıştırma için kullanıcının açık `PİPELİNE BAŞLAT` komutu gerekir.
+
+
+## 2026-12-28 — Ochre Foundry portal alan adına geçiş ve otomatik başlangıç denetimi
+
+- Ortak manifestin yayın adresi yeni kurumsal portal köküne taşındı: `https://ochre-foundry.pages.dev/data/update-manifest.json`. Manifest dosyası `site/data/update-manifest.json` altında kalır; oyun sayfası `/games/kokvara-oath/` altında bağımsızdır.
+- Windows launcher artık açılışta otomatik güncelleme denetimi başlatır. İmza anahtarı yapılandırılmamışsa fail-closed kalır; indirme/kurulum butonları etkinleşmez ve kullanıcıya bunun nedeni gösterilir. İmzalı manifest ve doğrulanmış paket yayımlandığında yeni sürüm otomatik tespit edilir; kullanıcı kurulum eylemini başlatır.
+- Manuel “Güncellemeleri denetle” akışı korunmuştur. Launcher manifest ve paket doğrulaması, tam ZIP kurulumu, staging, rollback ve ilk açılış sağlığı doğrulamasını kullanmaya devam eder.
+- Bu kaynak değişikliği otomatik denetim davranışını hazırlar; gerçek launcher build/test, Godot Windows export, paket üretimi, Ed25519 anahtar kurulumu, imzalı manifest/release ve gerçek cihaz testi henüz yapılmadı. Manifestteki Windows ve Android paket alanları null kalır; kamuya açık indirme açılmaz.
