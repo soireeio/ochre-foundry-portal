@@ -7,6 +7,7 @@ test("normalizes valid usernames and rejects malformed values",()=>{
  assert.equal(normalizeUsername("a"),"");
  assert.equal(normalizeUsername("name.with.dot"),"");
  assert.equal(normalizeUsername("name with space"),"");
+ assert.equal(normalizeUsername("admin"),"");
 });
 test("validates passwords by UTF-8 byte length",()=>{
  assert.equal(validatePassword("correct-horse-battery"),true);

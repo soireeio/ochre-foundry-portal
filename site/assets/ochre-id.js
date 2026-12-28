@@ -714,5 +714,6 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
 
   $("#year").textContent = String(new Date().getFullYear());
   setLanguage(locale);
-  setAuthMode("login");
+  const requestedMode = new URLSearchParams(window.location.search).get("mode");
+  setAuthMode(["register", "recover", "legacy"].includes(requestedMode) ? requestedMode : "login");
 })();
