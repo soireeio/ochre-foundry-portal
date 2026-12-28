@@ -324,3 +324,12 @@ Updated: 2026-12-29
 - Post-migration SQL verification passed: all three tables have RLS enabled; anon and authenticated roles have no SELECT privilege; service_role has SELECT; both RPCs are SECURITY INVOKER (not SECURITY DEFINER), cannot be executed by anon/authenticated, and are executable by service_role.
 - The `ochre-id-auth` Edge Function has NOT been deployed. Production rollout remains blocked until Supabase Auth leaked-password protection is enabled; the connected Supabase tools expose no Auth configuration update action. The function must later be deployed with gateway JWT verification disabled as declared in `supabase/config.toml`, then registration/login/recovery must be tested before the website PR is merged/deployed.
 - No PR merge, Cloudflare deployment, GitHub Actions run, or live account creation/login was performed.
+
+
+## 2026-12-29 — Ochre ID Edge Function pre-deployment hardening
+- Reviewed the complete `ochre-id-auth` Edge Function before deployment. Found that rate limiting trusted the leftmost `X-Forwarded-For` value, which callers can spoof by prepending a fake address.
+- Updated rate-limit identity to use only Cloudflare's `cf-connecting-ip` header on the hosted Supabase Edge Function ingress. Missing/oversized trusted IP now fails closed; no fallback to `X-Forwarded-For` or a shared `unknown` bucket.
+- Added explicit rejection for non-object JSON request bodies.
+- Added Node tests covering trusted-IP-only behavior and JSON body validation. Tests were committed but not executed in CI because the user has not issued the required `PİPELİNE BAŞLAT` instruction.
+- Current branch includes commits `b33efb8`, `65f06cc`, and `8a463dc` for these changes/tests.
+- The Edge Function remains intentionally undeployed. Supabase Security Advisor still reports leaked-password protection disabled, and the available connected Supabase actions expose no Auth configuration update or Management API token. Do not deploy the public registration/login endpoint until this setting is enabled and verified. No GitHub Actions, PR merge, or Cloudflare deployment was started.
