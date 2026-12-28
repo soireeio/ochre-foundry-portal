@@ -2,8 +2,47 @@
   "use strict";
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gwy2ro-7kdZH39egqA3EWg_oaW20wh8";
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let client = null;
+  let clientLoadPromise = null;
   const $ = (selector) => document.querySelector(selector);
+
+  function ensureClient() {
+    if (client) return Promise.resolve(client);
+    if (window.supabase?.createClient) {
+      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      return Promise.resolve(client);
+    }
+    if (!clientLoadPromise) {
+      clientLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0";
+        script.async = true;
+        script.onload = () => {
+          try {
+            client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+            resolve(client);
+          } catch (error) {
+            clientLoadPromise = null;
+            reject(error);
+          }
+        };
+        script.onerror = () => {
+          clientLoadPromise = null;
+          reject(new Error("Supabase client failed to load."));
+        };
+        document.head.append(script);
+      });
+    }
+    return clientLoadPromise;
+  }
+
+  function hasStoredSession() {
+    try {
+      return Boolean(localStorage.getItem("sb-uwzkkwzchgqrbhpgaott-auth-token"));
+    } catch (_) {
+      return false;
+    }
+  }
   let locale = "tr";
   let currentUser = null;
   let installPrompt = null;
@@ -18,7 +57,7 @@
     document.documentElement.lang = locale;
     document.querySelectorAll("[data-tr][data-en]").forEach((node) => { node.innerHTML = node.dataset[locale]; });
     $("#language-toggle").textContent = locale === "tr" ? "EN" : "TR";
-    $("#language-toggle").setAttribute("aria-label", locale === "tr" ? "Switch language" : "Türkçe'ye geç");
+    $("#language-toggle").setAttribute("aria-label", $("#language-toggle").textContent);
     const active = document.querySelector(".side-nav a.active");
     if (active) setSectionTitle(active.dataset.view);
     renderAll();
@@ -129,6 +168,7 @@
   }
 
   async function loadPlatform(user) {
+    await ensureClient();
     currentUser=user;
     $("#auth-gate").hidden=true;
     const profileResult=await client.from("ochre_profiles").select("player_id,display_name,reported_xp,reported_level").eq("user_id",user.id).maybeSingle();
@@ -169,7 +209,13 @@
     const email=$("#platform-email").value.trim();
     $("#platform-auth-submit").disabled=true;
     $("#platform-auth-status").textContent=tr("Giriş bağlantısı gönderiliyor…","Sending sign-in link…");
-    const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:new URL("/account/",window.location.origin).toString()}});
+    let error = null;
+    try {
+      const activeClient = await ensureClient();
+      ({error} = await activeClient.auth.signInWithOtp({email,options:{emailRedirectTo:new URL("/account/",window.location.origin).toString()}}));
+    } catch (_) {
+      error = new Error("Supabase client unavailable");
+    }
     $("#platform-auth-submit").disabled=false;
     $("#platform-auth-status").textContent=error?tr("Bağlantı gönderilemedi. Lütfen tekrar dene.","Could not send the link. Please try again."):tr("Giriş bağlantısı gönderildi. E-postanı doğruladıktan sonra platformu yeniden aç.","Sign-in link sent. Reopen the platform after confirming your email.");
   });
@@ -182,13 +228,33 @@
   window.addEventListener("hashchange",()=>{const view=window.location.hash.slice(1);if(["home","store","library"].includes(view))navigate(view);});
   $("#year").textContent=String(new Date().getFullYear());
   language("tr");
-  client.auth.getSession().then(({data,error})=>{
-    if(error){$("#auth-gate").hidden=false;$("#platform-auth-status").textContent=tr("Oturum okunamadı. Tekrar giriş yap.","Could not read session. Please sign in again.");return;}
-    if(data.session?.user)loadPlatform(data.session.user);
-    else $("#auth-gate").hidden=false;
+  async function attachAuthLifecycle() {
+    const activeClient = await ensureClient();
+    activeClient.auth.getSession().then(({data,error})=>{
+      if(error){$("#auth-gate").hidden=false;$("#platform-auth-status").textContent=tr("Oturum okunamadı. Tekrar giriş yap.","Could not read session. Please sign in again.");return;}
+      if(data.session?.user)loadPlatform(data.session.user);
+      else $("#auth-gate").hidden=false;
+    });
+    activeClient.auth.onAuthStateChange((_event,session)=>{
+      if(session?.user)window.setTimeout(()=>loadPlatform(session.user),0);
+      else{$("#auth-gate").hidden=false;currentUser=null;}
+    });
+  }
+  if (hasStoredSession()) {
+    attachAuthLifecycle().catch(()=>{
+      $("#auth-gate").hidden=false;
+      $("#platform-auth-status").textContent=tr("Oyuncu hesabına bağlanılamadı. Tekrar dene.","Could not connect to your player account. Please try again.");
+    });
+  } else {
+    $("#auth-gate").hidden=false;
+  }
+  window.addEventListener("pagehide",()=>{
+    if(!client)return;
+    client.auth.dispose();
+    client=null;
   });
-  client.auth.onAuthStateChange((_event,session)=>{
-    if(session?.user)window.setTimeout(()=>loadPlatform(session.user),0);
-    else{$("#auth-gate").hidden=false;currentUser=null;}
+  window.addEventListener("pageshow",(event)=>{
+    if(!event.persisted||!hasStoredSession())return;
+    attachAuthLifecycle().catch(()=>{$("#auth-gate").hidden=false;});
   });
 })();
