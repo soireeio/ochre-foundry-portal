@@ -5,7 +5,7 @@ Updated: 2026-12-28
 - Official studio brand: **Ochre Foundry**. Public copy must not use the legacy VeyRath/Veyrath identity.
 - Official central portal: https://ochre-foundry.pages.dev/ (user-confirmed existing domain; do not create a second Pages project).
 - Existing live KOKVARA OATH site https://kokvara-oath.pages.dev/ must remain intact until migration is verified.
-- Source repository is historically named `soireeio/Veyrath-Web`; repository name is legacy metadata only.
+- Source repository is historically named `ufukyusufbukuk/Veyrath-Web`; repository name is legacy metadata only.
 - Portal work is isolated on branch `ochre-foundry-portal`; do not merge to `main` until the separate Pages project is configured and approved.
 
 ## Product architecture and truth
@@ -62,7 +62,7 @@ Updated: 2026-12-28
 - Ortak Godot kimliği için hesap sayfasına oyun parolası oluşturma alanı eklendi. Web hesabı magic-link kullanır; Kokvara Oath'ın mevcut e-posta/parola girişi aynı Supabase Auth kullanıcısını kullanır. Parola tarayıcı uygulamasında saklanmaz; yalnızca Supabase Auth'a iletilir.
 - Godot bulut kayıt entegrasyonu için `ochre_upsert_cloud_save` RPC migration'ı hazırlandı; Supabase veritabanı bağlantısı zaman aşımı nedeniyle bu aşamada uygulanıp doğrulanamadı. RPC uygulanmadan Godot tarafındaki yeni kayıt yazımı etkin kabul edilmez.
 
-- Godot istemci entegrasyonu kaynak commit'i: `soireeio/Kokvara-Oath` main `4add7d1c23dcc4b218cff86dd02e974740a781a9`. Aktif istemci artık eski Veyrath tablo/RPC adlarını kullanmıyor; JSONB yükleme ve oyun/slot kapsamı eklendi. Gerçek bulut bağlantısı RPC migration uygulanana kadar BEKLİYOR.
+- Godot istemci entegrasyonu kaynak commit'i: `ufukyusufbukuk/Kokvara-Oath` main `4add7d1c23dcc4b218cff86dd02e974740a781a9`. Aktif istemci artık eski Veyrath tablo/RPC adlarını kullanmıyor; JSONB yükleme ve oyun/slot kapsamı eklendi. Gerçek bulut bağlantısı RPC migration uygulanana kadar BEKLİYOR.
 
 - Geçiş güvenliği: game repo commit 9ec76dd9d7e6a33150b1a79a5d75c463bc1807f8 ile yeni ortak cloud storage yolu doğrulanana kadar kapalı tutuldu; mevcut eski bulut kayıt senkronizasyonu korundu.
 
@@ -121,7 +121,7 @@ Updated: 2026-12-28
 
 ## 2026-12-25 — Ochre Foundry amblem düzeltmesi
 - Kullanıcı, önceki SVG amblemin kesik/eksik olduğunu ve site paletiyle uyumsuz göründüğünü bildirdi.
-- Orijinal marka referansı `soireeio/Kokvara-Oath/assets/branding/image_4be26606.jpg` doğrudan incelendi. Önceki `ochre-mark.svg` çiziminin halka ve iç monogramı eksik temsil ettiği doğrulandı.
+- Orijinal marka referansı `ufukyusufbukuk/Kokvara-Oath/assets/branding/image_4be26606.jpg` doğrudan incelendi. Önceki `ochre-mark.svg` çiziminin halka ve iç monogramı eksik temsil ettiği doğrulandı.
 - `site/assets/ochre-mark.svg` tam kare 1024×1024 görünüm kutusuyla yeniden oluşturuldu; tam halka ve iç monogram tek parça, kırık beyaz `#eeeae2` olarak tanımlandı. Arka plan şeffaf bırakıldı.
 - Site ana sayfası, hesap ve kurucu stillerinde kullanılan kırık beyaz marka tonu mevcut koyu kömür zeminle eşleştirildi; bakır/kehribar yalnızca vurgu rengi olarak korunuyor.
 - Kaynak kod güncellemesi yapıldı; canlı dağıtım ve tarayıcı ekran görüntüsü doğrulaması yapılmadı. Actions başlatılmadı.
@@ -217,3 +217,17 @@ Updated: 2026-12-28
 - 2026-12-28: Final cascade correction prepared on `seo/final-cascade-fix`: homepage brand link now derives its accessible name from visible text; the mobile Kokvara hero override is placed in the last-loaded game stylesheet so later CSS cannot restore the 1.4 MB raster background. Desktop retains the original hero image. 18/18 source checks passed. This final correction was squash-merged into `ochre-foundry-portal` as `1f051f0ff7f3a350174ee2352041a956d0f9479e`; a fresh Lighthouse audit still showed the 1.4 MB hero PNG being downloaded on mobile, so a last mobile-specific patch removes the preload entirely and applies a final `!important` gradient-only background override below 900px. The desktop raster remains available on larger screens.
 
 - 2026-12-28: Final mobile-image patch prepared on `seo/mobile-image-final`: removed the hero PNG preload completely, applied a last-loaded `!important` gradient-only background below 900px, and aligned the game brand accessible name with both visible title lines. PR #10 was squash-merged into `ochre-foundry-portal` as `1f12e023b4be1fed06c9b5a483d6ccef2b7c5d03`. The latest live Lighthouse audit confirmed mobile performance 100 for the Kokvara page (LCP about 1.12 s); the page-level crawl reports only the intentionally private `/account/` route as noindex. A final localization-script check found that the game page reintroduced the old brand aria-label and old meta description after page load; branch `seo/final-game-brand-a11y` removes that runtime override and synchronizes TR/EN descriptions. The final localization fix passed JavaScript syntax checks and was squash-merged as `f1a27e6798e3bc327d346c5780f2872672745845`. It removes the runtime brand aria-label override and synchronizes the Turkish and English meta/Open Graph descriptions. The latest complete audit before this final localization merge recorded only the intentionally private `/account/` route as noindex; Lighthouse showed 100/100 mobile performance for the homepage, founder page, Kokvara page and platform, with Kokvara mobile LCP about 1.12 s. The post-merge audit `3a65b689-dc86-4091-afa4-1e3b273a3c27` completed its 5-page crawl. It reports only the intentionally private `/account/` route as noindex; all five public pages return HTTP 200, are indexable and are listed in the sitemap. Lighthouse completed 7/10 device-page checks; 3 checks were refused because the free OpenSEO account had only 1 credit remaining while each needed about 7. Completed results: homepage desktop 100, founder mobile 100, Kokvara mobile 100 (LCP about 1.12 s), platform desktop 100; other completed checks included account desktop 100/mobile 99. One platform mobile sample returned 81, so its score should be treated as a variable measurement rather than a final stable baseline. Do not spend or top up credits without owner instruction.
+
+
+## 2026-12-28 — Founder entity consistency for search engines
+- Confirmed public founder name: **Ufuk Yusuf Bükük**, title **Founder & Game Director**.
+- Homepage author metadata now identifies the confirmed founder; homepage `Person` JSON-LD includes a concise factual description and `mainEntityOfPage` pointing to the founder profile.
+- Founder-page `Person` JSON-LD now uses the same name, role, description, canonical profile URL and `worksFor` organization relationship. Removed studio-owned social accounts from `Person.sameAs`; these remain exclusively in `Organization.sameAs` so brand profiles are not misrepresented as personal accounts.
+- Source changes prepared on branch `ochre-founder-entity`. Search Console indexing requests still require an authenticated owner/full-user session; no such request, production deployment, or Actions workflow was performed in this change.
+
+- Added Google-supported `ProfilePage` structured data to `/founder/`, with the existing `Person` as its `mainEntity`. This accurately identifies the page as a single-person founder profile; no personal social URLs or unsupported credentials were invented.
+
+
+- 2026-12-28: Verified the authenticated GitHub developer account `https://github.com/ufukyusufbukuk` (account ID 361752753) belongs to the connected project owner. Added it to the founder `Person.sameAs` graph on the homepage and founder profile, and added a visible GitHub link to the founder profile. Kept studio-owned social profiles exclusively under `Organization.sameAs`. Changes are isolated on `ochre-founder-entity`; no merge, deployment, indexing request, or Actions workflow was started.
+
+- 2026-12-28: The connected GitHub account login was changed to `ufukyusufbukuk` (same account ID 361752753). Updated the founder's personal GitHub `sameAs` URL on both homepage and founder profile, and updated repository-owner references in this memory. Existing GitHub repository/profile URLs redirect automatically; no Actions workflow, PR merge, production deployment, or Search Console request was started.
