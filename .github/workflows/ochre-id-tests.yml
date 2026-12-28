@@ -1,4 +1,5 @@
 name: Ochre ID and Portal Tests
+# Runs on PR updates and can also be started manually.
 
 on:
   workflow_dispatch:
