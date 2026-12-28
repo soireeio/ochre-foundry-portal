@@ -32,3 +32,12 @@ Bilingual Turkish/English corporate website and player ecosystem for Ochre Found
 - The migration is staged on a branch based on the current `main`; it is not merged or deployed until the separate Pages project and domain routing are verified.
 - The existing KOKVARA OATH production site must remain intact during migration.
 - Do not start Actions workflows or deployment without the owner's explicit instruction.
+
+## Cloudflare preview deployment
+A manual GitHub Actions workflow is available at `.github/workflows/deploy-cloudflare-pages-preview.yml`. It only accepts the `corporate-portal-migration` ref and always deploys to the isolated Pages branch `migration-preview`; it cannot publish to the production branch.
+
+Required repository Actions secrets:
+- `CLOUDFLARE_API_TOKEN`: Cloudflare API token scoped to the target account with **Cloudflare Pages: Edit** permission.
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID that owns the existing `ochre-foundry` Pages project.
+
+After both secrets are configured, run **Actions → Deploy Ochre Foundry preview to Cloudflare Pages → Run workflow**, selecting `corporate-portal-migration`. The preview should be available at the Cloudflare Pages branch-preview URL for `migration-preview`. Verify the homepage, `/games/`, `/games/kokvara-oath/`, `/founder/`, `/account/` and `/platform/` before any production cutover. Do not merge to `main` as part of preview validation.
