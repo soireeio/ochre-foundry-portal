@@ -141,6 +141,10 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display)}
 }
 @keyframes ochreHeroMist{from{background-position:0 0,0 0,center}to{background-position:8% 3%,0 0,center}}
 
+/* CTA width is intrinsic everywhere except hero action rows. */
+:is(.button,.btn,.catalog-button,.launcher-button,.founder-button,.btn-primary,.btn-secondary,.btn-ghost){width:auto!important}
+.hero-actions :is(.button,.btn,.catalog-button,.launcher-button,.founder-button,.btn-primary,.btn-secondary){width:100%!important}
+
 /* Shared section rhythm and text-only action variant. */
 :is(section.content,#studio,#journal,#founder,#contact,.catalog-listing){padding-block:var(--space-section)}
 :is(.btn-ghost,.text-link,.text-action,.roadmap-link,.hero-scroll){
