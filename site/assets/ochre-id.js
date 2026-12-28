@@ -8,6 +8,7 @@
   let locale = document.documentElement.lang === "en" ? "en" : "tr";
   let activeUserId = null;
   let currentUser = null;
+  let passwordRecoveryActive = false;
 
   const copy = (tr, en) => locale === "en" ? en : tr;
   const setStatus = (selector, tr, en) => {
@@ -43,6 +44,7 @@
   }
 
   function showSignedOut() {
+    passwordRecoveryActive = false;
     activeUserId = null;
     currentUser = null;
     $("#auth-panel").hidden = false;
@@ -305,7 +307,7 @@
   }
 
   async function loadPassport(user, force = false) {
-    if (!user || (activeUserId === user.id && !force)) return;
+    if (passwordRecoveryActive || !user || (activeUserId === user.id && !force)) return;
     activeUserId = user.id;
     currentUser = user;
     $("#auth-panel").hidden = true;
@@ -436,6 +438,7 @@
       setStatus("#auth-status", "Parola güncellenemedi. Yeni bir yenileme bağlantısı iste.", "Password could not be updated. Request a new reset link.");
       return;
     }
+    passwordRecoveryActive = false;
     $("#recovery-form").reset();
     $("#recovery-form").hidden = true;
     $("#auth-form").hidden = false;
@@ -660,6 +663,7 @@
 
   client.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
+      passwordRecoveryActive = true;
       $("#auth-panel").hidden = false;
       $("#passport-panel").hidden = true;
       $("#auth-form").hidden = true;
