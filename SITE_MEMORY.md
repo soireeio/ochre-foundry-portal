@@ -290,12 +290,10 @@ Updated: 2026-12-28
 - Yeni Ochre ID form ve güvenlik stilleri, sayfanın genel portal ve motion katmanlarından sonra yüklenerek hesap ekranında son söz sahibi olacak şekilde sıralandı. Diğer sayfa ve menü stilleri korunur.
 
 
-## 2026-12-29 — Ochre ID gelişmiş güvenlik merkezi
-- Passport güvenlik alanına TOTP tabanlı iki aşamalı doğrulama eklendi. Authenticator QR/manuel anahtar kurulumu, challenge/verify etkinleştirme, doğrulanmış cihaz listesi ve cihaz kaldırma akışları eklendi.
-- MFA etkin hesaplarda oturum AAL seviyesi kontrol edilir; AAL1 oturumda Passport açılmaz. Kullanıcı doğrulanmış TOTP cihazından 6 haneli kod girmeden hesap içeriğine erişemez. Bu kontrol başlangıç oturumunda, parola girişinde ve oturum yenileme olaylarında çalışır.
-- Diğer cihazlardaki yenileme oturumlarını kapatma (scope=others) ve yalnızca mevcut cihazdan çıkış (scope=local) eklendi.
-- MFA doğrulaması Supabase Auth TOTP API'siyle yapılır; SMS/e-posta sağlayıcısı gerekmez. Kurulum başarılı olduğunda Supabase'in diğer oturumları kapatma davranışı kullanıcıya bildirilir.
-- Supabase belgelerine göre TOTP MFA ücretsiz ve varsayılan olarak etkin; gerçek projede MFA sağlayıcı ayarları ve canlı enrollment/login testleri henüz doğrulanmadı.
-
-- İlk doğrulama akışında geçici Auth/MFA servis hataları için güvenlik kontrolünü yeniden deneme seçeneği eklendi; hata durumunda Passport açılmaz ve koruma kilidi korunur.
-- TOTP kodu normalizasyonundaki regex kaçışları düzeltilip saf fonksiyon testleriyle doğrulandı.
+## 2026-12-29 — Ochre ID / Player Hub kapsam düzeltmesi
+- Kullanıcı Google Authenticator/MFA eklenmesini istemedi; gelişmiş sistem ve görsel tasarım talebinin yanlışlıkla MFA'ya indirgenmesi düzeltildi. TOTP/MFA kapsam dışıdır; bu yönde üretim ayarı veya migration uygulanmadı.
+- MFA denemesiyle eklenen HTML/JS/CSS/test değişiklikleri geri alındı. Odak, Ochre ID, Passport ve Player Hub'ın ortak kullanıcı deneyimi ve gerçek işlevlerinin geliştirilmesidir.
+- Player Hub giriş kapısı eski e-posta magic-link akışından çıkarılarak Ochre ID kullanıcı adı/parola Edge Function akışıyla birleştirildi. E-posta/SMS gerektirmez; mevcut Supabase oturum depolamasıyla aynı kimlik oturumu kullanılır.
+- Player Hub ana ekranına gerçek profil istatistikleri, son oyun oturumları, bulut kayıt sayısı ve hesap kısayolları; mağazaya arama/durum/platform filtreleri; kütüphaneye platform filtresi eklendi.
+- Passport ve Player Hub görsel katmanları daha belirgin hiyerarşi, bakır detaylar, kart derinliği, responsive grid, mobil düzen ve reduced-motion desteğiyle yenilendi. Stüdyo ana sayfasının editorial/hero mikro-etkileşimleri de rafine edildi.
+- Kaynak değişiklikleri PR #13 dalında. Merge, production migration/deploy, Actions ve canlı tarayıcı testi yapılmadı.
