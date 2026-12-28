@@ -76,19 +76,28 @@
     $("#mfa-remove").hidden = factors.length === 0;
   }
 
+  function showMfaBlocked(tr, en) {
+    $("#auth-panel").hidden = false; $("#passport-panel").hidden = true;
+    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#recovery-form").hidden = true;
+    $("#mfa-login-form").hidden = false;
+    $("#mfa-login-code").disabled = true;
+    $("#mfa-login-form button[type='submit']").disabled = true;
+    setStatus("#auth-status", tr, en);
+  }
+
   async function beginLoginMfa(user) {
     if (mfaChallengePending) return;
     mfaChallengePending = true; currentUser = user;
     const { data, error } = await client.auth.mfa.listFactors();
-    if (error) { mfaChallengePending = false; setStatus("#auth-status", "Güvenlik faktörü alınamadı. Giriş durduruldu.", "Could not load security factor. Sign-in paused."); return; }
+    if (error) { mfaChallengePending = false; showMfaBlocked("Güvenlik faktörü alınamadı. Güvenli giriş için oturum durduruldu.", "Could not load the security factor. The session was paused for safety."); return; }
     const factor = (data.totp || []).find((item) => item.status === "verified");
-    if (!factor) { mfaChallengePending = false; setStatus("#auth-status", "Desteklenmeyen ek güvenlik faktörü bulundu. Giriş durduruldu.", "An unsupported additional factor was found. Sign-in paused."); return; }
+    if (!factor) { mfaChallengePending = false; showMfaBlocked("Bu hesapta desteklenmeyen bir doğrulama yöntemi var. Bu ekrandan kod doğrulanamıyor; oturumu kapatıp desteklenen yöntemi yapılandır.", "This account has an unsupported verification method. It cannot be verified here; sign out and configure a supported method."); return; }
     const challenge = await client.auth.mfa.challenge({ factorId: factor.id });
-    if (challenge.error) { mfaChallengePending = false; setStatus("#auth-status", "Doğrulama isteği başlatılamadı.", "Could not start verification."); return; }
+    if (challenge.error) { mfaChallengePending = false; showMfaBlocked("Doğrulama isteği başlatılamadı. Güvenli giriş için oturum durduruldu.", "Could not start the verification challenge. The session was paused for safety."); return; }
     loginChallengeFactorId = factor.id; loginChallengeId = challenge.data.id;
     $("#auth-panel").hidden = false; $("#passport-panel").hidden = true;
     $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#recovery-form").hidden = true;
-    $("#mfa-login-form").hidden = false; $("#mfa-login-code").value = ""; $("#mfa-login-code").focus();
+    $("#mfa-login-form").hidden = false; $("#mfa-login-code").disabled = false; $("#mfa-login-form button[type='submit']").disabled = false; $("#mfa-login-code").value = ""; $("#mfa-login-code").focus();
     setStatus("#auth-status", "Giriş için doğrulama uygulamasındaki kodu gir.", "Enter your authenticator code to sign in.");
   }
 
@@ -597,6 +606,12 @@
   $("#mfa-enroll").addEventListener("click", async () => {
     if (!currentUser) return showSignedOut();
     const button = $("#mfa-enroll"); button.disabled = true;
+    const { data: existing, error: listError } = await client.auth.mfa.listFactors();
+    if (listError) { button.disabled = false; setStatus("#mfa-status", "Mevcut güvenlik faktörleri kontrol edilemedi.", "Could not inspect existing security factors."); return; }
+    for (const factor of (existing.totp || []).filter((item) => item.status === "unverified")) {
+      const cleanup = await client.auth.mfa.unenroll({ factorId: factor.id });
+      if (cleanup.error) { button.disabled = false; setStatus("#mfa-status", "Önceki tamamlanmamış kurulum temizlenemedi.", "Could not clean up a previous incomplete setup."); return; }
+    }
     const { data, error } = await client.auth.mfa.enroll({ factorType: "totp", friendlyName: "Ochre ID authenticator" });
     button.disabled = false;
     if (error || !data?.id || !data?.totp?.qr_code || !data?.totp?.secret) { setStatus("#mfa-status", "Doğrulama uygulaması kurulumu başlatılamadı.", "Could not start authenticator setup."); return; }
@@ -644,7 +659,7 @@
     button.disabled = false;
     if (error) { setStatus("#auth-status", "Kod geçersiz veya süresi dolmuş. Güncel kodu gir.", "Code is invalid or expired. Enter the current code."); return; }
     mfaChallengePending = false; loginChallengeFactorId = null; loginChallengeId = null;
-    $("#mfa-login-form").hidden = true; $("#auth-form").hidden = false; $("#reset-password").hidden = false;
+    $("#mfa-login-form").hidden = true; $("#mfa-login-code").disabled = false; $("#mfa-login-form button[type='submit']").disabled = false; $("#auth-form").hidden = false; $("#reset-password").hidden = false;
     const { data } = await client.auth.getSession(); if (data.session?.user) await loadPassport(data.session.user, true);
   });
 

@@ -11,6 +11,7 @@ Bilingual Turkish/English corporate website and player ecosystem for Ochre Found
 - `/platform/` — authenticated player hub/PWA surface.
 
 ## Player identity and services
+- Optional TOTP two-factor authentication with authenticator-app QR enrollment, sign-in challenge, factor removal, and AAL2 enforcement through restrictive RLS policies on player data.
 - Ochre ID account controls: email-change verification, password setup/reset, current-session sign-out, revocation of other refresh sessions, and player-ID copy.
 - Ochre Passport: profile, game catalogue, platform-verified entitlements, cloud-save metadata, friends, achievements, activity history and JSON data export.
 - Steam and Google Play links are read-only in the browser and appear only when trusted server-side verification creates a linked platform-account row. The public client cannot forge a platform link.
