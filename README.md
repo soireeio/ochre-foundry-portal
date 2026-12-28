@@ -16,7 +16,7 @@ Bilingual Turkish/English corporate website and player ecosystem for Ochre Found
 - `ochre_game_catalog`: public game catalogue; KOKVARA OATH remains marked in development.
 - `ochre_cloud_saves`: per-user, per-game, per-slot JSONB save storage with RLS ownership policies, a 1 MiB payload limit, revision tracking and restricted column privileges.
 - Browser code uses only the Supabase publishable key; no service-role key is included.
-- Magic-link UI is wired to Supabase Auth, but production email/redirect behavior still requires the `https://ochrefoundry.pages.dev/account/` redirect URL to be allowed in Auth settings and tested.
+- Magic-link UI is wired to Supabase Auth, but production email/redirect behavior still requires the `https://ochre-foundry.pages.dev/account/` redirect URL to be allowed in Auth settings and tested.
 - Godot shared cloud-save integration remains disabled behind a rollout flag until the RPC migration and client path are verified. Existing legacy cloud sync remains active.
 - Friends, achievements, statistics, leaderboards, secure store-account linking and purchase verification are not production-ready and must not be represented as live features.
 
