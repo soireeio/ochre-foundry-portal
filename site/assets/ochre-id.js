@@ -1,10 +1,17 @@
 (() => {
   "use strict";
 
+  const $ = (selector) => document.querySelector(selector);
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gwy2ro-7kdZH39egqA3EWg_oaW20wh8";
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    const status = $("#auth-status");
+    const submit = $("#auth-submit");
+    if (status) status.textContent = "Giriş servisi yüklenemedi. Bağlantını kontrol edip sayfayı yenile.";
+    if (submit) submit.disabled = true;
+    return;
+  }
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const $ = (selector) => document.querySelector(selector);
   let locale = document.documentElement.lang === "en" ? "en" : "tr";
   let activeUserId = null;
   let currentUser = null;
@@ -343,21 +350,40 @@
   $("#auth-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const email = $("#email").value.trim();
+    const submit = $("#auth-submit");
     if (!email) {
       setStatus("#auth-status", "Geçerli bir e-posta adresi gir.", "Enter a valid email address.");
       return;
     }
-    $("#auth-submit").disabled = true;
+    const idleLabel = submit.textContent;
+    submit.disabled = true;
+    submit.setAttribute("aria-busy", "true");
+    submit.textContent = copy("Gönderiliyor…", "Sending…");
     setStatus("#auth-status", "Güvenli giriş bağlantısı gönderiliyor…", "Sending your secure sign-in link…");
     const redirectTo = new URL("/account/", window.location.origin).toString();
-    const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
-    $("#auth-submit").disabled = false;
+    let error = null;
+    try {
+      const response = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
+      error = response.error || null;
+    } catch (requestError) {
+      error = requestError;
+    } finally {
+      submit.disabled = false;
+      submit.removeAttribute("aria-busy");
+      submit.textContent = idleLabel;
+    }
     if (error) {
       const detail = String(error.message || "");
+      const code = String(error.code || "");
+      const status = Number(error.status || 0);
       if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
-        setStatus("#auth-status", "Bu adres Supabase Auth izinli yönlendirme listesinde değil. https://ochre-foundry.pages.dev/account/ adresi izinli URL olarak eklenmeli.", "This address is not in the Supabase Auth redirect allowlist. Add https://ochre-foundry.pages.dev/account/ as an allowed URL.");
+        setStatus("#auth-status", "Giriş yönlendirme adresi Supabase izin listesinde değil. https://ochre-foundry.pages.dev/account/ adresi izinli URL olarak eklenmeli.", "The sign-in redirect is not allowlisted. Add https://ochre-foundry.pages.dev/account/ to the Supabase Auth redirect URLs.");
+      } else if (status === 429 || /rate.?limit|too many requests|over_email_send_rate_limit/i.test(detail + " " + code)) {
+        setStatus("#auth-status", "Çok kısa sürede fazla e-posta isteği gönderildi. Birkaç dakika bekleyip tekrar dene.", "Too many email requests were made. Wait a few minutes and try again.");
+      } else if (status >= 500 || /unexpected_failure|smtp|email.*send/i.test(detail + " " + code)) {
+        setStatus("#auth-status", "E-posta sunucusu giriş bağlantısını gönderemedi. Stüdyo e-posta gönderim ayarları düzeltilene kadar giriş bağlantısı ulaşmayacak.", "The email server could not send your sign-in link. Sign-in email delivery is unavailable until the studio mail settings are repaired.");
       } else {
-        setStatus("#auth-status", "Giriş bağlantısı gönderilemedi. Lütfen daha sonra tekrar dene.", "The sign-in link could not be sent. Please try again later.");
+        setStatus("#auth-status", "Giriş bağlantısı gönderilemedi. E-posta adresini kontrol edip tekrar dene.", "The sign-in link could not be sent. Check the email address and try again.");
       }
       return;
     }
