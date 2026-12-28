@@ -86,7 +86,86 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display)}
 }
 :is(.button.disabled,.btn.disabled,.catalog-button.disabled,.launcher-button.disabled,.founder-button.disabled,[aria-disabled="true"],:disabled)::before{content:none}
 
+/* Explicit class names and legacy aliases share the same component rules. */
+:is(.btn-primary,.btn-secondary){
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;
+  align-items:center;justify-content:center;gap:10px;min-height:48px;max-height:52px;
+  max-width:100%;padding:0 20px;border:1px solid var(--accent);border-radius:var(--radius);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  font:700 .68rem/1.2 var(--font-body);letter-spacing:.12em;text-align:center;
+  text-decoration:none;text-transform:uppercase;cursor:pointer;
+  transition:color .25s,border-color .25s,transform .18s,opacity .2s;
+}
+.btn-primary{background:var(--accent);color:#100e0b}
+.btn-secondary{background:transparent;color:var(--text)}
+:is(.btn-primary,.btn-secondary)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
+:is(.btn-primary,.btn-secondary):hover::before{transform:scaleX(1)}
+.btn-primary::before{background:var(--accent-soft)}
+.btn-secondary::before{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.btn-primary:hover{color:#100e0b}
+.btn-secondary:hover{color:var(--text)}
+.btn-ghost{position:relative}
+
+/* Shared navigation: opaque mobile panel, centered animated hamburger and scrollable game tabs. */
+.of-global-header .menu-toggle{
+  display:none;align-items:center;justify-content:center;place-items:center;
+  padding:0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);color:var(--text);line-height:1;
+}
+.menu-icon{width:20px;height:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.menu-icon i{display:block;width:20px;height:2px;border-radius:2px;background:var(--text);transform-origin:center;transition:transform .22s ease,opacity .18s ease}
+.menu-toggle[aria-expanded="true"] .menu-icon i:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] .menu-icon i:last-child{transform:translateY(-7px) rotate(-45deg)}
+.of-global-nav a[aria-current="page"]{color:var(--accent-soft)}
+.of-game-nav a[aria-current="page"]{color:var(--accent-soft);border-bottom-color:var(--accent-soft)}
+.of-game-subhead{position:relative}
+.of-game-nav a{border-bottom:2px solid transparent;padding-block:8px}
+.concept-label{
+  position:absolute;z-index:3;top:12px;right:12px;display:inline-flex;
+  padding:6px 9px;border:1px solid rgba(232,226,214,.34);
+  background:rgba(11,11,12,.78);color:var(--text);
+  font:700 10px/1.2 var(--font-body);letter-spacing:.13em;text-transform:uppercase;
+  pointer-events:none;
+}
+.game-label{white-space:nowrap}
+
+/* Homepage hero: lift the editorial content and add restrained moving atmosphere. */
+.studio-home .hero{align-items:flex-start}
+.studio-home .hero-content{padding:clamp(76px,9vh,108px) 0 96px;transform:translateY(-1.5vh)}
+.studio-home .hero:before{
+  background-image:
+    radial-gradient(ellipse at 74% 45%,rgba(166,109,60,.16),transparent 36%),
+    repeating-linear-gradient(135deg,transparent 0 5px,rgba(232,226,214,.008) 6px 7px),
+    linear-gradient(110deg,#090a09 0%,#0d0d0b 56%,#090a09 100%);
+  background-size:120% 120%,auto,cover;
+  animation:ochreHeroMist 28s ease-in-out infinite alternate;
+}
+@keyframes ochreHeroMist{from{background-position:0 0,0 0,center}to{background-position:8% 3%,0 0,center}}
+
 /* Shared mobile type scale and overflow guard. */
+@media(max-width:767px){
+  .of-global-header{position:relative}
+  .of-global-header .menu-toggle{display:grid;place-items:center;width:44px;height:44px}
+  .of-global-nav{
+    position:fixed;top:70px;left:0;right:0;bottom:0;z-index:1001;
+    background:#0b0b0c!important;opacity:1!important;isolation:isolate;
+    border-top:1px solid var(--line);backdrop-filter:none!important;
+  }
+  .of-global-nav.is-open{display:flex}
+  .of-game-subhead{gap:8px}
+  .of-game-nav{
+    min-width:0;flex:1 1 auto;overflow-x:auto;overflow-y:hidden;
+    padding:0 20px 0 0;scrollbar-width:none;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+  }
+  .of-game-nav::-webkit-scrollbar{display:none}
+  .of-game-nav a{flex:0 0 auto;scroll-snap-align:start;padding:15px 0 12px;font-size:10px;letter-spacing:.1em}
+  .of-game-subhead:after{
+    content:"";position:absolute;z-index:4;right:0;top:0;bottom:0;width:24px;
+    pointer-events:none;background:linear-gradient(90deg,rgba(11,16,17,0),#0b1011);
+  }
+}
 @media(max-width:600px){
   html,body{width:100%;max-width:100%;overflow-x:clip}
   body{font-size:16px;line-height:1.6}
@@ -105,7 +184,14 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display)}
   .platform>div{min-width:0;flex:1 1 140px}
   .platform>.pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   #platform-downloads .platform small{display:none}
-  .back-to-top{width:36px!important;height:36px!important;right:12px!important;bottom:12px!important;opacity:.62!important;background:rgba(23,23,25,.76)!important}
+  .back-to-top{width:36px!important;height:36px!important;right:12px!important;bottom:12px!important;opacity:.58!important;background:rgba(23,23,25,.72)!important}
+  .studio-home .hero-content{padding:66px 0 78px;transform:translateY(-1vh)}
+  .studio-home .hero{min-height:clamp(560px,82svh,690px)}
+  .studio-home .hero-actions{align-items:stretch}
+  .studio-home .hero-actions .button{width:100%}
+  .catalog-game{grid-template-columns:minmax(0,1fr)!important}
+  .catalog-copy{padding:24px!important}
+  .platform{padding:12px!important}
   .game-label{max-width:100%;white-space:nowrap;font-size:10px!important;letter-spacing:.13em!important}
 }
 @media(min-width:601px) and (max-width:900px){
@@ -114,4 +200,5 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .studio-home .hero:before{animation:none!important}
 }
