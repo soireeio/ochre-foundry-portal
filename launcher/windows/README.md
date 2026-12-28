@@ -15,9 +15,10 @@ dotnet run --project .\src\KokvaraLauncher\KokvaraLauncher.csproj
 - Manifest ham baytları, `update-manifest.json.sig` dosyasındaki Base64 Ed25519 imzasıyla doğrulanır.
 - Güvenilir açık anahtar kaynak koda gömülmeden indirme ve kurulum kilitlidir (fail-closed).
 - Paket boyutu ve SHA-256 doğrulanır; ZIP path traversal engellenir.
-- Paket önce staging klasörüne açılır; doğrulama sonrası kurulum dizini değiştirilir. Önceki kurulum rollback için saklanır.
+- Paket önce staging klasörüne açılır; doğrulama sonrası kurulum dizini değiştirilir. Önceki kurulum ilk oyun oturumu doğrulanana kadar saklanır.
+- İlk oyun oturumu kapandığında launcher kullanıcıya sürümün başarılı açılıp açılmadığını sorar. Onay eski yedeği siler; başarısızlık yanıtı önceki sürüme geri döner.
 - İlk sürüm yalnızca tam ZIP paketini destekler; delta ve Android istemcisi kapsam dışıdır.
 
 ## Üretim öncesi engeller
 
-Gerçek Windows Godot export EXE adı/klasör yapısı doğrulanmadı. Bu nedenle manifest `entryExecutable` alanı null'dur ve henüz kurulum yapılamaz. Ed25519 anahtar çifti oluşturulmalı; özel anahtar güvenli tutulmalı, açık anahtar launcher içine gömülmeli ve manifest imzalanmalıdır.
+Oyun deposuna Godot 4.3 `Windows Desktop` x86_64 export preset'i eklendi; beklenen tek dosyalı çıktı `build/KokvaraOath.exe`. Gerçek export henüz çalıştırılmadığı için EXE/çalışma zamanı doğrulanmadı ve manifest `entryExecutable` alanı hâlâ null'dur. Ed25519 anahtar çifti oluşturulmalı; özel anahtar güvenli tutulmalı, açık anahtar launcher içine gömülmeli ve manifest imzalanmalıdır.
