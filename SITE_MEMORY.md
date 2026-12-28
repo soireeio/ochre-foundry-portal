@@ -203,3 +203,5 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Oyun deposu `soireeio/Kokvara-Oath` commit `71b1bd20f089bb6aa536bab0638eee1e088893e5` ile Godot 4.3 Windows Desktop x86_64 export preset'i aldı; beklenen çıktı `build/KokvaraOath.exe`. Gerçek Godot export ve Windows runtime QA henüz yapılmadı; bu yüzden update manifest `entryExecutable` ve asset alanları null kalıyor.
 - Ed25519 özel anahtar henüz oluşturulmadı/secret olarak kurulmadı. Özel anahtar repoya yazılmayacak; launcher fail-closed kalıyor. Bu oturumda GitHub Actions secret yönetim aracı bulunmadığından secret otomatik kurulmadı.
 - Kaynak değişiklikleri [skip ci] ile kaydedildi. Actions, Cloudflare deploy, APK veya release başlatılmadı. .NET compile/test ve gerçek Windows export doğrulaması **BEKLİYOR**.
+
+- 2026-12-28 ek kontrol: rollback testindeki nullable uyarısı TreatWarningsAsErrors ile uyumlu olacak şekilde düzeltildi. Son test kaynağı commit'i `ad8f1aa43391aa7d143af70446b019aab46a0d71`; .NET derleme/testi yine çalıştırılmadı.
