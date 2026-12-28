@@ -181,8 +181,8 @@ public sealed class InstalledGame(string installDirectory)
         var state = await GetStateAsync(token);
         if (state is null) return false;
         var rollback = ResolveRollbackPath(state);
-        if (rollback is not null && Directory.Exists(rollback)) Directory.Delete(rollback, recursive: true);
         await WriteStateAsync(_directory, state.Version, state.EntryExecutable, null, token);
+        if (rollback is not null && Directory.Exists(rollback)) Directory.Delete(rollback, recursive: true);
         return true;
     }
 
@@ -222,7 +222,7 @@ public sealed class InstalledGame(string installDirectory)
         var name = state.RollbackDirectoryName;
         if (string.IsNullOrWhiteSpace(name)) return null;
         if (!name.StartsWith(".kokvara-backup-", StringComparison.Ordinal) ||
-            name.Contains('/') || name.Contains('\\\\') || Path.GetFileName(name) != name)
+            name.Contains('/') || name.Contains('\\') || Path.GetFileName(name) != name)
             throw new InvalidDataException("Rollback yedek yolu geçersiz.");
         var parent = Directory.GetParent(_directory)?.FullName
             ?? throw new InvalidDataException("Kurulum dizini kök olamaz.");
