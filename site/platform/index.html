@@ -13,7 +13,6 @@
 <link rel="icon" href="/assets/ochre-mark.svg" type="image/svg+xml">
 <link rel="manifest" href="/platform/manifest.webmanifest">
 <link rel="stylesheet" href="/platform/platform.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
 <script src="/platform/platform.js" defer></script>
 </head>
 <body>
@@ -89,7 +88,7 @@
   </main>
 </div>
 
-<div class="auth-gate" id="auth-gate" hidden>
+<div class="auth-gate" id="auth-gate">
   <div class="auth-panel"><img src="/assets/ochre-mark.svg" alt="" width="54" height="54"><span class="eyebrow">OCHRE ID</span><h2 data-tr="Oyuncu merkezine<br><em>bağlan.</em>" data-en="Connect to your<br><em>player hub.</em>">Oyuncu merkezine<br><em>bağlan.</em></h2><p data-tr="Kütüphaneni, profilini ve platform lisanslarını görmek için ücretsiz Ochre ID hesabınla giriş yap." data-en="Sign in with your free Ochre ID to view your library, profile and platform licenses.">Kütüphaneni, profilini ve platform lisanslarını görmek için ücretsiz Ochre ID hesabınla giriş yap.</p><form id="platform-auth-form"><label for="platform-email" data-tr="E-posta adresi" data-en="Email address">E-posta adresi</label><input id="platform-email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"><button class="button primary" id="platform-auth-submit" type="submit" data-tr="Giriş bağlantısı gönder" data-en="Send sign-in link">Giriş bağlantısı gönder</button></form><p class="auth-status" id="platform-auth-status" role="status" aria-live="polite"></p><a class="text-link" href="/account/" data-tr="Ochre ID hesabını yönet ↗" data-en="Manage Ochre ID ↗">Ochre ID hesabını yönet ↗</a></div>
 </div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/platform/sw.js").catch(()=>{}));}</script>
