@@ -383,3 +383,19 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Ochre ID'nin Supabase Auth/hesap uygulama betiği değiştirilmedi; ortak header, mevcut `#language-toggle` kimliğini kullanır. Bu yalnızca kaynak/DOM entegrasyonudur; canlı e-posta giriş round-trip'i bu fazda çalıştırılmadı.
 - Silinen dosya yok. Mevcut CSS, font, görsel asset'ler ve sayfa içerikleri korunmuştur; yalnızca ortak header ve rota yerleşimi için gerekli HTML/JS/CSS yapısı değişmiştir.
 - Bekleyen doğrulamalar: tarayıcı konsolu, gerçek mobil viewport ve Supabase e-posta giriş akışı; Cloudflare Pages tek proje/tek deploy ve eski `kokvara-oath.pages.dev` alan adı yönlendirmesi Cloudflare proje/alan adı ayarlarına bağlıdır ve bu oturumda değiştirilemedi.
+
+
+## 2026-12-28 — Faz 2: ortak tasarım tokenları ve mobil ölçek
+- Çalışma dalı: `corporate-portal-migration`; PR #6 açık/taslak olarak korundu. `main` dalına merge, canlıya alma, Actions/pipeline veya Cloudflare deployment yapılmadı.
+- Yeni tekil tasarım kaynağı `site/assets/design-tokens.css`: `--bg`, `--surface`, `--text`, `--text-muted`, `--accent`, `--accent-soft`, `--line`, `--font-display`, `--font-body`, `--space-section`, `--radius`. Önceki Ochre/KOKVARA CSS değişkenleri bu tokenlara uyumluluk alias'larıyla bağlandı.
+- Token dosyası 14 HTML rotasına eklendi: ana sayfa, oyun kataloğu, KOKVARA OATH ana sayfası ve dört alt sayfası, Ochre ID, platform, launcher, founder, studio, devlog ve 404.
+- KOKVARA OATH'ın beş sayfasına `theme-kokvara` body sınıfı eklendi; oyun accent değerleri ayrı override edilebilir.
+- Üç buton varyantı tek sistemde tanımlandı: `.btn-primary`, `.btn-secondary`, `.btn-ghost`. Mevcut `.button`, `.btn`, `.catalog-button`, `.launcher-button`, `.founder-button` ve metin aksiyonları geriye uyumlu olarak bu varyantlara eşlendi. Kesik sağ üst köşe, soldan sağa hover dolgusu, ok hareketi, active scale ve focus-visible halkası ortaklaştırıldı.
+- Mobil tipografi 600px altında 16–17px gövde / 1.6 satır aralığı, 32–38px h2 ve 44–52px h1 clamp ölçeğine alındı. Bölüm aralıkları mobilde yaklaşık yarıya indirildi; yatay taşma koruması eklendi.
+- Ortak hamburger ikonunun üç çizgili erişilebilir yapısı ve açıkken X animasyonu eklendi; mobil menü opak hale getirildi. KOKVARA alt navigasyonu yatay kaydırılabilir, aktif sayfası belirgin ve sağ kenarı fade göstergeli yapıldı.
+- Ochre Foundry ana sayfa hero içeriği yukarı taşındı; CSS tabanlı hafif atmosfer hareketi eklendi ve reduced-motion durumunda kapatıldı.
+- KOKVARA medya alanındaki boş fotoğraf kartı ve açıklama paragrafı kaldırıldı; mevcut iki görsele küçük “Konsept görsel” etiketi eklendi.
+- İndirme sayfasındaki tekrarlı yayın durumu metni sadeleştirildi; Android/Windows satırlarında açıklama yerine yalnızca “BEKLEMEDE” durum etiketi bırakıldı. Footer'daki “RESMÎ OYUN MERKEZİ” tekrarları kaldırıldı.
+- Ochre ID Supabase Auth JavaScript dosyası değiştirilmedi; hesap sayfasına yalnızca ortak token CSS bağlantısı eklendi.
+- Kaynak kontrolleri: 14 sayfanın tamamında token CSS bağlantısı mevcut; beş KOKVARA sayfasında tema sınıfı mevcut; CSS parantez dengesi 0; ortak header JS `new Function` sözdizimi kontrolü geçti; üç varyant tanımı mevcut; medya placeholder/note yok; konsept etiketi 2; indirme sayfasında “HENÜZ YAYIMLANMADI” 1 kez; footer tekrar sayısı 0.
+- Gerçek 360/390px tarayıcı görüntüsü, masaüstü görsel QA ve konsol testi bu kaynak geçişinde yapılmadı. Güncel preview dağıtımı yapılmadı; bu nedenle kabul kriterleri tarayıcıda geçmiş sayılmaz. Bir sonraki preview doğrulaması için kullanıcıdan ayrı “PİPELİNE BAŞLAT” komutu gerekir.
