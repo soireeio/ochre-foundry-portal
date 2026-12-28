@@ -2,7 +2,7 @@
 Updated: 2026-12-28
 
 ## Purpose
-The staged migration branch makes Ochre Foundry's bilingual corporate portal the root site at https://ochrefoundry.pages.dev. The KOKVARA OATH game page is preserved at /games/kokvara-oath/ with the current main-branch game content and assets. The existing production main branch remains unchanged until a separate Cloudflare Pages project and routing are verified.
+The staged migration branch makes Ochre Foundry's bilingual corporate portal the root site at https://ochre-foundry.pages.dev. The KOKVARA OATH game page is preserved at /games/kokvara-oath/ with the current main-branch game content and assets. The existing production main branch remains unchanged until a separate Cloudflare Pages project and routing are verified.
 The site is an information, account and release portal, NOT a browser-playable game. Never add a PLAY button, browser game launcher or browser gameplay flow.
 
 ## Design direction
@@ -237,3 +237,10 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Commit: `4d315b96e7c6ae776440dd708a0bfe42e1df3372` (`[skip ci]`). No workflow, build, Pages deployment, database migration or release was started.
 - Supabase project `uwzkkwzchgqrbhpgaott` is active and its existing public profile/game-network tables have RLS enabled. However, the available Supabase connector has no Auth URL-configuration read/write action. The production Site URL and Redirect URLs allowlist (at minimum `https://ochre-foundry.pages.dev/account/`; also the desktop callback URI if desktop email sign-in is intended) remain unverified/unmodified. Do not claim live magic-link authentication is fixed until that dashboard configuration and a real email round-trip are tested.
 - Live browser inspection of `https://ochre-foundry.pages.dev/` was unavailable in this session. The source-level correction is verified; production deployment and real sign-in remain unverified.
+
+## 2026-12-28 — Confirmed Pages origin alignment
+- The user confirmed `https://ochre-foundry.pages.dev/` as the live Ochre Foundry corporate website. Updated canonical URLs, Open Graph/social image URLs and structured-data URLs in the homepage, KOKVARA OATH page, games catalogue, founder page and 404 page; updated `robots.txt` and `sitemap.xml` to the confirmed origin.
+- Updated `site/assets/ochre-id.js` so redirect-allowlist errors display the actual current-origin `/account/` redirect URL. This removes the stale hostname from user-facing auth guidance.
+- Source verification after writes: all seven public metadata/SEO files contain the new origin and no longer contain `https://ochrefoundry.pages.dev`; Ochre ID JS no longer hardcodes the obsolete host. `main` remains unchanged; migration branch is 11 commits ahead and 0 behind main.
+- Supabase Auth Site URL / Redirect URLs settings are still not verified or changed: available Supabase actions expose project/database operations and documentation, but no Auth URL-configuration action. Required production redirect: `https://ochre-foundry.pages.dev/account/`. If Tauri desktop magic-link login is enabled, the custom callback `com.ochrefoundry.platform://auth/callback` must also be allowed. A real email round-trip is still required before declaring login operational.
+- Live URL browser inspection failed in this session; do not represent source updates as deployed or visually verified. No manual workflow, build, release, APK or deliberate deployment was started.
