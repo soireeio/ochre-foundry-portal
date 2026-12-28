@@ -82,13 +82,64 @@ public partial class MainWindow : Window
         finally { DownloadProgress.Visibility = Visibility.Collapsed; SetBusy(false); }
     }
 
-    private void Launch_Click(object sender, RoutedEventArgs e)
+    private async void Launch_Click(object sender, RoutedEventArgs e)
     {
         if (!ManifestRules.IsSafeRelativePath(_entryExecutable)) { StatusText.Text = "Oyun EXE yolu güvenli değil."; return; }
         var executable = Path.GetFullPath(Path.Combine(InstallPathText.Text, _entryExecutable));
         if (!File.Exists(executable)) { StatusText.Text = "Oyun dosyası bulunamadı. Önce doğrulanmış bir Windows sürümü yüklenmeli."; return; }
-        try { Process.Start(new ProcessStartInfo(executable) { WorkingDirectory = Path.GetDirectoryName(executable)!, UseShellExecute = true }); }
-        catch (Exception ex) { StatusText.Text = $"Oyun başlatılamadı: {ex.Message}"; }
+
+        SetBusy(true);
+        try
+        {
+            StatusText.Text = "KOKVARA OATH başlatıldı. İlk oturum tamamlandığında sürüm doğrulaması yapılacak.";
+            using var process = Process.Start(new ProcessStartInfo(executable)
+            {
+                WorkingDirectory = Path.GetDirectoryName(executable)!,
+                UseShellExecute = true
+            }) ?? throw new InvalidOperationException("Oyun işlemi başlatılamadı.");
+            await process.WaitForExitAsync();
+
+            var installed = new InstalledGame(InstallPathText.Text);
+            var state = await installed.GetStateAsync();
+            if (!string.IsNullOrWhiteSpace(state?.RollbackDirectoryName))
+            {
+                var decision = MessageBox.Show(
+                    "Oyun oturumu sona erdi. Bu sürüm sorunsuz açıldı mı?\n\n" +
+                    "Evet: Bu sürümü onayla ve önceki yedeği sil.\n" +
+                    "Hayır: Önceki çalışan sürüme geri dön.",
+                    "İlk açılış doğrulaması",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question,
+                    MessageBoxResult.Yes);
+
+                if (decision == MessageBoxResult.Yes)
+                {
+                    await installed.ConfirmHealthyAsync();
+                    StatusText.Text = "Yeni oyun sürümü onaylandı. Önceki yedek temizlendi.";
+                }
+                else if (await installed.RollbackAsync())
+                {
+                    var restored = await installed.GetStateAsync();
+                    if (restored is not null && ManifestRules.IsSafeRelativePath(restored.EntryExecutable))
+                        _entryExecutable = restored.EntryExecutable;
+                    StatusText.Text = $"Önceki sürüme geri dönüldü: {restored?.Version ?? "bilinmiyor"}.";
+                }
+                else
+                {
+                    StatusText.Text = "Geri alınacak önceki kurulum bulunamadı.";
+                }
+            }
+            else
+            {
+                StatusText.Text = "Oyun oturumu sona erdi.";
+            }
+        }
+        catch (Exception ex) { StatusText.Text = $"Oyun başlatma/doğrulama hatası: {ex.Message}"; }
+        finally
+        {
+            RefreshInstalledVersion();
+            SetBusy(false);
+        }
     }
 
     private void Browse_Click(object sender, RoutedEventArgs e)
