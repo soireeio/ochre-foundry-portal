@@ -74,7 +74,7 @@ public sealed class ManifestRulesTests
             var installed = new InstalledGame(target);
             var state = await installed.GetStateAsync();
             Assert.NotNull(state!.RollbackDirectoryName);
-            Assert.StartsWith(".kokvara-backup-", state.RollbackDirectoryName!);
+            Assert.StartsWith(".kokvara-backup-", state!.RollbackDirectoryName!);
             Assert.True(await installed.RollbackAsync());
             Assert.Equal("old-build", await File.ReadAllTextAsync(Path.Combine(target, "KokvaraOath.exe")));
         }
