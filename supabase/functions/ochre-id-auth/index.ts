@@ -80,6 +80,7 @@ Deno.serve(async (req) => {
     if (raw.length > 12000) return json({ error: "invalid_request" }, 413, origin);
     body = JSON.parse(raw);
   } catch { return json({ error: "invalid_request" }, 400, origin); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_request" }, 400, origin);
   const action = String(body.action ?? "");
   const username = normalizeUsername(body.username);
   if (!username && action !== "generate_recovery_codes") return json({ error: "invalid_input" }, 400, origin);
