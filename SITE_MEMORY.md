@@ -233,3 +233,9 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Workflow, KOKVARA_OATH_READ_TOKEN secret'ı yoksa klonlamaya başlamadan anlaşılır hata verir. KULLANICI İŞLEMİ GEREKİYOR: ochre-foundry-portal deposunun Actions secrets alanına, yalnızca soireeio/Kokvara-Oath deposunda Contents: Read yetkisi olan fine-grained token, KOKVARA_OATH_READ_TOKEN adıyla eklenmeli. Token değeri repoya veya workflow dosyasına yazılmamalıdır. GitHub bağlantısı bu secret'ı oluşturamadığından otomatik eklenmedi.
 - Workflow kaynak düzeltmesi commit'i: 958bc08d12c2354a552603b23adb42a6d32114a6 ([skip ci]). Workflow yeniden çalıştırılmadı; kullanıcı PİPELİNE BAŞLAT demedi. Token secret eklenip açık izin verilmeden yeni doğrulama yapılmış sayılmaz.
 - Sonraki adım: secret eklendikten ve kullanıcı PİPELİNE BAŞLAT dedikten sonra Windows Launcher Validation tek kez çalıştırılmalı; ardından tüm job/step sonuçları incelenmeli.
+
+
+## 2026-12-28 — Windows launcher publish derleme düzeltmesi
+- `52360238898` numaralı manuel Windows launcher doğrulamasında cross-repo checkout, Godot 4.3 Windows x64 export ve launcher xUnit testleri başarılı oldu (12/12). Yayınlama adımı `MainWindow.xaml.cs` içindeki `HttpClient` türünün çözümlenememesi (`CS0246`) nedeniyle durdu.
+- Kök neden: WPF SDK'nın .NET 8 hedefinde varsayılan implicit using listesi `System.Net.Http` ad alanını içermiyor. `MainWindow.xaml.cs` dosyasına açık `using System.Net.Http;` eklendi. Kod değişikliği commit'i: 8e36d124590532643bb241d3a582629b833609cd (`[skip ci]`).
+- Pipeline yeniden çalıştırılmadı; düzeltmenin publish aşamasında doğrulanması için kullanıcıdan açık `PİPELİNE BAŞLAT` komutu beklenir.
