@@ -289,3 +289,11 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Renamed the remaining legacy browser language preference key `veyrath-lang` to `ochre-lang` and the custom event `veyrath:languagechange` to `ochre:languagechange` in the language module, site experience module and Kokvara Oath page so all listeners/dispatchers use one current identity.
 - Changes were committed on `corporate-portal-migration` in commits `849c73a`, `0bbf344`, `66f0470`, `b591a62`, and `dd08b26`. They have **not** been deployed to Cloudflare preview yet; the prior successful deployment still serves commit `7808123`. No workflow was started and production remains untouched.
 - Next verification gate: run static syntax/consistency checks against the updated branch, then after explicit pipeline authorization redeploy the isolated preview and inspect the remaining sections/routes. Do not request more user screenshots; the user's daily image allowance has been used.
+
+
+## 2026-12-28 — Homepage asset-reference integrity fix
+- Static audit of all seven public HTML routes against the tracked site tree found three broken homepage gallery image paths: `/assets/concept-1.jpg`, `concept-2.jpg`, and `concept-3.jpg` were not present in the deployed asset directory.
+- Repointed the three gallery entries to existing, distinct, explicitly conceptual SVG assets: `kokvara-hero-landscape.svg`, `kokvara-alp-stage.svg`, and `kokvara-main-menu-stage.svg`. These are concept illustrations, not represented as gameplay screenshots.
+- Commit: `21d31dbe3b23bad0d306185f0f83ccb98e69e07e` on `corporate-portal-migration` ([skip ci]).
+- Re-ran local HTML `src`/`href` path integrity checks for homepage, account, platform, games catalogue, Kokvara Oath page, founder page and 404 page against the 51 tracked site files. Result: **0 missing local references**. This is source-tree validation only; browser rendering, image loading, JavaScript runtime, mobile layout below the first viewport, and auth email round-trip remain unverified.
+- No workflow or Cloudflare deployment was started. The existing preview still serves the previous deployed commit until the owner explicitly authorizes the manual preview pipeline. Production remains untouched.
