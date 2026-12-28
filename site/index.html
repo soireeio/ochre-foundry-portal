@@ -184,7 +184,7 @@ footer{border-top:1px solid #d6b38a20}
  function setLanguage(lang){root.lang=lang;translations.forEach(el=>{const value=el.dataset[lang];if(value!==undefined)el.innerHTML=value});langButton.textContent=lang==="tr"?"EN":"TR";langButton.setAttribute("aria-label",langButton.textContent);menu.setAttribute("aria-label",lang==="tr"?(menu.getAttribute("aria-expanded")==="true"?"Menüyü kapat":"Menüyü aç"):(menu.getAttribute("aria-expanded")==="true"?"Close menu":"Open menu"));document.title=lang==="tr"?"Ochre Foundry — Bağımsız Oyun Stüdyosu":"Ochre Foundry — Independent Game Studio"}
  langButton.addEventListener("click",()=>setLanguage(root.lang==="tr"?"en":"tr"));
  const menuLinks=Array.from(nav.querySelectorAll("a[href]"));
- const menuFocusables=()=>[menu,...menuLinks,langButton].filter(el=>el&&!el.disabled&&el.offsetParent!==null);
+ const menuFocusables=()=>[...menuLinks,langButton,menu].filter(el=>el&&!el.disabled&&el.offsetParent!==null);
  const closeMenu=(restoreFocus=false)=>{const wasOpen=menu.getAttribute("aria-expanded")==="true";nav.classList.remove("is-open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label",root.lang==="tr"?"Menüyü aç":"Open menu");document.body.style.overflow="";if(restoreFocus&&wasOpen&&matchMedia("(max-width: 767px)").matches)menu.focus()};
  const openMenu=()=>{nav.classList.add("is-open");menu.setAttribute("aria-expanded","true");menu.setAttribute("aria-label",root.lang==="tr"?"Menüyü kapat":"Close menu");document.body.style.overflow="hidden";menuLinks[0]?.focus()};
  menu.addEventListener("click",()=>menu.getAttribute("aria-expanded")==="true"?closeMenu():openMenu());
