@@ -79,6 +79,16 @@
       <button class="button primary" id="legacy-submit" type="submit" data-tr="Mevcut hesapla giriş yap" data-en="Sign in to existing account">Mevcut hesapla giriş yap</button>
       <p class="field-hint" data-tr="Bu seçenek yalnızca daha önce parola belirlemiş eski hesaplar içindir. E-posta bağlantısı gönderilmez." data-en="For legacy accounts that already have a password. No email link is sent.">Bu seçenek yalnızca daha önce parola belirlemiş eski hesaplar içindir. E-posta bağlantısı gönderilmez.</p>
     </form>
+
+    <form id="auth-mfa-form" class="auth-form mfa-challenge" novalidate hidden>
+      <div class="mfa-emblem" aria-hidden="true">02</div>
+      <h3 data-tr="İkinci doğrulama gerekli." data-en="Second-factor verification required.">İkinci doğrulama gerekli.</h3>
+      <p class="field-hint" data-tr="Authenticator uygulamandaki güncel 6 haneli kodu gir. Bu adım tamamlanmadan oyuncu pasaportun açılmaz." data-en="Enter the current 6-digit code from your authenticator app. Your player passport stays locked until this step is complete.">Authenticator uygulamandaki güncel 6 haneli kodu gir. Bu adım tamamlanmadan oyuncu pasaportun açılmaz.</p>
+      <div class="auth-field"><label for="auth-mfa-factor" data-tr="Doğrulama cihazı" data-en="Authenticator device">Doğrulama cihazı</label><select id="auth-mfa-factor" required></select></div>
+      <div class="auth-field"><label for="auth-mfa-code" data-tr="6 haneli doğrulama kodu" data-en="6-digit verification code">6 haneli doğrulama kodu</label><input id="auth-mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></div>
+      <button class="button primary" id="auth-mfa-submit" type="submit" data-tr="Güvenli giriş yap" data-en="Complete secure sign-in">Güvenli giriş yap</button>
+      <button class="button subtle" id="auth-mfa-cancel" type="button" data-tr="Bu oturumu kapat" data-en="Sign out">Bu oturumu kapat</button>
+    </form>
     <p class="status-message" id="auth-status" role="status" aria-live="polite"></p>
     <div class="auth-assurance-note"><span aria-hidden="true">✳</span><p data-tr="Ochre ID e-posta veya SMS göndermez. Hesap erişimi kullanıcı adı, parola ve tek kullanımlık kurtarma kodlarıyla yönetilir. Bu yöntem e-posta adresinin veya gerçek kimliğin sahipliğini doğrulamaz." data-en="Ochre ID sends no email or SMS. Account access uses a username, password and one-time recovery codes. This does not verify ownership of an email address or a real-world identity.">Ochre ID e-posta veya SMS göndermez. Hesap erişimi kullanıcı adı, parola ve tek kullanımlık kurtarma kodlarıyla yönetilir. Bu yöntem e-posta adresinin veya gerçek kimliğin sahipliğini doğrulamaz.</p></div>
   </section>
@@ -113,6 +123,31 @@
     </form>
     <div class="passport-section" id="security-section">
       <div class="section-heading"><span>03 / OCHRE ID SECURITY</span><h3 data-tr="Hesap güvenliğin." data-en="Your account security.">Hesap güvenliğin.</h3></div>
+
+      <div class="security-panel mfa-security-card" id="mfa-security-panel">
+        <div class="mfa-security-heading">
+          <div><span class="mfa-overline" data-tr="EK KORUMA KATMANI" data-en="ADDITIONAL PROTECTION">EK KORUMA KATMANI</span><h4 data-tr="Authenticator güvenliği." data-en="Authenticator security.">Authenticator güvenliği.</h4></div>
+          <span class="mfa-status-pill" id="mfa-status-pill" data-state="off" data-tr="KAPALI" data-en="OFF">KAPALI</span>
+        </div>
+        <p class="form-hint" data-tr="Ücretsiz TOTP doğrulamasıyla hesabına ikinci bir kilit ekle. Google Authenticator, Microsoft Authenticator, 1Password veya uyumlu bir uygulama kullanabilirsin. SMS ya da e-posta gerekmez." data-en="Add a second lock to your account with free TOTP verification. Use Google Authenticator, Microsoft Authenticator, 1Password or a compatible app. No SMS or email is needed.">Ücretsiz TOTP doğrulamasıyla hesabına ikinci bir kilit ekle. Google Authenticator, Microsoft Authenticator, 1Password veya uyumlu bir uygulama kullanabilirsin. SMS ya da e-posta gerekmez.</p>
+        <div class="mfa-factor-list" id="mfa-factor-list"><p class="field-hint" data-tr="Güvenlik ayarları yükleniyor…" data-en="Loading security settings…">Güvenlik ayarları yükleniyor…</p></div>
+        <button class="button" id="mfa-enroll" type="button" data-tr="Authenticator cihazı ekle" data-en="Add authenticator device">Authenticator cihazı ekle</button>
+        <div class="mfa-enrollment" id="mfa-enrollment" hidden>
+          <div class="mfa-qr-frame"><img id="mfa-qr" alt="Ochre ID authenticator QR code"></div>
+          <div class="mfa-manual-secret"><span data-tr="QR kodu tarayamıyorsan bu anahtarı elle gir" data-en="If you cannot scan the QR code, enter this key manually">QR kodu tarayamıyorsan bu anahtarı elle gir</span><code id="mfa-secret"></code></div>
+          <form id="mfa-enroll-form" class="mfa-enroll-form" novalidate>
+            <label for="mfa-enroll-code" data-tr="Authenticator uygulamasındaki 6 haneli kod" data-en="6-digit code from your authenticator app">Authenticator uygulamasındaki 6 haneli kod</label>
+            <input id="mfa-enroll-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required>
+            <button class="button primary" type="submit" data-tr="İki aşamalı doğrulamayı etkinleştir" data-en="Enable two-factor authentication">İki aşamalı doğrulamayı etkinleştir</button>
+            <button class="button subtle" id="mfa-enroll-cancel" type="button" data-tr="Vazgeç" data-en="Cancel">Vazgeç</button>
+          </form>
+        </div>
+        <p class="status-message" id="mfa-status" role="status" aria-live="polite"></p>
+        <div class="mfa-session-tools">
+          <div><strong data-tr="Diğer cihazlardaki oturumlar" data-en="Sessions on other devices">Diğer cihazlardaki oturumlar</strong><p data-tr="Diğer tarayıcı ve cihazlardaki yenileme oturumlarını kapat. Bu cihazdaki oturumun açık kalır." data-en="Revoke refresh sessions on other browsers and devices. This device stays signed in.">Diğer tarayıcı ve cihazlardaki yenileme oturumlarını kapat. Bu cihazdaki oturumun açık kalır.</p></div>
+          <button class="button subtle" id="sign-out-other-sessions" type="button" data-tr="Diğer oturumları kapat" data-en="Sign out other sessions">Diğer oturumları kapat</button>
+        </div>
+      </div>
       <div id="claim-account-panel" class="security-panel" hidden>
         <h4 data-tr="Eski hesabını Ochre ID'ye bağla." data-en="Upgrade your existing account.">Eski hesabını Ochre ID'ye bağla.</h4>
         <p class="form-hint" data-tr="Aktif oturumunu koruyarak kullanıcı adı ve parola ekleyebilirsin. Oyuncu kimliğin ve oyun verilerin değişmez." data-en="Add a username and password while keeping your current session. Your player ID and game data remain unchanged.">Aktif oturumunu koruyarak kullanıcı adı ve parola ekleyebilirsin. Oyuncu kimliğin ve oyun verilerin değişmez.</p>

@@ -1,4 +1,4 @@
-import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs";
+import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryCode, normalizeTotpCode, isTotpCode } from "./ochre-id-auth-core.mjs";
 
 (() => {
   "use strict";
@@ -20,6 +20,9 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
   let currentUser = null;
   let authMode = "login";
   let recoveryCodes = [];
+  let authGateSequence = 0;
+  let pendingMfaFactors = [];
+  let enrollmentFactorId = null;
 
   const copy = (tr, en) => locale === "en" ? en : tr;
   const setStatus = (selector, tr, en) => {
@@ -62,6 +65,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       tab.classList.toggle("is-active", selected);
       tab.setAttribute("aria-selected", String(selected));
     });
+    $("#auth-mfa-form").hidden = true;
     $("#auth-form").hidden = authMode === "recover" || authMode === "legacy";
     $("#recovery-form").hidden = authMode !== "recover";
     $("#legacy-form").hidden = authMode !== "legacy";
@@ -118,7 +122,119 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     if (!result?.session?.access_token || !result?.session?.refresh_token) throw new Error("service_unavailable");
     const { data, error } = await client.auth.setSession({ access_token: result.session.access_token, refresh_token: result.session.refresh_token });
     if (error) throw error;
-    if (data.session?.user) await loadPassport(data.session.user, true);
+    if (data.session?.user) await routeAuthenticatedSession(data.session);
+  }
+
+  async function routeAuthenticatedSession(session) {
+    const sequence = ++authGateSequence;
+    if (!session?.user) { showSignedOut(); return; }
+    try {
+      const { data: assurance, error: assuranceError } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError) throw assuranceError;
+      if (sequence !== authGateSequence) return;
+      if (assurance.nextLevel === "aal2" && assurance.currentLevel !== "aal2") {
+        const { data: factors, error: factorsError } = await client.auth.mfa.listFactors();
+        if (factorsError) throw factorsError;
+        if (sequence !== authGateSequence) return;
+        pendingMfaFactors = (factors.totp || []).filter((factor) => factor.status === "verified");
+        $("#auth-panel").hidden = false;
+        $("#passport-panel").hidden = true;
+        $("#auth-form").hidden = true;
+        $("#recovery-form").hidden = true;
+        $("#legacy-form").hidden = true;
+        $("#auth-mfa-form").hidden = false;
+        const select = $("#auth-mfa-factor");
+        select.replaceChildren();
+        pendingMfaFactors.forEach((factor, index) => {
+          const option = document.createElement("option");
+          option.value = factor.id;
+          option.textContent = factor.friendly_name || copy("Authenticator cihazı ", "Authenticator device ") + (index + 1);
+          select.append(option);
+        });
+        $("#auth-mfa-code").value = "";
+        setStatus("#auth-status", "İkinci doğrulama olmadan Passport açılamaz.", "Passport stays locked until second-factor verification.");
+        return;
+      }
+      pendingMfaFactors = [];
+      $("#auth-mfa-form").hidden = true;
+      await loadPassport(session.user, true);
+    } catch (error) {
+      if (sequence !== authGateSequence) return;
+      $("#auth-panel").hidden = false;
+      $("#passport-panel").hidden = true;
+      $("#auth-form").hidden = true;
+      $("#recovery-form").hidden = true;
+      $("#legacy-form").hidden = true;
+      $("#auth-mfa-form").hidden = false;
+      $("#auth-mfa-submit").disabled = true;
+      setStatus("#auth-status", "Güvenlik doğrulaması yüklenemedi. Hesabın koruma amacıyla kilitli kaldı; bağlantını kontrol edip yeniden dene.", "Security verification could not be loaded. Your account remains locked for protection; check your connection and retry.");
+    }
+  }
+
+  async function loadMfaSettings() {
+    const { data, error } = await client.auth.mfa.listFactors();
+    if (error) {
+      setStatus("#mfa-status", "Authenticator ayarları alınamadı.", "Could not load authenticator settings.");
+      return;
+    }
+    const factors = (data.totp || []);
+    const verified = factors.filter((factor) => factor.status === "verified");
+    const list = $("#mfa-factor-list");
+    list.replaceChildren();
+    if (!verified.length) {
+      const note = document.createElement("p");
+      note.className = "field-hint";
+      note.textContent = copy("Henüz doğrulanmış authenticator cihazı yok. İstersen aşağıdan bir cihaz ekleyebilirsin.", "No verified authenticator device yet. You can add one below.");
+      list.append(note);
+    }
+    verified.forEach((factor, index) => {
+      const row = document.createElement("div");
+      row.className = "mfa-factor-row";
+      const label = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = factor.friendly_name || copy("Authenticator cihazı ", "Authenticator device ") + (index + 1);
+      const detail = document.createElement("small");
+      detail.textContent = copy("TOTP · etkin", "TOTP · active");
+      label.append(name, detail);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "button subtle";
+      remove.dataset.mfaRemove = factor.id;
+      remove.textContent = copy("Cihazı kaldır", "Remove device");
+      row.append(label, remove);
+      list.append(row);
+    });
+    const pill = $("#mfa-status-pill");
+    pill.dataset.state = verified.length ? "on" : "off";
+    pill.textContent = verified.length ? copy("ETKİN · " + verified.length, "ACTIVE · " + verified.length) : copy("KAPALI", "OFF");
+    $("#mfa-enroll").hidden = factors.length >= 10;
+  }
+
+  async function beginMfaEnrollment() {
+    const button = $("#mfa-enroll");
+    button.disabled = true;
+    try {
+      const { data, error } = await client.auth.mfa.enroll({ factorType: "totp", friendlyName: "Ochre ID authenticator" });
+      if (error) throw error;
+      enrollmentFactorId = data.id;
+      $("#mfa-qr").src = data.totp.qr_code;
+      $("#mfa-secret").textContent = data.totp.secret;
+      $("#mfa-enrollment").hidden = false;
+      $("#mfa-enroll-code").value = "";
+      setStatus("#mfa-status", "QR kodunu authenticator uygulamasıyla tara. Ardından uygulamanın ürettiği kodu girerek kurulumu doğrula.", "Scan the QR code with your authenticator app, then enter its code to verify setup.");
+      $("#mfa-enroll-code").focus();
+    } catch {
+      setStatus("#mfa-status", "Authenticator kurulumu başlatılamadı. Daha sonra tekrar dene.", "Could not start authenticator setup. Try again later.");
+    } finally { button.disabled = false; }
+  }
+
+  function cancelMfaEnrollment() {
+    enrollmentFactorId = null;
+    $("#mfa-enrollment").hidden = true;
+    $("#mfa-qr").removeAttribute("src");
+    $("#mfa-secret").textContent = "";
+    $("#mfa-enroll-form").reset();
+    setStatus("#mfa-status", "Kurulum iptal edildi. Doğrulanmamış cihaz etkin değil.", "Setup cancelled. The unverified device is not active.");
   }
 
   function setButtonBusy(button, busy, idleText) {
@@ -158,7 +274,14 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     $("#auth-form").reset();
     $("#recovery-form").reset();
     $("#legacy-form").reset();
+    $("#auth-mfa-form").reset();
     $("#auth-submit").disabled = false;
+    authGateSequence += 1;
+    pendingMfaFactors = [];
+    enrollmentFactorId = null;
+    $("#auth-mfa-form").hidden = true;
+    $("#auth-mfa-submit").disabled = false;
+    $("#mfa-enrollment").hidden = true;
     recoveryCodes = [];
     $("#recovery-codes-output").hidden = true;
     setAuthMode("login");
@@ -396,6 +519,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     $("#password-management-panel").hidden = !username;
     $("#recovery-code-panel").hidden = !username;
     setStatus("#dashboard-status", "Oyuncu profilin yükleniyor…", "Loading your player profile…");
+    void loadMfaSettings();
 
     let profileResult = await client.from("ochre_profiles")
       .select("user_id,player_id,display_name,created_at")
@@ -497,6 +621,35 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     } finally { setButtonBusy(button, false, idleText); }
   });
 
+  $("#auth-mfa-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const factorId = $("#auth-mfa-factor").value;
+    const code = normalizeTotpCode($("#auth-mfa-code").value);
+    if (!factorId || !isTotpCode(code)) {
+      setStatus("#auth-status", "Authenticator uygulamasından gelen 6 haneli kodu gir.", "Enter the 6-digit code from your authenticator app.");
+      return;
+    }
+    const button = $("#auth-mfa-submit"), idleText = button.textContent;
+    setButtonBusy(button, true, idleText);
+    try {
+      const { data: challenge, error: challengeError } = await client.auth.mfa.challenge({ factorId });
+      if (challengeError) throw challengeError;
+      const { error: verifyError } = await client.auth.mfa.verify({ factorId, challengeId: challenge.id, code });
+      if (verifyError) throw verifyError;
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError || !sessionData.session) throw new Error("session_required");
+      await routeAuthenticatedSession(sessionData.session);
+    } catch {
+      $("#auth-mfa-code").value = "";
+      setStatus("#auth-status", "Kod doğrulanamadı. Süresi dolmamış yeni kodu kontrol edip tekrar dene.", "Code could not be verified. Check the current code and try again.");
+    } finally { setButtonBusy(button, false, idleText); }
+  });
+
+  $("#auth-mfa-cancel").addEventListener("click", async () => {
+    await client.auth.signOut({ scope: "local" });
+    showSignedOut();
+  });
+
   $("#recovery-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const username = normalizeUsername($("#recovery-username").value), code = normalizeRecoveryCode($("#recovery-code").value);
@@ -531,7 +684,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     try {
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error || !data.session) throw new Error("invalid_credentials");
-      await loadPassport(data.session.user, true);
+      await routeAuthenticatedSession(data.session);
       setStatus("#dashboard-status", "Eski hesabına giriş yaptın. Güvenlik bölümünden kullanıcı adı ve parola sistemine geçebilirsin.", "You signed in to your legacy account. Upgrade to username and password in Security.");
     } catch (error) { setStatus("#auth-status", authErrorText(error), authErrorText(error)); }
     finally { setButtonBusy(button, false, idleText); }
@@ -557,6 +710,68 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       await issueInitialRecoveryCodes();
     } catch (error) { setStatus("#claim-status", authErrorText(error), authErrorText(error)); }
     finally { setButtonBusy(button, false, idleText); }
+  });
+
+  $("#mfa-enroll").addEventListener("click", beginMfaEnrollment);
+
+  $("#mfa-enroll-cancel").addEventListener("click", cancelMfaEnrollment);
+
+  $("#mfa-enroll-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const code = normalizeTotpCode($("#mfa-enroll-code").value);
+    if (!enrollmentFactorId || !isTotpCode(code)) {
+      setStatus("#mfa-status", "6 haneli authenticator kodunu gir.", "Enter the 6-digit authenticator code.");
+      return;
+    }
+    const button = $("#mfa-enroll-form button[type=submit]"), idleText = button.textContent;
+    setButtonBusy(button, true, idleText);
+    try {
+      const { data: challenge, error: challengeError } = await client.auth.mfa.challenge({ factorId: enrollmentFactorId });
+      if (challengeError) throw challengeError;
+      const { error: verifyError } = await client.auth.mfa.verify({ factorId: enrollmentFactorId, challengeId: challenge.id, code });
+      if (verifyError) throw verifyError;
+      enrollmentFactorId = null;
+      $("#mfa-enrollment").hidden = true;
+      $("#mfa-qr").removeAttribute("src");
+      $("#mfa-secret").textContent = "";
+      $("#mfa-enroll-form").reset();
+      setStatus("#mfa-status", "İki aşamalı doğrulama etkin. Diğer açık oturumlar güvenlik için kapatıldı.", "Two-factor authentication is active. Other open sessions were signed out for security.");
+      await loadMfaSettings();
+      const { data: sessionData } = await client.auth.getSession();
+      if (sessionData.session) await routeAuthenticatedSession(sessionData.session);
+    } catch {
+      setStatus("#mfa-status", "Kod doğrulanamadı. Uygulamadaki güncel kodu tekrar dene.", "Code could not be verified. Try the current code from your app.");
+    } finally { setButtonBusy(button, false, idleText); }
+  });
+
+  $("#mfa-factor-list").addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-mfa-remove]");
+    if (!button) return;
+    if (!window.confirm(copy("Bu authenticator cihazını kaldırmak istediğine emin misin?", "Are you sure you want to remove this authenticator device?"))) return;
+    button.disabled = true;
+    const { error } = await client.auth.mfa.unenroll({ factorId: button.dataset.mfaRemove });
+    if (error) {
+      button.disabled = false;
+      setStatus("#mfa-status", "Authenticator cihazı kaldırılamadı. Güvenlik doğrulamasını tamamladığından emin ol.", "Could not remove the authenticator device. Make sure you completed security verification.");
+      return;
+    }
+    const { data: sessionData } = await client.auth.refreshSession();
+    if (sessionData.session) await routeAuthenticatedSession(sessionData.session);
+    await loadMfaSettings();
+    setStatus("#mfa-status", "Authenticator cihazı kaldırıldı.", "Authenticator device removed.");
+  });
+
+  $("#sign-out-other-sessions").addEventListener("click", async () => {
+    if (!window.confirm(copy("Bu cihaz dışındaki bütün Ochre ID oturumları kapatılacak. Devam edilsin mi?", "All Ochre ID sessions except this device will be signed out. Continue?"))) return;
+    const button = $("#sign-out-other-sessions"), idleText = button.textContent;
+    setButtonBusy(button, true, idleText);
+    try {
+      const { error } = await client.auth.signOut({ scope: "others" });
+      if (error) throw error;
+      setStatus("#mfa-status", "Diğer cihazlardaki oturumlar kapatıldı. Bu cihaz açık kaldı.", "Other device sessions were revoked. This device remains signed in.");
+    } catch {
+      setStatus("#mfa-status", "Diğer oturumlar kapatılamadı. Daha sonra tekrar dene.", "Could not revoke other sessions. Try again later.");
+    } finally { setButtonBusy(button, false, idleText); }
   });
 
   $("#recovery-codes-generate").addEventListener("click", async () => {
@@ -692,7 +907,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
   });
 
   $("#sign-out").addEventListener("click", async () => {
-    const { error } = await client.auth.signOut();
+    const { error } = await client.auth.signOut({ scope: "local" });
     if (error) {
       setStatus("#dashboard-status", "Oturum kapatılamadı. Tekrar dene.", "Could not sign out. Please try again.");
       return;
@@ -701,7 +916,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
   });
 
   client.auth.onAuthStateChange((_event, session) => {
-    if (session?.user) window.setTimeout(() => loadPassport(session.user), 0);
+    if (session?.user) window.setTimeout(() => routeAuthenticatedSession(session), 0);
     else showSignedOut();
   });
   client.auth.getSession().then(({ data, error }) => {
@@ -709,7 +924,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       setStatus("#auth-status", "Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
       return;
     }
-    if (data.session?.user) loadPassport(data.session.user);
+    if (data.session?.user) routeAuthenticatedSession(data.session);
   });
 
   $("#year").textContent = String(new Date().getFullYear());

@@ -16,3 +16,10 @@ export function isRecoveryCode(value) {
 export function formatRecoveryCode(value) {
   return normalizeRecoveryCode(value).match(/.{1,4}/g)?.join("-") ?? "";
 }
+
+export function normalizeTotpCode(value) {
+  return String(value ?? "").replace(/\\D/g, "").slice(0, 6);
+}
+export function isTotpCode(value) {
+  return /^\\d{6}$/.test(normalizeTotpCode(value));
+}

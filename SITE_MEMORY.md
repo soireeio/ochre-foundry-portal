@@ -288,3 +288,11 @@ Updated: 2026-12-28
 
 ## 2026-12-29 — Ochre ID stil katmanı sıralaması
 - Yeni Ochre ID form ve güvenlik stilleri, sayfanın genel portal ve motion katmanlarından sonra yüklenerek hesap ekranında son söz sahibi olacak şekilde sıralandı. Diğer sayfa ve menü stilleri korunur.
+
+
+## 2026-12-29 — Ochre ID gelişmiş güvenlik merkezi
+- Passport güvenlik alanına TOTP tabanlı iki aşamalı doğrulama eklendi. Authenticator QR/manuel anahtar kurulumu, challenge/verify etkinleştirme, doğrulanmış cihaz listesi ve cihaz kaldırma akışları eklendi.
+- MFA etkin hesaplarda oturum AAL seviyesi kontrol edilir; AAL1 oturumda Passport açılmaz. Kullanıcı doğrulanmış TOTP cihazından 6 haneli kod girmeden hesap içeriğine erişemez. Bu kontrol başlangıç oturumunda, parola girişinde ve oturum yenileme olaylarında çalışır.
+- Diğer cihazlardaki yenileme oturumlarını kapatma (scope=others) ve yalnızca mevcut cihazdan çıkış (scope=local) eklendi.
+- MFA doğrulaması Supabase Auth TOTP API'siyle yapılır; SMS/e-posta sağlayıcısı gerekmez. Kurulum başarılı olduğunda Supabase'in diğer oturumları kapatma davranışı kullanıcıya bildirilir.
+- Supabase belgelerine göre TOTP MFA ücretsiz ve varsayılan olarak etkin; gerçek projede MFA sağlayıcı ayarları ve canlı enrollment/login testleri henüz doğrulanmadı.
