@@ -1,0 +1,85 @@
+/* Ochre Foundry corporate identity — 60 / 30 / 10
+   60% charcoal, 30% bone/stone neutrals, 10% restrained ochre. */
+:root {
+  --of-charcoal:#0B0B0C;
+  --of-charcoal-soft:#111113;
+  --of-panel:#19191B;
+  --of-panel-raised:#222225;
+  --of-bone:#E8E2D6;
+  --of-stone:#CFC8BC;
+  --of-muted:#A59E93;
+  --of-ochre:#C66A32;
+  --of-ochre-light:#E18A55;
+}
+body.studio-home {
+  background:radial-gradient(ellipse at 82% 12%,rgba(232,226,214,.035),transparent 34rem),linear-gradient(180deg,var(--of-charcoal),#101012 58%,var(--of-charcoal));
+  color:var(--of-bone);
+}
+body.studio-home:before {opacity:.045;mix-blend-mode:soft-light}
+.studio-home .topline {background:linear-gradient(90deg,transparent,var(--of-ochre),var(--of-ochre-light),transparent)}
+.studio-home header {background:rgba(11,11,12,.94);border-bottom-color:rgba(232,226,214,.13);backdrop-filter:blur(14px)}
+.studio-home .brand-name,.studio-home .section-intro h2,.studio-home .studio-point h3,
+.studio-home .journal-feature h3,.studio-home .journal-aside h3,.studio-home .founder-panel h2,
+.studio-home .contact-row h2 {color:var(--of-bone)}
+.studio-home .brand-sub,.studio-home .studio-point p,.studio-home .section-intro p,
+.studio-home .journal-feature p,.studio-home .founder-panel p,.studio-home .contact-row p {color:var(--of-muted)}
+.studio-home nav a {color:var(--of-stone)}
+.studio-home nav a:hover,.studio-home nav a:focus-visible {color:var(--of-ochre-light)}
+.studio-home .primary-nav .nav-account {background:var(--of-ochre);border-color:var(--of-ochre);color:var(--of-charcoal);font-weight:800}
+.studio-home .primary-nav .nav-account:hover {background:var(--of-ochre-light);border-color:var(--of-ochre-light);color:var(--of-charcoal)}
+.studio-home .lang,.studio-home .menu-toggle {border-color:rgba(232,226,214,.2);background:rgba(232,226,214,.035);color:var(--of-bone)}
+.studio-home .hero {background:var(--of-charcoal)}
+.studio-home .hero:before {background:radial-gradient(ellipse at 76% 44%,rgba(232,226,214,.045),transparent 39%),linear-gradient(115deg,#09090A 0%,#141416 52%,#0B0B0C 100%);filter:none}
+.studio-home .hero:after {opacity:.22;mix-blend-mode:screen}
+.studio-home .eyebrow,.studio-home .point-no,.studio-home .founder-role {color:var(--of-ochre-light)}
+.studio-home .eyebrow:before {background:var(--of-ochre)}
+.studio-home .hero h1,.studio-home .game-title {color:var(--of-bone)}
+.studio-home .hero h1 span,.studio-home .game-title span {color:var(--of-ochre-light)}
+.studio-home .hero-copy {color:var(--of-stone)}
+.studio-home .button {border-color:rgba(232,226,214,.25);background:rgba(232,226,214,.035);color:var(--of-bone)}
+.studio-home .button:hover {background:rgba(232,226,214,.09);border-color:var(--of-ochre);color:var(--of-bone)}
+.studio-home .button.primary {background:var(--of-ochre);border-color:var(--of-ochre);color:var(--of-charcoal);box-shadow:none}
+.studio-home .button.primary:hover {background:var(--of-ochre-light);border-color:var(--of-ochre-light);color:var(--of-charcoal)}
+.studio-home section:not(.showcase) {border-bottom-color:rgba(232,226,214,.1)}
+.studio-home #studio,.studio-home #journal,.studio-home #founder,.studio-home #contact {background:transparent}
+.studio-home .studio-grid {gap:12px;border:0}
+.studio-home .studio-point,.studio-home .studio-point:nth-child(n) {
+  min-height:220px;padding:28px 26px;border:1px solid rgba(232,226,214,.13);
+  background:linear-gradient(145deg,var(--of-panel),#121214 80%);box-shadow:none;
+}
+.studio-home .studio-point+.studio-point {border-left:1px solid rgba(232,226,214,.13)}
+.studio-home .studio-point:hover {border-color:rgba(198,106,50,.48);background:linear-gradient(145deg,#201A17,#141416)}
+.studio-home .studio-point:after {border-color:rgba(232,226,214,.08);box-shadow:0 0 0 18px rgba(232,226,214,.018),0 0 0 38px rgba(232,226,214,.01)}
+.studio-home .showcase {background:var(--of-charcoal);border-bottom-color:rgba(232,226,214,.12)}
+.studio-home .showcase-visual:before {background:linear-gradient(90deg,rgba(7,7,8,.96),rgba(7,7,8,.76) 48%,rgba(7,7,8,.28)),linear-gradient(0deg,rgba(7,7,8,.9),transparent 70%)}
+.studio-home .showcase-visual:after {border-color:rgba(232,226,214,.12)}
+.studio-home .game-label {background:rgba(17,17,19,.9);border-color:rgba(198,106,50,.52);color:var(--of-ochre-light)}
+.studio-home .game-label:before {background:var(--of-ochre);box-shadow:none}
+.studio-home .game-description {color:var(--of-stone)}
+.studio-home .game-meta {color:var(--of-muted)}
+.studio-home .gallery figure {border-color:rgba(232,226,214,.14);background:var(--of-panel)}
+.studio-home .gallery figure:hover:after {border-color:var(--of-ochre)}
+.studio-home .journal-feature,.studio-home .journal-aside {
+  border-color:rgba(232,226,214,.13);background:linear-gradient(145deg,var(--of-panel),#111113);
+  box-shadow:none;
+}
+.studio-home .journal-aside {border-left-color:rgba(232,226,214,.13)}
+.studio-home .social-list a {border-color:rgba(232,226,214,.17);color:var(--of-stone);background:rgba(232,226,214,.025)}
+.studio-home .social-list a:hover {border-color:rgba(198,106,50,.62);background:rgba(198,106,50,.08);color:var(--of-bone)}
+.studio-home .founder-panel {border-color:rgba(232,226,214,.14);background:linear-gradient(110deg,#19191B,#111113 72%);box-shadow:none}
+.studio-home .founder-seal {border-color:rgba(232,226,214,.13);background:radial-gradient(circle,#242426,#121214 68%)}
+.studio-home .founder-seal img {filter:none}
+.studio-home .contact-row {border-color:rgba(232,226,214,.13)}
+.studio-home footer {background:#09090A;border-top:1px solid rgba(232,226,214,.12)}
+.studio-home .footer-social a {color:var(--of-stone)}
+.studio-home .footer-social a:hover {color:var(--of-ochre-light)}
+.studio-home .copyright {border-color:rgba(232,226,214,.12);color:#827C73}
+.studio-home a:focus-visible,.studio-home button:focus-visible {outline:2px solid var(--of-ochre-light);outline-offset:4px}
+@media(max-width:767px) {
+  .studio-home .primary-nav {background:radial-gradient(ellipse at 85% 20%,rgba(198,106,50,.11),transparent 38%),linear-gradient(160deg,#151517,#0B0B0C 68%)}
+  .studio-home .primary-nav a {color:var(--of-bone);border-bottom-color:rgba(232,226,214,.12)}
+  .studio-home .primary-nav .nav-account {border:1px solid var(--of-ochre);background:var(--of-ochre);color:var(--of-charcoal);padding:13px 16px;margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .studio-home *, .studio-home *:before, .studio-home *:after {transition:none!important;animation:none!important}
+}
