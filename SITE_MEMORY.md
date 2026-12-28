@@ -239,3 +239,10 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - `52360238898` numaralı manuel Windows launcher doğrulamasında cross-repo checkout, Godot 4.3 Windows x64 export ve launcher xUnit testleri başarılı oldu (12/12). Yayınlama adımı `MainWindow.xaml.cs` içindeki `HttpClient` türünün çözümlenememesi (`CS0246`) nedeniyle durdu.
 - Kök neden: WPF SDK'nın .NET 8 hedefinde varsayılan implicit using listesi `System.Net.Http` ad alanını içermiyor. `MainWindow.xaml.cs` dosyasına açık `using System.Net.Http;` eklendi. Kod değişikliği commit'i: 8e36d124590532643bb241d3a582629b833609cd (`[skip ci]`).
 - Pipeline yeniden çalıştırılmadı; düzeltmenin publish aşamasında doğrulanması için kullanıcıdan açık `PİPELİNE BAŞLAT` komutu beklenir.
+
+
+## 2026-12-28 — Windows launcher publish ikinci derleme düzeltmesi
+- Run `52360918041`, job `161952378893`: cross-repository checkout, Godot 4.3 Windows x64 export ve launcher testleri başarılı; xUnit 12/12 geçti. Publish adımı bu kez `Path`, `File`, `Directory` ve `InvalidDataException` için `System.IO` ad alanı bulunamadığından başarısız oldu.
+- Önceki committe eklenen `System.Net.Http` importu doğruydu; ikinci hata ayrı eksik importtu. `MainWindow.xaml.cs` dosyasına açık `using System.IO;` eklendi. Kaynak commit'i: 9b493ba083287da58fb87a42e0258220de552378 (`[skip ci]`).
+- Godot export logunda iki eklenti klasörünün bulunamadığına dair uyarı ve CSV translation locale sayısı uyuşmazlıkları da görüldü; export yine de başarıyla üretildi. Bunlar bu run'ın kırmızıya düşme nedeni değildi ve ayrıca incelenmeli.
+- Pipeline yeniden çalıştırılmadı; kullanıcıdan açık `PİPELİNE BAŞLAT` komutu beklenir.
