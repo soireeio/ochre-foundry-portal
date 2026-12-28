@@ -248,3 +248,5 @@ Updated: 2026-12-28
 - Yeni `site/assets/ochre-motion-menu.css`: açılış atmosferi, logo watermark, başlık/içerik girişleri ve showcase görseline düşük yoğunluklu hareket; CTA ışık geçişi; mobil fullscreen menüde kademeli bağlantı animasyonları; masaüstü navigasyon alt çizgileri; hesap ve Passport menülerinde iyileştirilmiş etkileşimler. Reduced-motion tercihi korunur.
 - Ana sayfa mobil menüsüne klavye odak döngüsü, Escape ile kapatma, ilk bağlantıya odaklanma ve odak geri yükleme eklendi. Hesap sayfasına aynı motion/navigation katmanı bağlandı.
 - Değişiklikler PR #13 dalında kaynak düzeyinde hazırlanıyor. Gerçek SMTP gönderimi, tarayıcı/cihaz QA, canlı Pages dağıtımı ve e-posta teslim testi henüz yapılmadı. Actions başlatılmadı.
+
+- Auth error classification was extracted to `site/assets/ochre-auth-errors.mjs` and covered by `tests/ochre-auth-errors.test.mjs`. The focused Node built-in test run passed 5/5 (SMTP 500, email rate limit, redirect allowlist, generic fallback, TR/EN message). The account script now loads as an ES module and imports the tested classifier. This is unit-test verification only; browser/session and SMTP delivery remain unverified.
