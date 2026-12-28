@@ -28,8 +28,8 @@ Oyun kaynak kodu `soireeio/Kokvara-Oath` deposunda kalır. İndirilebilir imzal�
 2. Ürün kimliği, şema sürümü, kanal, sürüm ve platform uyumluluğunu doğrular.
 3. İndirmeyi geçici dosyaya yapar; dosya boyutunu ve SHA-256 özetini doğrular.
 4. Delta varsa yalnızca tam eşleşen taban sürümde, ayrı staging dizininde uygular; sonuç doğrulanmazsa tam pakete döner.
-5. Oyun kapalıyken kurulum yapar. Mevcut kurulumu doğrudan parçalamaz; staging doğrulandıktan sonra atomik dizin/değişim adımı uygular ve önceki sürümü rollback için korur.
-6. Başarılı açılış doğrulanana kadar rollback verisini silmez. Ağ kesintisi veya doğrulama hatasında mevcut kurulum çalışır durumda kalır.
+5. Oyun kapalıyken kurulum yapar. Mevcut kurulumu doğrudan parçalamaz; staging doğrulandıktan sonra dizin değişimi uygular ve önceki sürümü ilk oyun oturumu doğrulaması için korur.
+6. İlk oyun oturumu sona erdiğinde kullanıcıdan sürümün sorunsuz açıldığına dair onay ister. Onay yedeği temizler; başarısızlık yanıtı önceki sürümü geri yükler. İndirme/doğrulama hatasında mevcut kurulum değişmeden kalır.
 
 ### Android
 
@@ -58,7 +58,7 @@ Bu depo değişikliği yalnızca veri sözleşmesini ve yayın noktasını hazı
 - Windows tam paket biçimi ZIP'tir. Paket boyutu, SHA-256, HTTPS, güvenli arşiv yolları ve beklenen oyun EXE yolu doğrulanır.
 - Kurulum staging dizininde hazırlanır; mevcut kurulum yedeklenerek dizin değişimi yapılır. Önceki sürüm rollback için saklanır.
 - İlk prototip delta paketleri ve Android istemcisini uygulamaz.
-- Gerçek Godot Windows export EXE adı/klasör yapısı henüz doğrulanmadığından manifest `entryExecutable` değeri null kalır.
+- Oyun deposunda Windows Desktop x86_64 export preset'i tanımlıdır; beklenen çıktı `build/KokvaraOath.exe` ve ZIP kökünde aynı EXE'dir. Gerçek export çalıştırılıp doğrulanana kadar manifest `entryExecutable` değeri null kalır.
 
 
 ## 2026-12-28 — Windows export ve ilk açılış rollback entegrasyonu
@@ -68,3 +68,15 @@ Bu depo değişikliği yalnızca veri sözleşmesini ve yayın noktasını hazı
 - Otomatik test kaynaklarına başarılı rollback, sağlıklı sürüm onayıyla yedek temizliği ve geçersiz pakette mevcut kurulumun korunması senaryoları eklendi. .NET SDK/Windows ortamı bulunmadığından testler ve WPF derlemesi çalıştırılmadı.
 - Ed25519 yayın anahtarı henüz oluşturulmadı ve güvenli bir GitHub Actions secret yazma aracı bu oturumda mevcut değil. Özel anahtar repoya konulmayacak; launcher fail-closed kalır. Manifestte `latestVersion`, Windows `asset` ve `entryExecutable` alanları null'dur; gerçek paket doğrulanmadan yayın etkinleştirilmez.
 - Durum: **DEVAM EDİYOR**. Kalan zorunlu işler: yayın özel anahtarının güvenli owner-controlled secret olarak kurulması, gerçek Godot Windows export'unun doğrulanması, imzalı manifest/paket yayımlanması, Windows derleme ve uçtan uca kurulum/açılış/rollback testleri.
+
+
+### Windows export komutu (kaynak yapılandırması)
+
+Oyun deposunda `Windows Desktop` preset'i `build/KokvaraOath.exe` çıktısını hedefler. Export öncesinde hedef klasör oluşturulmalıdır:
+
+```powershell
+New-Item -ItemType Directory -Force build | Out-Null
+godot --headless --path . --export-release "Windows Desktop" build/KokvaraOath.exe
+```
+
+Bu komut henüz çalıştırılmadı; Godot 4.3 Windows export template'i ve gerçek Windows çıktısı doğrulanmayı bekliyor.
