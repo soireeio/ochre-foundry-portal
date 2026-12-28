@@ -174,3 +174,12 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Aynı YouTube bağlantısı footer sosyal bağlantılarına da eklendi. Instagram, TikTok (`@soire_e0`), X ve Threads bağlantıları değiştirilmedi.
 - Discord profilindeki Website alanı için doğrudan sosyal bağlantı bölümüne giden adres: `https://kokvara-oath.pages.dev/#community`. Böylece profil açıklamasına uzun URL listesi yazmak gerekmiyor.
 - Site kaynakları tek bir `[skip ci]` commit'iyle güncellendi. GitHub Actions workflow'u veya manuel deploy başlatılmadı; Cloudflare Pages canlı yayını ve gerçek cihaz ekran görüntüsü bu değişiklikte ayrıca doğrulanmadı.
+
+
+## 2026-12-28 — Ortak PC/Android güncelleme manifesti v1
+- Kullanıcının talebiyle mevcut `Veyrath-Web` deposu kullanılarak ortak güncelleme altyapısının ilk sözleşmesi eklendi; yeni depo oluşturulmadı.
+- Statik manifest: `site/data/update-manifest.json` (Cloudflare Pages yolu: `/data/update-manifest.json`). Ürün kimliği `kokvara-oath`; kararlı kanal, Windows x64 ve Android ARM64 platform alanları tanımlandı. Henüz doğrulanmış herkese açık paket bulunmadığından sürüm ve asset alanları bilinçli olarak boş/null bırakıldı.
+- `docs/UPDATE_SYSTEM_V1.md`, Windows staging/hash/rollback akışını, Android Package Installer/Play Store sınırlarını, delta paket koşullarını ve üretim öncesi Ed25519 imza kapısını tanımlar.
+- `site/data/releases.json` içindeki eski `Veyrath` ürün etiketi KOKVARA OATH olarak düzeltildi. Mevcut GitHub Releases tabanlı web indirme akışı korunuyor.
+- **Durum: DEVAM EDİYOR.** Bu commit bir launcher veya Android otomatik kurulum istemcisi değildir. Windows launcher, manifest imza üretimi/doğrulaması, release paketleme, istemci entegrasyonu ve PC/Android runtime testleri bekliyor.
+- Kaynak değişiklikleri `[skip ci]` ile kaydedildi. GitHub Actions, APK build, release veya Cloudflare deploy başlatılmadı. Canlı endpoint/HTTP cache ve cihaz doğrulaması yapılmadı.
