@@ -21,7 +21,7 @@ Bilingual Turkish/English corporate website and player ecosystem for Ochre Found
 - Friends, achievements, statistics, leaderboards, secure store-account linking and purchase verification are not production-ready and must not be represented as live features.
 
 ## Game releases and updates
-- Public release packages continue to use the GitHub Releases feed: https://github.com/soireeio/Veyrath-Web/releases
+- Public release packages continue to use the GitHub Releases feed: https://github.com/soireeio/Kokvara-Oath/releases
 - `site/data/releases.json` remains the fallback source when the GitHub API is unavailable.
 - The shared platform manifest is served from `/data/update-manifest.json`. Package/version fields remain empty until a real, verified release is published.
 - Windows launcher source and validation workflows remain separate work in progress. Ed25519 signing keys, verified game package metadata, .NET build/test and real Windows runtime QA are required before production updates are enabled.
