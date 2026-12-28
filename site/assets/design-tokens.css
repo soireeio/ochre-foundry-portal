@@ -22,7 +22,7 @@
   --bronze:var(--accent);--bronze2:var(--accent-soft);--copper:var(--accent);--copper-bright:var(--accent-soft);
   --ko-ink:var(--bg);--ko-deep:var(--surface);--ko-paper:var(--text);
   --ko-dim:var(--text-muted);--ko-brass:var(--accent);--ko-brass-light:var(--accent-soft);
-  --ko-rule:var(--line);
+  --ko-rule:var(--line);--surface2:var(--surface);--surface-2:var(--surface);--panel:var(--surface);--panel-2:var(--surface);--night-2:var(--surface);--softline:var(--line);--line-soft:var(--line);--quiet:var(--text-muted);--faint:var(--text-muted);--moss:var(--accent-soft);--ko-field:var(--surface);--of-panel-raised:var(--surface);
 }
 body.theme-kokvara{
   --accent:#b58b5c;
@@ -189,6 +189,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display)}
   .studio-home .hero{min-height:clamp(560px,82svh,690px)}
   .studio-home .hero-actions{align-items:stretch}
   .studio-home .hero-actions .button{width:100%}
+  :is(.game-links .button,.catalog-actions .catalog-button,.catalog-upcoming .catalog-button,.catalog-platform-cta .catalog-button,.launcher-actions .launcher-button,.launcher-final-cta .launcher-button,.founder-actions .founder-button){width:auto!important;flex:0 1 auto}
   .catalog-game{grid-template-columns:minmax(0,1fr)!important}
   .catalog-copy{padding:24px!important}
   .platform{padding:12px!important}
