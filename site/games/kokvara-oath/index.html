@@ -170,7 +170,7 @@ const RELEASE_PAGE="https://github.com/soireeio/Kokvara-Oath/releases";
 function releaseFromGitHub(item){const assets=Array.isArray(item.assets)?item.assets:[];const android=assets.find(a=>/\.apk$/i.test(a.name));const windows=assets.find(a=>/\.(exe|msi|zip)$/i.test(a.name));const size=a=>a?Math.max(1,Math.round(a.size/1048576*10)/10)+" MB":"";return{version:item.tag_name||item.name||"Sürüm",date:item.published_at||item.created_at||"",title:item.name||item.tag_name||"KOKVARA OATH güncellemesi",summary:(item.body||"Resmî KOKVARA OATH sürümü yayımlandı.").slice(0,500),announcement:item.body||"",notesUrl:item.html_url||RELEASE_PAGE,downloads:{android:android?.browser_download_url||null,androidLabel:android?android.name+" · "+size(android):"APK · Henüz yayımlanmadı",windows:windows?.browser_download_url||null,windowsLabel:windows?windows.name+" · "+size(windows):"PC paketi · Henüz yayımlanmadı"}}}
 fetch(RELEASES_API,{headers:{Accept:"application/vnd.github+json"},cache:"default"}).then(r=>{if(!r.ok)throw Error("GitHub Releases API "+r.status);return r.json()}).then(items=>renderReleases({releases:items.filter(r=>!r.draft&&!r.prerelease).map(releaseFromGitHub)})).catch(()=>fetch("./data/releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fallback feed");return r.json()}).then(renderReleases).catch(()=>{$("#year").textContent=new Date().getFullYear()}));
 
-window.addEventListener("veyrath:languagechange",()=>{if(currentReleaseData)renderReleases(currentReleaseData)});
+window.addEventListener("ochre:languagechange",()=>{if(currentReleaseData)renderReleases(currentReleaseData)});
 
 // Accessible responsive navigation and gallery lightbox
 const menuButton=document.querySelector(".menu-toggle");
