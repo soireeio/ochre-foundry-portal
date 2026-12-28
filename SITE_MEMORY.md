@@ -326,3 +326,10 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Database read verification confirmed the catalog contains `kokvara-oath` with `in_development` status and `pc` / `android` platforms. No catalog seed write was needed.
 - Existing Supabase Security Advisor still reports leaked-password protection disabled. No Auth project configuration write action is available in the connected tool set, so this setting was not changed. MFA enrollment, account deletion, live email change/reset round-trips and browser/mobile QA remain unverified.
 - Current migration branch head after this pass is recorded by the latest commit. No Actions workflow, Cloudflare deployment, merge to `main`, release or production change was started.
+
+
+## 2026-12-28 — Final branch state after portal work
+- Final source branch head at closeout: `c1d61ba4d6f891e396b9c407053ac6efe388a987`.
+- GitHub compare against `main`: migration branch is 35 commits ahead and 2 commits behind. The two main-only commits are `944d23a` and `1e5b270`; the preview workflow file is byte-identical on both branches. The remaining difference includes the separately updated site memory. No automatic merge/rebase was attempted.
+- Current successful preview deployment still points to the earlier source commit `5db15b7fd49372e432b0060291310b9e2d745a25`; this final portal/account work has not yet been redeployed to preview. The live production branch `main` remains at `1e5b270466adeff61503acf2840f164db1af77df` and was not changed by this task.
+- The final changes are source-committed on `corporate-portal-migration`; publishing them requires the explicitly gated manual preview workflow, followed by browser/auth QA and a separate production cutover decision.
