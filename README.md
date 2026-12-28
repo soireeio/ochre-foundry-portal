@@ -1,31 +1,34 @@
-# KOKVARA OATH — Resmî Oyun Sitesi
+# Ochre Foundry — Official Studio & Player Portal
 
-Bu depo KOKVARA OATH'ın resmî tanıtım, indirme ve güncelleme merkezini içerir.
+Bilingual Turkish/English corporate website and player ecosystem for Ochre Foundry. Cloudflare Pages output directory: `site/`.
 
-## Yayın
+## Public website
+- `/` — Ochre Foundry studio homepage.
+- `/games/` — public game catalogue.
+- `/games/kokvara-oath/` — KOKVARA OATH game page; the current main-branch game homepage is preserved here.
+- `/founder/` — founder profile.
+- `/account/` — Ochre ID and Ochre Passport account surface.
+- `/platform/` — authenticated player hub/PWA surface.
 
-Cloudflare Pages, kökteki `wrangler.toml` dosyasını kullanır ve doğrudan `site/` klasörünü yayınlar. Eski tarayıcı oyunu denemesi ve `dist/` çıktısı resmî sitenin parçası değildir.
+## Player identity and services
+- Supabase project uses separate `ochre_` tables for shared player identity and services.
+- `ochre_profiles`: player profile and generated OCH- player ID.
+- `ochre_game_catalog`: public game catalogue; KOKVARA OATH remains marked in development.
+- `ochre_cloud_saves`: per-user, per-game, per-slot JSONB save storage with RLS ownership policies, a 1 MiB payload limit, revision tracking and restricted column privileges.
+- Browser code uses only the Supabase publishable key; no service-role key is included.
+- Magic-link UI is wired to Supabase Auth, but production email/redirect behavior still requires the `https://ochrefoundry.pages.dev/account/` redirect URL to be allowed in Auth settings and tested.
+- Godot shared cloud-save integration remains disabled behind a rollout flag until the RPC migration and client path are verified. Existing legacy cloud sync remains active.
+- Friends, achievements, statistics, leaderboards, secure store-account linking and purchase verification are not production-ready and must not be represented as live features.
 
-## Otomatik sürüm ve indirme merkezi
+## Game releases and updates
+- Public release packages continue to use the GitHub Releases feed: https://github.com/soireeio/Veyrath-Web/releases
+- `site/data/releases.json` remains the fallback source when the GitHub API is unavailable.
+- The shared platform manifest is served from `/data/update-manifest.json`. Package/version fields remain empty until a real, verified release is published.
+- Windows launcher source and validation workflows remain separate work in progress. Ed25519 signing keys, verified game package metadata, .NET build/test and real Windows runtime QA are required before production updates are enabled.
+- Never add fabricated download URLs, release dates or package availability.
 
-Site, herkese açık GitHub Releases API'sini bu depodan okur:
-
-https://github.com/soireeio/Veyrath-Web/releases
-
-Bu ayrı ve herkese açık yayın deposu, oyun kaynak kodunu yayımlamadan indirilebilir oyun paketlerini sunmak için kullanılır. Yeni bir kararlı (taslak olmayan, ön sürüm olmayan) GitHub Release yayımlandığında:
-- En yeni sürüm indirme merkezinde güncel sürüm olarak görünür.
-- Release açıklaması güncelleme notu ve duyuru olarak gösterilir.
-- `.apk` dosyaları Android indirmesi olarak listelenir.
-- `.exe`, `.msi` veya `.zip` dosyaları Windows indirmesi olarak listelenir.
-- Önceki sürümler arşivde kalır; sürüm notları ve mevcut platform indirmeleri korunur.
-
-Henüz yayımlanmamış sürüm veya dosya için sahte indirme bağlantısı eklemeyin. İlk gerçek sürüm çıkana kadar indirme düğmeleri yayın beklediğini gösterir.
-
-`site/data/releases.json` yalnızca GitHub API erişilemediğinde kullanılacak yedek veri kaynağıdır.
-
-## Ücretsiz altyapı
-
-- Cloudflare Pages: statik web sitesi.
-- GitHub Releases (`Veyrath-Web`): oyun dosyaları ve sürüm arşivi; oyun kaynak kodundan ayrı.
-- GitHub Actions: gerektiğinde otomatik yayınlama iş akışları.
-- Supabase: oyun tarafındaki hesap/veri altyapısı; bu web sitesi henüz Supabase'e bağlanmaz.
+## Publishing safeguards
+- Intended Cloudflare Pages project: `ochre-foundry`; output: `site/`.
+- The migration is staged on a branch based on the current `main`; it is not merged or deployed until the separate Pages project and domain routing are verified.
+- The existing KOKVARA OATH production site must remain intact during migration.
+- Do not start Actions workflows or deployment without the owner's explicit instruction.

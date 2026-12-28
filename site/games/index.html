@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="description" content="Ochre Foundry oyun kataloğu. İlk oyun projemiz KOKVARA OATH hakkında bilgi edinin.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ochrefoundry.pages.dev/games/">
+<link rel="icon" href="/assets/ochre-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/ochre-portal.css">
+<link rel="stylesheet" href="/assets/ochre-studio-identity.css">
+<title>Oyunlar | Ochre Foundry</title>
+</head>
+<body class="games-catalog">
+<div class="topline"></div>
+<header class="catalog-header"><a href="/" class="catalog-brand"><img src="/assets/ochre-mark.svg" alt="" width="38" height="38"><span>OCHRE FOUNDRY</span></a>
+<nav aria-label="Ana gezinme"><a href="/" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="/platform/" data-tr="Oyuncu merkezi" data-en="Player hub">Oyuncu merkezi</a><a href="/account/" data-tr="Oyuncu hesabı" data-en="Player account">Oyuncu hesabı</a><button id="catalog-language" type="button" class="catalog-language">EN</button></nav></header>
+<main class="catalog-main">
+<section class="catalog-hero"><p class="eyebrow" data-tr="OCHRE FOUNDRY / OYUN KATALOĞU" data-en="OCHRE FOUNDRY / GAME CATALOG">OCHRE FOUNDRY / OYUN KATALOĞU</p><h1 data-tr="Yeni dünyalar.<br><em>Yeni yolculuklar.</em>" data-en="New worlds.<br><em>New journeys.</em>">Yeni dünyalar.<br><em>Yeni yolculuklar.</em></h1><p data-tr="Ochre Foundry çatısı altında geliştirilen oyunları keşfet. Her oyun kendi dünyasını, anlatısını ve oyuncu deneyimini taşır." data-en="Explore the games created by Ochre Foundry. Every title carries its own world, narrative and player experience.">Ochre Foundry çatısı altında geliştirilen oyunları keşfet. Her oyun kendi dünyasını, anlatısını ve oyuncu deneyimini taşır.</p></section>
+<section class="catalog-listing" aria-labelledby="catalog-title"><div class="catalog-section-head"><span>01 / THE COLLECTION</span><h2 id="catalog-title" data-tr="İlk oyun projemiz." data-en="Our first game.">İlk oyun projemiz.</h2></div>
+<article class="catalog-game"><div class="catalog-art"><img src="/assets/kokvara-hero-background.png" alt="KOKVARA OATH bozkır dünyası konsept sahnesi" loading="lazy"></div><div class="catalog-copy"><span class="catalog-status" data-tr="GELİŞTİRİLİYOR" data-en="IN DEVELOPMENT">GELİŞTİRİLİYOR</span><h2>KOKVARA OATH</h2><p data-tr="Türk mitolojisi ve Orta Asya bozkır kültüründen ilham alan, Alp'in yolculuğunu izleyen tek oyunculu 3D aksiyon-macera RPG." data-en="A single-player 3D action-adventure RPG inspired by Turkic mythology and Central Asian steppe culture, following Alp's journey.">Türk mitolojisi ve Orta Asya bozkır kültüründen ilham alan, Alp'in yolculuğunu izleyen tek oyunculu 3D aksiyon-macera RPG.</p><div class="catalog-platforms"><span>WINDOWS PC</span><span>ANDROID</span></div><div class="catalog-actions"><a class="catalog-button primary" href="/games/kokvara-oath/" data-tr="Oyunu keşfet ↗" data-en="Explore the game ↗">Oyunu keşfet ↗</a><a class="catalog-button" href="/account/" data-tr="Oyuncu hesabı" data-en="Player account">Oyuncu hesabı</a></div></div></article>
+</section>
+</main>
+<footer class="catalog-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="catalog-year"></span> · INDEPENDENT GAME STUDIO</span><a href="/platform/">PLAYER HUB ↗</a></footer>
+<script>
+(()=>{let locale="tr";const button=document.querySelector("#catalog-language");button.addEventListener("click",()=>{locale=locale==="tr"?"en":"tr";document.documentElement.lang=locale;document.querySelectorAll("[data-tr][data-en]").forEach(node=>node.innerHTML=node.dataset[locale]);button.textContent=locale==="tr"?"EN":"TR";document.title=locale==="tr"?"Oyunlar | Ochre Foundry":"Games | Ochre Foundry"});document.querySelector("#catalog-year").textContent=String(new Date().getFullYear());})();
+</script>
+</body></html>

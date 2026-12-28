@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0b">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Ochre ID — Ochre Foundry oyunları için ortak oyuncu hesabı ve Ochre Passport.">
+<title>Ochre ID — Ochre Passport | Ochre Foundry</title>
+<link rel="icon" href="../assets/ochre-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/ochre-account.css">
+<link rel="stylesheet" href="../assets/ochre-portal.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
+<script src="../assets/ochre-id.js" defer></script>
+</head>
+<body>
+<div class="topline"></div>
+<header class="account-header">
+  <a class="brand" href="/" aria-label="Ochre Foundry ana sayfa">
+    <img src="../assets/ochre-mark.svg" alt="" width="38" height="38">
+    <span><strong>OCHRE FOUNDRY</strong><small>PLAYER SERVICES</small></span>
+  </a>
+  <nav aria-label="Hesap gezinme">
+    <a href="/" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
+    <a href="/platform/" data-tr="Platform" data-en="Platform">Platform</a>
+    <a href="/games/kokvara-oath/" data-tr="Kokvara Oath" data-en="Kokvara Oath">Kokvara Oath</a>
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+  </nav>
+</header>
+
+<main class="account-layout">
+  <section class="account-intro">
+    <p class="eyebrow" data-tr="OCHRE FOUNDRY / OYUNCU EKOSİSTEMİ" data-en="OCHRE FOUNDRY / PLAYER ECOSYSTEM">OCHRE FOUNDRY / OYUNCU EKOSİSTEMİ</p>
+    <h1 data-tr="Tek hesap.<br><em>Bütün dünyalar.</em>" data-en="One account.<br><em>Every world.</em>">Tek hesap.<br><em>Bütün dünyalar.</em></h1>
+    <p data-tr="Ochre ID, Ochre Foundry oyunları için ortak kimliğindir. Ochre Passport profilini ve bağlı oyunlarını bir araya getirir. Ochre Cloud ise desteklenen oyunların kayıtlarını hesabına bağlar." data-en="Ochre ID is your shared identity across Ochre Foundry games. Ochre Passport brings your profile and connected games together. Ochre Cloud links supported games' saves to your account.">Ochre ID, Ochre Foundry oyunları için ortak kimliğindir. Ochre Passport profilini ve bağlı oyunlarını bir araya getirir. Ochre Cloud ise desteklenen oyunların kayıtlarını hesabına bağlar.</p>
+    <div class="service-line" aria-label="Ochre player services">
+      <span>OCHRE ID</span><i></i><span>OCHRE PASSPORT</span><i></i><span>OCHRE CLOUD</span>
+    </div>
+    <nav class="ecosystem-rail" aria-label="Ochre player systems">
+      <a class="ecosystem-chip identity" href="#auth-panel"><span>01</span><strong>Ochre ID</strong></a>
+      <a class="ecosystem-chip passport" href="#identity-section"><span>02</span><strong>Passport</strong></a>
+      <a class="ecosystem-chip play" href="#games-section"><span>03</span><strong>Ochre Play</strong></a>
+      <a class="ecosystem-chip cloud" href="#cloud-section"><span>04</span><strong>Ochre Cloud</strong></a>
+      <a class="ecosystem-chip store" href="#purchases-section"><span>05</span><strong>Store</strong></a>
+    </nav>
+  </section>
+
+  <section class="account-card" id="auth-panel" aria-labelledby="auth-title">
+    <div class="card-kicker">01 / OCHRE ID</div>
+    <h2 id="auth-title" data-tr="Hesabına bağlan." data-en="Connect to your account.">Hesabına bağlan.</h2>
+    <p class="card-copy" data-tr="E-posta adresini gir. Sana güvenli, tek kullanımlık bir giriş bağlantısı gönderelim. İlk girişin aynı zamanda Ochre ID hesabını oluşturur." data-en="Enter your email address. We'll send you a secure, one-time sign-in link. Your first sign-in also creates your Ochre ID account.">E-posta adresini gir. Sana güvenli, tek kullanımlık bir giriş bağlantısı gönderelim. İlk girişin aynı zamanda Ochre ID hesabını oluşturur.</p>
+    <form id="auth-form" novalidate>
+      <label for="email" data-tr="E-posta adresi" data-en="Email address">E-posta adresi</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="name@example.com">
+      <button class="button primary" id="auth-submit" type="submit" data-tr="Giriş bağlantısı gönder" data-en="Send sign-in link">Giriş bağlantısı gönder</button>
+    </form>
+    <p class="status-message" id="auth-status" role="status" aria-live="polite"></p>
+    <p class="privacy-note" data-tr="Şifreni bu sitede saklamıyoruz. E-posta doğrulaması Supabase Auth üzerinden yürütülür." data-en="We do not store your password on this site. Email verification is handled by Supabase Auth.">Şifreni bu sitede saklamıyoruz. E-posta doğrulaması Supabase Auth üzerinden yürütülür.</p>
+  </section>
+
+  <section class="passport-card" id="passport-panel" hidden aria-labelledby="passport-title">
+    <div class="passport-top">
+      <div><div class="card-kicker">02 / OCHRE PASSPORT</div><h2 id="passport-title" data-tr="Oyuncu pasaportun." data-en="Your player passport.">Oyuncu pasaportun.</h2></div>
+      <button class="button subtle" id="sign-out" type="button" data-tr="Çıkış yap" data-en="Sign out">Çıkış yap</button>
+    </div>
+    <nav class="passport-nav" aria-label="Hesap bölümleri"><a href="#identity-section" data-tr="Genel bakış" data-en="Overview">Genel bakış</a><a href="#profile-form" data-tr="Profil" data-en="Profile">Profil</a><a href="#games-section" data-tr="Oyunlar" data-en="Games">Oyunlar</a><a href="#purchases-section" data-tr="Satın alımlar" data-en="Purchases">Satın alımlar</a><a href="#cloud-section" data-tr="Bulut kayıtları" data-en="Cloud saves">Bulut kayıtları</a><a href="#friends-section" data-tr="Arkadaşlar" data-en="Friends">Arkadaşlar</a><a href="#achievements-section" data-tr="Başarımlar" data-en="Achievements">Başarımlar</a><a href="#history-section" data-tr="Oyun geçmişi" data-en="Game history">Oyun geçmişi</a></nav>
+    <div class="identity-panel" id="identity-section">
+      <div class="player-avatar" id="passport-player-avatar" aria-hidden="true">O</div>
+      <div class="identity-copy">
+        <span data-tr="OCHRE PASSPORT / OYUNCU PROFİLİ" data-en="OCHRE PASSPORT / PLAYER PROFILE">OCHRE PASSPORT / OYUNCU PROFİLİ</span>
+        <strong id="passport-player-name">Oyuncu</strong>
+        <small id="player-id">OCH-</small>
+        <small id="account-email"></small>
+      </div>
+      <span class="profile-status" data-tr="HESAP AKTİF" data-en="ACCOUNT ACTIVE">HESAP AKTİF</span>
+    </div>
+
+    <div class="player-stats" aria-label="Oyuncu istatistikleri">
+      <div><strong id="stat-games">0</strong><span data-tr="OYUN" data-en="GAMES">OYUN</span></div>
+      <div><strong id="stat-achievements">0</strong><span data-tr="BAŞARIM" data-en="ACHIEVEMENTS">BAŞARIM</span></div>
+      <div><strong id="stat-playtime">0 dk</strong><span data-tr="OYUN SÜRESİ" data-en="PLAY TIME">OYUN SÜRESİ</span></div><div><strong id="stat-level">Lv. 1</strong><span data-tr="OYUNCU SEVİYESİ" data-en="PLAYER LEVEL">OYUNCU SEVİYESİ</span><small id="stat-xp">0 XP</small></div>
+    </div>
+    <form class="profile-form" id="profile-form">
+      <label for="display-name" data-tr="Görünen ad" data-en="Display name">Görünen ad</label>
+      <div class="profile-edit"><input id="display-name" name="display-name" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="2–24"><button class="button" type="submit" data-tr="Kaydet" data-en="Save">Kaydet</button></div>
+      <p class="form-hint" data-tr="Bu ad Ochre oyunlarında gösterilecek profil adıdır." data-en="This is the profile name shown across Ochre games.">Bu ad Ochre oyunlarında gösterilecek profil adıdır.</p>
+      <p class="status-message" id="profile-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="passport-section">
+      <div class="section-heading"><span>03 / OCHRE ID SECURITY</span><h3 data-tr="Ochre ID parolanı belirle." data-en="Set your Ochre ID password.">Ochre ID parolanı belirle.</h3></div>
+      <form class="game-password-form" id="game-password-form">
+        <div class="password-field"><label for="game-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="game-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div>
+        <div class="password-field"><label for="game-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="game-password-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div>
+        <button class="button" type="submit" data-tr="Ochre ID parolasını ayarla" data-en="Set Ochre ID password">Ochre ID parolasını ayarla</button>
+      </form>
+      <p class="form-hint" data-tr="Ochre ID hesabın için tek bir parola kullanırsın. Kokvara Oath, bu ortak giriş sistemine bağlanan ilk oyun olacak. Parolanı yalnızca Supabase Auth yönetir." data-en="Use one password for your Ochre ID account. Kokvara Oath will be the first game connected to this shared sign-in system. Supabase Auth alone manages your password.">Web hesabına e-posta bağlantısıyla giriş yaparsın. Bu parolayı aynı e-posta adresinle Kokvara Oath içindeki hesap ekranında kullanabilirsin. Parolanı yalnızca Supabase Auth yönetir.</p>
+      <p class="status-message" id="password-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="passport-section" id="games-section">
+      <div class="section-heading"><span>04 / OCHRE PLAY</span><h3 data-tr="Oyun kütüphanen." data-en="Your game library.">Oyun kütüphanen.</h3></div>
+      <div class="game-list" id="games-list"><p class="loading-copy" data-tr="Oyunlar yükleniyor…" data-en="Loading games…">Oyunlar yükleniyor…</p></div>
+    </div>
+    <div class="passport-section" id="purchases-section">
+      <div class="section-heading"><span>05 / OCHRE PLAY</span><h3 data-tr="Satın aldığın oyunlar." data-en="Your owned games.">Satın aldığın oyunlar.</h3></div>
+      <div class="license-list" id="licenses-list"><p class="loading-copy" data-tr="Lisanslar yükleniyor…" data-en="Loading licenses…">Lisanslar yükleniyor…</p></div>
+    </div>
+    <div class="passport-section" id="cloud-section">
+      <div class="section-heading"><span>06 / OCHRE CLOUD</span><h3 data-tr="Bulut kayıtların." data-en="Your cloud saves.">Bulut kayıtların.</h3></div>
+      <div class="save-list" id="saves-list"><p class="loading-copy" data-tr="Kayıtlar yükleniyor…" data-en="Loading saves…">Kayıtlar yükleniyor…</p></div>
+    </div>
+
+    <div class="passport-section" id="friends-section">
+      <div class="section-heading"><span>07 / OCHRE SOCIAL</span><h3 data-tr="Oyuncu arkadaşların." data-en="Your player friends.">Oyuncu arkadaşların.</h3></div>
+      <form class="friend-search-form" id="friend-search-form">
+        <label for="friend-player-id" data-tr="Oyuncu ID'si ile bul" data-en="Find by player ID">Oyuncu ID'si ile bul</label>
+        <div class="friend-search-row"><input id="friend-player-id" name="player-id" type="text" maxlength="14" placeholder="OCH-XXXXXXXXXX" autocomplete="off" required><button class="button" type="submit" data-tr="İstek gönder" data-en="Send request">İstek gönder</button></div>
+        <p class="form-hint" data-tr="Arkadaş eklemek için oyuncunun OCH- kimliğini kullan." data-en="Use the player's OCH- ID to send a friend request.">Arkadaş eklemek için oyuncunun OCH- kimliğini kullan.</p>
+        <p class="status-message" id="friend-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="friend-list" id="friends-list"><p class="loading-copy">Arkadaşlar yükleniyor…</p></div>
+    </div>
+    <div class="passport-section" id="achievements-section">
+      <div class="section-heading"><span>08 / OCHRE ACHIEVEMENTS</span><h3 data-tr="Başarımların." data-en="Your achievements.">Başarımların.</h3></div>
+      <div class="achievement-list" id="achievements-list"><p class="loading-copy">Başarımlar yükleniyor…</p></div>
+      <p class="form-hint" data-tr="XP ve oyun oturumları oyun istemcisinin bildirdiği ilerlemedir; sunucu tarafından doğrulanmış rekabetçi skor değildir. Başarımların resmî doğrulaması oyun sunucusu entegrasyonuyla etkinleşecek." data-en="XP and play sessions are reported by the game client; they are not server-verified competitive scores. Official achievement verification will follow game-server integration.">İstemciden bildirilen başarımlar doğrulanmış rozet sayılmaz. Resmî doğrulama, oyun sunucusu entegrasyonu tamamlandığında etkinleşecek.</p>
+    </div>
+    <div class="passport-section" id="history-section">
+      <div class="section-heading"><span>09 / PLAYER HISTORY</span><h3 data-tr="Oyun geçmişin." data-en="Your game history.">Oyun geçmişin.</h3></div>
+      <div class="activity-list" id="activity-list"><p class="loading-copy">Oyun geçmişi yükleniyor…</p></div>
+      <p class="form-hint" data-tr="Oyun süresi ve oturum kayıtları, oyun istemcisinin bildirdiği verilerdir; mağaza veya platform tarafından doğrulanmış süre değildir." data-en="Play time and session records are reported by the game client; they are not verified by a store or platform.">Oyun süresi ve oturum kayıtları, oyun istemcisinin bildirdiği verilerdir; mağaza veya platform tarafından doğrulanmış süre değildir.</p>
+    </div>
+    <p class="status-message dashboard-status" id="dashboard-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <aside class="account-footnote">
+    <span class="footnote-mark">✳</span>
+    <p data-tr="Tek bir Ochre ID, farklı Ochre oyunlarında ortak oyuncu kimliğini kullanmanı sağlar. Arkadaşlar, başarımlar ve oyun geçmişi hesapta toplanır. Oyun istemcisinden gelen veriler doğrulanana kadar ayrıca işaretlenir." data-en="One Ochre ID lets you use the same player identity across different games. Each game's save data is isolated; one game cannot access another game's data.">Tek bir Ochre ID, farklı oyunlarda aynı oyuncu kimliğini kullanmanı sağlar. Her oyunun kayıt verisi birbirinden ayrı tutulur; bir oyunun kaydı başka bir oyunun verisine erişemez.</p>
+  </aside>
+</main>
+<script>
+(()=>{const passport=document.querySelector('#passport-panel');document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#email')?.focus({preventScroll:true});}}));})();
+</script>
+<footer class="account-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="year"></span> · PLAYER SERVICES</span><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></footer>
+</body>
+</html>

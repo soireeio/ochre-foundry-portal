@@ -220,3 +220,13 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Turuncu; birincil CTA, seçili/odak durumları, küçük ayraçlar ve ilerleme göstergesi gibi vurgu noktalarıyla sınırlandırıldı. Panel ve kartlar kömür/nötr yüzeylerde tutuldu; mevcut logo, hero görseli, içerik, TR/EN sistemi, indirme/release akışı, mobil menü ve Pages çıktı yolu korunuyor.
 - `site/index.html` içine yeni tema dosyası mevcut CSS katmanlarının sonuna eklendi; tarayıcı tema rengi de `#0B0B0C` olarak güncellendi.
 - Kaynak commitleri: `d7ba79b44333de326e27f773c98e4835d0a32d18` (tema dosyası), `53d7cfd180f923c40c191fc4b656fb7a3d42eef7` (tema bağlantısı), ikisi de `[skip ci]`. GitHub Actions veya Cloudflare deploy başlatılmadı. Bu ortamda tarayıcı ekran görüntüsü/gerçek cihaz görsel QA aracı bulunmadığından canlı görünüm doğrulanmış sayılmıyor; CSS ve HTML kaynak bağlantısı kontrol edilmeli.
+
+
+## 2026-12-28 — Corporate portal migration staging
+- The current main branch was re-read before migration. It contains the live KOKVARA OATH landing page, release/update manifest and Windows launcher work; it must not be overwritten by a wholesale merge of the diverged `ochre-platform-desktop` branch (173 commits ahead / 26 behind at inspection).
+- Created a clean migration branch from the current main head, then staged only the corporate website surfaces: Ochre Foundry bilingual homepage, public game catalogue, founder page, Ochre ID account route, player platform route/PWA files, studio identity assets, robots and sitemap.
+- Preserved the latest main-branch KOKVARA OATH homepage as `/games/kokvara-oath/`, adapting its asset paths and canonical metadata to the new route. The game release/update manifest and existing game assets remain in place.
+- Kept the current KOKVARA OATH 60/30/10 stylesheet unchanged. The corporate homepage/catalogue use a separate `ochre-studio-identity.css` layer to avoid regressions to the game page.
+- Intended Wrangler Pages project name is `ochre-foundry`; the separate Cloudflare Pages project, custom domain and production routing are not yet verified. The migration branch is not merged or deployed. Existing `veyrath-web` / `kokvara-oath.pages.dev` production remains untouched.
+- Supabase magic-link redirect allowlist and real sign-in test remain pending. Godot shared cloud saves remain rollout-disabled until RPC/client verification. Friends, achievements, leaderboards and store purchase verification are not to be advertised as live.
+- No GitHub Actions workflow, build, APK, release or Cloudflare deployment was started. Source-level checks only; browser/mobile screenshot QA remains pending.

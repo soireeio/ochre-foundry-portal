@@ -1,0 +1,10 @@
+:root{--ochre-accent:#c58a55;--ochre-paper:#eeeae2;--ochre-line:#e9dfcf28}
+::selection{background:#c58a55;color:#100e0b}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #d0a06e;outline-offset:4px}
+a{transition:color .2s ease}
+.button,.btn{position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#c58a55!important;box-shadow:0 0 0 3px #c58a551c}
+@keyframes ochreFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
