@@ -297,3 +297,13 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Commit: `21d31dbe3b23bad0d306185f0f83ccb98e69e07e` on `corporate-portal-migration` ([skip ci]).
 - Re-ran local HTML `src`/`href` path integrity checks for homepage, account, platform, games catalogue, Kokvara Oath page, founder page and 404 page against the 51 tracked site files. Result: **0 missing local references**. This is source-tree validation only; browser rendering, image loading, JavaScript runtime, mobile layout below the first viewport, and auth email round-trip remain unverified.
 - No workflow or Cloudflare deployment was started. The existing preview still serves the previous deployed commit until the owner explicitly authorizes the manual preview pipeline. Production remains untouched.
+
+
+## 2026-12-28 — Isolated preview redeployment succeeded (run 52335679064)
+- User explicitly authorized the manual preview pipeline with the phrase “PİPELİNE BAŞLAT”. GitHub Actions run `52335679064`, job `161865765622`, completed with overall conclusion **success**.
+- Runner: GitHub-hosted `ubuntu-22.04`; checkout branch `corporate-portal-migration`; exact deployed source commit `5db15b7fd49372e432b0060291310b9e2d745a25`.
+- Static output verification passed for all required route files and `wrangler.toml` project/output settings. Cloudflare Pages Wrangler `4.54.0` uploaded 4 changed files (47 already uploaded; 51 total) and completed deployment.
+- New immutable deployment URL: `https://5eb49e12.ochre-foundry.pages.dev`; branch alias: `https://migration-preview.ochre-foundry.pages.dev`.
+- Target was Cloudflare Pages project `ochre-foundry`, branch `migration-preview` only. No production branch, main branch merge, or production cutover occurred.
+- Workflow emitted a non-fatal Node.js 20 deprecation warning for pinned `actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683`; deployment nevertheless succeeded. This warning remains open for future maintenance.
+- Deployment success proves the Pages upload/deploy operation, not browser visual QA or runtime/auth correctness. Mobile sections beyond the first viewport, JS behavior, PWA, and Supabase magic-link round-trip remain unverified. User has exhausted daily screenshot allowance; do not request more screenshots.
