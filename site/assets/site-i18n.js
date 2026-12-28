@@ -54,7 +54,7 @@ faqKicker:'#faq .section-kicker',faqTitle:'#faq h2',faqText:'#faq .section-head 
 communityKicker:'#community .section-kicker',communityTitle:'#community h2',communityText:'#community .section-head p',communityCardTitle:'#community .support article:nth-child(1) h3',communityCardText:'#community .support article:nth-child(1) p',supportCardTitle:'#community .support article:nth-child(2) h3',supportCardText:'#community .support article:nth-child(2) p',footer:'footer .foot span:last-child'
 };
 let lang="tr";
-try{lang=localStorage.getItem("veyrath-lang")==="en"?"en":"tr"}catch(_){}
+try{lang=localStorage.getItem("ochre-lang")==="en"?"en":"tr"}catch(_){}
 function setText(el,key,dict){
 if(!el||!dict[key])return;
 if(key==="heroDownload"){const node=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);if(node)node.nodeValue=dict[key]+" ";else el.textContent=dict[key];return}
@@ -69,11 +69,11 @@ Object.entries(selectors).forEach(([key,selector])=>setText(document.querySelect
 const menu=document.querySelector(".menu-toggle");if(menu)menu.setAttribute("aria-label",menu.getAttribute("aria-expanded")==="true"?dict.menuClose:dict.menuOpen);
 const skip=document.querySelector(".skip-link");if(skip)skip.textContent=dict.skip;
 const brand=document.querySelector(".brand");if(brand)brand.setAttribute("aria-label",lang==="en"?"KOKVARA OATH home":"KOKVARA OATH ana sayfa");const lightbox=document.querySelector("#media-lightbox");if(lightbox)lightbox.setAttribute("aria-label",lang==="en"?"Image viewer":"Görsel görüntüleyici");const nav=document.querySelector("#primary-nav");if(nav)nav.setAttribute("aria-label",lang==="en"?"Primary navigation":"Ana gezinme");const closeButton=document.querySelector(".lightbox-close");if(closeButton)closeButton.setAttribute("aria-label",lang==="en"?"Close":"Kapat");document.querySelectorAll(".game-source-gallery figure").forEach(figure=>figure.setAttribute("aria-label",lang==="en"?"Open image full screen":"Görseli tam ekranda aç"));document.querySelectorAll("#world-atlas [data-region]").forEach(button=>button.setAttribute("aria-label",button.textContent.replace(/\\s+/g," ").trim()));const heroScroll=document.querySelector(".hero-scroll");if(heroScroll)heroScroll.textContent=lang==="en"?"EXPLORE THE WORLD":"DÜNYAYA BAK";const toggle=document.querySelector(".language-toggle");if(toggle){toggle.textContent=lang==="tr"?"EN":"TR";toggle.setAttribute("aria-label",lang==="tr"?"Switch language to English":"Dili Türkçeye değiştir");toggle.setAttribute("title",toggle.getAttribute("aria-label"))}
-window.dispatchEvent(new CustomEvent("veyrath:languagechange",{detail:{lang}}));
+window.dispatchEvent(new CustomEvent("ochre:languagechange",{detail:{lang}}));
 }
 document.addEventListener("DOMContentLoaded",()=>{
 const nav=document.querySelector("#primary-nav");
-if(nav&&!nav.querySelector(".language-toggle")){const button=document.createElement("button");button.type="button";button.className="language-toggle";button.addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";try{localStorage.setItem("veyrath-lang",lang)}catch(_){}apply()});nav.append(button)}
+if(nav&&!nav.querySelector(".language-toggle")){const button=document.createElement("button");button.type="button";button.className="language-toggle";button.addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";try{localStorage.setItem("ochre-lang",lang)}catch(_){}apply()});nav.append(button)}
 apply();
 });
 })();
