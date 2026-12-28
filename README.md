@@ -1,11 +1,12 @@
 # Ochre Foundry — Official Studio Portal
 
-Bilingual Turkish/English studio portal. Cloudflare Pages static output: `site/`.
+Bilingual Turkish/English official Ochre Foundry studio portal and player ecosystem. Cloudflare Pages static output: `site/`.
 
 - Intended Pages project: `ochre-foundry` at https://ochrefoundry.pages.dev/.
-- The central homepage introduces the studio, its worlds, the Kokvara Oath showcase, development journal, founder and official social channels.
+- The central homepage introduces the studio, links the public game catalogue and player services, and features the Kokvara Oath showcase, development journal, founder and official social channels.
 - The existing KOKVARA OATH companion page is preserved at `/games/kokvara-oath/`.
-- The separate `/account/` route contains the Ochre ID magic-link interface, Ochre Passport profile/game overview, and a password setup option for the existing Godot game login. It is intentionally not linked from the homepage and is marked `noindex,nofollow`.
+- `/games/` is the public game catalogue; `/games/kokvara-oath/` is the dedicated game showcase.
+- `/account/` contains Ochre ID sign-in, Passport profile and player account functions. `/platform/` is the authenticated player hub for library and store surfaces. The homepage links to both player services.
 
 ## Player platform status
 
@@ -19,7 +20,7 @@ Bilingual Turkish/English studio portal. Cloudflare Pages static output: `site/`
 
 ## Publishing safeguards
 
-- This work is isolated on branch `ochre-foundry-portal`.
+- Corporate portal and player ecosystem work is isolated on branch `ochre-platform-desktop` until the Cloudflare production target is verified.
 - The existing `main` branch and KOKVARA OATH production site must remain unchanged.
 - Do not merge or deploy until the separate Cloudflare Pages project is verified and the owner approves the migration.
 - Do not start GitHub Actions or a deployment without the owner's explicit instruction.
