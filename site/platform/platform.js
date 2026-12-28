@@ -2,7 +2,7 @@
   "use strict";
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gwy2ro-7kdZH39egqA3EWg_oaW20wh8";
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = (selector) => document.querySelector(selector);
   let locale = "tr";
   let currentUser = null;
@@ -182,13 +182,22 @@
   window.addEventListener("hashchange",()=>{const view=window.location.hash.slice(1);if(["home","store","library"].includes(view))navigate(view);});
   $("#year").textContent=String(new Date().getFullYear());
   language("tr");
-  client.auth.getSession().then(({data,error})=>{
-    if(error){$("#auth-gate").hidden=false;$("#platform-auth-status").textContent=tr("Oturum okunamadı. Tekrar giriş yap.","Could not read session. Please sign in again.");return;}
-    if(data.session?.user)loadPlatform(data.session.user);
-    else $("#auth-gate").hidden=false;
-  });
-  client.auth.onAuthStateChange((_event,session)=>{
-    if(session?.user)window.setTimeout(()=>loadPlatform(session.user),0);
-    else{$("#auth-gate").hidden=false;currentUser=null;}
+  function attachAuthLifecycle() {
+    client.auth.getSession().then(({data,error})=>{
+      if(error){$("#auth-gate").hidden=false;$("#platform-auth-status").textContent=tr("Oturum okunamadı. Tekrar giriş yap.","Could not read session. Please sign in again.");return;}
+      if(data.session?.user)loadPlatform(data.session.user);
+      else $("#auth-gate").hidden=false;
+    });
+    client.auth.onAuthStateChange((_event,session)=>{
+      if(session?.user)window.setTimeout(()=>loadPlatform(session.user),0);
+      else{$("#auth-gate").hidden=false;currentUser=null;}
+    });
+  }
+  attachAuthLifecycle();
+  window.addEventListener("pagehide",()=>client.auth.dispose());
+  window.addEventListener("pageshow",(event)=>{
+    if(!event.persisted)return;
+    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    attachAuthLifecycle();
   });
 })();
