@@ -1,0 +1,61 @@
+/* Ochre Foundry — motion and navigation refinement */
+:root{--motion-copper:#b86b35;--motion-amber:#d98a4e;--motion-paper:#eeeae2}
+@keyframes ochre-aura{0%,100%{transform:scale(1.015) translate3d(0,0,0);filter:saturate(.9) brightness(1)}50%{transform:scale(1.065) translate3d(-.6%,.4%,0);filter:saturate(1.04) brightness(1.08)}}
+@keyframes ochre-mark-drift{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.25}50%{transform:translate3d(-1.2%,1%,0) scale(1.025);opacity:.4}}
+@keyframes ochre-enter{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ochre-image-breathe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.035)}}
+@keyframes ochre-cta-glow{0%,100%{box-shadow:0 10px 28px rgba(111,62,32,.2)}50%{box-shadow:0 12px 38px rgba(185,107,53,.34),0 0 26px rgba(217,138,78,.12)}}
+@keyframes ochre-menu-line{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+.hero:before{animation:ochre-aura 24s ease-in-out infinite}
+.hero:after{animation:ochre-mark-drift 28s ease-in-out infinite}
+.hero-content>.eyebrow{animation:ochre-enter .8s .08s both}
+.hero-content>h1{animation:ochre-enter .9s .2s both}
+.hero-content>.hero-copy{animation:ochre-enter .9s .34s both}
+.hero-content>.hero-actions{animation:ochre-enter .9s .48s both}
+.showcase-art{animation:ochre-image-breathe 34s ease-in-out infinite}
+.button{position:relative;isolation:isolate;overflow:hidden;transition:transform .32s cubic-bezier(.2,.75,.25,1),border-color .32s,background .32s,box-shadow .32s}
+.button:focus-visible{outline:2px solid var(--motion-amber);outline-offset:4px}
+.button.primary{animation:ochre-cta-glow 7s ease-in-out infinite}
+.button:after{content:"";position:absolute;inset:0 auto 0 -55%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,239,220,.16),transparent);transition:left .65s ease;pointer-events:none}
+.button:hover:after{left:125%}
+.primary-nav a{position:relative;transition:color .25s,transform .25s}
+.primary-nav a:not(.nav-account):after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:linear-gradient(90deg,var(--motion-amber),transparent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.primary-nav a:not(.nav-account):hover:after,.primary-nav a:not(.nav-account):focus-visible:after{transform:scaleX(1)}
+.menu-toggle{border-color:rgba(217,138,78,.5);background:linear-gradient(145deg,rgba(184,107,53,.14),rgba(255,255,255,.02));box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 18px rgba(0,0,0,.2);transition:background .25s,border-color .25s,box-shadow .25s}
+.menu-toggle:hover{border-color:var(--motion-amber);background:rgba(184,107,53,.2);box-shadow:0 0 22px rgba(184,107,53,.14)}
+@media(max-width:767px){
+ .primary-nav{overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 88% 12%,rgba(184,107,53,.2),transparent 34%),radial-gradient(ellipse at 12% 88%,rgba(184,107,53,.1),transparent 42%),linear-gradient(155deg,#15110e 0%,#0b0c0d 48%,#070809 100%);padding-top:max(100px,calc(env(safe-area-inset-top) + 88px));padding-bottom:max(42px,env(safe-area-inset-bottom))}
+ .primary-nav:before{content:"OCHRE FOUNDRY  /  STUDIO";position:absolute;top:max(92px,calc(env(safe-area-inset-top) + 74px));left:12vw;color:rgba(217,138,78,.68);font-size:.55rem;letter-spacing:.24em}
+ .primary-nav:after{content:"";position:absolute;top:max(122px,calc(env(safe-area-inset-top) + 104px));left:12vw;width:54px;height:1px;background:linear-gradient(90deg,var(--motion-amber),transparent)}
+ .primary-nav a{opacity:0;transform:translate3d(18px,0,0);transition:opacity .35s ease,transform .4s cubic-bezier(.2,.75,.25,1),color .25s,border-color .25s}
+ .primary-nav.is-open a{opacity:1;transform:translate3d(0,0,0)}
+ .primary-nav.is-open a:nth-child(1){transition-delay:.05s}
+ .primary-nav.is-open a:nth-child(2){transition-delay:.1s}
+ .primary-nav.is-open a:nth-child(3){transition-delay:.15s}
+ .primary-nav.is-open a:nth-child(4){transition-delay:.2s}
+ .primary-nav.is-open a:nth-child(5){transition-delay:.25s}
+ .primary-nav.is-open a:nth-child(6){transition-delay:.3s}
+ .primary-nav a:hover{padding-left:8px;border-color:rgba(217,138,78,.55);color:#fff3e5}
+ .primary-nav .nav-account{margin-top:22px;min-height:52px;padding:0 18px;border:1px solid rgba(217,138,78,.65);background:linear-gradient(110deg,rgba(184,107,53,.2),rgba(184,107,53,.04));font:600 .7rem/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+ .menu-toggle[aria-expanded="true"]{border-color:var(--motion-amber);background:rgba(184,107,53,.24);box-shadow:0 0 26px rgba(184,107,53,.18)}
+}
+.account-header{border-bottom:1px solid rgba(217,138,78,.24);box-shadow:0 10px 35px rgba(0,0,0,.16)}
+.account-header nav{gap:clamp(12px,2vw,26px)}
+.account-header nav a{position:relative;min-height:44px;display:inline-flex;align-items:center;color:#c9c1b5;text-decoration:none;letter-spacing:.12em;font-size:.62rem;text-transform:uppercase;transition:color .25s}
+.account-header nav a:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:linear-gradient(90deg,var(--motion-amber),transparent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.account-header nav a:hover{color:#f2e8dc}
+.account-header nav a:hover:after{transform:scaleX(1)}
+.account-header .language-toggle{min-width:44px;min-height:44px;border:1px solid rgba(217,138,78,.45);background:linear-gradient(145deg,rgba(184,107,53,.12),transparent);color:var(--motion-paper);cursor:pointer}
+.passport-nav{position:sticky;top:70px;z-index:8;padding:8px 0 0;background:rgba(9,10,9,.94);backdrop-filter:blur(14px)}
+.passport-nav a{position:relative;transition:color .25s,border-color .25s,transform .25s}
+.passport-nav a:hover{transform:translateY(-1px)}
+.ecosystem-chip{position:relative;transition:color .25s,background .25s,border-color .25s,transform .25s}
+.ecosystem-chip:hover{transform:translateY(-2px);color:#f5e6d6;background:rgba(184,107,53,.07)}
+.status-message{min-height:1.5em}
+@media(max-width:850px){.account-header{height:auto;min-height:68px}.account-header nav{flex-wrap:wrap;justify-content:flex-end;gap:4px 14px}.account-header nav a{min-height:40px;font-size:.56rem}}
+@media(max-width:560px){.account-header{padding:8px 16px}.account-header .brand img{width:32px;height:32px}.account-header nav{width:100%;justify-content:flex-start;border-top:1px solid rgba(217,138,78,.18);padding-top:7px}.account-header nav a{font-size:.54rem;min-height:36px}.passport-nav{top:0}}
+@media(prefers-reduced-motion:reduce){
+ .hero:before,.hero:after,.hero-content>.eyebrow,.hero-content>h1,.hero-content>.hero-copy,.hero-content>.hero-actions,.showcase-art,.button.primary{animation:none!important}
+ .button:after{display:none}
+ .primary-nav a{transition:none!important}
+}
