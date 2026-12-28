@@ -195,3 +195,11 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - İlk prototip yalnızca tam ZIP paketini destekler; delta paketleri, arka plan güncellemesi, launcher self-update, Android istemcisi ve oyun açılış sağlık kontrolü henüz yoktur.
 - Ortamda .NET SDK bulunmadığından `dotnet test` ve Windows build çalıştırılamadı. Kaynak/testler commit edildi; compile/runtime doğrulaması yapılmış sayılmaz.
 - Kaynak commiti `bcd8122c4bd331edec88d6444b7acdd8a4cf9cd5` (`[skip ci]`) ile oluşturuldu. .NET SDK bulunmadığından derleme/test çalıştırılamadı; Actions/Cloudflare deploy/APK/release başlatılmadı.
+
+
+## 2026-12-28 — Windows launcher ilk açılış doğrulaması ve rollback
+- `launcher/windows/src/KokvaraLauncher.Core/UpdateEngine.cs` kurulum state'ine önceki sürüm yedek adını ekler. Yeni sürümün ilk oyun oturumu kapandığında launcher kullanıcıdan sağlık onayı alır; onay eski yedeği siler, başarısızlıkta önceki kurulum geri yüklenir. Yedek yolu yalnızca aynı kurulum üst dizinindeki `.kokvara-backup-*` klasörleriyle sınırlandırılır.
+- `ManifestRulesTests.cs` içine rollback, sağlıklı sürüm onayı/yedek temizliği ve geçersiz paket durumunda eski kurulumun korunması testleri eklendi. Bu testler kaynak olarak yazıldı; .NET SDK bulunmadığından çalıştırılmadı.
+- Oyun deposu `soireeio/Kokvara-Oath` commit `71b1bd20f089bb6aa536bab0638eee1e088893e5` ile Godot 4.3 Windows Desktop x86_64 export preset'i aldı; beklenen çıktı `build/KokvaraOath.exe`. Gerçek Godot export ve Windows runtime QA henüz yapılmadı; bu yüzden update manifest `entryExecutable` ve asset alanları null kalıyor.
+- Ed25519 özel anahtar henüz oluşturulmadı/secret olarak kurulmadı. Özel anahtar repoya yazılmayacak; launcher fail-closed kalıyor. Bu oturumda GitHub Actions secret yönetim aracı bulunmadığından secret otomatik kurulmadı.
+- Kaynak değişiklikleri [skip ci] ile kaydedildi. Actions, Cloudflare deploy, APK veya release başlatılmadı. .NET compile/test ve gerçek Windows export doğrulaması **BEKLİYOR**.
