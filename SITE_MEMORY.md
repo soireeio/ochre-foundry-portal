@@ -235,5 +235,5 @@ Updated: 2026-12-28
 ## 2026-12-29 — Actions regression workflow activated on portal branch
 - Installed `.github/workflows/ochre-id-tests.yml` directly on `ochre-foundry-portal` so GitHub can recognize the workflow for PR updates targeting this branch. The workflow supports manual dispatch, PR changes, and pushes to the portal branch.
 - Workflow installation commit: `02449452ed6bc38fcf24fb8ab094dd36ae97e53b`.
-- GitHub confirmed workflow ID `472195095` is active and created push run `52401044964` (Node.js regression suite). At the last check the job was in progress; do not report tests passed until the run concludes and its steps are inspected.
+- GitHub confirmed workflow ID `472195095` is active. Push run `52401044964` completed with conclusion `success`; its only job, `Node.js regression suite`, passed all steps including `node --test tests/*.test.mjs`. The Actions API exposed step-level success but not the test count/output log, so no test count is recorded.
 - PR #13 remains open and unmerged. No merge, Cloudflare Pages deployment, Supabase Edge Function deployment, or production auth rollout was performed.
