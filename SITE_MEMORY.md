@@ -231,3 +231,9 @@ Updated: 2026-12-28
 - 2026-12-28: Verified the authenticated GitHub developer account `https://github.com/ufukyusufbukuk` (account ID 361752753) belongs to the connected project owner. Added it to the founder `Person.sameAs` graph on the homepage and founder profile, and added a visible GitHub link to the founder profile. Kept studio-owned social profiles exclusively under `Organization.sameAs`. Changes are isolated on `ochre-founder-entity`; no merge, deployment, indexing request, or Actions workflow was started.
 
 - 2026-12-28: The connected GitHub account login was changed to `ufukyusufbukuk` (same account ID 361752753). Updated the founder's personal GitHub `sameAs` URL on both homepage and founder profile, and updated repository-owner references in this memory. Existing GitHub repository/profile URLs redirect automatically; no Actions workflow, PR merge, production deployment, or Search Console request was started.
+
+## 2026-12-29 — Actions regression workflow activated on portal branch
+- Installed `.github/workflows/ochre-id-tests.yml` directly on `ochre-foundry-portal` so GitHub can recognize the workflow for PR updates targeting this branch. The workflow supports manual dispatch, PR changes, and pushes to the portal branch.
+- Workflow installation commit: `02449452ed6bc38fcf24fb8ab094dd36ae97e53b`.
+- GitHub confirmed workflow ID `472195095` is active and created push run `52401044964` (Node.js regression suite). At the last check the job was in progress; do not report tests passed until the run concludes and its steps are inspected.
+- PR #13 remains open and unmerged. No merge, Cloudflare Pages deployment, Supabase Edge Function deployment, or production auth rollout was performed.
