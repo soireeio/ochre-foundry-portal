@@ -61,7 +61,7 @@ if(key==="heroDownload"){const node=[...el.childNodes].find(n=>n.nodeType===Node
 el.textContent=dict[key];
 }
 function apply(){
-const dict=copy[lang];document.documentElement.lang=lang;document.title=dict.pageTitle;
+const dict=copy[lang];document.documentElement.lang=lang;document.querySelectorAll("[data-tr][data-en]").forEach(node=>{if(node.dataset[lang]!==undefined)node.innerHTML=node.dataset[lang]});document.title=dict.pageTitle;
 const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=dict.pageDescription;
 const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=dict.pageTitle;
 const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=dict.pageDescription;
@@ -73,7 +73,7 @@ window.dispatchEvent(new CustomEvent("ochre:languagechange",{detail:{lang}}));
 }
 document.addEventListener("DOMContentLoaded",()=>{
 const nav=document.querySelector("#primary-nav");
-if(nav&&!nav.querySelector(".language-toggle")){const button=document.createElement("button");button.type="button";button.className="language-toggle";button.addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";try{localStorage.setItem("ochre-lang",lang)}catch(_){}apply()});nav.append(button)}
+let toggle=document.querySelector(".language-toggle");if(!toggle){toggle=document.createElement("button");toggle.type="button";toggle.className="language-toggle";(document.querySelector("#of-language-slot")||nav)?.append(toggle)}if(toggle&&!toggle.dataset.languageBound){toggle.dataset.languageBound="true";toggle.addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";try{localStorage.setItem("ochre-lang",lang)}catch(_){}apply()})}
 apply();
 });
 })();

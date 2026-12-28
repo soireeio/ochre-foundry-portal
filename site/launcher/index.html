@@ -12,13 +12,12 @@
 <link rel="stylesheet" href="/assets/ochre-studio-identity.css">
 <link rel="stylesheet" href="/assets/ochre-launcher.css">
 <title>Ochre Launcher | Ochre Foundry</title>
+<link rel="stylesheet" href="/assets/shared-layout.css">
 </head>
 <body class="launcher-page">
 <div class="topline"></div>
-<header class="launcher-header">
-<a class="launcher-brand" href="/"><img src="/assets/ochre-mark.svg" alt="" width="38" height="38"><span><strong>OCHRE FOUNDRY</strong><small>PLAYER SERVICES</small></span></a>
-<nav aria-label="Ana gezinme"><a href="/" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="/games/" data-tr="Oyunlar" data-en="Games">Oyunlar</a><a class="active" href="/launcher/">Launcher</a><a href="/platform/" data-tr="Oyuncu merkezi" data-en="Player hub">Oyuncu merkezi</a><a href="/account/" data-tr="Ochre ID" data-en="Ochre ID">Ochre ID</a><button id="launcher-language" type="button" aria-label="Switch language">EN</button></nav>
-</header>
+<div id="of-site-header"></div>
+<script src="/assets/shared-layout.js"></script>
 <main>
 <section class="launcher-hero">
 <div class="launcher-hero-copy"><p class="launcher-eyebrow" data-tr="OCHRE FOUNDRY / OYUN BAŞLATICISI" data-en="OCHRE FOUNDRY / GAME LAUNCHER">OCHRE FOUNDRY / OYUN BAŞLATICISI</p>
@@ -48,7 +47,7 @@
 </main>
 <footer class="launcher-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="launcher-year"></span> OCHRE FOUNDRY</span><a href="/games/">GAMES</a></footer>
 <script>
-(()=>{"use strict";let lang="tr";const root=document.documentElement;const toggle=document.getElementById("launcher-language");function apply(){root.lang=lang;document.querySelectorAll("[data-tr][data-en]").forEach(el=>{el.innerHTML=el.dataset[lang]});toggle.textContent=lang==="tr"?"EN":"TR";toggle.setAttribute("aria-label",lang==="tr"?"Switch language":"Türkçe'ye geç");document.title=lang==="tr"?"Ochre Launcher | Ochre Foundry":"Ochre Launcher | Ochre Foundry";}toggle.addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";apply()});document.getElementById("launcher-year").textContent=String(new Date().getFullYear());apply();})();
+(()=>{"use strict";let lang="tr";const root=document.documentElement;const toggle=document.getElementById("language-toggle");function apply(){root.lang=lang;document.querySelectorAll("[data-tr][data-en]").forEach(el=>{el.innerHTML=el.dataset[lang]});toggle.textContent=lang==="tr"?"EN":"TR";toggle.setAttribute("aria-label",lang==="tr"?"Switch language":"Türkçe'ye geç");document.title=lang==="tr"?"Ochre Launcher | Ochre Foundry":"Ochre Launcher | Ochre Foundry";}toggle.addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";apply()});document.getElementById("launcher-year").textContent=String(new Date().getFullYear());apply();})();
 </script>
 </body>
 </html>

@@ -371,3 +371,15 @@ The site is an information, account and release portal, NOT a browser-playable g
 - PR head: `5cb1c129c27685bb510305981d58ba15d0b0f5ce`; base `main` is `1e5b270466adeff61503acf2840f164db1af77df`. The branch is fully synchronized with main (0 commits behind); GitHub reports the draft PR mergeable. It remains a draft and has not been merged.
 - Main branch SHA was rechecked and remains unchanged. No Cloudflare deployment, workflow run, release or production cutover was started.
 - Public site and account changes are staged in the PR; launcher updater remains fail-closed until the Ed25519 signing key and real release package exist. The PR must remain unmerged until preview deployment and browser/mobile/auth/update QA are complete.
+
+
+## 2026-12-28 — Faz 1: tek site / ortak rota mimarisi
+- Çalışma dalı: `corporate-portal-migration`. Üretim `main` dalına birleştirme veya Cloudflare deploy yapılmadı; Actions/pipeline başlatılmadı.
+- Ochre Foundry global header'ı ortak `site/assets/shared-layout.js` + `shared-layout.css` üzerinden üretilecek şekilde düzenlendi. Oyun alt header'ı yalnızca `/games/kokvara-oath/` altındaki rotalarda görünür; aktif rota bağlantıları işaretlenir. Mobil global menü 768px altında tam ekran açılır; masaüstü CSS hiyerarşisi korunur.
+- Root ana sayfadan stüdyo ve stüdyo geliştirme günlüğü bölümleri sırasıyla `/studio/` ve `/devlog/` rotalarına taşındı; bölüm HTML içerikleri kaynaktan aynen alındı. Kurucu, iletişim ve dünyalar alanları korunur.
+- KOKVARA OATH tek sayfası, ana sayfa + `/world/`, `/characters/`, `/mythology/`, `/download/` alt rotalarına ayrıldı. Dünya atlası, karakter kartları, mitoloji/yaratık/kutsama içeriği ve indirme/sürüm geçmişi kaynak HTML'den taşındı; metin ve görsellerin içeriği değiştirilmedi.
+- `site/assets/games.js` tek oyun veri kaynağıdır. Ana sayfanın Dünyalar vitrin alanı ve `/games/` kataloğu bu kayıtları `games-render.js` ile üretir. İlk kayıt KOKVARA OATH'tır; ileride oyun eklemek için listeye kayıt eklenir.
+- Eski hash rotaları `shared-layout.js` içinde istemci yönlendirmesiyle korunur; eski düz rota ve slash'siz adresler `site/_redirects` ile yönlendirilir.
+- Ochre ID'nin Supabase Auth/hesap uygulama betiği değiştirilmedi; ortak header, mevcut `#language-toggle` kimliğini kullanır. Bu yalnızca kaynak/DOM entegrasyonudur; canlı e-posta giriş round-trip'i bu fazda çalıştırılmadı.
+- Silinen dosya yok. Mevcut CSS, font, görsel asset'ler ve sayfa içerikleri korunmuştur; yalnızca ortak header ve rota yerleşimi için gerekli HTML/JS/CSS yapısı değişmiştir.
+- Bekleyen doğrulamalar: tarayıcı konsolu, gerçek mobil viewport ve Supabase e-posta giriş akışı; Cloudflare Pages tek proje/tek deploy ve eski `kokvara-oath.pages.dev` alan adı yönlendirmesi Cloudflare proje/alan adı ayarlarına bağlıdır ve bu oturumda değiştirilemedi.
