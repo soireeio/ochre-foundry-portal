@@ -246,3 +246,12 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Önceki committe eklenen `System.Net.Http` importu doğruydu; ikinci hata ayrı eksik importtu. `MainWindow.xaml.cs` dosyasına açık `using System.IO;` eklendi. Kaynak commit'i: 9b493ba083287da58fb87a42e0258220de552378 (`[skip ci]`).
 - Godot export logunda iki eklenti klasörünün bulunamadığına dair uyarı ve CSV translation locale sayısı uyuşmazlıkları da görüldü; export yine de başarıyla üretildi. Bunlar bu run'ın kırmızıya düşme nedeni değildi ve ayrıca incelenmeli.
 - Pipeline yeniden çalıştırılmadı; kullanıcıdan açık `PİPELİNE BAŞLAT` komutu beklenir.
+
+
+## 2026-12-28 — Windows launcher pipeline export uyarısı temizliği
+- Yeşil run `52361487593` / job `161954313565` doğrulandı: cross-repo checkout, Godot 4.3 Windows x64 export, xUnit 12/12 ve self-contained Windows x64 launcher publish başarılı.
+- Kokvara Oath export logundaki eksik `godot_state_charts` ve `dialogue_manager` klasörlerinin nedeni, launcher workflow'unun oyun deposunu checkout ettikten sonra iki sabitlenmiş Git submodule'ü indirmemesi ve `scripts/prepare_editor_addons.sh` hazırlık adımını çağırmamasıydı. `.github/workflows/windows-launcher-validation.yml` içine yalnızca bu iki submodule'ü başlatan ve mevcut hazırlık betiğini Godot import/export öncesinde çalıştıran adım eklendi.
+- CSV import uyarılarının kaynağı `docs/world/INTERACTIVE_WORLD_ASSET_REGISTER.csv` dosyasıydı; bu bir localization tablosu değil, tasarım/asset lisans envanteridir. Oyun deposunda `docs/world/.gdignore` eklendi; dosya Git'te ve Python testleri için korunuyor, Godot runtime import taramasının dışında kalıyor.
+- Windows launcher workflow'undaki `actions/checkout` v4 SHA'sı, Node 24 kullanan v5'in sabit commit SHA'sı `fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09` ile değiştirildi. Böylece run logundaki Node 20 deprecation uyarısı kaynak düzeyinde ele alındı.
+- Portal workflow kaynak commit'i: `50e30d562123f1d9b6886983f84885e219e61ade`. Oyun deposunda `docs/world/.gdignore` commit'i `f05551410a7ceb5f4f66c72736ec0c8c58de94c0`; `PROJECT_MEMORY.md` kaydı `a160d217f78b0b7d576c9aa10aeb2703a846d428`.
+- Bu değişikliklerden sonra Actions çalıştırılmadı. Eklenti staging, CSV uyarısının kaybolması ve Node 24 adımı yalnızca bir sonraki açıkça yetkilendirilmiş `PİPELİNE BAŞLAT` çalışmasında doğrulanabilir. Export ZIP'i/launcher hâlâ otomatik yayımlanmıyor; workflow runner üzerinde doğruluyor.
