@@ -171,12 +171,70 @@ public sealed class InstalledGame(string installDirectory)
         return await JsonSerializer.DeserializeAsync<InstallState>(stream, cancellationToken: token);
     }
 
-    internal static Task WriteStateAsync(string directory, string version, string executable, CancellationToken token) =>
+    internal static Task WriteStateAsync(string directory, string version, string executable,
+        string? rollbackDirectoryName, CancellationToken token) =>
         File.WriteAllTextAsync(Path.Combine(directory, StateFile),
-            JsonSerializer.Serialize(new InstallState(version, executable)), token);
+            JsonSerializer.Serialize(new InstallState(version, executable, rollbackDirectoryName)), token);
+
+    public async Task<bool> ConfirmHealthyAsync(CancellationToken token = default)
+    {
+        var state = await GetStateAsync(token);
+        if (state is null) return false;
+        var rollback = ResolveRollbackPath(state);
+        if (rollback is not null && Directory.Exists(rollback)) Directory.Delete(rollback, recursive: true);
+        await WriteStateAsync(_directory, state.Version, state.EntryExecutable, null, token);
+        return true;
+    }
+
+    public async Task<bool> RollbackAsync(CancellationToken token = default)
+    {
+        var state = await GetStateAsync(token);
+        if (state is null) return false;
+        var backup = ResolveRollbackPath(state);
+        if (backup is null || !Directory.Exists(backup)) return false;
+
+        var parent = Directory.GetParent(_directory)?.FullName
+            ?? throw new InvalidDataException("Kurulum dizini kök olamaz.");
+        var failed = Path.Combine(parent, ".kokvara-failed-" + Guid.NewGuid().ToString("N"));
+        var movedCurrent = false;
+        try
+        {
+            if (Directory.Exists(_directory))
+            {
+                Directory.Move(_directory, failed);
+                movedCurrent = true;
+            }
+            Directory.Move(backup, _directory);
+        }
+        catch
+        {
+            if (!Directory.Exists(_directory) && movedCurrent && Directory.Exists(failed))
+                Directory.Move(failed, _directory);
+            throw;
+        }
+
+        if (Directory.Exists(failed)) Directory.Delete(failed, recursive: true);
+        return true;
+    }
+
+    private string? ResolveRollbackPath(InstallState state)
+    {
+        var name = state.RollbackDirectoryName;
+        if (string.IsNullOrWhiteSpace(name)) return null;
+        if (!name.StartsWith(".kokvara-backup-", StringComparison.Ordinal) ||
+            name.Contains('/') || name.Contains('\\\\') || Path.GetFileName(name) != name)
+            throw new InvalidDataException("Rollback yedek yolu geçersiz.");
+        var parent = Directory.GetParent(_directory)?.FullName
+            ?? throw new InvalidDataException("Kurulum dizini kök olamaz.");
+        var path = Path.GetFullPath(Path.Combine(parent, name));
+        if (!string.Equals(Directory.GetParent(path)?.FullName, parent,
+            OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))
+            throw new InvalidDataException("Rollback yedeği kurulum dizininin dışında.");
+        return path;
+    }
 }
 
-public sealed record InstallState(string Version, string EntryExecutable);
+public sealed record InstallState(string Version, string EntryExecutable, string? RollbackDirectoryName = null);
 
 public sealed class UpdateInstaller(HttpClient http)
 {
@@ -203,7 +261,9 @@ public sealed class UpdateInstaller(HttpClient http)
             var exe = Path.GetFullPath(Path.Combine(stage, entryExecutable));
             EnsureInside(stage, exe);
             if (!File.Exists(exe)) throw new InvalidDataException("ZIP içinde oyun EXE dosyası bulunamadı.");
-            await InstalledGame.WriteStateAsync(stage, version, entryExecutable, token);
+            if (File.Exists(target)) throw new InvalidDataException("Kurulum hedefi bir dosya; güvenli kurulum yapılamaz.");
+            var rollbackName = Directory.Exists(target) ? Path.GetFileName(backup) : null;
+            await InstalledGame.WriteStateAsync(stage, version, entryExecutable, rollbackName, token);
             var movedOld = false;
             try
             {
