@@ -23,3 +23,16 @@ test("normalizes and validates one-time recovery codes", () => {
   assert.equal(isRecoveryCode("ABCD-EFGH-JKLM-NPQR-0000"), false);
   assert.equal(formatRecoveryCode("ABCDEFGHJKLMNPQRSTUV"), "ABCD-EFGH-JKLM-NPQR-STUV");
 });
+
+test("Edge Function rate limiting trusts only the Cloudflare client IP header", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.match(source, /req\.headers\.get\("cf-connecting-ip"\)/);
+  assert.match(source, /trusted_client_ip_unavailable/);
+  assert.doesNotMatch(source, /req\.headers\.get\("x-forwarded-for"\)/);
+});
+test("Edge Function rejects non-object JSON request bodies", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.match(source, /!body \|\| typeof body !== "object" \|\| Array\.isArray\(body\)/);
+});
