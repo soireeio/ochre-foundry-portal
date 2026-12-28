@@ -1,0 +1,35 @@
+name: Ochre ID and Portal Tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - ochre-foundry-portal
+    paths:
+      - "site/**"
+      - "supabase/**"
+      - "tests/**"
+      - ".github/workflows/ochre-id-tests.yml"
+      - "SITE_MEMORY.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ochre-id-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node-tests:
+    name: Node.js regression suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run repository tests
+        run: node --test tests/*.test.mjs
