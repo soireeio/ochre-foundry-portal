@@ -220,3 +220,9 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Turuncu; birincil CTA, seçili/odak durumları, küçük ayraçlar ve ilerleme göstergesi gibi vurgu noktalarıyla sınırlandırıldı. Panel ve kartlar kömür/nötr yüzeylerde tutuldu; mevcut logo, hero görseli, içerik, TR/EN sistemi, indirme/release akışı, mobil menü ve Pages çıktı yolu korunuyor.
 - `site/index.html` içine yeni tema dosyası mevcut CSS katmanlarının sonuna eklendi; tarayıcı tema rengi de `#0B0B0C` olarak güncellendi.
 - Kaynak commitleri: `d7ba79b44333de326e27f773c98e4835d0a32d18` (tema dosyası), `53d7cfd180f923c40c191fc4b656fb7a3d42eef7` (tema bağlantısı), ikisi de `[skip ci]`. GitHub Actions veya Cloudflare deploy başlatılmadı. Bu ortamda tarayıcı ekran görüntüsü/gerçek cihaz görsel QA aracı bulunmadığından canlı görünüm doğrulanmış sayılmıyor; CSS ve HTML kaynak bağlantısı kontrol edilmeli.
+
+
+## 2026-12-28 — Preview workflow görünürlük düzeltmesi
+- Kullanıcı GitHub Actions sayfasında önizleme dağıtım workflow'unu göremedi. Kök neden: `workflow_dispatch` tanımlı dosya yalnızca `corporate-portal-migration` dalındaydı; GitHub manuel çalıştırma için workflow dosyasının varsayılan dalda da bulunmasını gerektirir.
+- Aynı izole preview workflow'u `.github/workflows/deploy-cloudflare-pages-preview.yml` yoluyla `main` dalına eklendi (commit `944d23aea0a6841e55ad59729ce99cd075a34ace`). Bu yalnızca manuel çalıştırma girişini görünür kılar; job yalnızca `corporate-portal-migration` dalı seçildiğinde çalışır ve Pages'in `migration-preview` dalına dağıtır. Ana site içeriği, production Pages dalı ve canlı site değiştirilmez.
+- Workflow tetikleme işlemi mevcut GitHub bağlantısında desteklenmiyor; kullanıcı Actions sayfasından Run workflow seçmelidir. İki Cloudflare secret kullanıcı tarafından eklendiği bildirildi; secret değerleri okunamaz ve doğrulanamaz. Preview dağıtımı henüz gerçekleşmiş sayılmaz.
