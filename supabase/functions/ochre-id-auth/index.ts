@@ -1,0 +1,165 @@
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? "";
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const INTERNAL_DOMAIN = "identity.ochre.invalid";
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const allowedOrigin = (origin: string) =>
+  origin === "https://ochre-foundry.pages.dev" ||
+  origin === "http://localhost:8788" ||
+  /^https:\/\/[a-z0-9-]+\.ochre-foundry\.pages\.dev$/.test(origin);
+const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+});
+const publicClient = () => createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+});
+function corsHeaders(origin: string) {
+  return { "Access-Control-Allow-Origin": origin || "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Max-Age": "86400", "Vary": "Origin" };
+}
+function json(body: Record<string, unknown>, status: number, origin: string) {
+  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders(origin), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store, max-age=0", "Pragma": "no-cache" } });
+}
+function normalizeUsername(value: unknown): string | null {
+  const username = String(value ?? "").trim().toLowerCase();
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) return null;
+  if (["admin","administrator","support","ochre","ochrefoundry","system","root","moderator"].includes(username)) return null;
+  return username;
+}
+function validPassword(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  const size = new TextEncoder().encode(value).length;
+  return size >= 12 && size <= 72;
+}
+function loginEmail(username: string) { return username + "@" + INTERNAL_DOMAIN; }
+async function sha256(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+function normalizeCode(value: unknown): string { return String(value ?? "").toUpperCase().replace(/[\s-]/g, ""); }
+function validRecoveryCode(value: string): boolean { return /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{20}$/.test(value); }
+function makeRecoveryCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(20));
+  const raw = Array.from(bytes, (byte) => CODE_ALPHABET[byte & 31]).join("");
+  return raw.match(/.{1,4}/g)?.join("-") ?? raw;
+}
+async function consumeRateLimit(req: Request, action: string, identity: string, max: number, windowSeconds: number) {
+  const forwarded = req.headers.get("x-forwarded-for");
+  const ip = forwarded?.split(",").map((part) => part.trim()).filter(Boolean)[0] || req.headers.get("cf-connecting-ip") || "unknown";
+  const fingerprint = await sha256(ip + "|" + action + "|" + identity);
+  const { data, error } = await admin.rpc("consume_ochre_auth_rate_limit", { p_fingerprint: fingerprint, p_action: action, p_max_attempts: max, p_window_seconds: windowSeconds });
+  if (error) throw new Error("rate_limit_store_unavailable");
+  return data === true;
+}
+async function currentUserFromRequest(req: Request) {
+  const authorization = req.headers.get("authorization");
+  if (!authorization?.startsWith("Bearer ")) return null;
+  const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { headers: { Authorization: authorization } }, auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
+  const { data, error } = await userClient.auth.getUser();
+  return error ? null : data.user;
+}
+async function issueSession(email: string, password: string) {
+  const client = publicClient();
+  const { data, error } = await client.auth.signInWithPassword({ email, password });
+  if (error || !data.session) return null;
+  return { access_token: data.session.access_token, refresh_token: data.session.refresh_token };
+}
+
+Deno.serve(async (req: Request) => {
+  const origin = req.headers.get("origin") ?? "";
+  if (origin && !allowedOrigin(origin)) return new Response("Forbidden", { status: 403 });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, origin);
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY) return json({ error: "service_unavailable" }, 503, origin);
+  let body: Record<string, unknown>;
+  try {
+    const raw = await req.text();
+    if (raw.length > 12000) return json({ error: "invalid_request" }, 413, origin);
+    body = JSON.parse(raw);
+  } catch { return json({ error: "invalid_request" }, 400, origin); }
+  const action = String(body.action ?? "");
+  const username = normalizeUsername(body.username);
+  if (!username && action !== "generate_recovery_codes") return json({ error: "invalid_input" }, 400, origin);
+
+  try {
+    if (action === "register") {
+      if (!validPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
+      const displayName = String(body.display_name ?? username).trim() || username;
+      if (displayName.length < 2 || displayName.length > 24) return json({ error: "invalid_input" }, 400, origin);
+      if (!await consumeRateLimit(req, "register", username, 5, 86400)) return json({ error: "rate_limited" }, 429, origin);
+      const email = loginEmail(username);
+      const { data: created, error: createError } = await admin.auth.admin.createUser({ email, password: body.password, email_confirm: true, user_metadata: { username, auth_mode: "ochre_username_password" } });
+      if (createError || !created.user) return json({ error: "username_unavailable" }, 409, origin);
+      const { error: handleError } = await admin.from("ochre_auth_handles").insert({ user_id: created.user.id, username, login_email: email });
+      if (handleError) { await admin.auth.admin.deleteUser(created.user.id); return json({ error: "username_unavailable" }, 409, origin); }
+      const { error: profileError } = await admin.from("ochre_profiles").insert({ user_id: created.user.id, display_name: displayName });
+      if (profileError) { await admin.auth.admin.deleteUser(created.user.id); return json({ error: "account_setup_failed" }, 503, origin); }
+      const session = await issueSession(email, String(body.password));
+      if (!session) return json({ ok: true, account_created: true, session: null }, 201, origin);
+      return json({ ok: true, session }, 201, origin);
+    }
+    if (action === "login") {
+      if (!validPassword(body.password)) return json({ error: "invalid_credentials" }, 401, origin);
+      if (!await consumeRateLimit(req, "login", username, 12, 900)) return json({ error: "rate_limited" }, 429, origin);
+      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("login_email").eq("username", username).maybeSingle();
+      if (handleError || !handle) return json({ error: "invalid_credentials" }, 401, origin);
+      const session = await issueSession(handle.login_email, String(body.password));
+      if (!session) return json({ error: "invalid_credentials" }, 401, origin);
+      return json({ ok: true, session }, 200, origin);
+    }
+    if (action === "claim") {
+      if (!validPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
+      const user = await currentUserFromRequest(req);
+      if (!user) return json({ error: "session_required" }, 401, origin);
+      if (!await consumeRateLimit(req, "claim", username, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
+      const { data: existingUserHandle } = await admin.from("ochre_auth_handles").select("user_id").eq("user_id", user.id).maybeSingle();
+      if (existingUserHandle) return json({ error: "account_already_linked" }, 409, origin);
+      const { data: existingName } = await admin.from("ochre_auth_handles").select("user_id").eq("username", username).maybeSingle();
+      if (existingName) return json({ error: "username_unavailable" }, 409, origin);
+      const { data: adminUser, error: adminUserError } = await admin.auth.admin.getUserById(user.id);
+      if (adminUserError || !adminUser.user) return json({ error: "service_unavailable" }, 503, origin);
+      const email = adminUser.user.email || loginEmail(username);
+      const { error: insertError } = await admin.from("ochre_auth_handles").insert({ user_id: user.id, username, login_email: email });
+      if (insertError) return json({ error: "username_unavailable" }, 409, origin);
+      const attributes: { password: string; user_metadata: Record<string, unknown>; email?: string; email_confirm?: boolean } = {
+        password: body.password, user_metadata: { ...(adminUser.user.user_metadata ?? {}), username, auth_mode: "ochre_username_password" },
+      };
+      if (!adminUser.user.email) { attributes.email = email; attributes.email_confirm = true; }
+      const { error: updateError } = await admin.auth.admin.updateUserById(user.id, attributes);
+      if (updateError) { await admin.from("ochre_auth_handles").delete().eq("user_id", user.id); return json({ error: "account_upgrade_failed" }, 503, origin); }
+      return json({ ok: true, username }, 200, origin);
+    }
+    if (action === "recover") {
+      if (!validPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
+      const code = normalizeCode(body.recovery_code);
+      if (!validRecoveryCode(code)) return json({ error: "recovery_invalid" }, 400, origin);
+      if (!await consumeRateLimit(req, "recover", username, 5, 900)) return json({ error: "rate_limited" }, 429, origin);
+      const codeHash = await sha256(code);
+      const { data: userId, error: consumeError } = await admin.rpc("consume_ochre_recovery_code", { p_username: username, p_code_hash: codeHash });
+      if (consumeError || !userId) return json({ error: "recovery_invalid" }, 400, origin);
+      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("login_email").eq("user_id", userId).single();
+      if (handleError || !handle) return json({ error: "recovery_invalid" }, 400, origin);
+      const { error: passwordError } = await admin.auth.admin.updateUserById(userId, { password: body.new_password });
+      if (passwordError) return json({ error: "password_update_failed" }, 503, origin);
+      const session = await issueSession(handle.login_email, String(body.new_password));
+      return json({ ok: true, password_reset: true, session }, 200, origin);
+    }
+    if (action === "generate_recovery_codes") {
+      const user = await currentUserFromRequest(req);
+      if (!user) return json({ error: "session_required" }, 401, origin);
+      if (!await consumeRateLimit(req, "recovery_codes", user.id, 3, 3600)) return json({ error: "rate_limited" }, 429, origin);
+      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("user_id").eq("user_id", user.id).maybeSingle();
+      if (handleError || !handle) return json({ error: "account_handle_required" }, 409, origin);
+      const batchId = crypto.randomUUID(), codes = Array.from({ length: 10 }, makeRecoveryCode);
+      const rows = await Promise.all(codes.map(async (code) => ({ user_id: user.id, batch_id: batchId, code_hash: await sha256(normalizeCode(code)) })));
+      const { error: insertError } = await admin.from("ochre_recovery_codes").insert(rows);
+      if (insertError) return json({ error: "recovery_setup_failed" }, 503, origin);
+      const { error: cleanupError } = await admin.from("ochre_recovery_codes").delete().eq("user_id", user.id).is("used_at", null).neq("batch_id", batchId);
+      if (cleanupError) return json({ error: "recovery_setup_failed" }, 503, origin);
+      return json({ ok: true, codes }, 200, origin);
+    }
+    return json({ error: "unknown_action" }, 400, origin);
+  } catch {
+    return json({ error: "service_unavailable" }, 503, origin);
+  }
+});

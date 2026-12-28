@@ -257,3 +257,13 @@ Updated: 2026-12-28
 - Passport güvenlik alanına eski hesabı mevcut auth user ID'sini koruyarak yükseltme, parola yönetimi ve 10 tek kullanımlık kurtarma kodu oluşturma/kopyalama/TXT kaydetme ekranı eklendi.
 - Yeni UI yardımcı modülü ve Node testleri eklendi. Backend migration ve Edge Function kaynakları ayrı committe eklenecek.
 - Üretim Supabase şeması/fonksiyonları, Cloudflare production deploy, GitHub Actions ve gerçek tarayıcı/cihaz görsel QA henüz değiştirilmedi/başlatılmadı.
+
+
+## 2026-12-29 — Ochre ID e-posta bağımsız backend (PR #13)
+- Kullanıcı adı/parola sistemi için additive SQL migration ve ochre-id-auth Supabase Edge Function kaynakları eklendi. Yeni hesaplar dahili .invalid Auth alias'ı kullanır; SMTP, e-posta sağlayıcısı, alan adı veya SMS gerekmez.
+- ochre_auth_handles kullanıcı adı → Auth giriş tanımlayıcısını, ochre_recovery_codes tek kullanımlık kodların SHA-256 hash'lerini, ochre_auth_rate_limits ham IP yerine hash'lenmiş istek parmak izlerini tutar. Üç tabloda RLS açık ve anon/authenticated erişimi iptal; yalnızca service_role kullanır.
+- consume_ochre_recovery_code SECURITY INVOKER ve service_role ile sınırlı atomik kod tüketimi; consume_ochre_auth_rate_limit temel uç hız sınırı sağlar.
+- Eski kullanıcılar silinmez/değiştirilmez. Aktif oturumlarıyla kullanıcı adı ve parola ekleyebilir; mevcut auth user ID ve oyun verileri korunur. Legacy e-posta+parola girişi geçiş için kalır.
+- Gerçek e-posta/telefon sahipliği doğrulanmaz. Parola ve bütün kurtarma kodları kaybedilirse hesap kurtarılamaz.
+- Migration ve Edge Function yalnızca PR dalında kaynak olarak bulunur; üretim veritabanına uygulanmadı/fonksiyon deploy edilmedi. PR merge, Cloudflare deploy, Actions ve gerçek browser/device QA bekliyor.
+- Supabase security advisor leaked-password protection ayarının kapalı olduğunu bildirdi; mevcut araç bağlantısı bu Auth ayarını değiştiremiyor. Üretim öncesi ayrıca etkinleştirilmeli.
