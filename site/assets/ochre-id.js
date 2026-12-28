@@ -49,6 +49,9 @@
     $("#passport-panel").hidden = true;
     $("#auth-form").reset();
     $("#auth-submit").disabled = false;
+    $("#recovery-form").hidden = true;
+    $("#auth-form").hidden = false;
+    $("#reset-password").hidden = false;
   }
 
   function renderGames(games, saves) {
@@ -108,7 +111,8 @@
       revision.textContent = copy("Revizyon: ", "Revision: ") + save.revision;
       const date = document.createElement("p");
       date.textContent = copy("Son güncelleme: ", "Last updated: ") + formatDate(save.updated_at);
-      row.append(title, slot, revision, date);
+      const remove = makeActionButton("delete-save", save.id, copy("Kaydı sil", "Delete save"));
+      row.append(title, slot, revision, date, remove);
       list.append(row);
     });
   }
@@ -142,6 +146,35 @@
         ? copy("Bitiş: ", "Expires: ") + formatDate(entitlement.expires_at)
         : copy("Tek seferlik satın alma · Süresiz erişim", "One-time purchase · Lifetime access");
       row.append(title, platform, state, term);
+      list.append(row);
+    });
+  }
+
+
+  function renderPlatformAccounts(accounts) {
+    const list = $("#platform-accounts-list");
+    list.replaceChildren();
+    const providers = [
+      { key: "steam", label: "Steam", platform: "PC" },
+      { key: "google_play", label: "Google Play", platform: "Android" }
+    ];
+    providers.forEach((provider) => {
+      const account = accounts.find((entry) => entry.platform === provider.key);
+      const row = document.createElement("article");
+      row.className = "connection-row";
+      const identity = document.createElement("div");
+      identity.className = "connection-copy";
+      const title = document.createElement("strong");
+      title.textContent = provider.label;
+      const detail = document.createElement("small");
+      detail.textContent = account
+        ? copy(provider.platform + " · Son doğrulama: " + formatDate(account.last_verified_at), provider.platform + " · Last verified: " + formatDate(account.last_verified_at))
+        : copy(provider.platform + " · Bağlı değil", provider.platform + " · Not connected");
+      identity.append(title, detail);
+      const state = document.createElement("span");
+      state.className = account ? "connection-state connected" : "connection-state";
+      state.textContent = account ? copy("DOĞRULANDI", "VERIFIED") : copy("BAĞLI DEĞİL", "NOT LINKED");
+      row.append(identity, state);
       list.append(row);
     });
   }
@@ -302,15 +335,16 @@
 
     const [gamesResult, savesResult, entitlementsResult, friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
-      client.from("ochre_cloud_saves").select("game_id,slot_key,revision,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
+      client.from("ochre_cloud_saves").select("id,game_id,slot_key,revision,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
       client.from("ochre_entitlements").select("game_id,platform,status,granted_at,expires_at").eq("user_id", user.id).order("granted_at", { ascending: false }),
       client.from("ochre_friends").select("id,requester_id,addressee_id,status,created_at").or("requester_id.eq." + user.id + ",addressee_id.eq." + user.id).order("created_at", { ascending: false }),
       client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(10),
       client.from("ochre_achievements").select("game_id,achievement_key,title,description,title_en,description_en,points,is_secret,is_active").eq("is_active", true).order("game_id"),
       client.from("ochre_user_achievements").select("game_id,achievement_key,verification_status,unlocked_at").eq("user_id", user.id).order("unlocked_at", { ascending: false }),
-      client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked,reported_xp,reported_level").eq("user_id", user.id).maybeSingle()
+      client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked,reported_xp,reported_level").eq("user_id", user.id).maybeSingle(),
+      client.from("ochre_platform_accounts").select("platform,platform_account_id,linked_at,last_verified_at").eq("user_id", user.id).order("linked_at", { ascending: false })
     ]);
-    if ([gamesResult,savesResult,entitlementsResult,friendsResult,sessionsResult,catalogueResult,unlocksResult,statsResult].some((result) => result.error)) {
+    if ([gamesResult,savesResult,entitlementsResult,friendsResult,sessionsResult,catalogueResult,unlocksResult,statsResult,platformAccountsResult].some((result) => result.error)) {
       setStatus("#dashboard-status", "Oyuncu ağı verileri alınamadı. Veritabanı izinlerini kontrol etmek gerekiyor.", "Could not load player-network data. Database permissions need to be checked.");
       return;
     }
@@ -327,6 +361,7 @@
 
     renderGames(games, saves);
     renderSaves(saves, games);
+    renderPlatformAccounts(platformAccountsResult.data || []);
     renderEntitlements(entitlementsResult.data || [], games);
     renderFriends(friends, friendProfiles, user.id);
     renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
@@ -363,6 +398,156 @@
     }
     setStatus("#auth-status", "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", "A sign-in link has been sent to your email. Check your inbox and spam folder.");
     $("#auth-form").reset();
+  });
+
+
+  $("#reset-password").addEventListener("click", async () => {
+    const email = $("#email").value.trim();
+    if (!email) {
+      setStatus("#auth-status", "Önce e-posta adresini gir.", "Enter your email address first.");
+      $("#email").focus();
+      return;
+    }
+    $("#reset-password").disabled = true;
+    setStatus("#auth-status", "Parola yenileme bağlantısı gönderiliyor…", "Sending password reset link…");
+    const redirectTo = new URL("/account/", window.location.origin).toString();
+    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+    $("#reset-password").disabled = false;
+    if (error) {
+      setStatus("#auth-status", "Parola yenileme bağlantısı gönderilemedi. Daha sonra tekrar dene.", "Could not send a password reset link. Try again later.");
+      return;
+    }
+    setStatus("#auth-status", "Parola yenileme bağlantısı gönderildi. E-postanı kontrol et.", "A password reset link was sent. Check your email.");
+  });
+
+  $("#recovery-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = $("#recovery-password").value;
+    const confirmation = $("#recovery-password-confirm").value;
+    if (password.length < 12 || password.length > 72 || password !== confirmation) {
+      setStatus("#auth-status", password.length < 12 || password.length > 72
+        ? "Parola 12–72 karakter olmalı." : "Parolalar eşleşmiyor.",
+        password.length < 12 || password.length > 72
+        ? "Password must be 12–72 characters." : "Passwords do not match.");
+      return;
+    }
+    const { error } = await client.auth.updateUser({ password });
+    if (error) {
+      setStatus("#auth-status", "Parola güncellenemedi. Yeni bir yenileme bağlantısı iste.", "Password could not be updated. Request a new reset link.");
+      return;
+    }
+    $("#recovery-form").reset();
+    $("#recovery-form").hidden = true;
+    $("#auth-form").hidden = false;
+    $("#reset-password").hidden = false;
+    setStatus("#auth-status", "Parolan güncellendi. Ochre ID hesabın hazır.", "Your password has been updated. Your Ochre ID is ready.");
+    const { data } = await client.auth.getSession();
+    if (data.session?.user) await loadPassport(data.session.user, true);
+  });
+
+  $("#email-change-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentUser) return showSignedOut();
+    const email = $("#new-email").value.trim().toLowerCase();
+    if (!email || email === String(currentUser.email || "").toLowerCase()) {
+      setStatus("#email-status", "Mevcut adresinden farklı, geçerli bir e-posta gir.", "Enter a valid email different from your current address.");
+      return;
+    }
+    const button = $("#email-change-form button[type='submit']");
+    button.disabled = true;
+    const redirectTo = new URL("/account/", window.location.origin).toString();
+    const { error } = await client.auth.updateUser({ email }, { emailRedirectTo: redirectTo });
+    button.disabled = false;
+    if (error) {
+      setStatus("#email-status", "E-posta değişikliği başlatılamadı. Adresi kontrol edip tekrar dene.", "Could not start the email change. Check the address and try again.");
+      return;
+    }
+    $("#email-change-form").reset();
+    setStatus("#email-status", "Doğrulama e-postaları gönderildi. Yeni adresini doğrulayana kadar mevcut e-posta adresin geçerlidir.", "Verification emails were sent. Your current email remains active until the new address is confirmed.");
+  });
+
+  $("#sign-out-others").addEventListener("click", async () => {
+    const button = $("#sign-out-others");
+    button.disabled = true;
+    const { error } = await client.auth.signOut({ scope: "others" });
+    button.disabled = false;
+    setStatus("#sessions-status", error
+      ? "Diğer oturumlar kapatılamadı. Daha sonra tekrar dene."
+      : "Diğer cihazlardaki oturumlar kapatıldı. Bu cihazdaki oturumun açık.",
+      error
+      ? "Could not revoke other sessions. Try again later."
+      : "Other device sessions were revoked. This device remains signed in.");
+  });
+
+  $("#copy-player-id").addEventListener("click", async () => {
+    const playerId = $("#player-id").textContent.trim();
+    if (!playerId || playerId === "OCH-") return;
+    try {
+      await navigator.clipboard.writeText(playerId);
+      $("#copy-player-id").textContent = copy("Kopyalandı", "Copied");
+    } catch (_) {
+      setStatus("#dashboard-status", "Oyuncu ID'si kopyalanamadı. Kimliği seçerek kopyalayabilirsin.", "Could not copy the player ID. Select it and copy manually.");
+    }
+  });
+
+  $("#saves-list").addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-friend-action='delete-save']");
+    if (!button || !currentUser) return;
+    if (!window.confirm(copy("Bu bulut kaydını silmek istediğine emin misin? Bu işlem geri alınamaz.", "Delete this cloud save? This cannot be undone."))) return;
+    button.disabled = true;
+    const { error } = await client.from("ochre_cloud_saves").delete().eq("id", button.dataset.friendId).eq("user_id", currentUser.id);
+    if (error) {
+      button.disabled = false;
+      setStatus("#dashboard-status", "Bulut kaydı silinemedi.", "Cloud save could not be deleted.");
+      return;
+    }
+    await refreshPassport();
+  });
+
+  $("#export-data").addEventListener("click", async () => {
+    if (!currentUser) return showSignedOut();
+    const button = $("#export-data");
+    button.disabled = true;
+    setStatus("#export-status", "Hesap verilerin hazırlanıyor…", "Preparing your account data…");
+    const [profile, saves, friends, entitlements, sessions, achievements, platformAccounts, stats] = await Promise.all([
+      client.from("ochre_profiles").select("*").eq("user_id", currentUser.id).maybeSingle(),
+      client.from("ochre_cloud_saves").select("*").eq("user_id", currentUser.id),
+      client.from("ochre_friends").select("*").or("requester_id.eq." + currentUser.id + ",addressee_id.eq." + currentUser.id),
+      client.from("ochre_entitlements").select("*").eq("user_id", currentUser.id),
+      client.from("ochre_game_sessions").select("*").eq("user_id", currentUser.id),
+      client.from("ochre_user_achievements").select("*").eq("user_id", currentUser.id),
+      client.from("ochre_platform_accounts").select("platform,platform_account_id,linked_at,last_verified_at").eq("user_id", currentUser.id),
+      client.from("ochre_player_stats").select("*").eq("user_id", currentUser.id).maybeSingle()
+    ]);
+    const results = [profile,saves,friends,entitlements,sessions,achievements,platformAccounts,stats];
+    if (results.some((result) => result.error)) {
+      button.disabled = false;
+      setStatus("#export-status", "Veri dışa aktarılamadı. Daha sonra tekrar dene.", "Could not export your data. Try again later.");
+      return;
+    }
+    const payload = {
+      exported_at: new Date().toISOString(),
+      account: { id: currentUser.id, email: currentUser.email, created_at: currentUser.created_at },
+      profile: profile.data,
+      cloud_saves: saves.data || [],
+      friends: friends.data || [],
+      game_entitlements: entitlements.data || [],
+      game_sessions: sessions.data || [],
+      achievements: achievements.data || [],
+      connected_platforms: platformAccounts.data || [],
+      player_stats: stats.data
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "ochre-id-data-" + new Date().toISOString().slice(0,10) + ".json";
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    button.disabled = false;
+    setStatus("#export-status", "Hesap verilerin indirildi.", "Your account data has been exported.");
   });
 
   $("#profile-form").addEventListener("submit", async (event) => {
@@ -465,7 +650,7 @@
   });
 
   $("#sign-out").addEventListener("click", async () => {
-    const { error } = await client.auth.signOut();
+    const { error } = await client.auth.signOut({ scope: "local" });
     if (error) {
       setStatus("#dashboard-status", "Oturum kapatılamadı. Tekrar dene.", "Could not sign out. Please try again.");
       return;
@@ -473,7 +658,17 @@
     showSignedOut();
   });
 
-  client.auth.onAuthStateChange((_event, session) => {
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      $("#auth-panel").hidden = false;
+      $("#passport-panel").hidden = true;
+      $("#auth-form").hidden = true;
+      $("#reset-password").hidden = true;
+      $("#recovery-form").hidden = false;
+      $("#recovery-password").focus();
+      setStatus("#auth-status", "Yeni parolanı belirle.", "Set your new password.");
+      return;
+    }
     if (session?.user) window.setTimeout(() => loadPassport(session.user), 0);
     else showSignedOut();
   });

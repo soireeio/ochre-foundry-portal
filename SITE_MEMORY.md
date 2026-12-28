@@ -307,3 +307,13 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Target was Cloudflare Pages project `ochre-foundry`, branch `migration-preview` only. No production branch, main branch merge, or production cutover occurred.
 - Workflow emitted a non-fatal Node.js 20 deprecation warning for pinned `actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683`; deployment nevertheless succeeded. This warning remains open for future maintenance.
 - Deployment success proves the Pages upload/deploy operation, not browser visual QA or runtime/auth correctness. Mobile sections beyond the first viewport, JS behavior, PWA, and Supabase magic-link round-trip remain unverified. User has exhausted daily screenshot allowance; do not request more screenshots.
+
+
+## 2026-12-28 — Ochre Foundry portal and Ochre ID completion pass
+- Re-read the full site memory and current migration branch before implementation. Current branch head before this pass: `0c466073e9903f877154d3d19157b1850633f9f0`; current live production `main` was not modified.
+- Expanded the public games catalogue with a clear studio slate section and a direct Ochre Passport handoff. KOKVARA OATH remains the only named/confirmed game in the public catalogue; no fictional titles, release dates or download availability were invented. Added a direct “all games” CTA from the homepage's featured game section.
+- Expanded Ochre ID account controls: password reset email flow, email-change verification request, explicit local-only sign-out, revocation of other refresh sessions, copyable OCH player ID, per-save deletion, read-only display of server-verified Steam/Google Play links, and user-initiated JSON export of accessible account data.
+- Preserved the server-verification boundary for Steam/Google Play linking and store purchases: the browser cannot create platform-account links or write entitlements. No service-role key or secret was added to client code.
+- Existing database tables and RLS policies were inspected. All `ochre_*` tables use RLS. The platform-account table permits owner reads only; platform-link writes remain server-only. The `ochre_player_stats` object is a view scoped by `auth.uid()`.
+- Supabase Auth docs checked for password reset, email update and sign-out scopes. Production auth configuration, MFA, and live email round-trips remain subject to a real browser test; this source commit does not claim them verified.
+- Static source validation is required before considering preview deployment. No Actions workflow, build, APK, release or Cloudflare deployment was started. Production `main` and the live site remain unchanged.

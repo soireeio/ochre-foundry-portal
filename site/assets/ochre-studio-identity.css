@@ -142,3 +142,12 @@ body.games-catalog {
   .games-catalog .catalog-footer {padding:20px 18px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce) {.games-catalog *,.games-catalog *:before,.games-catalog *:after{transition:none!important;animation:none!important}}
+
+/* Expanded studio catalogue and player-ecosystem handoff */
+.games-catalog .catalog-upcoming,.games-catalog .catalog-platform-cta{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:22px;padding:clamp(26px,4vw,42px);border:1px solid rgba(232,226,214,.13);background:linear-gradient(125deg,#171719,#101012)}
+.games-catalog .catalog-upcoming-kicker,.games-catalog .catalog-platform-cta>div>span{font-size:.58rem;letter-spacing:.18em;color:var(--of-ochre-light)}
+.games-catalog .catalog-upcoming h2,.games-catalog .catalog-platform-cta h2{margin:12px 0;font:500 clamp(1.8rem,3.5vw,2.8rem)/1.05 Georgia,serif;color:var(--of-bone)}
+.games-catalog .catalog-upcoming p,.games-catalog .catalog-platform-cta p{max-width:660px;margin:0;color:var(--of-stone);font-size:.88rem;line-height:1.8}
+.games-catalog .catalog-upcoming .catalog-button,.games-catalog .catalog-platform-cta .catalog-button{flex:0 0 auto;min-height:48px}
+.games-catalog .catalog-platform-cta{margin-top:14px;background:linear-gradient(115deg,#1a1714,#101012 70%);border-color:rgba(198,106,50,.28)}
+@media(max-width:760px){.games-catalog .catalog-upcoming,.games-catalog .catalog-platform-cta{align-items:flex-start;flex-direction:column}.games-catalog .catalog-upcoming .catalog-button,.games-catalog .catalog-platform-cta .catalog-button{width:100%}}

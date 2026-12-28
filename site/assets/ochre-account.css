@@ -253,3 +253,30 @@ body{background:#090a09;color:#eeeae2}
 .player-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 .player-stats small{font-size:.55rem;letter-spacing:.06em;color:#c58a55}
 @media(max-width:560px){.player-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.player-stats>div:nth-child(3){border-left:0;padding-left:0}.player-stats>div:nth-child(4){border-left:1px solid #e9dfcf28;padding-left:10px}}
+
+/* Account security, platform connections and data portability */
+.recovery-form,.email-change-form{display:grid;gap:10px;max-width:660px;margin-top:22px}
+.recovery-form label,.email-change-form label{font-size:.62rem;letter-spacing:.15em;color:#c5b9a8;text-transform:uppercase}
+.recovery-form input,.email-change-form input{width:100%;min-height:50px;padding:0 14px;background:#10110f;border:1px solid #e9dfcf35;color:#eeeae2;font-size:.85rem}
+.recovery-form input:focus,.email-change-form input:focus{outline:1px solid #c58a55;border-color:#c58a55}
+.auth-reset-link{margin-top:14px}
+.security-actions,.account-data-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:780px;padding:18px 0;border-top:1px solid #e9dfcf24}
+.security-actions strong,.account-data-tools strong{font:500 1rem Georgia,serif;color:#eeeae2}
+.security-actions .form-hint,.account-data-tools .form-hint{margin:6px 0 0}
+.security-actions .button,.account-data-tools .button{flex:0 0 auto}
+.connection-list{display:grid;grid-template-columns:1fr;max-width:780px}
+.connection-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid #e9dfcf28}
+.connection-copy{display:flex;flex-direction:column;gap:5px}
+.connection-copy strong{font:500 1rem Georgia,serif;color:#eeeae2}
+.connection-copy small{font-size:.68rem;color:#9c958a}
+.connection-state{font-size:.52rem;letter-spacing:.13em;color:#8c877e;white-space:nowrap}
+.connection-state.connected{color:#c58a55}
+.save-card .text-action{grid-column:1/-1;justify-self:start}
+.copy-player-id{align-self:flex-start;width:max-content;margin-top:3px}
+@media(max-width:560px){
+ .security-actions,.account-data-tools{align-items:flex-start;flex-direction:column}
+ .security-actions .button,.account-data-tools .button{width:100%}
+ .connection-row{align-items:flex-start;flex-direction:column;gap:8px}
+ .friend-search-row{grid-template-columns:1fr}
+ .friend-search-row .button{width:100%}
+}

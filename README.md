@@ -11,6 +11,9 @@ Bilingual Turkish/English corporate website and player ecosystem for Ochre Found
 - `/platform/` — authenticated player hub/PWA surface.
 
 ## Player identity and services
+- Ochre ID account controls: email-change verification, password setup/reset, current-session sign-out, revocation of other refresh sessions, and player-ID copy.
+- Ochre Passport: profile, game catalogue, platform-verified entitlements, cloud-save metadata, friends, achievements, activity history and JSON data export.
+- Steam and Google Play links are read-only in the browser and appear only when trusted server-side verification creates a linked platform-account row. The public client cannot forge a platform link.
 - Supabase project uses separate `ochre_` tables for shared player identity and services.
 - `ochre_profiles`: player profile and generated OCH- player ID.
 - `ochre_game_catalog`: public game catalogue; KOKVARA OATH remains marked in development.
@@ -18,7 +21,7 @@ Bilingual Turkish/English corporate website and player ecosystem for Ochre Found
 - Browser code uses only the Supabase publishable key; no service-role key is included.
 - Magic-link UI is wired to Supabase Auth, but production email/redirect behavior still requires the `https://ochre-foundry.pages.dev/account/` redirect URL to be allowed in Auth settings and tested.
 - Godot shared cloud-save integration remains disabled behind a rollout flag until the RPC migration and client path are verified. Existing legacy cloud sync remains active.
-- Friends, achievements, statistics, leaderboards, secure store-account linking and purchase verification are not production-ready and must not be represented as live features.
+- Friends, client-reported achievements/statistics and activity are available with explicit unverified labels where applicable. Competitive leaderboards, secure store-account linking, verified purchase processing and account deletion workflows are not production-ready and must not be represented as live features.
 
 ## Game releases and updates
 - Public release packages continue to use the GitHub Releases feed: https://github.com/soireeio/Kokvara-Oath/releases
