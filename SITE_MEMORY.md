@@ -224,3 +224,5 @@ Updated: 2026-12-28
 - Homepage author metadata now identifies the confirmed founder; homepage `Person` JSON-LD includes a concise factual description and `mainEntityOfPage` pointing to the founder profile.
 - Founder-page `Person` JSON-LD now uses the same name, role, description, canonical profile URL and `worksFor` organization relationship. Removed studio-owned social accounts from `Person.sameAs`; these remain exclusively in `Organization.sameAs` so brand profiles are not misrepresented as personal accounts.
 - Source changes prepared on branch `ochre-founder-entity`. Search Console indexing requests still require an authenticated owner/full-user session; no such request, production deployment, or Actions workflow was performed in this change.
+
+- Added Google-supported `ProfilePage` structured data to `/founder/`, with the existing `Person` as its `mainEntity`. This accurately identifies the page as a single-person founder profile; no personal social URLs or unsupported credentials were invented.
