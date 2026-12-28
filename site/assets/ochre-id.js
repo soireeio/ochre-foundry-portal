@@ -1,3 +1,5 @@
+import { classifyAuthError, authErrorMessage } from "./ochre-auth-errors.mjs";
+
 (() => {
   "use strict";
 
@@ -373,18 +375,8 @@
       submit.textContent = idleLabel;
     }
     if (error) {
-      const detail = String(error.message || "");
-      const code = String(error.code || "");
-      const status = Number(error.status || 0);
-      if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
-        setStatus("#auth-status", "Giriş yönlendirme adresi Supabase izin listesinde değil. https://ochre-foundry.pages.dev/account/ adresi izinli URL olarak eklenmeli.", "The sign-in redirect is not allowlisted. Add https://ochre-foundry.pages.dev/account/ to the Supabase Auth redirect URLs.");
-      } else if (status === 429 || /rate.?limit|too many requests|over_email_send_rate_limit/i.test(detail + " " + code)) {
-        setStatus("#auth-status", "Çok kısa sürede fazla e-posta isteği gönderildi. Birkaç dakika bekleyip tekrar dene.", "Too many email requests were made. Wait a few minutes and try again.");
-      } else if (status >= 500 || /unexpected_failure|smtp|email.*send/i.test(detail + " " + code)) {
-        setStatus("#auth-status", "E-posta sunucusu giriş bağlantısını gönderemedi. Stüdyo e-posta gönderim ayarları düzeltilene kadar giriş bağlantısı ulaşmayacak.", "The email server could not send your sign-in link. Sign-in email delivery is unavailable until the studio mail settings are repaired.");
-      } else {
-        setStatus("#auth-status", "Giriş bağlantısı gönderilemedi. E-posta adresini kontrol edip tekrar dene.", "The sign-in link could not be sent. Check the email address and try again.");
-      }
+      const category = classifyAuthError(error);
+      setStatus("#auth-status", authErrorMessage(category, "tr"), authErrorMessage(category, "en"));
       return;
     }
     setStatus("#auth-status", "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", "A sign-in link has been sent to your email. Check your inbox and spam folder.");
