@@ -1,5 +1,5 @@
 # OCHRE FOUNDRY — WEBSITE PROJECT MEMORY
-Updated: 2026-12-25
+Updated: 2026-12-28
 
 ## Identity
 - Official studio brand: **Ochre Foundry**. Public copy must not use the legacy VeyRath/Veyrath identity.
@@ -210,3 +210,6 @@ Updated: 2026-12-25
 - Improved homepage footer text contrast, matched visible EN/TR labels to their accessible names on the homepage and platform, added intrinsic logo dimensions on the homepage, and preloaded the Kokvara hero background image at high priority to reduce discovery delay.
 - Source changes are isolated on branch `seo/complete-audit-fixes`; all commits use `[skip ci]`. No GitHub Actions run, Cloudflare deployment, or production merge was started.
 - Remaining validation: live deployment and refreshed Lighthouse/SEO crawl are pending approval; image bytes have not been recompressed (the current PNG remains approximately 1.4 MB); the Supabase Auth BroadcastChannel lifecycle now calls the documented `client.auth.dispose()` on `pagehide` and recreates the client after BFCache `pageshow`; this remains source-level until re-audited. The Supabase SDK is now injected only when a stored player session exists or a visitor submits the sign-in form, avoiding its initial download for anonymous visitors. The remaining platform console exception still requires browser-level diagnostics. `AGENTS.md` and `PROJECT_MEMORY.md` were not present at the repository root; this website's existing project memory is `SITE_MEMORY.md`.
+
+
+- 2026-12-28: Owner approved the SEO correction batch. PR #7 was squash-merged into `ochre-foundry-portal` as `d1459472f6e0cdb2b7d48fccc766a3e9d30d4b42`. Live OpenSEO scrape confirmed the corrected root, founder, platform and sitemap metadata/URLs are being served. A follow-up live QA pass found remaining items: mobile Kokvara hero still attempted to preload a 1.4 MB PNG; homepage footer contrast needed a stronger explicit color; decorative studio marks needed intrinsic dimensions; game/platform brand links had accessible-name overrides that omitted visible subtitles; founder profile needed more substantive project/creative-direction context. Follow-up branch `seo/final-live-qa` removes the game/platform brand overrides, strengthens footer contrast, adds intrinsic logo dimensions, expands founder content, limits the large hero preload to desktop, and uses gradient/vector composition on mobile so the 1.4 MB desktop raster is not downloaded on small screens. This second pass is isolated pending source validation and production merge. `PROJECT_MEMORY.md` and `AGENTS.md` are absent at repository root; `SITE_MEMORY.md` remains the binding website memory.
