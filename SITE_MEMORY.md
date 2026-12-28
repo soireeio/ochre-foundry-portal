@@ -282,4 +282,11 @@ Updated: 2026-12-26
 - Workflow summary explicitly reports `MSI smoke test: success` and `NSIS smoke test: success`. No installer, launch, protocol-dispatch, or uninstall failure appeared in the completed job logs.
 - **Test boundary:** this is a successful Windows CI runner smoke test, not a real user-device installation or real Ochre ID authentication test. The custom URI used an `error=access_denied` callback to verify protocol dispatch/single-instance handling; it did not receive a magic link, exchange a PKCE code, establish an authenticated session, or validate a real account login. Code signing and public production release are also not established by this run.
 - Run URL: https://github.com/soireeio/Veyrath-Web/actions/runs/51872381670
-NaN
+
+## 2026-12-28 — Corporate portal and player ecosystem alignment
+- User clarified that this repository's primary public purpose is the Ochre Foundry company website, not a standalone KOKVARA OATH landing page. The corporate portal is the root; Kokvara Oath is one game within the studio catalogue.
+- The existing `/account/` Ochre ID / Passport sign-in and `/platform/` player hub remain separate product routes. Main studio navigation exposes both; registration/sign-in UI stays on the dedicated account route.
+- Added a public `/games/` catalogue route with the one verified title, KOKVARA OATH, clearly marked IN DEVELOPMENT. No release date, playable/download claim, or unverified additional game is invented.
+- Applied the studio 60/30/10 identity to the corporate homepage and games catalogue: 60% charcoal `#0B0B0C`, 30% bone/stone neutrals `#E8E2D6` and related tones, 10% restrained ochre `#C66A32` / `#E18A55`. The separate game showcase page retains its own established art direction.
+- Homepage navigation exposes Games, Player Hub and Player Account. The account flow remains Supabase Auth magic-link based; the `https://ochrefoundry.pages.dev/account/` redirect allowlist and real magic-link login test remain pending.
+- Changes are isolated on `ochre-platform-desktop`. No merge to `main`, GitHub Actions run, Cloudflare deployment or live browser/device visual QA was started. Keep the existing `kokvara-oath.pages.dev` deployment intact until the `ochre-foundry` target is independently verified.
