@@ -1,0 +1,104 @@
+name: Windows Launcher Validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-launcher-validation
+  cancel-in-progress: false
+
+jobs:
+  build-and-validate:
+    name: Godot Windows export + launcher tests
+    runs-on: windows-2022
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout website and launcher source
+        shell: pwsh
+        run: |
+          git init .
+          git remote add origin "https://github.com/$env:GITHUB_REPOSITORY.git"
+          git fetch --depth 1 origin $env:GITHUB_SHA
+          git checkout --detach FETCH_HEAD
+
+      - name: Checkout game source
+        shell: pwsh
+        run: |
+          git clone --depth 1 https://github.com/soireeio/Kokvara-Oath.git "$env:RUNNER_TEMP\Kokvara-Oath"
+          if ($LASTEXITCODE -ne 0) { throw "Kokvara-Oath kaynak deposu alınamadı." }
+
+      - name: Install pinned Godot 4.3 and Windows export templates
+        shell: pwsh
+        run: |
+          $version = "4.3"
+          $tag = "4.3-stable"
+          $download = Join-Path $env:RUNNER_TEMP "godot-download"
+          $editorDir = Join-Path $env:RUNNER_TEMP "godot-editor"
+          $templateDir = Join-Path $env:APPDATA "Godot\export_templates\4.3.stable"
+          New-Item -ItemType Directory -Force $download, $editorDir, $templateDir | Out-Null
+
+          $editorZip = Join-Path $download "godot-editor.zip"
+          $templateArchive = Join-Path $download "godot-templates.tpz"
+          Invoke-WebRequest "https://github.com/godotengine/godot/releases/download/$tag/Godot_v$version-stable_win64.exe.zip" -OutFile $editorZip
+          Invoke-WebRequest "https://github.com/godotengine/godot/releases/download/$tag/Godot_v$version-stable_export_templates.tpz" -OutFile $templateArchive
+          Expand-Archive -LiteralPath $editorZip -DestinationPath $editorDir -Force
+          Expand-Archive -LiteralPath $templateArchive -DestinationPath $templateDir -Force
+
+          $godot = Join-Path $editorDir "Godot_v$version-stable_win64_console.exe"
+          if (-not (Test-Path $godot)) { throw "Godot 4.3 console editor bulunamadı." }
+          $template = Join-Path $templateDir "windows_release_x86_64.exe"
+          if (-not (Test-Path $template)) {
+            $nested = Get-ChildItem -Path $templateDir -Filter "windows_release_x86_64.exe" -Recurse | Select-Object -First 1
+            if ($null -eq $nested) { throw "Windows x86_64 release export template kurulamadı." }
+            Copy-Item $nested.FullName $template
+          }
+          "GODOT_EXE=$godot" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Export Windows x64 game
+        shell: pwsh
+        run: |
+          $game = Join-Path $env:RUNNER_TEMP "Kokvara-Oath"
+          $build = Join-Path $game "build"
+          New-Item -ItemType Directory -Force $build | Out-Null
+          & $env:GODOT_EXE --headless --path $game --export-release "Windows Desktop" "build/KokvaraOath.exe"
+          if ($LASTEXITCODE -ne 0) { throw "Godot Windows export başarısız oldu (exit $LASTEXITCODE)." }
+
+          $exe = Join-Path $build "KokvaraOath.exe"
+          $pck = Join-Path $build "KokvaraOath.pck"
+          if (-not (Test-Path $exe) -or (Get-Item $exe).Length -le 0) { throw "KokvaraOath.exe üretilmedi." }
+          if (-not (Test-Path $pck) -or (Get-Item $pck).Length -le 0) { throw "Harici PCK üretilmedi; export preset'i kontrol edilmeli." }
+
+          $packageRoot = Join-Path $env:RUNNER_TEMP "kokvara-package"
+          New-Item -ItemType Directory -Force $packageRoot | Out-Null
+          Copy-Item $exe, $pck -Destination $packageRoot
+          $zip = Join-Path $env:RUNNER_TEMP "kokvara-oath-windows-x64.zip"
+          Compress-Archive -Path (Join-Path $packageRoot "*") -DestinationPath $zip -CompressionLevel Optimal -Force
+
+          $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
+          $size = (Get-Item $zip).Length
+          "Windows ZIP: kokvara-oath-windows-x64.zip" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          "SizeBytes: $size" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          "SHA256: $hash" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          "Package is validated locally on the runner only; this workflow does not upload, publish, or release it." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Run launcher unit tests
+        shell: pwsh
+        run: |
+          dotnet --list-sdks
+          dotnet test ".\launcher\windows\KokvaraLauncher.sln" --configuration Release
+          if ($LASTEXITCODE -ne 0) { throw "Ochre Launcher xUnit testleri başarısız." }
+
+      - name: Publish launcher for Windows x64
+        shell: pwsh
+        run: |
+          $publish = Join-Path $env:RUNNER_TEMP "kokvara-launcher-publish"
+          dotnet publish ".\launcher\windows\src\KokvaraLauncher\KokvaraLauncher.csproj" --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true --output $publish
+          if ($LASTEXITCODE -ne 0) { throw "Windows x64 launcher publish başarısız." }
+          if (-not (Test-Path (Join-Path $publish "OchreFoundry.KokvaraLauncher.exe"))) {
+            throw "Launcher EXE çıktısı bulunamadı."
+          }
+          "Godot export, launcher tests and self-contained Windows publish completed." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
