@@ -205,3 +205,10 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Kaynak değişiklikleri [skip ci] ile kaydedildi. Actions, Cloudflare deploy, APK veya release başlatılmadı. .NET compile/test ve gerçek Windows export doğrulaması **BEKLİYOR**.
 
 - 2026-12-28 ek kontrol: rollback testindeki nullable uyarısı TreatWarningsAsErrors ile uyumlu olacak şekilde düzeltildi. Son test kaynağı commit'i `ad8f1aa43391aa7d143af70446b019aab46a0d71`; .NET derleme/testi yine çalıştırılmadı.
+
+
+## 2026-12-28 — Windows build validation hazırlığı
+- Godot 4.3 Windows preset'inde `binary_format/embed_pck=false` yapıldı. Windows EXE ve `.pck` ayrı üretilir; dağıtım ZIP'inin köküne birlikte konur. Bu, ileride Authenticode kod imzası uygulanabilmesini sağlar; Godot belgeleri gömülü PCK'nin imzalamayı bozabileceğini ve AV yanlış pozitifleri oluşturabileceğini belirtiyor.
+- `.github/workflows/windows-launcher-validation.yml` eklendi. Yalnızca `workflow_dispatch`; Windows Server 2022 üzerinde Godot 4.3 export template kurulumu, oyun Windows x64 export, EXE+PCK ZIP/hash özeti, launcher xUnit testleri ve self-contained win-x64 publish adımlarını tanımlar.
+- Workflow hiçbir artifact yüklemez, GitHub Release veya Pages deploy oluşturmaz, manifesti değiştirmez. Bu oturumda workflow çalıştırılmadı. .NET/Godot gerçek build/test sonuçları hâlâ **BEKLİYOR**; kullanıcı açıkça `PİPELİNE BAŞLAT` demeden çalıştırılmayacak.
+- Manifest Windows asset/entryExecutable ve stable latestVersion null; Ed25519 yayın özel anahtarı henüz güvenli secret olarak kurulmadı. Public yayın kapalı kalır.
