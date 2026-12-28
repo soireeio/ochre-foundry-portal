@@ -352,3 +352,11 @@ Updated: 2026-12-29
 - PR #13 head is now `d30eae6b0b00741c360cce6f1e743e2e34ef006c`; PR remains open/unmerged and GitHub currently reports mergeable=true.
 - GitHub's commit-workflow-runs lookup returned no run for the workflow commit on either push or pull_request event. Therefore no Actions job has been verified as started and no test result is claimed. Check repository Actions enablement/workflow visibility and manually dispatch from the Actions page if no PR run appears.
 - No Supabase Edge Function deployment, PR merge, or Cloudflare Pages deployment was performed. Supabase Auth "Allow new users to sign up" remains unverified; do not deploy the public auth function until that bypass-prevention gate is confirmed.
+
+
+## 2026-12-29 — PR #13 CI doğrulaması için tetikleme
+- Kullanıcı `PİPELİNE BAŞLAT` komutunu verdi. Node.js 22 regresyon workflow'u `ochre-foundry-portal` hedef dalına kuruldu.
+- Hedef dal kurulum commit'i `02449452ed6bc38fcf24fb8ab094dd36ae97e53b`; otomatik push run `52401044964` başarıyla tamamlandı. `node --test tests/*.test.mjs` adımı ve tüm job adımları yeşil. Bu çalışma hedef dal snapshot'ını test etti; PR #13'ün henüz birleştirilmemiş kodunu doğrulamış sayılmaz.
+- PR #13 mevcut head'i `8e5479ab26b12e6fab3e7aab942747f3932b3eda`. Bu commit `[skip ci]` içerdiği için PR workflow'u otomatik tetiklenmedi. PR'a testleri atlamayan bu bellek güncelleme commit'i gönderilerek ayrı `pull_request` run'ı tetiklenecek.
+- Beklenen test komutu: `node --test tests/*.test.mjs`, Node.js 22. Run sonucu ayrıca kaydedilecek.
+- PR #13 açık ve birleştirilmemiştir. Supabase Edge Function deploy, Cloudflare Pages production deploy ve PR merge yapılmadı. Supabase Auth "Allow new users to sign up" ayarı hâlâ doğrulanmamıştır; public auth function deploy kapalı kalmalıdır.
