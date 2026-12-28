@@ -231,3 +231,11 @@ Updated: 2026-12-28
 - 2026-12-28: Verified the authenticated GitHub developer account `https://github.com/ufukyusufbukuk` (account ID 361752753) belongs to the connected project owner. Added it to the founder `Person.sameAs` graph on the homepage and founder profile, and added a visible GitHub link to the founder profile. Kept studio-owned social profiles exclusively under `Organization.sameAs`. Changes are isolated on `ochre-founder-entity`; no merge, deployment, indexing request, or Actions workflow was started.
 
 - 2026-12-28: The connected GitHub account login was changed to `ufukyusufbukuk` (same account ID 361752753). Updated the founder's personal GitHub `sameAs` URL on both homepage and founder profile, and updated repository-owner references in this memory. Existing GitHub repository/profile URLs redirect automatically; no Actions workflow, PR merge, production deployment, or Search Console request was started.
+
+
+## 2026-12-28 — Homepage visual presence and CTA refinement
+- Kullanıcı geri bildirimi: ana sayfa fazla boş görünüyor ve CTA butonları yeterince güçlü/premium değil.
+- Yeni `site/assets/ochre-presence-refinement.css` katmanı eklendi. Masaüstü/tablet hero alanı mevcut Kokvara Oath sanatını daha sinematik kırpım ve kontrollü kontrast katmanlarıyla kullanır; mobilde yaklaşık 1.4 MB ana görsel indirilmez, hafif gradient kompozisyon korunur.
+- CTA butonlarına daha belirgin bakır/kehribar yüzey, iç çerçeve, sol ışık çizgisi, derinlik gölgesi ve kontrollü hover geçişi eklendi. Navigasyondaki oyuncu hesabı bağlantısı görsel CTA olarak ayrıştırıldı.
+- Mevcut TR/EN metinler, SEO/JSON-LD, mevcut sayfa rotaları, hesap bağlantısı ve oyun sayfası korunmuştur. Yeni ücretli varlık veya takip betiği eklenmedi.
+- Değişiklikler `site/visual-presence-cta-refinement` dalında hazırlanıyor. Henüz PR açılmadı/merge edilmedi; Cloudflare dağıtımı ve canlı görsel QA yapılmadı. Actions başlatılmadı.
