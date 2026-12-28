@@ -250,3 +250,10 @@ Updated: 2026-12-28
 - Değişiklikler PR #13 dalında kaynak düzeyinde hazırlanıyor. Gerçek SMTP gönderimi, tarayıcı/cihaz QA, canlı Pages dağıtımı ve e-posta teslim testi henüz yapılmadı. Actions başlatılmadı.
 
 - Auth error classification was extracted to `site/assets/ochre-auth-errors.mjs` and covered by `tests/ochre-auth-errors.test.mjs`. The focused Node built-in test run passed 5/5 (SMTP 500, email rate limit, redirect allowlist, generic fallback, TR/EN message). The account script now loads as an ES module and imports the tested classifier. This is unit-test verification only; browser/session and SMTP delivery remain unverified.
+
+
+## 2026-12-29 — Ochre ID e-posta bağımsız kimlik arayüzü (PR #13)
+- Yeni hesap akışı kullanıcı adı/parola olarak yeniden tasarlandı; e-posta/SMS istenmiyor. Arayüzde giriş, kayıt, kurtarma kodu ve eski hesap geçiş sekmeleri; parola görünürlüğü, TR/EN durumları ve mobil uyumlu güvenlik alanı eklendi.
+- Passport güvenlik alanına eski hesabı mevcut auth user ID'sini koruyarak yükseltme, parola yönetimi ve 10 tek kullanımlık kurtarma kodu oluşturma/kopyalama/TXT kaydetme ekranı eklendi.
+- Yeni UI yardımcı modülü ve Node testleri eklendi. Backend migration ve Edge Function kaynakları ayrı committe eklenecek.
+- Üretim Supabase şeması/fonksiyonları, Cloudflare production deploy, GitHub Actions ve gerçek tarayıcı/cihaz görsel QA henüz değiştirilmedi/başlatılmadı.

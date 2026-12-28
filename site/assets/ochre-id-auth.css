@@ -1,0 +1,41 @@
+/* Ochre ID — email-free identity and security workspace */
+:root{--id-copper:#c58a55;--id-amber:#e0a36d;--id-paper:#eeeae2;--id-line:rgba(233,223,207,.16)}
+.auth-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:26px 0 22px;padding:6px;border:1px solid var(--id-line);background:rgba(255,255,255,.018)}
+.auth-mode-switch [role=tab]{min-height:44px;padding:9px 10px;border:1px solid transparent;background:transparent;color:#aaa397;font:600 .62rem/1.25 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.auth-mode-switch [role=tab]:hover{color:var(--id-paper)}
+.auth-mode-switch [role=tab].is-active,.auth-mode-switch [role=tab][aria-selected=true]{border-color:rgba(197,138,85,.48);background:linear-gradient(120deg,rgba(197,138,85,.17),rgba(197,138,85,.035));color:#f2d7ba}
+.auth-form{display:grid;gap:15px;margin-top:0!important}
+.auth-form[hidden],#register-fields[hidden],.security-panel[hidden],#recovery-codes-output[hidden]{display:none!important}
+.auth-field,.security-form .password-field{display:grid;gap:8px;min-width:0}
+.auth-field label,.security-form label{display:block;color:#c5b9a8;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase}
+.auth-field input,.security-form input{width:100%;min-height:54px;padding:0 15px;border:1px solid rgba(233,223,207,.2);border-radius:2px;background:#10110f;color:var(--id-paper);font:400 .9rem/1.4 system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.auth-field input:focus,.security-form input:focus{border-color:var(--id-amber);box-shadow:0 0 0 3px rgba(197,138,85,.14)}
+.auth-field input::placeholder,.security-form input::placeholder{color:#777168}
+.auth-field .field-hint,.field-hint{color:#8f887e;font-size:.64rem;line-height:1.6}
+.password-input-wrap{position:relative;display:flex;align-items:center}
+.password-input-wrap input{padding-right:76px}
+.password-visibility{position:absolute;right:8px;min-width:58px;min-height:40px;border:0;background:none;color:#d4a477;font-size:.62rem;cursor:pointer}
+#register-fields{display:grid;gap:15px}
+#register-fields[hidden]{display:none}
+#auth-submit,#recovery-submit,#legacy-submit{width:100%;min-height:56px;margin-top:5px}
+.auth-assurance-note{display:flex;gap:12px;margin-top:24px;padding:14px 14px 14px 12px;border-left:2px solid rgba(197,138,85,.72);background:linear-gradient(90deg,rgba(197,138,85,.075),transparent)}
+.auth-assurance-note>span{color:var(--id-amber);font-size:1rem;line-height:1.4}
+.auth-assurance-note p{margin:0;color:#aaa397;font-size:.68rem;line-height:1.75}
+#auth-status{margin:14px 0 0;min-height:1.5em;color:#d9b58f;font-size:.73rem;line-height:1.65;overflow-wrap:anywhere}
+.security-panel{padding:18px 0 20px;border-top:1px solid var(--id-line)}
+.security-panel h4{margin:0 0 9px;color:#eeeae2;font:500 1.2rem/1.2 Georgia,serif}
+.security-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 0}
+.security-form .password-field:first-child{grid-column:1/-1}
+.security-form button{grid-column:1/-1;min-height:48px}
+.security-panel .form-hint{max-width:720px;font-size:.7rem;line-height:1.75}
+.security-critical-note{margin:20px 0 0;padding:13px 15px;border:1px solid rgba(197,138,85,.35);background:rgba(197,138,85,.055);color:#d8c0a5;font-size:.68rem;line-height:1.75}
+.recovery-codes-output{margin-top:17px;padding:17px;border:1px solid rgba(197,138,85,.36);background:linear-gradient(145deg,rgba(197,138,85,.09),rgba(255,255,255,.015))}
+.recovery-warning{margin:0 0 12px;color:#e0b88f;font-size:.7rem;line-height:1.65}
+.recovery-code-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:0;padding:0;list-style:none;counter-reset:recovery}
+.recovery-code-list li{display:flex;align-items:center;gap:10px;min-height:36px;border-bottom:1px solid var(--id-line);color:#f0e6d8;font:600 .76rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
+.recovery-code-list li:before{counter-increment:recovery;content:counter(recovery,decimal-leading-zero);color:#a78d72;font:500 .55rem system-ui,sans-serif}
+.recovery-code-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.recovery-code-actions .button{min-height:44px}
+#claim-status,#recovery-codes-status{min-height:1.5em;margin:10px 0 0;font-size:.7rem;color:#d9b58f}
+@media(max-width:560px){.auth-mode-switch{gap:5px;margin:20px 0 17px}.auth-mode-switch [role=tab]{min-height:46px;padding:8px 5px;font-size:.55rem;letter-spacing:.035em}.auth-field input,.security-form input{min-height:52px}.security-form{grid-template-columns:1fr}.security-form .password-field:first-child,.security-form button{grid-column:auto}.recovery-code-list{grid-template-columns:1fr}.recovery-code-actions{display:grid;grid-template-columns:1fr}.recovery-code-actions .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.auth-mode-switch [role=tab],.auth-field input,.security-form input{transition:none}}

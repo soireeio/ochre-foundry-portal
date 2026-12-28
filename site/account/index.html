@@ -10,6 +10,7 @@
 <link rel="icon" href="../assets/ochre-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/ochre-account.css">
 <link rel="stylesheet" href="../assets/ochre-portal.css">
+<link rel="stylesheet" href="../assets/ochre-id-auth.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
 <script type="module" src="../assets/ochre-id.js"></script>
 <link rel="stylesheet" href="../assets/ochre-motion-menu.css">
@@ -48,15 +49,38 @@
 
   <section class="account-card" id="auth-panel" aria-labelledby="auth-title">
     <div class="card-kicker">01 / OCHRE ID</div>
-    <h2 id="auth-title" data-tr="Hesabına bağlan." data-en="Connect to your account.">Hesabına bağlan.</h2>
-    <p class="card-copy" data-tr="E-posta adresini gir. Sana güvenli, tek kullanımlık bir giriş bağlantısı gönderelim. İlk girişin aynı zamanda Ochre ID hesabını oluşturur." data-en="Enter your email address. We'll send you a secure, one-time sign-in link. Your first sign-in also creates your Ochre ID account.">E-posta adresini gir. Sana güvenli, tek kullanımlık bir giriş bağlantısı gönderelim. İlk girişin aynı zamanda Ochre ID hesabını oluşturur.</p>
-    <form id="auth-form" novalidate>
-      <label for="email" data-tr="E-posta adresi" data-en="Email address">E-posta adresi</label>
-      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="name@example.com">
-      <button class="button primary" id="auth-submit" type="submit" data-tr="Giriş bağlantısı gönder" data-en="Send sign-in link">Giriş bağlantısı gönder</button>
+    <h2 id="auth-title" data-tr="Ochre ID'ye giriş yap." data-en="Sign in to Ochre ID.">Ochre ID'ye giriş yap.</h2>
+    <p class="card-copy" id="auth-description" data-tr="E-posta adresi gerekmez. Kullanıcı adın ve parolan Ochre ekosistemindeki hesabını açar." data-en="No email address required. Your username and password unlock your Ochre ecosystem account.">E-posta adresi gerekmez. Kullanıcı adın ve parolan Ochre ekosistemindeki hesabını açar.</p>
+    <div class="auth-mode-switch" role="tablist" aria-label="Hesap işlemi">
+      <button type="button" role="tab" aria-selected="true" class="is-active" data-auth-mode="login" data-tr="Giriş yap" data-en="Sign in">Giriş yap</button>
+      <button type="button" role="tab" aria-selected="false" data-auth-mode="register" data-tr="Hesap oluştur" data-en="Create account">Hesap oluştur</button>
+      <button type="button" role="tab" aria-selected="false" data-auth-mode="recover" data-tr="Hesabı kurtar" data-en="Recover account">Hesabı kurtar</button>
+      <button type="button" role="tab" aria-selected="false" data-auth-mode="legacy" data-tr="Eski hesap" data-en="Existing account">Eski hesap</button>
+    </div>
+    <form id="auth-form" class="auth-form" novalidate>
+      <div class="auth-field"><label for="auth-username" data-tr="Kullanıcı adı" data-en="Username">Kullanıcı adı</label><input id="auth-username" name="username" type="text" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="ornek_oyuncu"><small class="field-hint" data-tr="3–20 karakter · a–z, 0–9 ve alt çizgi" data-en="3–20 characters · a–z, 0–9 and underscore">3–20 karakter · a–z, 0–9 ve alt çizgi</small></div>
+      <div class="auth-field"><label for="auth-password" data-tr="Parola" data-en="Password">Parola</label><div class="password-input-wrap"><input id="auth-password" name="password" type="password" minlength="12" maxlength="72" autocomplete="current-password" required><button type="button" class="password-visibility" data-password-toggle="auth-password" aria-label="Parolayı göster" data-show-tr="Göster" data-hide-tr="Gizle" data-show-en="Show" data-hide-en="Hide">Göster</button></div></div>
+      <div id="register-fields" hidden>
+        <div class="auth-field"><label for="auth-display-name" data-tr="Görünen ad (isteğe bağlı)" data-en="Display name (optional)">Görünen ad (isteğe bağlı)</label><input id="auth-display-name" name="display-name" type="text" maxlength="24" autocomplete="nickname" placeholder="Alp"></div>
+        <div class="auth-field"><label for="auth-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="auth-password-confirm" name="password-confirm" type="password" minlength="12" maxlength="72" autocomplete="new-password"></div>
+      </div>
+      <button class="button primary" id="auth-submit" type="submit" data-tr="Giriş yap" data-en="Sign in">Giriş yap</button>
+    </form>
+    <form id="recovery-form" class="auth-form" novalidate hidden>
+      <div class="auth-field"><label for="recovery-username" data-tr="Kullanıcı adı" data-en="Username">Kullanıcı adı</label><input id="recovery-username" type="text" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" required></div>
+      <div class="auth-field"><label for="recovery-code" data-tr="Tek kullanımlık kurtarma kodu" data-en="One-time recovery code">Tek kullanımlık kurtarma kodu</label><input id="recovery-code" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" required></div>
+      <div class="auth-field"><label for="recovery-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="recovery-password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
+      <div class="auth-field"><label for="recovery-password-confirm" data-tr="Yeni parolayı tekrar gir" data-en="Confirm new password">Yeni parolayı tekrar gir</label><input id="recovery-password-confirm" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
+      <button class="button primary" id="recovery-submit" type="submit" data-tr="Hesabı kurtar" data-en="Recover account">Hesabı kurtar</button>
+    </form>
+    <form id="legacy-form" class="auth-form" novalidate hidden>
+      <div class="auth-field"><label for="legacy-email" data-tr="Mevcut hesap e-postası" data-en="Existing account email">Mevcut hesap e-postası</label><input id="legacy-email" type="email" autocomplete="username" inputmode="email" maxlength="254" required></div>
+      <div class="auth-field"><label for="legacy-password" data-tr="Mevcut parola" data-en="Existing password">Mevcut parola</label><input id="legacy-password" type="password" autocomplete="current-password" required></div>
+      <button class="button primary" id="legacy-submit" type="submit" data-tr="Mevcut hesapla giriş yap" data-en="Sign in to existing account">Mevcut hesapla giriş yap</button>
+      <p class="field-hint" data-tr="Bu seçenek yalnızca daha önce parola belirlemiş eski hesaplar içindir. E-posta bağlantısı gönderilmez." data-en="For legacy accounts that already have a password. No email link is sent.">Bu seçenek yalnızca daha önce parola belirlemiş eski hesaplar içindir. E-posta bağlantısı gönderilmez.</p>
     </form>
     <p class="status-message" id="auth-status" role="status" aria-live="polite"></p>
-    <p class="privacy-note" data-tr="Şifreni bu sitede saklamıyoruz. E-posta doğrulaması Supabase Auth üzerinden yürütülür." data-en="We do not store your password on this site. Email verification is handled by Supabase Auth.">Şifreni bu sitede saklamıyoruz. E-posta doğrulaması Supabase Auth üzerinden yürütülür.</p>
+    <div class="auth-assurance-note"><span aria-hidden="true">✳</span><p data-tr="Ochre ID e-posta veya SMS göndermez. Hesap erişimi kullanıcı adı, parola ve tek kullanımlık kurtarma kodlarıyla yönetilir. Bu yöntem e-posta adresinin veya gerçek kimliğin sahipliğini doğrulamaz." data-en="Ochre ID sends no email or SMS. Account access uses a username, password and one-time recovery codes. This does not verify ownership of an email address or a real-world identity.">Ochre ID e-posta veya SMS göndermez. Hesap erişimi kullanıcı adı, parola ve tek kullanımlık kurtarma kodlarıyla yönetilir. Bu yöntem e-posta adresinin veya gerçek kimliğin sahipliğini doğrulamaz.</p></div>
   </section>
 
   <section class="passport-card" id="passport-panel" hidden aria-labelledby="passport-title">
@@ -71,7 +95,7 @@
         <span data-tr="OCHRE PASSPORT / OYUNCU PROFİLİ" data-en="OCHRE PASSPORT / PLAYER PROFILE">OCHRE PASSPORT / OYUNCU PROFİLİ</span>
         <strong id="passport-player-name">Oyuncu</strong>
         <small id="player-id">OCH-</small>
-        <small id="account-email"></small>
+        <small id="account-username"></small>
       </div>
       <span class="profile-status" data-tr="HESAP AKTİF" data-en="ACCOUNT ACTIVE">HESAP AKTİF</span>
     </div>
@@ -87,16 +111,43 @@
       <p class="form-hint" data-tr="Bu ad Ochre oyunlarında gösterilecek profil adıdır." data-en="This is the profile name shown across Ochre games.">Bu ad Ochre oyunlarında gösterilecek profil adıdır.</p>
       <p class="status-message" id="profile-status" role="status" aria-live="polite"></p>
     </form>
-    <div class="passport-section">
-      <div class="section-heading"><span>03 / OCHRE ID SECURITY</span><h3 data-tr="Ochre ID parolanı belirle." data-en="Set your Ochre ID password.">Ochre ID parolanı belirle.</h3></div>
-      <form class="game-password-form" id="game-password-form">
-        <div class="password-field"><label for="game-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="game-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div>
-        <div class="password-field"><label for="game-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="game-password-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div>
-        <button class="button" type="submit" data-tr="Ochre ID parolasını ayarla" data-en="Set Ochre ID password">Ochre ID parolasını ayarla</button>
-      </form>
-      <p class="form-hint" data-tr="Ochre ID hesabın için tek bir parola kullanırsın. Kokvara Oath, bu ortak giriş sistemine bağlanan ilk oyun olacak. Parolanı yalnızca Supabase Auth yönetir." data-en="Use one password for your Ochre ID account. Kokvara Oath will be the first game connected to this shared sign-in system. Supabase Auth alone manages your password.">Web hesabına e-posta bağlantısıyla giriş yaparsın. Bu parolayı aynı e-posta adresinle Kokvara Oath içindeki hesap ekranında kullanabilirsin. Parolanı yalnızca Supabase Auth yönetir.</p>
-      <p class="status-message" id="password-status" role="status" aria-live="polite"></p>
+    <div class="passport-section" id="security-section">
+      <div class="section-heading"><span>03 / OCHRE ID SECURITY</span><h3 data-tr="Hesap güvenliğin." data-en="Your account security.">Hesap güvenliğin.</h3></div>
+      <div id="claim-account-panel" class="security-panel" hidden>
+        <h4 data-tr="Eski hesabını Ochre ID'ye bağla." data-en="Upgrade your existing account.">Eski hesabını Ochre ID'ye bağla.</h4>
+        <p class="form-hint" data-tr="Aktif oturumunu koruyarak kullanıcı adı ve parola ekleyebilirsin. Oyuncu kimliğin ve oyun verilerin değişmez." data-en="Add a username and password while keeping your current session. Your player ID and game data remain unchanged.">Aktif oturumunu koruyarak kullanıcı adı ve parola ekleyebilirsin. Oyuncu kimliğin ve oyun verilerin değişmez.</p>
+        <form id="claim-account-form" class="security-form" novalidate>
+          <div class="password-field"><label for="claim-username" data-tr="Yeni kullanıcı adı" data-en="New username">Yeni kullanıcı adı</label><input id="claim-username" type="text" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" required></div>
+          <div class="password-field"><label for="claim-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="claim-password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
+          <div class="password-field"><label for="claim-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="claim-password-confirm" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
+          <button class="button primary" type="submit" data-tr="Hesabımı yükselt" data-en="Upgrade account">Hesabımı yükselt</button>
+        </form>
+        <p class="status-message" id="claim-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="password-management-panel" class="security-panel" hidden>
+        <h4 data-tr="Parolanı yönet." data-en="Manage your password.">Parolanı yönet.</h4>
+        <form class="game-password-form" id="game-password-form">
+          <div class="password-field"><label for="game-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="game-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div>
+          <div class="password-field"><label for="game-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="game-password-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div>
+          <button class="button" type="submit" data-tr="Parolayı güncelle" data-en="Update password">Parolayı güncelle</button>
+        </form>
+        <p class="form-hint" data-tr="Parolan Supabase Auth tarafından güvenli biçimde saklanır; site koduna veya profil tablosuna yazılmaz." data-en="Your password is securely managed by Supabase Auth; it is never written to site code or the profile table.">Parolan Supabase Auth tarafından güvenli biçimde saklanır; site koduna veya profil tablosuna yazılmaz.</p>
+        <p class="status-message" id="password-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="recovery-code-panel" class="security-panel" hidden>
+        <h4 data-tr="Kurtarma kodlarını sakla." data-en="Secure your recovery codes.">Kurtarma kodlarını sakla.</h4>
+        <p class="form-hint" data-tr="10 tek kullanımlık kod üret. Yeni kod grubu oluşturduğunda önceki kullanılmamış kodlar geçersiz olur." data-en="Generate 10 one-time codes. Creating a new set invalidates all previously unused codes.">10 tek kullanımlık kod üret. Yeni kod grubu oluşturduğunda önceki kullanılmamış kodlar geçersiz olur.</p>
+        <button class="button" id="recovery-codes-generate" type="button" data-tr="Kurtarma kodları oluştur" data-en="Generate recovery codes">Kurtarma kodları oluştur</button>
+        <div id="recovery-codes-output" class="recovery-codes-output" hidden>
+          <p class="recovery-warning" data-tr="Bu kodlar yalnızca şimdi gösterilir. Sayfayı kapatmadan önce güvenli bir yere kaydet." data-en="These codes are shown only now. Save them somewhere safe before leaving this page.">Bu kodlar yalnızca şimdi gösterilir. Sayfayı kapatmadan önce güvenli bir yere kaydet.</p>
+          <ol id="recovery-codes-list" class="recovery-code-list"></ol>
+          <div class="recovery-code-actions"><button class="button" id="recovery-codes-copy" type="button" data-tr="Kodları kopyala" data-en="Copy codes">Kodları kopyala</button><button class="button" id="recovery-codes-download" type="button" data-tr="TXT olarak kaydet" data-en="Save as TXT">TXT olarak kaydet</button></div>
+        </div>
+        <p class="status-message" id="recovery-codes-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="security-critical-note" data-tr="Önemli: E-posta veya telefonla parola sıfırlama yoktur. Parolanı ve bütün kurtarma kodlarını kaybedersen hesabına yeniden erişim sağlayamayız." data-en="Important: There is no email or phone password reset. If you lose your password and every recovery code, the account cannot be recovered.">Önemli: E-posta veya telefonla parola sıfırlama yoktur. Parolanı ve bütün kurtarma kodlarını kaybedersen hesabına yeniden erişim sağlayamayız.</p>
     </div>
+
     <div class="passport-section" id="games-section">
       <div class="section-heading"><span>04 / OCHRE PLAY</span><h3 data-tr="Oyun kütüphanen." data-en="Your game library.">Oyun kütüphanen.</h3></div>
       <div class="game-list" id="games-list"><p class="loading-copy" data-tr="Oyunlar yükleniyor…" data-en="Loading games…">Oyunlar yükleniyor…</p></div>
@@ -139,7 +190,7 @@
   </aside>
 </main>
 <script>
-(()=>{const passport=document.querySelector('#passport-panel');document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#email')?.focus({preventScroll:true});}}));})();
+(()=>{const passport=document.querySelector('#passport-panel');document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#auth-username')?.focus({preventScroll:true});}}));})();
 </script>
 <footer class="account-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="year"></span> · PLAYER SERVICES</span><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></footer>
 </body>
