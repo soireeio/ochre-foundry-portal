@@ -401,3 +401,5 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Gerçek 360/390px tarayıcı görüntüsü, masaüstü görsel QA ve konsol testi bu kaynak geçişinde yapılmadı. Güncel preview dağıtımı yapılmadı; bu nedenle kabul kriterleri tarayıcıda geçmiş sayılmaz. Bir sonraki preview doğrulaması için kullanıcıdan ayrı “PİPELİNE BAŞLAT” komutu gerekir.
 
 - Son düzeltmeler: ghost linklerde çift ok oluşması engellendi; gerçek ok içeren CTA'larda yalnızca mevcut ok hover sırasında hareket ediyor. İndirme açıklamasındaki ikinci yayımlanmama cümlesi kaldırıldı; “HENÜZ YAYIMLANMADI” tek etiket olarak kaldı. Son kaynak kontrolünde 14/14 HTML sayfası token CSS'ini yüklüyor, 5/5 KOKVARA sayfası `theme-kokvara` sınıfını taşıyor; 0 CSS brace dengesizliği, ortak header JS sözdizimi PASS, 2 konsept etiketi, 2 “BEKLEMEDE” platform etiketi ve 1 “HENÜZ YAYIMLANMADI” etiketi doğrulandı.
+
+- Son CTA düzeltmesi: tam genişlik buton kuralı tüm sayfalarda kaldırıldı; yalnızca hero aksiyon satırları tam genişlikte kalıyor. Bu kural Ochre ID form butonlarını da kapsıyor; form işleyişine dokunulmadı.
