@@ -400,3 +400,6 @@ img,svg,video,canvas,iframe{max-width:100%}
   .history-item,.roadmap-copy,.section-head p{overflow-wrap:anywhere}
   .atlas-root-overlay{max-width:100%}
 }
+
+/* Final cascade override: do not request the 1.4 MB desktop hero raster on mobile. */
+@media(max-width:767px){.hero:before{background-image:linear-gradient(90deg,rgba(5,9,8,.97) 0%,rgba(5,9,8,.88) 32%,rgba(5,9,8,.38) 67%,rgba(5,9,8,.2) 100%),linear-gradient(0deg,#080b0c 0%,transparent 31%,rgba(8,11,12,.12) 100%);background-position:center;background-size:cover;background-repeat:no-repeat;opacity:1;animation:none;transform:none}}
