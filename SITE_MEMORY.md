@@ -317,3 +317,12 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Existing database tables and RLS policies were inspected. All `ochre_*` tables use RLS. The platform-account table permits owner reads only; platform-link writes remain server-only. The `ochre_player_stats` object is a view scoped by `auth.uid()`.
 - Supabase Auth docs checked for password reset, email update and sign-out scopes. Production auth configuration, MFA, and live email round-trips remain subject to a real browser test; this source commit does not claim them verified.
 - Static source validation is required before considering preview deployment. No Actions workflow, build, APK, release or Cloudflare deployment was started. Production `main` and the live site remain unchanged.
+
+
+## 2026-12-28 — Portal source QA and account-flow correction
+- Follow-up source review found and corrected a missing Promise.all destructuring binding for the connected-platform query. Final account JS now binds `platformAccountsResult` before checking errors/rendering the connected accounts list. Commit: `1bae9899f723cacaa2d826e0b7604438b9fec00f`.
+- Password recovery initialization race was fixed: the account dashboard no longer hides the recovery form while the PASSWORD_RECOVERY session is being initialized. Commit: `71f230e0730c8dbb39e51b2891a623c9d7b2fafc`.
+- Final static checks on the migration branch: account JS parses successfully; 59 account-page IDs are unique; all account JS ID selectors resolve; password reset, email change, local sign-out, other-session revocation, data export, platform-account query and cloud-save deletion hooks are present. Seven public HTML routes were checked against the tracked tree; **0 broken local references**.
+- Database read verification confirmed the catalog contains `kokvara-oath` with `in_development` status and `pc` / `android` platforms. No catalog seed write was needed.
+- Existing Supabase Security Advisor still reports leaked-password protection disabled. No Auth project configuration write action is available in the connected tool set, so this setting was not changed. MFA enrollment, account deletion, live email change/reset round-trips and browser/mobile QA remain unverified.
+- Current migration branch head after this pass is recorded by the latest commit. No Actions workflow, Cloudflare deployment, merge to `main`, release or production change was started.
