@@ -364,3 +364,10 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Moved the AAL check ahead of the cached-user early return in Ochre ID. Every auth-state refresh now rechecks the session assurance level before the player dashboard can remain visible; this prevents a stale cached dashboard from bypassing an expired/changed AAL2 session.
 - Aligned the update-system docs with the actual public release feed: game ZIP/APK release assets are published from `soireeio/Kokvara-Oath`; the corporate portal repo hosts the website, signed manifest and launcher sources. Added the `/launcher/` route to the README route list.
 - Supabase's current official MFA guide confirms the exact opt-in restrictive RLS pattern used in the migration: verified factors require AAL2; users without verified factors retain AAL1/AAL2. <https://supabase.com/docs/guides/auth/auth-mfa>
+
+
+## 2026-12-28 — Draft migration PR staged
+- Opened draft pull request #6: https://github.com/soireeio/ochre-foundry-portal/pull/6
+- PR head: `5cb1c129c27685bb510305981d58ba15d0b0f5ce`; base `main` is `1e5b270466adeff61503acf2840f164db1af77df`. The branch is fully synchronized with main (0 commits behind); GitHub reports the draft PR mergeable. It remains a draft and has not been merged.
+- Main branch SHA was rechecked and remains unchanged. No Cloudflare deployment, workflow run, release or production cutover was started.
+- Public site and account changes are staged in the PR; launcher updater remains fail-closed until the Ed25519 signing key and real release package exist. The PR must remain unmerged until preview deployment and browser/mobile/auth/update QA are complete.
