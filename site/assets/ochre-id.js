@@ -643,7 +643,8 @@
     const factor = (data.totp || []).find((item) => item.status === "verified");
     if (!factor) return refreshMfaStatus();
     const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assurance.error || assurance.data.currentLevel !== "aal2") { setStatus("#mfa-status", "Kapatmadan önce doğrulama kodunu yeniden tamamlamalısın.", "Complete an authenticator challenge before disabling it."); return; }
+    if (assurance.error) { setStatus("#mfa-status", "Güvenlik seviyesi doğrulanamadı.", "Could not verify the security level."); return; }
+    if (assurance.data.currentLevel !== "aal2") { await beginLoginMfa(currentUser); setStatus("#auth-status", "Güvenlik yöntemini kapatmak için önce doğrulama kodunu tamamla; ardından bu bölüme dön.", "Verify your authenticator first, then return here to disable it."); return; }
     const result = await client.auth.mfa.unenroll({ factorId: factor.id });
     if (result.error) { setStatus("#mfa-status", "İki adımlı doğrulama kapatılamadı.", "Could not disable two-factor authentication."); return; }
     await client.auth.refreshSession(); await refreshMfaStatus();
