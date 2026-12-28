@@ -1,9 +1,9 @@
-# KOKVARA OATH WEB — PROJECT MEMORY
-Updated: 2026-12-13
+# OCHRE FOUNDRY — CORPORATE PORTAL / KOKVARA OATH WEB MEMORY
+Updated: 2026-12-28
 
 ## Purpose
-Official KOKVARA OATH companion website at https://kokvara-oath.pages.dev. This is an information, release and download portal, NOT a browser-playable game.
-Never add a PLAY button, browser game launcher or browser gameplay flow.
+The staged migration branch makes Ochre Foundry's bilingual corporate portal the root site at https://ochre-foundry.pages.dev. The KOKVARA OATH game page is preserved at /games/kokvara-oath/ with the current main-branch game content and assets. The existing production main branch remains unchanged until a separate Cloudflare Pages project and routing are verified.
+The site is an information, account and release portal, NOT a browser-playable game. Never add a PLAY button, browser game launcher or browser gameplay flow.
 
 ## Design direction
 - Turkic mythology and Central Asian steppe atmosphere.
@@ -14,9 +14,9 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Do not invent download URLs or claim builds are available until verified.
 
 ## Hosting and build
-- Cloudflare Pages site repository: soireeio/Veyrath-Web, default branch main.
+- Cloudflare Pages site repository: soireeio/ochre-foundry-portal (repository renamed from Veyrath-Web), default branch main.
 - wrangler.toml publishes ./site.
-- Main page: site/index.html.
+- Migration branch homepage: site/index.html (Ochre Foundry); KOKVARA OATH page: site/games/kokvara-oath/index.html.
 - Styling: site/assets/*.css.
 - Localization: site/assets/site-i18n.js.
 - Keep generated Godot exports out of this website repository unless specifically needed for a verified public release.
@@ -222,7 +222,196 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Kaynak commitleri: `d7ba79b44333de326e27f773c98e4835d0a32d18` (tema dosyası), `53d7cfd180f923c40c191fc4b656fb7a3d42eef7` (tema bağlantısı), ikisi de `[skip ci]`. GitHub Actions veya Cloudflare deploy başlatılmadı. Bu ortamda tarayıcı ekran görüntüsü/gerçek cihaz görsel QA aracı bulunmadığından canlı görünüm doğrulanmış sayılmıyor; CSS ve HTML kaynak bağlantısı kontrol edilmeli.
 
 
+## 2026-12-28 — Corporate portal migration staging
+- The current main branch was re-read before migration. It contains the live KOKVARA OATH landing page, release/update manifest and Windows launcher work; it must not be overwritten by a wholesale merge of the diverged `ochre-platform-desktop` branch (173 commits ahead / 26 behind at inspection).
+- Created a clean migration branch from the current main head, then staged only the corporate website surfaces: Ochre Foundry bilingual homepage, public game catalogue, founder page, Ochre ID account route, player platform route/PWA files, studio identity assets, robots and sitemap.
+- Preserved the latest main-branch KOKVARA OATH homepage as `/games/kokvara-oath/`, adapting its asset paths and canonical metadata to the new route. The game release/update manifest and existing game assets remain in place.
+- Kept the current KOKVARA OATH 60/30/10 stylesheet unchanged. The corporate homepage/catalogue use a separate `ochre-studio-identity.css` layer to avoid regressions to the game page.
+- Intended Wrangler Pages project name is `ochre-foundry`; the separate Cloudflare Pages project, custom domain and production routing are not yet verified. The migration branch is not merged or deployed. Existing `veyrath-web` / `kokvara-oath.pages.dev` production remains untouched.
+- Supabase magic-link redirect allowlist and real sign-in test remain pending. Godot shared cloud saves remain rollout-disabled until RPC/client verification. Friends, achievements, leaderboards and store purchase verification are not to be advertised as live.
+- No GitHub Actions workflow, build, APK, release or Cloudflare deployment was started. Source-level checks only; browser/mobile screenshot QA remains pending.
+
+## 2026-12-28 — Ochre ID redirect-domain correction
+- User confirmed the live corporate site origin is `https://ochre-foundry.pages.dev/`. Use this as the canonical current Pages origin in all new portal work; do not use the historical `ochrefoundry.pages.dev` spelling.
+- Updated `site/assets/ochre-id.js`: when Supabase rejects a magic-link redirect, the Turkish and English error messages now display the exact `redirectTo` URL generated from the current page origin, rather than hardcoding the obsolete hostname.
+- Commit: `4d315b96e7c6ae776440dd708a0bfe42e1df3372` (`[skip ci]`). No workflow, build, Pages deployment, database migration or release was started.
+- Supabase project `uwzkkwzchgqrbhpgaott` is active and its existing public profile/game-network tables have RLS enabled. However, the available Supabase connector has no Auth URL-configuration read/write action. The production Site URL and Redirect URLs allowlist (at minimum `https://ochre-foundry.pages.dev/account/`; also the desktop callback URI if desktop email sign-in is intended) remain unverified/unmodified. Do not claim live magic-link authentication is fixed until that dashboard configuration and a real email round-trip are tested.
+- Live browser inspection of `https://ochre-foundry.pages.dev/` was unavailable in this session. The source-level correction is verified; production deployment and real sign-in remain unverified.
+
+## 2026-12-28 — Confirmed Pages origin alignment
+- The user confirmed `https://ochre-foundry.pages.dev/` as the live Ochre Foundry corporate website. Updated canonical URLs, Open Graph/social image URLs and structured-data URLs in the homepage, KOKVARA OATH page, games catalogue, founder page and 404 page; updated `robots.txt` and `sitemap.xml` to the confirmed origin.
+- Updated `site/assets/ochre-id.js` so redirect-allowlist errors display the actual current-origin `/account/` redirect URL. This removes the stale hostname from user-facing auth guidance.
+- Source verification after writes: all seven public metadata/SEO files contain the new origin and no longer contain `https://ochrefoundry.pages.dev`; Ochre ID JS no longer hardcodes the obsolete host. `main` remains unchanged; migration branch is ahead of main and has no behind commits at this verification point.
+- Supabase Auth Site URL / Redirect URLs settings are still not verified or changed: available Supabase actions expose project/database operations and documentation, but no Auth URL-configuration action. Required production redirect: `https://ochre-foundry.pages.dev/account/`. If Tauri desktop magic-link login is enabled, the custom callback `com.ochrefoundry.platform://auth/callback` must also be allowed. A real email round-trip is still required before declaring login operational.
+- Live URL browser inspection failed in this session; do not represent source updates as deployed or visually verified. No manual workflow, build, release, APK or deliberate deployment was started.
+
+
+## 2026-12-28 — Supabase Ochre ID redirect allowlist user confirmation
+- User reports adding `https://ochre-foundry.pages.dev/account/` to Supabase Auth Redirect URLs. Site URL remains `https://ochre-foundry.pages.dev/`; the user reported the dashboard showed three existing redirect entries before adding this URL. No existing callback entries were removed.
+- The Supabase connector can confirm the project is `ACTIVE_HEALTHY`, but exposes no Auth URL-configuration read action; therefore the saved allowlist value is user-reported and not independently verified through the API.
+- Source inspection on `corporate-portal-migration`: `site/assets/ochre-id.js` calls `signInWithOtp` with `emailRedirectTo: new URL("/account/", window.location.origin)`; session state is then read with `getSession()` and `onAuthStateChange`. The account route and auth source are staged on the migration branch, which is not merged/deployed. Do not claim the live site has this route or that login works until the migration is deployed and a real email round-trip is tested.
+- Supabase hosted email templates cannot be read with the available connector; the deployed dashboard template must still be inspected for correct confirmation/magic-link redirect handling (Supabase docs note that custom templates using a supplied redirect may need `{{ .RedirectTo }}` rather than `{{ .SiteURL }}`).
+- No login email was triggered, no user email was requested, and no workflow, build, release or Cloudflare deployment was started. Real sign-in round-trip remains pending user authorization and deployment.
+
+
+## 2026-12-28 — User-authorized pipeline start checked; deployment blocked by missing configured workflow
+- User explicitly issued `PİPELİNE BAŞLAT`. Re-read `SITE_MEMORY.md`, latest branch commit and repository state before acting.
+- Current migration branch head at inspection: `e285997812aa1f9dbb36acc0607501047cb3f605`. Branch comparison: `corporate-portal-migration` is 16 commits ahead of `main`, 0 behind; staged changes include the Ochre Foundry corporate homepage, games catalogue, founder, account, platform/PWA routes and SEO metadata. `main` remains unchanged.
+- Inspected `.github/workflows/`: only `windows-launcher-validation.yml` exists on this branch. It is a manual Windows launcher validation workflow, not a website deployment or Ochre ID pipeline. No website deploy workflow exists to dispatch. The available GitHub connector actions also expose no workflow-dispatch action.
+- `wrangler.toml` targets Cloudflare Pages project `ochre-foundry`, output `./site`; however the Pages project/domain routing and branch deployment configuration remain unverified. The repository README explicitly says not to merge/deploy until the separate Pages project and domain routing are verified. No Cloudflare deployment connector/action is installed/available in this session.
+- Therefore no unrelated Windows validation was run, no PR was merged, no branch was pushed to `main`, and no Pages deployment was started. This is a blocked deployment, not a failed build. Preserve current production site. Next required operational capability is a verified Cloudflare Pages deployment path/project configuration; after that, deploy the migration branch as a preview first and verify routes before production cutover.
+
+## 2026-12-28 — Implemented isolated Cloudflare preview deployment path
+- Added `.github/workflows/deploy-cloudflare-pages-preview.yml` on `corporate-portal-migration` (commit `0d063e1a0477772626628476edb8f22dbc1cd65c`). The manual workflow checks required static routes and Wrangler project/output settings, then deploys `./site` to the existing Pages project `ochre-foundry` using the isolated Pages branch `migration-preview`.
+- The workflow is hard-gated to `corporate-portal-migration`; it does not deploy the production branch and does not merge to `main`. It requires GitHub Actions repository secrets `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit permission) and `CLOUDFLARE_ACCOUNT_ID`.
+- README documents the one-time secret setup and manual preview run. This replaces the prior dead end of having no web deployment workflow.
+- Deployment has NOT yet run: secrets are not readable or writable through the available GitHub connector, and this connector has no workflow-dispatch operation. Once the two secrets exist, the owner must start the workflow from GitHub Actions on `corporate-portal-migration`; resulting preview URL and route/auth behavior still require validation. Production `main` and the live site remain untouched.
+
+
 ## 2026-12-28 — Preview workflow görünürlük düzeltmesi
 - Kullanıcı GitHub Actions sayfasında önizleme dağıtım workflow'unu göremedi. Kök neden: `workflow_dispatch` tanımlı dosya yalnızca `corporate-portal-migration` dalındaydı; GitHub manuel çalıştırma için workflow dosyasının varsayılan dalda da bulunmasını gerektirir.
 - Aynı izole preview workflow'u `.github/workflows/deploy-cloudflare-pages-preview.yml` yoluyla `main` dalına eklendi (commit `944d23aea0a6841e55ad59729ce99cd075a34ace`). Bu yalnızca manuel çalıştırma girişini görünür kılar; job yalnızca `corporate-portal-migration` dalı seçildiğinde çalışır ve Pages'in `migration-preview` dalına dağıtır. Ana site içeriği, production Pages dalı ve canlı site değiştirilmez.
 - Workflow tetikleme işlemi mevcut GitHub bağlantısında desteklenmiyor; kullanıcı Actions sayfasından Run workflow seçmelidir. İki Cloudflare secret kullanıcı tarafından eklendiği bildirildi; secret değerleri okunamaz ve doğrulanamaz. Preview dağıtımı henüz gerçekleşmiş sayılmaz.
+
+
+## 2026-12-28 — Migration preview deployment completed
+- User started the manual preview workflow from `corporate-portal-migration`. GitHub Actions run: `52333654352`; job `161858854631`; result **success**. The job ran on GitHub-hosted `ubuntu-22.04`, checked out commit `78081233947b79a5c95c95cc7ec690e2f426cefc`, passed the static-output/project/output-path checks, and completed the Cloudflare Pages deployment step.
+- Wrangler `4.54.0` deployed `./site` to Cloudflare Pages project `ochre-foundry` using the isolated Pages branch `migration-preview`; 51/51 files were accounted for (0 newly uploaded because the 51 files were already present). Deployment version URL: `https://2ef972b8.ochre-foundry.pages.dev`; branch preview URL: `https://migration-preview.ochre-foundry.pages.dev`.
+- The workflow is still hard-gated to `corporate-portal-migration`; no merge to `main`, production branch deployment, production DNS change or production cutover occurred. Production site remains untouched by this run.
+- Source audit reconfirmed the required static routes and `wrangler.toml` output path. Browser inspection attempts for preview homepage, `/account/`, `/platform/` and `/games/` were unavailable in the inspection environment. Therefore HTTP route behavior, visual/mobile QA and a real Supabase magic-link email round-trip remain **unverified**. Do not describe login or the full migration as production-ready.
+- The workflow log contains a non-fatal Node.js 20 deprecation warning for the pinned checkout action; it did not fail the run and has not yet been remediated.
+- Next gate: inspect the preview in a real browser/device and complete route, mobile layout, PWA, Ochre ID magic-link and platform-auth checks. Only after those checks and explicit owner approval should production cutover be considered.
+
+
+## 2026-12-28 — Migration preview source audit and identity cleanup
+- Reviewed the user-provided mobile homepage screenshot: the preview homepage loaded and the visible header, Turkish typography, hero copy and CTA fit the captured viewport. The screenshot covers only the first viewport; no claim is made about below-the-fold visual QA.
+- Source audit found release links and the release API still pointed to the obsolete `soireeio/Veyrath-Web` repository. Corrected README and Kokvara Oath page release links/API to canonical `soireeio/Kokvara-Oath`.
+- Renamed the remaining legacy browser language preference key `veyrath-lang` to `ochre-lang` and the custom event `veyrath:languagechange` to `ochre:languagechange` in the language module, site experience module and Kokvara Oath page so all listeners/dispatchers use one current identity.
+- Changes were committed on `corporate-portal-migration` in commits `849c73a`, `0bbf344`, `66f0470`, `b591a62`, and `dd08b26`. They have **not** been deployed to Cloudflare preview yet; the prior successful deployment still serves commit `7808123`. No workflow was started and production remains untouched.
+- Next verification gate: run static syntax/consistency checks against the updated branch, then after explicit pipeline authorization redeploy the isolated preview and inspect the remaining sections/routes. Do not request more user screenshots; the user's daily image allowance has been used.
+
+
+## 2026-12-28 — Homepage asset-reference integrity fix
+- Static audit of all seven public HTML routes against the tracked site tree found three broken homepage gallery image paths: `/assets/concept-1.jpg`, `concept-2.jpg`, and `concept-3.jpg` were not present in the deployed asset directory.
+- Repointed the three gallery entries to existing, distinct, explicitly conceptual SVG assets: `kokvara-hero-landscape.svg`, `kokvara-alp-stage.svg`, and `kokvara-main-menu-stage.svg`. These are concept illustrations, not represented as gameplay screenshots.
+- Commit: `21d31dbe3b23bad0d306185f0f83ccb98e69e07e` on `corporate-portal-migration` ([skip ci]).
+- Re-ran local HTML `src`/`href` path integrity checks for homepage, account, platform, games catalogue, Kokvara Oath page, founder page and 404 page against the 51 tracked site files. Result: **0 missing local references**. This is source-tree validation only; browser rendering, image loading, JavaScript runtime, mobile layout below the first viewport, and auth email round-trip remain unverified.
+- No workflow or Cloudflare deployment was started. The existing preview still serves the previous deployed commit until the owner explicitly authorizes the manual preview pipeline. Production remains untouched.
+
+
+## 2026-12-28 — Isolated preview redeployment succeeded (run 52335679064)
+- User explicitly authorized the manual preview pipeline with the phrase “PİPELİNE BAŞLAT”. GitHub Actions run `52335679064`, job `161865765622`, completed with overall conclusion **success**.
+- Runner: GitHub-hosted `ubuntu-22.04`; checkout branch `corporate-portal-migration`; exact deployed source commit `5db15b7fd49372e432b0060291310b9e2d745a25`.
+- Static output verification passed for all required route files and `wrangler.toml` project/output settings. Cloudflare Pages Wrangler `4.54.0` uploaded 4 changed files (47 already uploaded; 51 total) and completed deployment.
+- New immutable deployment URL: `https://5eb49e12.ochre-foundry.pages.dev`; branch alias: `https://migration-preview.ochre-foundry.pages.dev`.
+- Target was Cloudflare Pages project `ochre-foundry`, branch `migration-preview` only. No production branch, main branch merge, or production cutover occurred.
+- Workflow emitted a non-fatal Node.js 20 deprecation warning for pinned `actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683`; deployment nevertheless succeeded. This warning remains open for future maintenance.
+- Deployment success proves the Pages upload/deploy operation, not browser visual QA or runtime/auth correctness. Mobile sections beyond the first viewport, JS behavior, PWA, and Supabase magic-link round-trip remain unverified. User has exhausted daily screenshot allowance; do not request more screenshots.
+
+
+## 2026-12-28 — Ochre Foundry portal and Ochre ID completion pass
+- Re-read the full site memory and current migration branch before implementation. Current branch head before this pass: `0c466073e9903f877154d3d19157b1850633f9f0`; current live production `main` was not modified.
+- Expanded the public games catalogue with a clear studio slate section and a direct Ochre Passport handoff. KOKVARA OATH remains the only named/confirmed game in the public catalogue; no fictional titles, release dates or download availability were invented. Added a direct “all games” CTA from the homepage's featured game section.
+- Expanded Ochre ID account controls: password reset email flow, email-change verification request, explicit local-only sign-out, revocation of other refresh sessions, copyable OCH player ID, per-save deletion, read-only display of server-verified Steam/Google Play links, and user-initiated JSON export of accessible account data.
+- Preserved the server-verification boundary for Steam/Google Play linking and store purchases: the browser cannot create platform-account links or write entitlements. No service-role key or secret was added to client code.
+- Existing database tables and RLS policies were inspected. All `ochre_*` tables use RLS. The platform-account table permits owner reads only; platform-link writes remain server-only. The `ochre_player_stats` object is a view scoped by `auth.uid()`.
+- Supabase Auth docs checked for password reset, email update and sign-out scopes. Production auth configuration, MFA, and live email round-trips remain subject to a real browser test; this source commit does not claim them verified.
+- Static source validation is required before considering preview deployment. No Actions workflow, build, APK, release or Cloudflare deployment was started. Production `main` and the live site remain unchanged.
+
+
+## 2026-12-28 — Portal source QA and account-flow correction
+- Follow-up source review found and corrected a missing Promise.all destructuring binding for the connected-platform query. Final account JS now binds `platformAccountsResult` before checking errors/rendering the connected accounts list. Commit: `1bae9899f723cacaa2d826e0b7604438b9fec00f`.
+- Password recovery initialization race was fixed: the account dashboard no longer hides the recovery form while the PASSWORD_RECOVERY session is being initialized. Commit: `71f230e0730c8dbb39e51b2891a623c9d7b2fafc`.
+- Final static checks on the migration branch: account JS parses successfully; 59 account-page IDs are unique; all account JS ID selectors resolve; password reset, email change, local sign-out, other-session revocation, data export, platform-account query and cloud-save deletion hooks are present. Seven public HTML routes were checked against the tracked tree; **0 broken local references**.
+- Database read verification confirmed the catalog contains `kokvara-oath` with `in_development` status and `pc` / `android` platforms. No catalog seed write was needed.
+- Existing Supabase Security Advisor still reports leaked-password protection disabled. No Auth project configuration write action is available in the connected tool set, so this setting was not changed. MFA enrollment, account deletion, live email change/reset round-trips and browser/mobile QA remain unverified.
+- Current migration branch head after this pass is recorded by the latest commit. No Actions workflow, Cloudflare deployment, merge to `main`, release or production change was started.
+
+
+## 2026-12-28 — Final branch state after portal work
+- Final source branch head at closeout: `c1d61ba4d6f891e396b9c407053ac6efe388a987`.
+- GitHub compare against `main`: migration branch is 35 commits ahead and 2 commits behind. The two main-only commits are `944d23a` and `1e5b270`; the preview workflow file is byte-identical on both branches. The remaining difference includes the separately updated site memory. No automatic merge/rebase was attempted.
+- Current successful preview deployment still points to the earlier source commit `5db15b7fd49372e432b0060291310b9e2d745a25`; this final portal/account work has not yet been redeployed to preview. The live production branch `main` remains at `1e5b270466adeff61503acf2840f164db1af77df` and was not changed by this task.
+- The final changes are source-committed on `corporate-portal-migration`; publishing them requires the explicitly gated manual preview workflow, followed by browser/auth QA and a separate production cutover decision.
+
+## 2026-12-28 — Ochre Launcher portal page and startup update check
+- Added public `/launcher/` page to the corporate portal, linked from the studio homepage, games catalogue and player hub. The KOKVARA OATH download section now links to the launcher page and accurately states that the launcher/game packages are not yet publicly released.
+- The page documents the Windows launcher update architecture (startup manifest check, Ed25519 signed-manifest verification, package size/SHA-256 validation, staged installation and rollback) and Android's store-managed update path. It does not expose fake download links or claim the update system is production-ready.
+- Windows launcher source now checks the canonical corporate portal manifest on startup: `https://ochre-foundry.pages.dev/data/update-manifest.json`. The manual check action remains available. Until the owner-controlled Ed25519 public/private key pair is installed and a signed package is released, the launcher stays fail-closed and does not download/install.
+- Updated update-system documentation and Windows launcher README to use the renamed portal repository and canonical manifest endpoint. Legacy repository/file names remain only where they are immutable historical paths.
+- Website static route and asset checks, HTML/JS syntax checks, launcher .NET tests/build, real Windows runtime, Android store release and signed update round-trip are still pending. No workflow, release, build, Cloudflare deploy, or production cutover was started.
+
+
+## 2026-12-28 — Ochre ID MFA implementation and database enforcement
+- Added optional TOTP authenticator enrollment to `/account/`: QR setup, manual secret fallback, six-digit code verification, factor status, and factor removal. Login checks Supabase Auth's authenticator assurance level and challenges verified TOTP factors before showing the player dashboard. Unsupported/failed factor states remain blocked and expose a safe sign-out path.
+- Added restrictive RLS policy `require_aal2_for_mfa_enabled_users` to eight player-data tables: `ochre_profiles`, `ochre_cloud_saves`, `ochre_entitlements`, `ochre_friends`, `ochre_game_sessions`, `ochre_platform_accounts`, `ochre_user_achievements`, and legacy `veyrath_player_characters`. Accounts with a verified TOTP factor must use AAL2 for data access; users without MFA retain normal AAL1 access. Existing ownership/permissive policies remain in force.
+- Applied Supabase migration `20261228171314_enforce_opt_in_mfa_on_player_data` to project `uwzkkwzchgqrbhpgaott`; confirmed eight restrictive policies exist with both USING and WITH CHECK. The `ochre_player_stats` view already has `security_invoker=true`, so the underlying table policies apply.
+- Added matching SQL migration source at `supabase/migrations/20261228171314_enforce_opt_in_mfa_on_player_data.sql` and README documentation.
+- Supabase Security Advisor still reports leaked-password protection disabled; this Auth dashboard setting cannot be changed with the available connected actions. Browser MFA enrollment/login round-trip and RLS behavior with real AAL1/AAL2 user sessions remain to be exercised. No user credentials or MFA secret were accessed.
+
+
+## 2026-12-28 — Portal, launcher and MFA static verification
+- Final portal route scan covered 8 pages: studio home, games catalogue, KOKVARA OATH game page, Ochre ID account, player hub, founder, launcher and 404. All local href/src references resolve to tracked files: **0 broken local references**.
+- Ochre ID JavaScript and the new launcher-page inline JavaScript both parse successfully. Account page has unique DOM IDs and every ID selector referenced by the account script resolves.
+- Launcher page is linked from studio home, games catalogue and player hub; KOKVARA OATH download section links to the launcher page. Sitemap includes `/launcher/`. The manifest remains intentionally unpublished: stable version, Windows package, Android package and hashes remain null; no download is advertised.
+- Windows launcher now automatically checks the canonical portal manifest at startup and retains manual checking. The source still fails closed until an owner-controlled Ed25519 signing key and signed release package are configured. The launcher .NET build/tests and Godot Windows export have not been run because the user has not issued `PİPELİNE BAŞLAT`.
+- MFA follow-up: unsupported/failed factor states now block the account dashboard while retaining a sign-out action; incomplete unverified TOTP enrollments are cleaned before a new enrollment; removing an authenticator starts a fresh AAL2 challenge when needed.
+- Remaining verification gates: real browser/mobile visual QA, live email magic-link/password-reset/email-change round trips, real TOTP enrollment/login and AAL1/AAL2 RLS integration tests, Windows launcher build/tests, Godot Windows export, Android store release and signed manifest/package round-trip. Supabase Security Advisor still reports leaked-password protection disabled; the available integration cannot change this Auth setting.
+- No Actions workflow, pipeline, release, package build, Cloudflare preview deployment, merge to `main`, or production cutover was started. Production `main` remains unchanged.
+
+
+## 2026-12-28 — MFA assurance recheck and release-source alignment
+- Moved the AAL check ahead of the cached-user early return in Ochre ID. Every auth-state refresh now rechecks the session assurance level before the player dashboard can remain visible; this prevents a stale cached dashboard from bypassing an expired/changed AAL2 session.
+- Aligned the update-system docs with the actual public release feed: game ZIP/APK release assets are published from `soireeio/Kokvara-Oath`; the corporate portal repo hosts the website, signed manifest and launcher sources. Added the `/launcher/` route to the README route list.
+- Supabase's current official MFA guide confirms the exact opt-in restrictive RLS pattern used in the migration: verified factors require AAL2; users without verified factors retain AAL1/AAL2. <https://supabase.com/docs/guides/auth/auth-mfa>
+
+
+## 2026-12-28 — Draft migration PR staged
+- Opened draft pull request #6: https://github.com/soireeio/ochre-foundry-portal/pull/6
+- PR head: `5cb1c129c27685bb510305981d58ba15d0b0f5ce`; base `main` is `1e5b270466adeff61503acf2840f164db1af77df`. The branch is fully synchronized with main (0 commits behind); GitHub reports the draft PR mergeable. It remains a draft and has not been merged.
+- Main branch SHA was rechecked and remains unchanged. No Cloudflare deployment, workflow run, release or production cutover was started.
+- Public site and account changes are staged in the PR; launcher updater remains fail-closed until the Ed25519 signing key and real release package exist. The PR must remain unmerged until preview deployment and browser/mobile/auth/update QA are complete.
+
+
+## 2026-12-28 — Faz 1: tek site / ortak rota mimarisi
+- Çalışma dalı: `corporate-portal-migration`. Üretim `main` dalına birleştirme veya Cloudflare deploy yapılmadı; Actions/pipeline başlatılmadı.
+- Ochre Foundry global header'ı ortak `site/assets/shared-layout.js` + `shared-layout.css` üzerinden üretilecek şekilde düzenlendi. Oyun alt header'ı yalnızca `/games/kokvara-oath/` altındaki rotalarda görünür; aktif rota bağlantıları işaretlenir. Mobil global menü 768px altında tam ekran açılır; masaüstü CSS hiyerarşisi korunur.
+- Root ana sayfadan stüdyo ve stüdyo geliştirme günlüğü bölümleri sırasıyla `/studio/` ve `/devlog/` rotalarına taşındı; bölüm HTML içerikleri kaynaktan aynen alındı. Kurucu, iletişim ve dünyalar alanları korunur.
+- KOKVARA OATH tek sayfası, ana sayfa + `/world/`, `/characters/`, `/mythology/`, `/download/` alt rotalarına ayrıldı. Dünya atlası, karakter kartları, mitoloji/yaratık/kutsama içeriği ve indirme/sürüm geçmişi kaynak HTML'den taşındı; metin ve görsellerin içeriği değiştirilmedi.
+- `site/assets/games.js` tek oyun veri kaynağıdır. Ana sayfanın Dünyalar vitrin alanı ve `/games/` kataloğu bu kayıtları `games-render.js` ile üretir. İlk kayıt KOKVARA OATH'tır; ileride oyun eklemek için listeye kayıt eklenir.
+- Eski hash rotaları `shared-layout.js` içinde istemci yönlendirmesiyle korunur; eski düz rota ve slash'siz adresler `site/_redirects` ile yönlendirilir.
+- Ochre ID'nin Supabase Auth/hesap uygulama betiği değiştirilmedi; ortak header, mevcut `#language-toggle` kimliğini kullanır. Bu yalnızca kaynak/DOM entegrasyonudur; canlı e-posta giriş round-trip'i bu fazda çalıştırılmadı.
+- Silinen dosya yok. Mevcut CSS, font, görsel asset'ler ve sayfa içerikleri korunmuştur; yalnızca ortak header ve rota yerleşimi için gerekli HTML/JS/CSS yapısı değişmiştir.
+- Bekleyen doğrulamalar: tarayıcı konsolu, gerçek mobil viewport ve Supabase e-posta giriş akışı; Cloudflare Pages tek proje/tek deploy ve eski `kokvara-oath.pages.dev` alan adı yönlendirmesi Cloudflare proje/alan adı ayarlarına bağlıdır ve bu oturumda değiştirilemedi.
+
+
+## 2026-12-28 — Faz 2: ortak tasarım tokenları ve mobil ölçek
+- Çalışma dalı: `corporate-portal-migration`; PR #6 açık/taslak olarak korundu. `main` dalına merge, canlıya alma, Actions/pipeline veya Cloudflare deployment yapılmadı.
+- Yeni tekil tasarım kaynağı `site/assets/design-tokens.css`: `--bg`, `--surface`, `--text`, `--text-muted`, `--accent`, `--accent-soft`, `--line`, `--font-display`, `--font-body`, `--space-section`, `--radius`. Önceki Ochre/KOKVARA CSS değişkenleri bu tokenlara uyumluluk alias'larıyla bağlandı.
+- Token dosyası 14 HTML rotasına eklendi: ana sayfa, oyun kataloğu, KOKVARA OATH ana sayfası ve dört alt sayfası, Ochre ID, platform, launcher, founder, studio, devlog ve 404.
+- KOKVARA OATH'ın beş sayfasına `theme-kokvara` body sınıfı eklendi; oyun accent değerleri ayrı override edilebilir.
+- Üç buton varyantı tek sistemde tanımlandı: `.btn-primary`, `.btn-secondary`, `.btn-ghost`. Mevcut `.button`, `.btn`, `.catalog-button`, `.launcher-button`, `.founder-button` ve metin aksiyonları geriye uyumlu olarak bu varyantlara eşlendi. Kesik sağ üst köşe, soldan sağa hover dolgusu, ok hareketi, active scale ve focus-visible halkası ortaklaştırıldı.
+- Mobil tipografi 600px altında 16–17px gövde / 1.6 satır aralığı, 32–38px h2 ve 44–52px h1 clamp ölçeğine alındı. Bölüm aralıkları mobilde yaklaşık yarıya indirildi; yatay taşma koruması eklendi.
+- Ortak hamburger ikonunun üç çizgili erişilebilir yapısı ve açıkken X animasyonu eklendi; mobil menü opak hale getirildi. KOKVARA alt navigasyonu yatay kaydırılabilir, aktif sayfası belirgin ve sağ kenarı fade göstergeli yapıldı.
+- Ochre Foundry ana sayfa hero içeriği yukarı taşındı; CSS tabanlı hafif atmosfer hareketi eklendi ve reduced-motion durumunda kapatıldı.
+- KOKVARA medya alanındaki boş fotoğraf kartı ve açıklama paragrafı kaldırıldı; mevcut iki görsele küçük “Konsept görsel” etiketi eklendi.
+- İndirme sayfasındaki tekrarlı yayın durumu metni sadeleştirildi; Android/Windows satırlarında açıklama yerine yalnızca “BEKLEMEDE” durum etiketi bırakıldı. Footer'daki “RESMÎ OYUN MERKEZİ” tekrarları kaldırıldı.
+- Ochre ID Supabase Auth JavaScript dosyası değiştirilmedi; hesap sayfasına yalnızca ortak token CSS bağlantısı eklendi.
+- Kaynak kontrolleri: 14 sayfanın tamamında token CSS bağlantısı mevcut; beş KOKVARA sayfasında tema sınıfı mevcut; CSS parantez dengesi 0; ortak header JS `new Function` sözdizimi kontrolü geçti; üç varyant tanımı mevcut; medya placeholder/note yok; konsept etiketi 2; indirme sayfasında “HENÜZ YAYIMLANMADI” 1 kez; footer tekrar sayısı 0.
+- Gerçek 360/390px tarayıcı görüntüsü, masaüstü görsel QA ve konsol testi bu kaynak geçişinde yapılmadı. Güncel preview dağıtımı yapılmadı; bu nedenle kabul kriterleri tarayıcıda geçmiş sayılmaz. Bir sonraki preview doğrulaması için kullanıcıdan ayrı “PİPELİNE BAŞLAT” komutu gerekir.
+
+- Son düzeltmeler: ghost linklerde çift ok oluşması engellendi; gerçek ok içeren CTA'larda yalnızca mevcut ok hover sırasında hareket ediyor. İndirme açıklamasındaki ikinci yayımlanmama cümlesi kaldırıldı; “HENÜZ YAYIMLANMADI” tek etiket olarak kaldı. Son kaynak kontrolünde 14/14 HTML sayfası token CSS'ini yüklüyor, 5/5 KOKVARA sayfası `theme-kokvara` sınıfını taşıyor; 0 CSS brace dengesizliği, ortak header JS sözdizimi PASS, 2 konsept etiketi, 2 “BEKLEMEDE” platform etiketi ve 1 “HENÜZ YAYIMLANMADI” etiketi doğrulandı.
+
+- Son CTA düzeltmesi: tam genişlik buton kuralı tüm sayfalarda kaldırıldı; yalnızca hero aksiyon satırları tam genişlikte kalıyor. Bu kural Ochre ID form butonlarını da kapsıyor; form işleyişine dokunulmadı.
+
+
+## 2026-12-28 — Faz 2 sonrası eksik rota ve Auth yönlendirme dokümantasyonu
+- PR #6 denetiminde /contact/ sayfasının ve /#founder → /founder/, /#contact → /contact/ hash geçişlerinin eksik olduğu doğrulandı.
+- site/contact/index.html eklendi. Sayfa yalnızca önceden tanımlanmış Ochre Foundry Instagram, YouTube, X ve Threads kanallarını gösterir; doğrulanmamış e-posta adresi veya iletişim formu uydurulmadı. Ortak header ve TR/EN dil anahtarı kullanılır.
+- site/assets/shared-layout.js içindeki iletişim navigasyonu doğrudan /contact/ rotasına bağlandı. Eski /#founder ve /#contact hash bağlantıları sırasıyla /founder/ ve /contact/ rotalarına istemci tarafında yönlendirilir. site/_redirects içine /founder ve /contact slash normalizasyonu eklendi. Hash parçaları HTTP isteğine gönderilmediği için hash geçişleri istemci JS ile ele alınır.
+- site/sitemap.xml ve README.md içine /contact/ eklendi.
+- docs/AUTH_REDIRECT_SETUP.md oluşturuldu. Mevcut Ochre ID kodu AUTH_REDIRECT_URL adlı env değişkenini okumaz; redirect'i aktif origin + /account/ olarak üretir. Supabase Site URL, production ve PR preview Redirect URLs, opsiyonel desktop callback, e-posta şablonu ve magic-link/parola/e-posta round-trip doğrulaması adım adım belgelendi.
+- Supabase Auth URL yapılandırması bu commitlerde değiştirilmedi. Kullanıcı production /account/ redirect URL'sini allowlist'e eklediğini bildirmiştir; bağlı entegrasyon bunu bağımsız okuyup doğrulayamadığı için durum kullanıcı bildirimi olarak kalır. Preview URL ayrıca allowlist'e eklenmelidir veya yalnızca ochre-foundry.pages.dev alt alanıyla sınırlı wildcard kullanılabilir.
+- PR #6, main tabanlı 72 commit ahead / 0 behind durumundaydı. Karşılaştırma listesi: 44 eski portal/kimlik/launcher/preview altyapı commit'i, 1 Faz 1 rota mimarisi commit'i (00ea0b4), 27 Faz 2 token/responsive tasarım commit'i (48cc0c0–0120c78). Merge edilirse Faz 1–2 dışında eski portal taşıma, Ochre ID/Auth/MFA, Supabase RLS migration, launcher/updater, ortak update manifest, Windows launcher kaynakları ve preview workflow altyapısı da main'e gelir. Hiçbir commit silinmedi veya rebase edilmedi.
+- Bu ek düzeltmelerin kaynak commitleri: contact page d6ab6c7, Auth setup docs 27df3e2; route, redirects, sitemap, README ve memory güncellemeleri takip eden committe kaydedildi.
+- Preview deployment istenmiş olsa da mevcut bağlı GitHub araçlarında workflow_dispatch başlatma eylemi yoktur; yalnızca workflow ve run okuma araçları mevcuttur. Bu nedenle Actions workflow tetiklenmedi ve preview dağıtımı iddia edilmedi. main ve canlı deploy hedefi değiştirilmedi.

@@ -114,7 +114,7 @@
   };
   atlasButtons.forEach(button => button.addEventListener("click", () => setRegion(button.dataset.region)));
   if (atlasButtons.length) setRegion(1);
-  window.addEventListener("veyrath:languagechange", () => {
+  window.addEventListener("ochre:languagechange", () => {
     const selected = atlasButtons.find(button => button.getAttribute("aria-pressed") === "true");
     if (selected) setRegion(selected.dataset.region);
     topButton.setAttribute("aria-label", locale() === "en" ? "Back to top" : "Yukarı çık");

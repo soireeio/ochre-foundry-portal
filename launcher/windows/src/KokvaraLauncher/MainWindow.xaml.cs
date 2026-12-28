@@ -7,7 +7,7 @@ namespace OchreFoundry.KokvaraLauncher;
 
 public partial class MainWindow : Window
 {
-    private const string ManifestUrl = "https://kokvara-oath.pages.dev/data/update-manifest.json";
+    private const string ManifestUrl = "https://ochre-foundry.pages.dev/data/update-manifest.json";
     // Intentionally empty until the owner creates and securely stores the release-signing key.
     // Embed its 32-byte Ed25519 public key here before enabling production updates.
     private const string TrustedManifestPublicKeyBase64 = "";
@@ -24,16 +24,22 @@ public partial class MainWindow : Window
         InstallPathText.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "OchreFoundry", "Games", "KOKVARA OATH");
         RefreshInstalledVersion();
-        StatusText.Text = "Başlatıcı hazır. İlk resmî Windows paketi yayımlandığında güncelleme denetimi etkinleşecek.";
+        StatusText.Text = "Başlatıcı hazır. Güncellemeler otomatik denetleniyor…";
+        Loaded += async (_, _) => await CheckUpdatesAsync(automatic: true);
     }
 
-    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    private async void CheckUpdates_Click(object sender, RoutedEventArgs e) =>
+        await CheckUpdatesAsync(automatic: false);
+
+    private async Task CheckUpdatesAsync(bool automatic)
     {
         SetBusy(true);
         try
         {
             if (string.IsNullOrWhiteSpace(TrustedManifestPublicKeyBase64))
-                throw new InvalidOperationException("Güvenilir yayın anahtarı henüz gömülmedi. İmza anahtarı kurulmadan indirme ve kurulum kilitlidir.");
+                throw new InvalidOperationException(automatic
+                    ? "Otomatik güncelleme beklemede: yayın imza anahtarı henüz yapılandırılmadı. Güvenli yayın anahtarı kurulana kadar indirme ve kurulum kapalıdır."
+                    : "Güvenilir yayın anahtarı henüz gömülmedi. İmza anahtarı kurulmadan indirme ve kurulum kilitlidir.");
             var client = new ManifestClient(_http, new Uri(ManifestUrl), Convert.FromBase64String(TrustedManifestPublicKeyBase64));
             var manifest = await client.GetVerifiedManifestAsync();
             var channel = manifest.Channels["stable"];
