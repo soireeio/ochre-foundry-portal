@@ -281,3 +281,11 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Source audit reconfirmed the required static routes and `wrangler.toml` output path. Browser inspection attempts for preview homepage, `/account/`, `/platform/` and `/games/` were unavailable in the inspection environment. Therefore HTTP route behavior, visual/mobile QA and a real Supabase magic-link email round-trip remain **unverified**. Do not describe login or the full migration as production-ready.
 - The workflow log contains a non-fatal Node.js 20 deprecation warning for the pinned checkout action; it did not fail the run and has not yet been remediated.
 - Next gate: inspect the preview in a real browser/device and complete route, mobile layout, PWA, Ochre ID magic-link and platform-auth checks. Only after those checks and explicit owner approval should production cutover be considered.
+
+
+## 2026-12-28 — Migration preview source audit and identity cleanup
+- Reviewed the user-provided mobile homepage screenshot: the preview homepage loaded and the visible header, Turkish typography, hero copy and CTA fit the captured viewport. The screenshot covers only the first viewport; no claim is made about below-the-fold visual QA.
+- Source audit found release links and the release API still pointed to the obsolete `soireeio/Veyrath-Web` repository. Corrected README and Kokvara Oath page release links/API to canonical `soireeio/Kokvara-Oath`.
+- Renamed the remaining legacy browser language preference key `veyrath-lang` to `ochre-lang` and the custom event `veyrath:languagechange` to `ochre:languagechange` in the language module, site experience module and Kokvara Oath page so all listeners/dispatchers use one current identity.
+- Changes were committed on `corporate-portal-migration` in commits `849c73a`, `0bbf344`, `66f0470`, `b591a62`, and `dd08b26`. They have **not** been deployed to Cloudflare preview yet; the prior successful deployment still serves commit `7808123`. No workflow was started and production remains untouched.
+- Next verification gate: run static syntax/consistency checks against the updated branch, then after explicit pipeline authorization redeploy the isolated preview and inspect the remaining sections/routes. Do not request more user screenshots; the user's daily image allowance has been used.
