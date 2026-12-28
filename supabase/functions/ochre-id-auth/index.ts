@@ -4,7 +4,7 @@ const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUP
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const INTERNAL_DOMAIN = "identity.ochre.invalid";
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const allowedOrigin = (origin: string) =>
+const allowedOrigin = (origin) =>
   origin === "https://ochre-foundry.pages.dev" ||
   origin === "http://localhost:8788" ||
   /^https:\/\/[a-z0-9-]+\.ochre-foundry\.pages\.dev$/.test(origin);
@@ -14,36 +14,36 @@ const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 const publicClient = () => createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
 });
-function corsHeaders(origin: string) {
+function corsHeaders(origin) {
   return { "Access-Control-Allow-Origin": origin || "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Max-Age": "86400", "Vary": "Origin" };
 }
-function json(body: Record<string, unknown>, status: number, origin: string) {
+function json(body, status, origin) {
   return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders(origin), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store, max-age=0", "Pragma": "no-cache" } });
 }
-function normalizeUsername(value: unknown): string | null {
+function normalizeUsername(value) {
   const username = String(value ?? "").trim().toLowerCase();
   if (!/^[a-z0-9_]{3,20}$/.test(username)) return null;
   if (["admin","administrator","support","ochre","ochrefoundry","system","root","moderator"].includes(username)) return null;
   return username;
 }
-function validPassword(value: unknown): value is string {
+function validPassword(value) {
   if (typeof value !== "string") return false;
   const size = new TextEncoder().encode(value).length;
   return size >= 12 && size <= 72;
 }
-function loginEmail(username: string) { return username + "@" + INTERNAL_DOMAIN; }
-async function sha256(value: string): Promise<string> {
+function loginEmail(username) { return username + "@" + INTERNAL_DOMAIN; }
+async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
-function normalizeCode(value: unknown): string { return String(value ?? "").toUpperCase().replace(/[\s-]/g, ""); }
-function validRecoveryCode(value: string): boolean { return /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{20}$/.test(value); }
-function makeRecoveryCode(): string {
+function normalizeCode(value) { return String(value ?? "").toUpperCase().replace(/[\s-]/g, ""); }
+function validRecoveryCode(value) { return /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{20}$/.test(value); }
+function makeRecoveryCode() {
   const bytes = crypto.getRandomValues(new Uint8Array(20));
   const raw = Array.from(bytes, (byte) => CODE_ALPHABET[byte & 31]).join("");
   return raw.match(/.{1,4}/g)?.join("-") ?? raw;
 }
-async function consumeRateLimit(req: Request, action: string, identity: string, max: number, windowSeconds: number) {
+async function consumeRateLimit(req, action, identity, max, windowSeconds) {
   const forwarded = req.headers.get("x-forwarded-for");
   const ip = forwarded?.split(",").map((part) => part.trim()).filter(Boolean)[0] || req.headers.get("cf-connecting-ip") || "unknown";
   const fingerprint = await sha256(ip + "|" + action + "|" + identity);
@@ -51,27 +51,27 @@ async function consumeRateLimit(req: Request, action: string, identity: string, 
   if (error) throw new Error("rate_limit_store_unavailable");
   return data === true;
 }
-async function currentUserFromRequest(req: Request) {
+async function currentUserFromRequest(req) {
   const authorization = req.headers.get("authorization");
   if (!authorization?.startsWith("Bearer ")) return null;
   const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { headers: { Authorization: authorization } }, auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
   const { data, error } = await userClient.auth.getUser();
   return error ? null : data.user;
 }
-async function issueSession(email: string, password: string) {
+async function issueSession(email, password) {
   const client = publicClient();
   const { data, error } = await client.auth.signInWithPassword({ email, password });
   if (error || !data.session) return null;
   return { access_token: data.session.access_token, refresh_token: data.session.refresh_token };
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(async (req) => {
   const origin = req.headers.get("origin") ?? "";
   if (origin && !allowedOrigin(origin)) return new Response("Forbidden", { status: 403 });
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, origin);
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY) return json({ error: "service_unavailable" }, 503, origin);
-  let body: Record<string, unknown>;
+  let body;
   try {
     const raw = await req.text();
     if (raw.length > 12000) return json({ error: "invalid_request" }, 413, origin);
@@ -88,7 +88,7 @@ Deno.serve(async (req: Request) => {
       if (displayName.length < 2 || displayName.length > 24) return json({ error: "invalid_input" }, 400, origin);
       if (!await consumeRateLimit(req, "register", username, 5, 86400)) return json({ error: "rate_limited" }, 429, origin);
       const email = loginEmail(username);
-      const { data: created, error: createError } = await admin.auth.admin.createUser({ email, password: body.password, email_confirm: true, user_metadata: { username, auth_mode: "ochre_username_password" } });
+      const { data: created, error: createError } = await admin.auth.admin.createUser({ email, password: body.password, email_confirm: true, user_metadata: { username }, app_metadata: { auth_mode: "ochre_username_password", email_is_synthetic: true } });
       if (createError || !created.user) return json({ error: "username_unavailable" }, 409, origin);
       const { error: handleError } = await admin.from("ochre_auth_handles").insert({ user_id: created.user.id, username, login_email: email });
       if (handleError) { await admin.auth.admin.deleteUser(created.user.id); return json({ error: "username_unavailable" }, 409, origin); }
@@ -121,8 +121,10 @@ Deno.serve(async (req: Request) => {
       const email = adminUser.user.email || loginEmail(username);
       const { error: insertError } = await admin.from("ochre_auth_handles").insert({ user_id: user.id, username, login_email: email });
       if (insertError) return json({ error: "username_unavailable" }, 409, origin);
-      const attributes: { password: string; user_metadata: Record<string, unknown>; email?: string; email_confirm?: boolean } = {
-        password: body.password, user_metadata: { ...(adminUser.user.user_metadata ?? {}), username, auth_mode: "ochre_username_password" },
+      const attributes = {
+        password: body.password,
+        user_metadata: { ...(adminUser.user.user_metadata ?? {}), username },
+        app_metadata: { ...(adminUser.user.app_metadata ?? {}), auth_mode: "ochre_username_password", email_is_synthetic: !adminUser.user.email },
       };
       if (!adminUser.user.email) { attributes.email = email; attributes.email_confirm = true; }
       const { error: updateError } = await admin.auth.admin.updateUserById(user.id, attributes);

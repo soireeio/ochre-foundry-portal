@@ -1,7 +1,7 @@
 # Ochre ID — e-posta bağımsız hesap akışı
 
 ## Tasarım
-Yeni Ochre ID hesapları kullanıcı adı ve parola ile açılır. Kayıt, giriş ve parola kurtarma işlemleri e-posta veya SMS göndermez. Yeni Auth kullanıcılarının teknik e-posta alanı, teslimat için kullanılmayan ayrılmış .invalid alan adındaki dahili bir takma addır; oyuncuya gösterilmez. Eski hesaplar aktif oturumları üzerinden kullanıcı adı/parola ekleyebilir. Mevcut Auth user ID ve ona bağlı oyun verileri korunur.
+Yeni Ochre ID hesapları kullanıcı adı ve parola ile açılır. Kayıt, giriş ve parola kurtarma işlemleri e-posta veya SMS göndermez. Yeni Auth kullanıcılarının teknik e-posta alanı, teslimat için kullanılmayan ayrılmış .invalid alan adındaki dahili bir takma addır; oyuncuya gösterilmez. Bu kullanıcılar app_metadata.auth_mode=ochre_username_password ve email_is_synthetic=true ile işaretlenir; email_confirmed_at alanı gerçek bir e-posta adresinin sahiplik kanıtı olarak yorumlanmamalıdır. Eski hesaplar aktif oturumları üzerinden kullanıcı adı/parola ekleyebilir. Mevcut Auth user ID ve ona bağlı oyun verileri korunur.
 
 ## Güvenlik
 - Parola yalnızca Supabase Auth tarafından hash'lenip yönetilir; istemci veya profil tablosunda saklanmaz.

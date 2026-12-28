@@ -267,3 +267,10 @@ Updated: 2026-12-28
 - Gerçek e-posta/telefon sahipliği doğrulanmaz. Parola ve bütün kurtarma kodları kaybedilirse hesap kurtarılamaz.
 - Migration ve Edge Function yalnızca PR dalında kaynak olarak bulunur; üretim veritabanına uygulanmadı/fonksiyon deploy edilmedi. PR merge, Cloudflare deploy, Actions ve gerçek browser/device QA bekliyor.
 - Supabase security advisor leaked-password protection ayarının kapalı olduğunu bildirdi; mevcut araç bağlantısı bu Auth ayarını değiştiremiyor. Üretim öncesi ayrıca etkinleştirilmeli.
+
+
+## 2026-12-29 — Ochre ID auth güvenlik işaretleri ve hata akışı
+- Dahili .invalid Auth adreslerinin gerçek e-posta doğrulaması olarak yorumlanmaması için yeni kullanıcılar app_metadata.auth_mode=ochre_username_password ve email_is_synthetic=true ile işaretlenir. Mevcut hesap yükseltmesinde gerçek e-posta korunur; e-posta olmayan anonim kullanıcılar için email_is_synthetic=true olur.
+- Edge Function kaynağı sade JavaScript sözdizimine alındı; Edge Runtime TypeScript giriş dosyası olarak çalıştırabilir. İstemci public invoke çağrısında apikey yanında anon bearer header da gönderir.
+- Parola kurtarma sonrasında oturum oluşturulamazsa kullanıcı yeni parolayla normal giriş ekranına yönlendirilir. Kurtarma/hesap hata mesajları genişletildi.
+- Bu düzeltmeler yalnızca PR kaynak dalındadır; migration/function üretime deploy edilmedi.

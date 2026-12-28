@@ -94,13 +94,15 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       session_required: copy("Oturum süresi dolmuş. Yeniden giriş yap.", "Your session expired. Sign in again."),
       service_unavailable: copy("Hesap servisi şu anda yanıt vermiyor. Biraz sonra tekrar dene.", "The account service is temporarily unavailable. Try again shortly."),
       account_setup_failed: copy("Hesap oluşturulamadı. Veriler korunarak işlem durduruldu.", "The account could not be created. The operation was stopped safely."),
-      account_upgrade_failed: copy("Eski hesap yükseltilemedi. Mevcut oturumun korunuyor.", "The legacy account could not be upgraded. Your current session is preserved.")
+      account_upgrade_failed: copy("Eski hesap yükseltilemedi. Mevcut oturumun korunuyor.", "The legacy account could not be upgraded. Your current session is preserved."),
+      password_update_failed: copy("Parola yenilenemedi. Başka bir kurtarma koduyla tekrar deneyebilirsin.", "The password could not be updated. You can try another recovery code."),
+      recovery_setup_failed: copy("Kurtarma kodları oluşturulamadı. Mevcut kodların korunmuş olabilir; tekrar denemeden önce durumu kontrol et.", "Recovery codes could not be generated. Your previous codes may still be valid; check before retrying.")
     };
     return messages[code] || copy("İşlem tamamlanamadı. Bilgileri kontrol edip tekrar dene.", "The operation could not be completed. Check your details and try again.");
   }
 
   async function invokeAuth(action, payload = {}, authenticated = false) {
-    const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" };
+    const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" };
     if (authenticated) {
       const { data } = await client.auth.getSession();
       if (!data.session?.access_token) throw new Error("session_required");
@@ -494,8 +496,13 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     setButtonBusy(button, true, idleText);
     try {
       const result = await invokeAuth("recover", { username, recovery_code: code, new_password: password });
-      await applyAuthSession(result);
-      setStatus("#dashboard-status", "Parolan yenilendi. Kullanılan kurtarma kodu artık geçersiz.", "Your password was reset. The recovery code you used is now invalid.");
+      if (result.session) {
+        await applyAuthSession(result);
+        setStatus("#dashboard-status", "Parolan yenilendi. Kullanılan kurtarma kodu artık geçersiz.", "Your password was reset. The recovery code you used is now invalid.");
+      } else {
+        setAuthMode("login");
+        setStatus("#auth-status", "Parolan yenilendi. Yeni parolanla giriş yapabilirsin.", "Your password was reset. You can now sign in with the new password.");
+      }
     } catch (error) { setStatus("#auth-status", authErrorText(error), authErrorText(error)); }
     finally { setButtonBusy(button, false, idleText); }
   });
