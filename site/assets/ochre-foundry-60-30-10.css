@@ -83,3 +83,62 @@ body.studio-home:before {opacity:.045;mix-blend-mode:soft-light}
 @media(prefers-reduced-motion:reduce) {
   .studio-home *, .studio-home *:before, .studio-home *:after {transition:none!important;animation:none!important}
 }
+
+/* Public game catalogue — same studio palette, independent of the game showcase. */
+body.games-catalog {
+  min-height:100vh;margin:0;background:linear-gradient(180deg,#0B0B0C,#111113 60%,#0B0B0C);
+  color:var(--of-bone);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.games-catalog .topline {background:linear-gradient(90deg,transparent,var(--of-ochre),var(--of-ochre-light),transparent)}
+.games-catalog .catalog-header {
+  min-height:78px;padding:12px max(22px,calc((100% - 1240px)/2));display:flex;align-items:center;justify-content:space-between;gap:22px;
+  background:rgba(11,11,12,.94);border-bottom:1px solid rgba(232,226,214,.13);
+}
+.games-catalog .catalog-brand {display:flex;align-items:center;gap:12px;text-decoration:none;font-size:.76rem;font-weight:800;letter-spacing:.2em;color:var(--of-bone)}
+.games-catalog .catalog-brand img {object-fit:contain}
+.games-catalog .catalog-header nav {display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
+.games-catalog .catalog-header nav a {color:var(--of-stone);text-decoration:none;text-transform:uppercase;font-size:.62rem;letter-spacing:.12em}
+.games-catalog .catalog-header nav a:hover {color:var(--of-ochre-light)}
+.games-catalog .catalog-language {min-width:44px;min-height:44px;border:1px solid rgba(232,226,214,.2);background:transparent;color:var(--of-bone);cursor:pointer}
+.games-catalog .catalog-main {width:min(1180px,calc(100% - 48px));margin:0 auto}
+.games-catalog .catalog-hero {padding:clamp(76px,11vw,142px) 0 84px;max-width:850px}
+.games-catalog .eyebrow {color:var(--of-ochre-light);font-size:.65rem;letter-spacing:.24em}
+.games-catalog .catalog-hero h1 {margin:24px 0;font:500 clamp(3.4rem,8.5vw,7.2rem)/.98 Georgia,serif;letter-spacing:-.055em;color:var(--of-bone)}
+.games-catalog .catalog-hero h1 em {color:var(--of-ochre-light);font-weight:400}
+.games-catalog .catalog-hero>p:last-child {max-width:650px;color:var(--of-stone);font:1.05rem/1.9 Georgia,serif}
+.games-catalog .catalog-listing {padding:38px 0 110px;border-top:1px solid rgba(232,226,214,.12)}
+.games-catalog .catalog-section-head {margin-bottom:24px}
+.games-catalog .catalog-section-head>span {color:var(--of-ochre-light);font-size:.6rem;letter-spacing:.2em}
+.games-catalog .catalog-section-head h2 {margin:10px 0 0;color:var(--of-bone);font:2rem Georgia,serif}
+.games-catalog .catalog-game {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);min-height:410px;border:1px solid rgba(232,226,214,.14);background:linear-gradient(140deg,#19191B,#101012);overflow:hidden}
+.games-catalog .catalog-art {min-height:410px;position:relative;background:#111113}
+.games-catalog .catalog-art:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,#111113 100%),linear-gradient(0deg,rgba(11,11,12,.25),transparent 50%)}
+.games-catalog .catalog-art img {width:100%;height:100%;min-height:410px;object-fit:cover;display:block}
+.games-catalog .catalog-copy {padding:clamp(28px,4vw,54px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.games-catalog .catalog-status {padding:7px 10px;border:1px solid rgba(198,106,50,.55);color:var(--of-ochre-light);font-size:.58rem;font-weight:800;letter-spacing:.17em}
+.games-catalog .catalog-copy h2 {margin:22px 0 14px;color:var(--of-bone);font:500 clamp(2.4rem,4vw,4.1rem)/.98 Georgia,serif;letter-spacing:-.045em}
+.games-catalog .catalog-copy p {max-width:510px;color:var(--of-stone);font:1rem/1.8 Georgia,serif}
+.games-catalog .catalog-platforms {display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 22px}
+.games-catalog .catalog-platforms span {padding:7px 9px;border:1px solid rgba(232,226,214,.16);color:var(--of-muted);font-size:.57rem;letter-spacing:.12em}
+.games-catalog .catalog-actions {display:flex;gap:10px;flex-wrap:wrap}
+.games-catalog .catalog-button {min-height:46px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(232,226,214,.22);color:var(--of-bone);text-decoration:none;font-size:.62rem;font-weight:800;letter-spacing:.1em}
+.games-catalog .catalog-button.primary {background:var(--of-ochre);border-color:var(--of-ochre);color:var(--of-charcoal)}
+.games-catalog .catalog-button:hover {border-color:var(--of-ochre-light);background:rgba(198,106,50,.1)}
+.games-catalog .catalog-button.primary:hover {background:var(--of-ochre-light);color:var(--of-charcoal)}
+.games-catalog .catalog-footer {min-height:84px;padding:20px max(22px,calc((100% - 1240px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px;background:#09090A;border-top:1px solid rgba(232,226,214,.12);color:var(--of-muted);font-size:.58rem;letter-spacing:.14em}
+.games-catalog .catalog-footer a {color:var(--of-stone);text-decoration:none}
+.games-catalog .catalog-footer a:hover {color:var(--of-ochre-light)}
+.games-catalog a:focus-visible,.games-catalog button:focus-visible {outline:2px solid var(--of-ochre-light);outline-offset:4px}
+@media(max-width:760px) {
+  .games-catalog .catalog-header {padding-inline:18px;align-items:flex-start;flex-direction:column}
+  .games-catalog .catalog-header nav {width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .games-catalog .catalog-header nav a {font-size:.55rem}
+  .games-catalog .catalog-main {width:calc(100% - 36px)}
+  .games-catalog .catalog-hero {padding:72px 0 62px}
+  .games-catalog .catalog-game {grid-template-columns:1fr}
+  .games-catalog .catalog-art,.games-catalog .catalog-art img {min-height:250px;max-height:320px}
+  .games-catalog .catalog-art:after {background:linear-gradient(0deg,#111113 0%,transparent 45%)}
+  .games-catalog .catalog-copy {padding:25px}
+  .games-catalog .catalog-footer {padding:20px 18px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce) {.games-catalog *,.games-catalog *:before,.games-catalog *:after{transition:none!important;animation:none!important}}
