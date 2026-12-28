@@ -58,7 +58,7 @@ Bu depo değişikliği yalnızca veri sözleşmesini ve yayın noktasını hazı
 - Windows tam paket biçimi ZIP'tir. Paket boyutu, SHA-256, HTTPS, güvenli arşiv yolları ve beklenen oyun EXE yolu doğrulanır.
 - Kurulum staging dizininde hazırlanır; mevcut kurulum yedeklenerek dizin değişimi yapılır. Önceki sürüm rollback için saklanır.
 - İlk prototip delta paketleri ve Android istemcisini uygulamaz.
-- Oyun deposunda Windows Desktop x86_64 export preset'i tanımlıdır; beklenen çıktı `build/KokvaraOath.exe` ve ZIP kökünde aynı EXE'dir. Gerçek export çalıştırılıp doğrulanana kadar manifest `entryExecutable` değeri null kalır.
+- Oyun deposunda Windows Desktop x86_64 export preset'i tanımlıdır; beklenen çıktı `build/KokvaraOath.exe` ve `build/KokvaraOath.pck` dosyalarıdır. PCK harici tutulur; Windows kod imzası ve antivirüs uyumluluğu için EXE içine gömülmez. Dağıtım ZIP'inin kökünde EXE ve PCK birlikte bulunur. Gerçek export çalıştırılıp doğrulanana kadar manifest `entryExecutable` değeri null kalır.
 
 
 ## 2026-12-28 — Windows export ve ilk açılış rollback entegrasyonu
@@ -80,3 +80,10 @@ godot --headless --path . --export-release "Windows Desktop" build/KokvaraOath.e
 ```
 
 Bu komut henüz çalıştırılmadı; Godot 4.3 Windows export template'i ve gerçek Windows çıktısı doğrulanmayı bekliyor.
+
+
+## Manuel Windows doğrulama workflow'u
+
+`.github/workflows/windows-launcher-validation.yml` yalnızca `workflow_dispatch` ile çalışır; push, pull request, Cloudflare deploy veya release tetiklemez. Windows Server 2022 runner üzerinde sabit Godot 4.3 editor/export template paketlerini indirir, oyun deposunu klonlar, Windows x64 EXE+PCK export eder, ZIP boyut/SHA-256 bilgisini workflow özetine yazar, .NET 8 xUnit testlerini çalıştırır ve launcher'ı win-x64 self-contained olarak yayımlar.
+
+Bu doğrulama workflow'u **artifact yüklemez, GitHub Release yayımlamaz ve manifesti değiştirmez**. Böylece imza anahtarı ve gerçek paket kabul kapıları tamamlanmadan public download açılamaz. Workflow bu commitlerde çalıştırılmadı; çalıştırma için kullanıcının açık `PİPELİNE BAŞLAT` komutu gerekir.
