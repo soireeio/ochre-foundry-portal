@@ -354,9 +354,11 @@ Updated: 2026-12-29
 - No Supabase Edge Function deployment, PR merge, or Cloudflare Pages deployment was performed. Supabase Auth "Allow new users to sign up" remains unverified; do not deploy the public auth function until that bypass-prevention gate is confirmed.
 
 
-## 2026-12-29 — PR #13 CI doğrulaması için tetikleme
-- Kullanıcı `PİPELİNE BAŞLAT` komutunu verdi. Node.js 22 regresyon workflow'u `ochre-foundry-portal` hedef dalına kuruldu.
-- Hedef dal kurulum commit'i `02449452ed6bc38fcf24fb8ab094dd36ae97e53b`; otomatik push run `52401044964` başarıyla tamamlandı. `node --test tests/*.test.mjs` adımı ve tüm job adımları yeşil. Bu çalışma hedef dal snapshot'ını test etti; PR #13'ün henüz birleştirilmemiş kodunu doğrulamış sayılmaz.
-- PR #13 mevcut head'i `8e5479ab26b12e6fab3e7aab942747f3932b3eda`. Bu commit `[skip ci]` içerdiği için PR workflow'u otomatik tetiklenmedi. PR'a testleri atlamayan bu bellek güncelleme commit'i gönderilerek ayrı `pull_request` run'ı tetiklenecek.
-- Beklenen test komutu: `node --test tests/*.test.mjs`, Node.js 22. Run sonucu ayrıca kaydedilecek.
-- PR #13 açık ve birleştirilmemiştir. Supabase Edge Function deploy, Cloudflare Pages production deploy ve PR merge yapılmadı. Supabase Auth "Allow new users to sign up" ayarı hâlâ doğrulanmamıştır; public auth function deploy kapalı kalmalıdır.
+## 2026-12-29 — PR #13 CI doğrulaması tamamlandı
+- GitHub Actions workflow ID `472195095`, PR #13 için `pull_request` event'iyle Run `52400634669` oluşturdu ve `success` ile tamamlandı.
+- Job: `Node.js regression suite`; Node.js `22.24.0`; komut: `node --test tests/*.test.mjs`.
+- Job logu doğrulandı: **21 test geçti, 0 başarısız, 0 atlandı**. Bütün job adımları başarılı.
+- Checkout edilen PR merge ref: `cd1a59c56cd168233bc7bb363e9eabe400783ec8` (PR head `d30eae6b0b00741c360cce6f1e743e2e34ef006c` ile base `0d8de1883fb0970d30f046e6f83e264addcd032c` birleşimi). Daha sonra eklenen mevcut PR head `06d22560995743de8ce0c1134f8ea2d99433aef5` yalnızca bu bellek dosyasını değiştirdi; test edilen uygulama/test kaynakları değişmedi.
+- Ayrı hedef dal push run `52401044964` da başarılıdır; ancak PR kodunu doğrulayan çalışma `52400634669` numaralı PR run'ıdır.
+- PR #13 açık ve birleştirilmemiştir; GitHub son kontrolde `mergeable=false` döndürdü. Bu doğrulama merge onayı değildir. Supabase Edge Function deploy, Cloudflare Pages production deploy veya PR merge yapılmadı.
+- Supabase Auth `Allow new users to sign up` ayarı doğrulanmadığı için public auth Edge Function deploy kapalı kalmalıdır.
