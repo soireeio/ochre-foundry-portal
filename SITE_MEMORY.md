@@ -1,9 +1,9 @@
-# KOKVARA OATH WEB — PROJECT MEMORY
-Updated: 2026-12-13
+# OCHRE FOUNDRY — CORPORATE PORTAL / KOKVARA OATH WEB MEMORY
+Updated: 2026-12-28
 
 ## Purpose
-Official KOKVARA OATH companion website at https://kokvara-oath.pages.dev. This is an information, release and download portal, NOT a browser-playable game.
-Never add a PLAY button, browser game launcher or browser gameplay flow.
+The staged migration branch makes Ochre Foundry's bilingual corporate portal the root site at https://ochrefoundry.pages.dev. The KOKVARA OATH game page is preserved at /games/kokvara-oath/ with the current main-branch game content and assets. The existing production main branch remains unchanged until a separate Cloudflare Pages project and routing are verified.
+The site is an information, account and release portal, NOT a browser-playable game. Never add a PLAY button, browser game launcher or browser gameplay flow.
 
 ## Design direction
 - Turkic mythology and Central Asian steppe atmosphere.
@@ -16,7 +16,7 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 ## Hosting and build
 - Cloudflare Pages site repository: soireeio/Veyrath-Web, default branch main.
 - wrangler.toml publishes ./site.
-- Main page: site/index.html.
+- Migration branch homepage: site/index.html (Ochre Foundry); KOKVARA OATH page: site/games/kokvara-oath/index.html.
 - Styling: site/assets/*.css.
 - Localization: site/assets/site-i18n.js.
 - Keep generated Godot exports out of this website repository unless specifically needed for a verified public release.
