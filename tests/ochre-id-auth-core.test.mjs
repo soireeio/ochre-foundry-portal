@@ -47,7 +47,7 @@ test("checks only the first five SHA-1 characters with the free k-anonymity API"
   const found = await isPwnedPassword("password", async (url, options) => {
     requestedUrl = url;
     requestedOptions = options;
-    return new Response(expectedSuffix + ":42\\r\\n" + "0".repeat(35) + ":0\\r\\n");
+    return new Response(expectedSuffix + ":42\r\n" + "0".repeat(35) + ":0\r\n");
   });
   assert.equal(found, true);
   assert.equal(requestedUrl, "https://api.pwnedpasswords.com/range/5BAA6");
@@ -58,7 +58,7 @@ test("checks only the first five SHA-1 characters with the free k-anonymity API"
 
 test("does not flag a password when its hash suffix is absent or only padded with zero count", async () => {
   const found = await isPwnedPassword("password", async () =>
-    new Response("0".repeat(35) + ":0\\r\\n" + "F".repeat(35) + ":2\\r\\n")
+    new Response("0".repeat(35) + ":0\r\n" + "F".repeat(35) + ":2\r\n")
   );
   assert.equal(found, false);
 });
