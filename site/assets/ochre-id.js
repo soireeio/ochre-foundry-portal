@@ -86,6 +86,8 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       invalid_credentials: copy("Kullanıcı adı veya parola hatalı.", "Username or password is incorrect."),
       username_unavailable: copy("Bu kullanıcı adı kullanılamıyor. Başka bir ad dene.", "That username is unavailable. Try another one."),
       password_policy: copy("Parola 12–72 UTF-8 bayt aralığında olmalı.", "Password must be 12–72 UTF-8 bytes."),
+      password_compromised: copy("Bu parola bilinen veri ihlallerinde bulundu. Farklı ve benzersiz bir parola seç.", "This password appears in known data breaches. Choose a different, unique password."),
+      password_check_unavailable: copy("Parola güvenlik kontrolü şu anda çalışmıyor. Güvenlik nedeniyle işlem durduruldu; daha sonra tekrar dene.", "Password security screening is temporarily unavailable. The operation was stopped for safety; try again later."),
       invalid_input: copy("Bilgileri kontrol edip tekrar dene.", "Check the details and try again."),
       rate_limited: copy("Çok fazla deneme yapıldı. Bir süre bekleyip tekrar dene.", "Too many attempts. Wait a while and try again."),
       recovery_invalid: copy("Kullanıcı adı veya kurtarma kodu geçersiz ya da daha önce kullanılmış.", "The username or recovery code is invalid or has already been used."),
@@ -623,18 +625,17 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       setStatus("#password-status", "Parolalar eşleşmiyor.", "The passwords do not match.");
       return;
     }
-    const { data: sessionData } = await client.auth.getSession();
-    if (!sessionData.session) {
-      setStatus("#password-status", "Önce Ochre ID hesabına giriş yap.", "Sign in to your Ochre ID account first.");
-      return;
+    const button = $("#game-password-form button[type=submit]"), idleText = button.textContent;
+    setButtonBusy(button, true, idleText);
+    try {
+      await invokeAuth("change_password", { new_password: password }, true);
+      $("#game-password-form").reset();
+      setStatus("#password-status", "Parolan güncellendi. Yeni parolanla tüm Ochre ID oturumlarını açabilirsin.", "Your password was updated. Use it for future Ochre ID sign-ins.");
+    } catch (error) {
+      setStatus("#password-status", authErrorText(error), authErrorText(error));
+    } finally {
+      setButtonBusy(button, false, idleText);
     }
-    const { error } = await client.auth.updateUser({ password });
-    if (error) {
-      setStatus("#password-status", "Ochre ID parolası ayarlanamadı. Lütfen daha sonra tekrar dene.", "The Ochre ID password could not be set. Please try again later.");
-      return;
-    }
-    $("#game-password-form").reset();
-    setStatus("#password-status", "Parolan güncellendi. Yeni parolanla tüm Ochre ID oturumlarını açabilirsin.", "Your password was updated. Use it for future Ochre ID sign-ins.");
   });
 
   $("#friend-search-form").addEventListener("submit", async (event) => {
