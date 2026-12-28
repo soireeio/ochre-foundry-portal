@@ -86,7 +86,7 @@ Deno.serve(async (req) => {
       if (!validPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
       const displayName = String(body.display_name ?? username).trim() || username;
       if (displayName.length < 2 || displayName.length > 24) return json({ error: "invalid_input" }, 400, origin);
-      if (!await consumeRateLimit(req, "register", username, 5, 86400)) return json({ error: "rate_limited" }, 429, origin);
+      if (!await consumeRateLimit(req, "register", "all", 5, 86400)) return json({ error: "rate_limited" }, 429, origin);
       const email = loginEmail(username);
       const { data: created, error: createError } = await admin.auth.admin.createUser({ email, password: body.password, email_confirm: true, user_metadata: { username }, app_metadata: { auth_mode: "ochre_username_password", email_is_synthetic: true } });
       if (createError || !created.user) return json({ error: "username_unavailable" }, 409, origin);
@@ -157,7 +157,10 @@ Deno.serve(async (req) => {
       const { error: insertError } = await admin.from("ochre_recovery_codes").insert(rows);
       if (insertError) return json({ error: "recovery_setup_failed" }, 503, origin);
       const { error: cleanupError } = await admin.from("ochre_recovery_codes").delete().eq("user_id", user.id).is("used_at", null).neq("batch_id", batchId);
-      if (cleanupError) return json({ error: "recovery_setup_failed" }, 503, origin);
+      if (cleanupError) {
+        await admin.from("ochre_recovery_codes").delete().eq("user_id", user.id).eq("batch_id", batchId);
+        return json({ error: "recovery_setup_failed" }, 503, origin);
+      }
       return json({ ok: true, codes }, 200, origin);
     }
     return json({ error: "unknown_action" }, 400, origin);

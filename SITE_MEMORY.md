@@ -279,3 +279,8 @@ Updated: 2026-12-28
 ## 2026-12-29 — İlk oturumda kurtarma kodu kurulumu
 - Yeni kayıt ve eski hesap yükseltmesi tamamlandığında 10 tek kullanımlık kurtarma kodu otomatik oluşturulup Passport güvenlik alanında gösterilir. Kullanıcı doğrudan kodları kaydetme alanına yönlendirilir; üretim başarısızsa elle yeniden deneme düğmesi kalır.
 - Böylece e-posta/telefon kanalı olmayan hesapta ilk oturumdan itibaren kurtarma yolu kurulmuş olur. Kodlar sunucuda yalnızca hash olarak saklanır ve kullanıcıya tekrar gösterilmez.
+
+
+## 2026-12-29 — Kayıt/kurtarma kötüye kullanım sınırı
+- Kayıt hızı artık kullanıcı adı başına değil, kaynak IP parmak izi başına sınırlandırılır: aynı kaynaktan 24 saatte en fazla 5 yeni hesap. Giriş ve kurtarma denemeleri kullanıcı adı + IP parmak iziyle ayrı sınırlandırılır.
+- Kurtarma kodu yenilemede yeni grup başarıyla yazılmadan eski kodlar silinmez; eski grubun temizliği başarısız olursa yeni grup da geri alınır. Böylece kullanıcıya gösterilmeyen kodların etkin kalması önlenir.
