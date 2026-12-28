@@ -135,6 +135,20 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     $("#recovery-codes-output").hidden = recoveryCodes.length !== 10;
   }
 
+  async function issueInitialRecoveryCodes() {
+    try {
+      const result = await invokeAuth("generate_recovery_codes", {}, true);
+      renderRecoveryCodes(result.codes);
+      setStatus("#recovery-codes-status", "10 kurtarma kodun hazır. Bu ekrandan ayrılmadan güvenli bir yere kaydet.", "Your 10 recovery codes are ready. Save them securely before leaving this screen.");
+      $("#recovery-code-panel").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+    } catch (error) {
+      setStatus("#recovery-codes-status", authErrorText(error), authErrorText(error));
+    }
+  }
+
 
   function showSignedOut() {
     activeUserId = null;
@@ -470,7 +484,8 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
         result = await invokeAuth("register", { username, password, display_name: displayName || username });
         if (!result.session) { setStatus("#auth-status", "Hesabın oluşturuldu. Şimdi kullanıcı adın ve parolanla giriş yap.", "Your account was created. Sign in with your username and password."); return; }
         await applyAuthSession(result);
-        setStatus("#dashboard-status", "Ochre ID hesabın oluşturuldu ve güvenli oturum açıldı.", "Your Ochre ID account was created and signed in securely.");
+        setStatus("#dashboard-status", "Ochre ID hesabın oluşturuldu. Kurtarma kodlarını güvenli yere kaydet.", "Your Ochre ID account was created. Save your recovery codes securely.");
+        await issueInitialRecoveryCodes();
       } else {
         result = await invokeAuth("login", { username, password });
         await applyAuthSession(result);
@@ -539,6 +554,7 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       if (error || !data.session?.user) throw new Error("service_unavailable");
       await loadPassport(data.session.user, true);
       setStatus("#dashboard-status", "Eski hesabın Ochre ID kullanıcı adına bağlandı. Oyuncu kimliğin ve mevcut verilerin korundu.", "Your legacy account is now linked to an Ochre ID username. Your player ID and existing data were preserved.");
+      await issueInitialRecoveryCodes();
     } catch (error) { setStatus("#claim-status", authErrorText(error), authErrorText(error)); }
     finally { setButtonBusy(button, false, idleText); }
   });

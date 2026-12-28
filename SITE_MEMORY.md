@@ -274,3 +274,8 @@ Updated: 2026-12-28
 - Edge Function kaynağı sade JavaScript sözdizimine alındı; Edge Runtime TypeScript giriş dosyası olarak çalıştırabilir. İstemci public invoke çağrısında apikey yanında anon bearer header da gönderir.
 - Parola kurtarma sonrasında oturum oluşturulamazsa kullanıcı yeni parolayla normal giriş ekranına yönlendirilir. Kurtarma/hesap hata mesajları genişletildi.
 - Bu düzeltmeler yalnızca PR kaynak dalındadır; migration/function üretime deploy edilmedi.
+
+
+## 2026-12-29 — İlk oturumda kurtarma kodu kurulumu
+- Yeni kayıt ve eski hesap yükseltmesi tamamlandığında 10 tek kullanımlık kurtarma kodu otomatik oluşturulup Passport güvenlik alanında gösterilir. Kullanıcı doğrudan kodları kaydetme alanına yönlendirilir; üretim başarısızsa elle yeniden deneme düğmesi kalır.
+- Böylece e-posta/telefon kanalı olmayan hesapta ilk oturumdan itibaren kurtarma yolu kurulmuş olur. Kodlar sunucuda yalnızca hash olarak saklanır ve kullanıcıya tekrar gösterilmez.
