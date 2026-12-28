@@ -297,3 +297,5 @@ Updated: 2026-12-28
 - Player Hub ana ekranına gerçek profil istatistikleri, son oyun oturumları, bulut kayıt sayısı ve hesap kısayolları; mağazaya arama/durum/platform filtreleri; kütüphaneye platform filtresi eklendi.
 - Passport ve Player Hub görsel katmanları daha belirgin hiyerarşi, bakır detaylar, kart derinliği, responsive grid, mobil düzen ve reduced-motion desteğiyle yenilendi. Stüdyo ana sayfasının editorial/hero mikro-etkileşimleri de rafine edildi.
 - Kaynak değişiklikleri PR #13 dalında. Merge, production migration/deploy, Actions ve canlı tarayıcı testi yapılmadı.
+
+- Player Hub Auth lifecycle artık ilk ziyarette de her zaman oturum kontrolü ve auth-state listener kurar; ilk kez giriş yapan kullanıcıda oturum değişimi kaçırılmaz.
