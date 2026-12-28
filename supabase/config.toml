@@ -1,0 +1,5 @@
+# Supabase project configuration.
+# The public Ochre ID endpoint accepts signed-out registration and login requests.
+# Its caller validation and authorization are handled by the function itself.
+[functions.ochre-id-auth]
+verify_jwt = false

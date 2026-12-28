@@ -81,3 +81,11 @@ footer{background:#070807;border-top:1px solid var(--ochre-line)}
 .primary-nav .nav-account:hover{border-color:#d0a06e;color:#f2e8dc;background:#c58a550d}
 @media(max-width:767px){.primary-nav .nav-account{display:inline-flex;justify-content:center;margin-top:10px;padding:12px 16px}}
 @media(prefers-reduced-motion:reduce){.reveal,.brand-emblem{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Studio site polish — refined editorial rhythm */
+.hero{isolation:isolate}.hero-content{position:relative}.hero-content:before{content:"";position:absolute;left:-34px;top:50%;width:1px;height:clamp(180px,28vw,320px);transform:translateY(-50%);background:linear-gradient(180deg,transparent,#c58a5577,transparent)}
+.hero .eyebrow{display:flex;align-items:center;gap:12px}.hero .eyebrow:before{content:"";width:28px;height:1px;background:#c58a55}
+.primary-nav a{position:relative}.primary-nav a:not(.nav-account):after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:#d09a69;transition:right .2s ease}.primary-nav a:not(.nav-account):hover:after{right:0}
+.showcase-content{max-width:780px}.showcase-content .game-title{text-wrap:balance}.journal-feature,.journal-aside{transition:background .25s ease}.journal-feature:hover,.journal-aside:hover{background:linear-gradient(115deg,#c58a5509,transparent)}
+@media(max-width:767px){.hero-content:before{left:-14px;height:230px}.primary-nav a:not(.nav-account):after{display:none}}
+@media(prefers-reduced-motion:reduce){.primary-nav a:after,.journal-feature,.journal-aside{transition:none!important}}

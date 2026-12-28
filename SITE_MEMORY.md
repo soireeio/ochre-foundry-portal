@@ -1,5 +1,5 @@
 # OCHRE FOUNDRY — WEBSITE PROJECT MEMORY
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 ## Identity
 - Official studio brand: **Ochre Foundry**. Public copy must not use the legacy VeyRath/Veyrath identity.
@@ -232,6 +232,137 @@ Updated: 2026-12-28
 
 - 2026-12-28: The connected GitHub account login was changed to `ufukyusufbukuk` (same account ID 361752753). Updated the founder's personal GitHub `sameAs` URL on both homepage and founder profile, and updated repository-owner references in this memory. Existing GitHub repository/profile URLs redirect automatically; no Actions workflow, PR merge, production deployment, or Search Console request was started.
 
+
+## 2026-12-28 — Homepage visual presence and CTA refinement
+- Kullanıcı geri bildirimi: ana sayfa fazla boş görünüyor ve CTA butonları yeterince güçlü/premium değil.
+- Yeni `site/assets/ochre-presence-refinement.css` katmanı eklendi. Masaüstü/tablet hero alanı mevcut Kokvara Oath sanatını daha sinematik kırpım ve kontrollü kontrast katmanlarıyla kullanır; mobilde yaklaşık 1.4 MB ana görsel indirilmez, hafif gradient kompozisyon korunur.
+- CTA butonlarına daha belirgin bakır/kehribar yüzey, iç çerçeve, sol ışık çizgisi, derinlik gölgesi ve kontrollü hover geçişi eklendi. Navigasyondaki oyuncu hesabı bağlantısı görsel CTA olarak ayrıştırıldı.
+- Mevcut TR/EN metinler, SEO/JSON-LD, mevcut sayfa rotaları, hesap bağlantısı ve oyun sayfası korunmuştur. Yeni ücretli varlık veya takip betiği eklenmedi.
+- Değişiklikler `site/visual-presence-cta-refinement` dalında hazırlanıyor. Henüz PR açılmadı/merge edilmedi; Cloudflare dağıtımı ve canlı görsel QA yapılmadı. Actions başlatılmadı.
+
+
+## 2026-12-28 — Motion, navigation and Ochre ID email diagnostics
+- Kullanıcı geri bildirimi: ana sayfa ve menüler daha hareketli/premium olmalı; Ochre ID girişinde e-posta ulaşmıyor ve giriş tamamlanamıyor.
+- Supabase Auth logları incelendi. 2026-12-28 16:20:11Z ve 17:36:51Z isteklerinde `POST /auth/v1/otp` HTTP 500 / `unexpected_failure` kaydedildi; SMTP sunucusu `535 5.7.8 Username and Password not accepted` yanıtı verdi. Bu, frontend formundan ziyade Gmail SMTP kimlik doğrulama ayarının bozuk olduğunu kanıtlıyor. Mevcut Supabase connector'ında SMTP secret/config güncelleme işlemi bulunmadığından parola değiştirilmedi; gizli bilgi istenmedi veya repoya yazılmadı.
+- `site/assets/ochre-id.js`: Supabase CDN yüklenemezse artık form sessizce bozulmak yerine açık durum mesajı gösterir. OTP isteği try/catch ile korunur; 429, redirect allowlist ve 5xx/SMTP hataları farklı ve doğru kullanıcı mesajları verir. Başarısız isteklerde e-postanın gönderildiği iddia edilmez.
+- Yeni `site/assets/ochre-motion-menu.css`: açılış atmosferi, logo watermark, başlık/içerik girişleri ve showcase görseline düşük yoğunluklu hareket; CTA ışık geçişi; mobil fullscreen menüde kademeli bağlantı animasyonları; masaüstü navigasyon alt çizgileri; hesap ve Passport menülerinde iyileştirilmiş etkileşimler. Reduced-motion tercihi korunur.
+- Ana sayfa mobil menüsüne klavye odak döngüsü, Escape ile kapatma, ilk bağlantıya odaklanma ve odak geri yükleme eklendi. Hesap sayfasına aynı motion/navigation katmanı bağlandı.
+- Değişiklikler PR #13 dalında kaynak düzeyinde hazırlanıyor. Gerçek SMTP gönderimi, tarayıcı/cihaz QA, canlı Pages dağıtımı ve e-posta teslim testi henüz yapılmadı. Actions başlatılmadı.
+
+- Auth error classification was extracted to `site/assets/ochre-auth-errors.mjs` and covered by `tests/ochre-auth-errors.test.mjs`. The focused Node built-in test run passed 5/5 (SMTP 500, email rate limit, redirect allowlist, generic fallback, TR/EN message). The account script now loads as an ES module and imports the tested classifier. This is unit-test verification only; browser/session and SMTP delivery remain unverified.
+
+
+## 2026-12-29 — Ochre ID e-posta bağımsız kimlik arayüzü (PR #13)
+- Yeni hesap akışı kullanıcı adı/parola olarak yeniden tasarlandı; e-posta/SMS istenmiyor. Arayüzde giriş, kayıt, kurtarma kodu ve eski hesap geçiş sekmeleri; parola görünürlüğü, TR/EN durumları ve mobil uyumlu güvenlik alanı eklendi.
+- Passport güvenlik alanına eski hesabı mevcut auth user ID'sini koruyarak yükseltme, parola yönetimi ve 10 tek kullanımlık kurtarma kodu oluşturma/kopyalama/TXT kaydetme ekranı eklendi.
+- Yeni UI yardımcı modülü ve Node testleri eklendi. Backend migration ve Edge Function kaynakları ayrı committe eklenecek.
+- Üretim Supabase şeması/fonksiyonları, Cloudflare production deploy, GitHub Actions ve gerçek tarayıcı/cihaz görsel QA henüz değiştirilmedi/başlatılmadı.
+
+
+## 2026-12-29 — Ochre ID e-posta bağımsız backend (PR #13)
+- Kullanıcı adı/parola sistemi için additive SQL migration ve ochre-id-auth Supabase Edge Function kaynakları eklendi. Yeni hesaplar dahili .invalid Auth alias'ı kullanır; SMTP, e-posta sağlayıcısı, alan adı veya SMS gerekmez.
+- ochre_auth_handles kullanıcı adı → Auth giriş tanımlayıcısını, ochre_recovery_codes tek kullanımlık kodların SHA-256 hash'lerini, ochre_auth_rate_limits ham IP yerine hash'lenmiş istek parmak izlerini tutar. Üç tabloda RLS açık ve anon/authenticated erişimi iptal; yalnızca service_role kullanır.
+- consume_ochre_recovery_code SECURITY INVOKER ve service_role ile sınırlı atomik kod tüketimi; consume_ochre_auth_rate_limit temel uç hız sınırı sağlar.
+- Eski kullanıcılar silinmez/değiştirilmez. Aktif oturumlarıyla kullanıcı adı ve parola ekleyebilir; mevcut auth user ID ve oyun verileri korunur. Legacy e-posta+parola girişi geçiş için kalır.
+- Gerçek e-posta/telefon sahipliği doğrulanmaz. Parola ve bütün kurtarma kodları kaybedilirse hesap kurtarılamaz.
+- Migration ve Edge Function yalnızca PR dalında kaynak olarak bulunur; üretim veritabanına uygulanmadı/fonksiyon deploy edilmedi. PR merge, Cloudflare deploy, Actions ve gerçek browser/device QA bekliyor.
+- Supabase security advisor leaked-password protection ayarının kapalı olduğunu bildirdi; mevcut araç bağlantısı bu Auth ayarını değiştiremiyor. Üretim öncesi ayrıca etkinleştirilmeli.
+
+
+## 2026-12-29 — Ochre ID auth güvenlik işaretleri ve hata akışı
+- Dahili .invalid Auth adreslerinin gerçek e-posta doğrulaması olarak yorumlanmaması için yeni kullanıcılar app_metadata.auth_mode=ochre_username_password ve email_is_synthetic=true ile işaretlenir. Mevcut hesap yükseltmesinde gerçek e-posta korunur; e-posta olmayan anonim kullanıcılar için email_is_synthetic=true olur.
+- Edge Function kaynağı sade JavaScript sözdizimine alındı; Edge Runtime TypeScript giriş dosyası olarak çalıştırabilir. İstemci public invoke çağrısında apikey yanında anon bearer header da gönderir.
+- Parola kurtarma sonrasında oturum oluşturulamazsa kullanıcı yeni parolayla normal giriş ekranına yönlendirilir. Kurtarma/hesap hata mesajları genişletildi.
+- Bu düzeltmeler yalnızca PR kaynak dalındadır; migration/function üretime deploy edilmedi.
+
+
+## 2026-12-29 — İlk oturumda kurtarma kodu kurulumu
+- Yeni kayıt ve eski hesap yükseltmesi tamamlandığında 10 tek kullanımlık kurtarma kodu otomatik oluşturulup Passport güvenlik alanında gösterilir. Kullanıcı doğrudan kodları kaydetme alanına yönlendirilir; üretim başarısızsa elle yeniden deneme düğmesi kalır.
+- Böylece e-posta/telefon kanalı olmayan hesapta ilk oturumdan itibaren kurtarma yolu kurulmuş olur. Kodlar sunucuda yalnızca hash olarak saklanır ve kullanıcıya tekrar gösterilmez.
+
+
+## 2026-12-29 — Kayıt/kurtarma kötüye kullanım sınırı
+- Kayıt hızı artık kullanıcı adı başına değil, kaynak IP parmak izi başına sınırlandırılır: aynı kaynaktan 24 saatte en fazla 5 yeni hesap. Giriş ve kurtarma denemeleri kullanıcı adı + IP parmak iziyle ayrı sınırlandırılır.
+- Kurtarma kodu yenilemede yeni grup başarıyla yazılmadan eski kodlar silinmez; eski grubun temizliği başarısız olursa yeni grup da geri alınır. Böylece kullanıcıya gösterilmeyen kodların etkin kalması önlenir.
+
+
+## 2026-12-29 — Ochre ID stil katmanı sıralaması
+- Yeni Ochre ID form ve güvenlik stilleri, sayfanın genel portal ve motion katmanlarından sonra yüklenerek hesap ekranında son söz sahibi olacak şekilde sıralandı. Diğer sayfa ve menü stilleri korunur.
+
+
+## 2026-12-29 — Ochre ID / Player Hub kapsam düzeltmesi
+- Kullanıcı Google Authenticator/MFA eklenmesini istemedi; gelişmiş sistem ve görsel tasarım talebinin yanlışlıkla MFA'ya indirgenmesi düzeltildi. TOTP/MFA kapsam dışıdır; bu yönde üretim ayarı veya migration uygulanmadı.
+- MFA denemesiyle eklenen HTML/JS/CSS/test değişiklikleri geri alındı. Odak, Ochre ID, Passport ve Player Hub'ın ortak kullanıcı deneyimi ve gerçek işlevlerinin geliştirilmesidir.
+- Player Hub giriş kapısı eski e-posta magic-link akışından çıkarılarak Ochre ID kullanıcı adı/parola Edge Function akışıyla birleştirildi. E-posta/SMS gerektirmez; mevcut Supabase oturum depolamasıyla aynı kimlik oturumu kullanılır.
+- Player Hub ana ekranına gerçek profil istatistikleri, son oyun oturumları, bulut kayıt sayısı ve hesap kısayolları; mağazaya arama/durum/platform filtreleri; kütüphaneye platform filtresi eklendi.
+- Passport ve Player Hub görsel katmanları daha belirgin hiyerarşi, bakır detaylar, kart derinliği, responsive grid, mobil düzen ve reduced-motion desteğiyle yenilendi. Stüdyo ana sayfasının editorial/hero mikro-etkileşimleri de rafine edildi.
+- Kaynak değişiklikleri PR #13 dalında. Merge, production migration/deploy, Actions ve canlı tarayıcı testi yapılmadı.
+
+- Player Hub Auth lifecycle artık ilk ziyarette de her zaman oturum kontrolü ve auth-state listener kurar; ilk kez giriş yapan kullanıcıda oturum değişimi kaçırılmaz.
+
+
+## 2026-12-29 — Site and Ochre ID information architecture simplification
+- Kullanıcı geri bildirimi: stüdyo sitesi, Ochre ID ve ayrı Player Hub/Platform sayfası bir arada sunulduğunda yayın/hesap yapısı kafa karıştırıyor.
+- Mimari sadeleştirildi: Ochre Foundry ana stüdyo sitesi olarak kalır; `/account/` tek Ochre ID oyuncu hesabı ve profil merkezi olarak konumlanır. Ayrı Player Hub/Platform rotası ürün olarak sunulmaz.
+- Hesap sayfası üst gezinmesinden Platform bağlantısı kaldırıldı; marka alt etiketi PLAYER ACCOUNT olarak değiştirildi. Üst tanıtım metni Passport/Cloud/Play'i ayrı ürünler gibi sıralamak yerine tek hesap ve yönetim alanı olarak açıklar; beş parçalı ekosistem çipi kaldırıldı. Profil ve alt hesap bölümleri korunarak etiketleri sadeleştirildi.
+- Eski `/platform/` bağlantılarını kırmamak için Cloudflare Pages `site/_redirects` dosyasına `/platform` ve alt yolları `/account/` adresine 301 yönlendiren kurallar eklendi. Sitemap'ten Platform URL'si çıkarıldı.
+- Değişiklikler yalnızca `site/visual-presence-cta-refinement` PR dalında hazırlanıyor. Merge, production deploy, Supabase değişikliği ve Actions çalıştırılmadı. Tarayıcı/cihaz görsel QA henüz yapılmadı.
+
+- Sadeleştirme doğrulaması: 9/9 kaynak kontrolleri geçti (hesap sayfasında Platform bağlantısı ve ayrı ürün rayı yok; hesap bölümleri korunuyor; Passport ürün markalaması kaldırıldı; eski `/platform/` rotası `/account/` adresine 301 yönleniyor; sitemap temiz; ana sitede hesap bağlantısı korunuyor). İlgili hesap arayüzü commit'i `833b8a1`; yönlendirme commit'i `db79e9f`. Bu doğrulama kaynak düzeyindedir; gerçek tarayıcı ekran görüntüsü/cihaz QA, Pages deploy ve Actions çalıştırması yapılmadı.
+
+
+## 2026-12-29 — Edge Function gateway configuration audit
+- Supabase project `uwzkkwzchgqrbhpgaott` was inspected read-only. The new Ochre ID auth tables and RPCs are absent from production; migration `20261229183000_ochre_id_username_auth` is not applied. No Edge Functions are currently deployed in the project.
+- Security Advisor still reports leaked-password protection disabled; this must be enabled before production rollout.
+- Supabase documentation confirms that requests using the new `sb_publishable_` key cannot rely on the gateway's JWT verification. Added `supabase/config.toml` on the PR branch with `[functions.ochre-id-auth]` and `verify_jwt = false`; the function remains responsible for handling signed-out registration/login. This is a source configuration change only and has not been applied to the hosted project.
+- Config commit: `cee14e422ada4607591df0e231283daee03c9ef9`. No SQL migration, Edge Function deployment, PR merge, Cloudflare deployment, Actions workflow, or live account test was performed.
+
+
+## 2026-12-29 — Production database migration applied (Ochre ID backend)
+- With owner approval, additive migration `ochre_id_username_auth` was applied to Supabase project `uwzkkwzchgqrbhpgaott`. Supabase recorded migration version `20261228221740`.
+- Created `ochre_auth_handles`, `ochre_recovery_codes`, and `ochre_auth_rate_limits`, plus `consume_ochre_auth_rate_limit` and `consume_ochre_recovery_code`. Existing `auth.users` rows and user IDs were not modified; no existing player data was migrated or deleted.
+- Post-migration SQL verification passed: all three tables have RLS enabled; anon and authenticated roles have no SELECT privilege; service_role has SELECT; both RPCs are SECURITY INVOKER (not SECURITY DEFINER), cannot be executed by anon/authenticated, and are executable by service_role.
+- The `ochre-id-auth` Edge Function has NOT been deployed. Production rollout remains blocked until Supabase Auth leaked-password protection is enabled; the connected Supabase tools expose no Auth configuration update action. The function must later be deployed with gateway JWT verification disabled as declared in `supabase/config.toml`, then registration/login/recovery must be tested before the website PR is merged/deployed.
+- No PR merge, Cloudflare deployment, GitHub Actions run, or live account creation/login was performed.
+
+
+## 2026-12-29 — Ochre ID Edge Function pre-deployment hardening
+- Reviewed the complete `ochre-id-auth` Edge Function before deployment. Found that rate limiting trusted the leftmost `X-Forwarded-For` value, which callers can spoof by prepending a fake address.
+- Updated rate-limit identity to use only Cloudflare's `cf-connecting-ip` header on the hosted Supabase Edge Function ingress. Missing/oversized trusted IP now fails closed; no fallback to `X-Forwarded-For` or a shared `unknown` bucket.
+- Added explicit rejection for non-object JSON request bodies.
+- Added Node tests covering trusted-IP-only behavior and JSON body validation. Tests were committed but not executed in CI because the user has not issued the required `PİPELİNE BAŞLAT` instruction.
+- Current branch includes commits `b33efb8`, `65f06cc`, and `8a463dc` for these changes/tests.
+- The Edge Function remains intentionally undeployed. Supabase Security Advisor still reports leaked-password protection disabled, and the available connected Supabase actions expose no Auth configuration update or Management API token. Do not deploy the public registration/login endpoint until this setting is enabled and verified. No GitHub Actions, PR merge, or Cloudflare deployment was started.
+
+## 2026-12-29 — Free compromised-password screening for Ochre ID
+- Added `supabase/functions/ochre-id-auth/password-check.mjs`, which checks passwords against the free Have I Been Pwned Pwned Passwords range API using SHA-1 k-anonymity: only the first five hash characters leave the Edge Function; the full password and full hash are never sent. Requests use `Add-Padding: true`, a five-second timeout, and bounded/validated responses.
+- The server now rejects compromised passwords during new registration, legacy-account claim/upgrade, recovery (before consuming the one-time recovery code), and authenticated password changes. Password changes now pass through the authenticated Edge Function instead of calling `supabase.auth.updateUser` directly from the browser.
+- API/network/response failures fail closed with `password_check_unavailable`; the account UI explains both the compromised-password rejection and temporary service unavailability. Added bilingual privacy disclosure to the account page.
+- This is an application-level mitigation for new/replacement passwords, **not** Supabase's native Leaked Password Protection and not a retroactive audit of existing passwords or sign-in-time screening. The native Supabase setting remains unavailable on the project's Free plan.
+- Added tests for k-anonymity request shape, compromised and non-compromised results, padded zero-count entries, malformed/unavailable API responses, all server-side password-setting paths, recovery-code ordering, and frontend routing. The three isolated helper tests were run locally with Node.js v22.16.0 and passed (3/3). The full repository test suite and GitHub Actions were not run; the user has not issued `PİPELİNE BAŞLAT`.
+- Source commits on `site/visual-presence-cta-refinement`: `7ee6838` helper; `887db94` helper tests; `c090d37` server enforcement; `37fe4a6` frontend password route; `634cd02` endpoint coverage tests; `c3f2541` fixture newline correction; `65cd9e4` bilingual disclosure.
+- No Edge Function deployment, production Auth change, PR merge, Cloudflare deployment, or GitHub Actions run was performed. The new helper file must be included alongside `index.ts` when the Edge Function is eventually deployed.
+- Additional pre-deployment gate discovered: the project's public Auth signup setting must be OFF so clients cannot bypass the Edge Function's password screening by calling Supabase `auth.signUp` directly. The Ochre ID registration path uses server-side `auth.admin.createUser`; verify this admin path with a controlled test after deployment. Current signup-toggle state is not readable through the connected Supabase tools and has not been verified. Existing sign-ins remain needed for legacy accounts.
+- Updated PR #13 description to reflect the production migration, application-level Pwned Passwords mitigation, remaining signup-toggle gate, and exact verification/deployment limits. PR #13 remains open and unmerged; GitHub currently reports `mergeable: false`. Do not merge; investigate mergeability before any later merge decision.
+
+
+## 2026-12-29 — GitHub Actions regression workflow
+- Added `.github/workflows/ochre-id-tests.yml` with `workflow_dispatch` and pull-request triggers for portal/auth/test changes. It runs the repository's Node.js 22 test suite via `node --test tests/*.test.mjs`.
+- Workflow source commit: `0163ca7072a2556e1d6e3db4f8dc38be5b4d2c2c`; follow-up trigger commit without a CI-skip marker: `d30eae6b0b00741c360cce6f1e743e2e34ef006c`.
+- PR #13 head is now `d30eae6b0b00741c360cce6f1e743e2e34ef006c`; PR remains open/unmerged and GitHub currently reports mergeable=true.
+- GitHub's commit-workflow-runs lookup returned no run for the workflow commit on either push or pull_request event. Therefore no Actions job has been verified as started and no test result is claimed. Check repository Actions enablement/workflow visibility and manually dispatch from the Actions page if no PR run appears.
+- No Supabase Edge Function deployment, PR merge, or Cloudflare Pages deployment was performed. Supabase Auth "Allow new users to sign up" remains unverified; do not deploy the public auth function until that bypass-prevention gate is confirmed.
+
+
+## 2026-12-29 — PR #13 CI doğrulaması tamamlandı
+- GitHub Actions workflow ID `472195095`, PR #13 için `pull_request` event'iyle Run `52400634669` oluşturdu ve `success` ile tamamlandı.
+- Job: `Node.js regression suite`; Node.js `22.24.0`; komut: `node --test tests/*.test.mjs`.
+- Job logu doğrulandı: **21 test geçti, 0 başarısız, 0 atlandı**. Bütün job adımları başarılı.
+- Checkout edilen PR merge ref: `cd1a59c56cd168233bc7bb363e9eabe400783ec8` (PR head `d30eae6b0b00741c360cce6f1e743e2e34ef006c` ile base `0d8de1883fb0970d30f046e6f83e264addcd032c` birleşimi). Daha sonra eklenen mevcut PR head `06d22560995743de8ce0c1134f8ea2d99433aef5` yalnızca bu bellek dosyasını değiştirdi; test edilen uygulama/test kaynakları değişmedi.
+- Ayrı hedef dal push run `52401044964` da başarılıdır; ancak PR kodunu doğrulayan çalışma `52400634669` numaralı PR run'ıdır.
+- PR #13 açık ve birleştirilmemiştir; GitHub son kontrolde `mergeable=false` döndürdü. Bu doğrulama merge onayı değildir. Supabase Edge Function deploy, Cloudflare Pages production deploy veya PR merge yapılmadı.
+- Supabase Auth `Allow new users to sign up` ayarı doğrulanmadığı için public auth Edge Function deploy kapalı kalmalıdır.
+
 ## 2026-12-29 — Actions regression workflow activated on portal branch
 - Installed `.github/workflows/ochre-id-tests.yml` directly on `ochre-foundry-portal` so GitHub can recognize the workflow for PR updates targeting this branch. The workflow supports manual dispatch, PR changes, and pushes to the portal branch.
 - Workflow installation commit: `02449452ed6bc38fcf24fb8ab094dd36ae97e53b`.
@@ -243,3 +374,19 @@ Updated: 2026-12-28
 - PR workflow run `52400634669` completed successfully for `pull_request`. Job `Node.js regression suite`, Node.js `22.24.0`, command `node --test tests/*.test.mjs`: **21 passed, 0 failed, 0 skipped**. All job steps succeeded.
 - The tested checkout was merge ref `cd1a59c56cd168233bc7bb363e9eabe400783ec8`, combining PR head `d30eae6b0b00741c360cce6f1e743e2e34ef006c` with base `0d8de1883fb0970d30f046e6f83e264addcd032c`. The later PR head `06d22560995743de8ce0c1134f8ea2d99433aef5` changed only `SITE_MEMORY.md`; application/test source remained unchanged.
 - Separate target-branch push run `52401044964` also succeeded. PR #13 remains open/unmerged; GitHub currently reports `mergeable=false`. No merge, Cloudflare production deployment, or Supabase Edge Function deployment occurred. Public auth function remains blocked until Supabase Auth `Allow new users to sign up` is verified OFF.
+
+
+## 2026-12-29 — Portal branch synchronization and conflict resolution
+- PR #13 branch was synchronized with target branch commit `80eb9e6ede3d97ca73ed6e6bbaae5c610c1cb72f` using a two-parent merge commit. No production branch was changed by this operation.
+- Resolved the duplicate-add conflict in `.github/workflows/ochre-id-tests.yml` by retaining the target branch workflow, including its push, pull_request and workflow_dispatch triggers.
+- Preserved the PR branch's existing project history and memory, and incorporated the target branch's Actions/CI result records into this file.
+- This synchronization is not a PR merge. The PR must run its regression workflow again and GitHub mergeability must be rechecked. No Cloudflare deployment or Supabase Edge Function deployment was performed.
+
+
+## 2026-12-29 — PR #13 base synchronization and post-sync CI
+- Resolved the branch divergence with a two-parent merge commit: `4b9ea9b7844a0928947f67cdcbb6d70cfcf6a5eb`. Parents: PR branch `afdcc25ef6a475ca86671b3f747ca41e7d5e65eb` and target branch `80eb9e6ede3d97ca73ed6e6bbaae5c610c1cb72f`.
+- The duplicated workflow file was resolved in favor of the target-branch version, preserving `workflow_dispatch`, `push`, and `pull_request` triggers. The PR's project-memory history was preserved and target-branch CI records were incorporated.
+- GitHub compare now reports PR branch `ahead_by=61`, `behind_by=0`; mergeability recalculated to `mergeable=true` (initial transient state was `unknown`, then `unstable` while CI ran).
+- Post-synchronization PR Actions run `52401716438` completed `success`: Node.js 22, `node --test tests/*.test.mjs`, **21 passed, 0 failed, 0 skipped**; every job step succeeded.
+- PR #13 remains open and unmerged. No Cloudflare Pages production deployment and no Supabase Edge Function deployment occurred.
+- Supabase project `uwzkkwzchgqrbhpgaott` is active; no Edge Functions are deployed. Security Advisor reports native leaked-password protection disabled (warning) and the three intentionally server-only auth tables with RLS/no policies (info). Connected Supabase tools do not expose a way to read or change Auth's `Allow new users to sign up` toggle. This setting remains unverified; do not deploy the public auth Edge Function until signup bypass is prevented and verified.
