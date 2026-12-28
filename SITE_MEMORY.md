@@ -381,3 +381,12 @@ Updated: 2026-12-29
 - Resolved the duplicate-add conflict in `.github/workflows/ochre-id-tests.yml` by retaining the target branch workflow, including its push, pull_request and workflow_dispatch triggers.
 - Preserved the PR branch's existing project history and memory, and incorporated the target branch's Actions/CI result records into this file.
 - This synchronization is not a PR merge. The PR must run its regression workflow again and GitHub mergeability must be rechecked. No Cloudflare deployment or Supabase Edge Function deployment was performed.
+
+
+## 2026-12-29 — PR #13 base synchronization and post-sync CI
+- Resolved the branch divergence with a two-parent merge commit: `4b9ea9b7844a0928947f67cdcbb6d70cfcf6a5eb`. Parents: PR branch `afdcc25ef6a475ca86671b3f747ca41e7d5e65eb` and target branch `80eb9e6ede3d97ca73ed6e6bbaae5c610c1cb72f`.
+- The duplicated workflow file was resolved in favor of the target-branch version, preserving `workflow_dispatch`, `push`, and `pull_request` triggers. The PR's project-memory history was preserved and target-branch CI records were incorporated.
+- GitHub compare now reports PR branch `ahead_by=61`, `behind_by=0`; mergeability recalculated to `mergeable=true` (initial transient state was `unknown`, then `unstable` while CI ran).
+- Post-synchronization PR Actions run `52401716438` completed `success`: Node.js 22, `node --test tests/*.test.mjs`, **21 passed, 0 failed, 0 skipped**; every job step succeeded.
+- PR #13 remains open and unmerged. No Cloudflare Pages production deployment and no Supabase Edge Function deployment occurred.
+- Supabase project `uwzkkwzchgqrbhpgaott` is active; no Edge Functions are deployed. Security Advisor reports native leaked-password protection disabled (warning) and the three intentionally server-only auth tables with RLS/no policies (info). Connected Supabase tools do not expose a way to read or change Auth's `Allow new users to sign up` toggle. This setting remains unverified; do not deploy the public auth Edge Function until signup bypass is prevented and verified.
