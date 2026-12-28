@@ -305,5 +305,5 @@ Updated: 2026-12-29
 - Kullanıcı geri bildirimi: stüdyo sitesi, Ochre ID ve ayrı Player Hub/Platform sayfası bir arada sunulduğunda yayın/hesap yapısı kafa karıştırıyor.
 - Mimari sadeleştirildi: Ochre Foundry ana stüdyo sitesi olarak kalır; `/account/` tek Ochre ID oyuncu hesabı ve profil merkezi olarak konumlanır. Ayrı Player Hub/Platform rotası ürün olarak sunulmaz.
 - Hesap sayfası üst gezinmesinden Platform bağlantısı kaldırıldı; marka alt etiketi PLAYER ACCOUNT olarak değiştirildi. Üst tanıtım metni Passport/Cloud/Play'i ayrı ürünler gibi sıralamak yerine tek hesap ve yönetim alanı olarak açıklar; beş parçalı ekosistem çipi kaldırıldı. Profil ve alt hesap bölümleri korunarak etiketleri sadeleştirildi.
-- Eski `/platform/` bağlantılarını kırmamak için Cloudflare Pages redirect ile `/account/` adresine yönlendirme planlandı. Sitemap'ten Platform URL'si çıkarıldı.
+- Eski `/platform/` bağlantılarını kırmamak için Cloudflare Pages `site/_redirects` dosyasına `/platform` ve alt yolları `/account/` adresine 301 yönlendiren kurallar eklendi. Sitemap'ten Platform URL'si çıkarıldı.
 - Değişiklikler yalnızca `site/visual-presence-cta-refinement` PR dalında hazırlanıyor. Merge, production deploy, Supabase değişikliği ve Actions çalıştırılmadı. Tarayıcı/cihaz görsel QA henüz yapılmadı.
