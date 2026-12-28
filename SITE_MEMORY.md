@@ -344,3 +344,11 @@ Updated: 2026-12-29
 - No Edge Function deployment, production Auth change, PR merge, Cloudflare deployment, or GitHub Actions run was performed. The new helper file must be included alongside `index.ts` when the Edge Function is eventually deployed.
 - Additional pre-deployment gate discovered: the project's public Auth signup setting must be OFF so clients cannot bypass the Edge Function's password screening by calling Supabase `auth.signUp` directly. The Ochre ID registration path uses server-side `auth.admin.createUser`; verify this admin path with a controlled test after deployment. Current signup-toggle state is not readable through the connected Supabase tools and has not been verified. Existing sign-ins remain needed for legacy accounts.
 - Updated PR #13 description to reflect the production migration, application-level Pwned Passwords mitigation, remaining signup-toggle gate, and exact verification/deployment limits. PR #13 remains open and unmerged; GitHub currently reports `mergeable: false`. Do not merge; investigate mergeability before any later merge decision.
+
+
+## 2026-12-29 — GitHub Actions regression workflow
+- Added `.github/workflows/ochre-id-tests.yml` with `workflow_dispatch` and pull-request triggers for portal/auth/test changes. It runs the repository's Node.js 22 test suite via `node --test tests/*.test.mjs`.
+- Workflow source commit: `0163ca7072a2556e1d6e3db4f8dc38be5b4d2c2c`; follow-up trigger commit without a CI-skip marker: `d30eae6b0b00741c360cce6f1e743e2e34ef006c`.
+- PR #13 head is now `d30eae6b0b00741c360cce6f1e743e2e34ef006c`; PR remains open/unmerged and GitHub currently reports mergeable=true.
+- GitHub's commit-workflow-runs lookup returned no run for the workflow commit on either push or pull_request event. Therefore no Actions job has been verified as started and no test result is claimed. Check repository Actions enablement/workflow visibility and manually dispatch from the Actions page if no PR run appears.
+- No Supabase Edge Function deployment, PR merge, or Cloudflare Pages deployment was performed. Supabase Auth "Allow new users to sign up" remains unverified; do not deploy the public auth function until that bypass-prevention gate is confirmed.
