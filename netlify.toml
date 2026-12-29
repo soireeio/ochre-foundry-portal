@@ -1,3 +1,3 @@
 [build]
-  command = "node --test site/tests/portal-contract.test.mjs"
+  command = "node --check site/assets/ochre-app.js && node --test site/tests/portal-contract.test.mjs"
   publish = "site"
