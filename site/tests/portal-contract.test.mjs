@@ -65,8 +65,8 @@ test("legacy Kokvara routes converge on the new in-app detail and shared layout 
  const redirects=read("site/_redirects");
  for(const route of ["/games/kokvara-oath/","/games/kokvara-oath/world/","/games/kokvara-oath/characters/","/games/kokvara-oath/mythology/","/games/kokvara-oath/download/"])assert.ok(redirects.split("\n").some(line=>line.startsWith(route+" ")&&line.includes("/#on-izlemeler/kokvara-oath")&&line.endsWith("301!")),route);
  const layout=read("site/assets/shared-layout.js");
- assert.ok(layout.includes("Duyurular"));
- assert.ok(layout.includes("İndir"));
+ assert.ok(layout.includes("Geliştirme Günlüğü"));
+ assert.ok(layout.includes("Dünyalar"));
  assert.ok(read("site/account/index.html").includes("shared-layout.js"));
 });
 
