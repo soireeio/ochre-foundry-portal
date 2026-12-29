@@ -146,3 +146,11 @@ test("mythic navigation uses accessible emoji tabs and a compact glass dock",()=
  assert.ok(layout.includes('class="of-account-symbol" aria-hidden="true">🧿</span>'));
  assert.ok(js.includes("if(changed)window.scrollTo(0,0)"));
 });
+
+test("preview and detail tilt setup always receives element collections",()=>{
+ const js=read("site/assets/ochre-app.js");
+ assert.ok(js.includes('prepareTiltItems($$(".preview-card",host))'));
+ assert.ok(js.includes('prepareTiltItems($$(".sheet-description,.sheet-feature-block,.sheet-lore-section,.sheet-media-block,.sheet-actions",sheet)'));
+ assert.ok(!js.includes('prepareTiltItems($(".preview-card",host))'));
+ assert.ok(!js.includes('prepareTiltItems($(".sheet-description,.sheet-feature-block,.sheet-lore-section,.sheet-media-block,.sheet-actions",sheet)'));
+});
