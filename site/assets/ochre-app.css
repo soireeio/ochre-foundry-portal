@@ -294,7 +294,7 @@ body.sheet-open .app-frame{transform:scale(.975) translateY(10px);filter:brightn
 .profile-studio-note h2{margin:10px 0;font:500 clamp(1.65rem,3vw,2.35rem)/1.15 Georgia,serif}
 .profile-studio-note p{max-width:760px;margin:0;color:#aaa196;font:.9rem/1.8 Georgia,serif}
 .social-section#contact{scroll-margin-top:105px}
-#founder{scroll-margin-top:105px}
+#founder,#home-title,#previews-title,#announcements-title{scroll-margin-top:105px}
 @media(max-width:900px){
  .founder-layout{grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:26px;padding:28px}
  .founder-emblem{width:126px;height:126px}.founder-emblem img{width:96px;height:96px}
