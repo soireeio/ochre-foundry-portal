@@ -442,3 +442,10 @@ Updated: 2026-12-29
 
 - Tailwind follow-up: added actual responsive utility classes to the new header/hero and disabled Tailwind Preflight so its global reset cannot unintentionally restyle the untouched homepage sections. Commit: 59c0735a6c371259c31a985769901d61af0f57d7.
 - Source validation after the final commit: unique HTML IDs; existing account route, language toggle, mobile menu controls, Escape handling, and all later section IDs retained; old hero number/eyebrow removed; reduced-motion CSS present. This is source-level validation only, not a rendered screenshot or production deployment check.
+
+
+## 2026-12-29 — Homepage editorial sections redesign
+- Continued the approved staged redesign beyond the opening. Reworked Studio, Kokvara Oath showcase, Development Journal, Founder, and Contact sections plus footer styling into borderless editorial layouts with generous whitespace, large serif typography, obsidian/amber/bone palette, and subtle reveal/hover motion.
+- Removed visible 01/02/03 markers, slash labels, section eyebrow micro-labels, boxed cards, and divider borders from these sections. Kokvara is now a full-bleed Ulukayın landscape showcase using the existing 1920×1080 artwork, vignette masks, amber title treatment, in-development status, and unboxed arrow link.
+- Preserved existing TR/EN data attributes, social URLs, game page route, founder route, contact Instagram destination, content claims, image source, footer links, and scroll reveal script. No auth/backend or other routes changed.
+- Source commits: HTML f343f2aa0a701fd226d7b7785be086309bfc757d; CSS 793bbc57f2b94bf73ca87bf397a8dda638000921. No Actions workflow or Cloudflare deployment was started. Live browser screenshot/visual QA remains unverified.
