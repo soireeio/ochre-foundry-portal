@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Ochre Foundry kurt arması">
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7d8bd"/><stop offset=".48" stop-color="#9b9a91"/><stop offset="1" stop-color="#41464b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6b77b"/><stop offset="1" stop-color="#8e5a32"/></linearGradient>
+ <radialGradient id="eye"><stop stop-color="#fff0b3"/><stop offset=".45" stop-color="#e8a64c"/><stop offset="1" stop-color="#9a4e22"/></radialGradient>
+</defs>
+<circle cx="64" cy="64" r="57" fill="#111315" stroke="url(#gold)" stroke-width="2.2"/>
+<circle cx="64" cy="64" r="51" fill="none" stroke="#b98755" stroke-opacity=".35" stroke-width="1"/>
+<path d="M64 3 70 16 64 13 58 16Z M64 125 70 112 64 115 58 112Z" fill="url(#gold)"/>
+<!-- left-facing wolf silhouette -->
+<path d="M101 29 85 35 76 25 72 43 57 37 48 46 31 45 36 55 20 61 30 68 18 77 34 79 28 92 44 87 51 103 61 91 73 98 81 84 94 79 105 64 98 54Z" fill="url(#fur)" stroke="#d5b58c" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="m84 34-8-8-1 21 11-5M49 46 36 45l8 17 9-7" fill="#343a40" stroke="#bd9b72" stroke-width="1"/>
+<path d="M96 48 77 46 60 50 47 59 29 63 41 68 31 74 48 73 59 81 72 78 84 67Z" fill="#c8c2b5"/>
+<path d="m28 63 25-5 20 3-13 7-21 2Z" fill="#e4d9c7"/>
+<path d="m27 63 8-5 5 5-8 4Z" fill="#17191b"/>
+<path d="m54 58 9-5 8 3-8 5Z" fill="#17191b"/>
+<path d="m53 65 13 1 12 8-8 15-9-8-11-3-8-7Z" fill="#17191b" stroke="#c49a6c" stroke-width="1"/>
+<path d="m54 68 7 1-2 9-5-4ZM66 68l7 3-4 9-5-5ZM77 72l5 1-5 8-4-4Z" fill="#f0dfc1"/>
+<path d="m55 78 10 4 11-2-8 10-11-3Z" fill="#aeb0aa"/>
+<path d="m44 56 12-8 13-3 9 4-14 1-10 7-11 4Z" fill="#f0e5d2"/>
+<path d="m69 48 10-7 7 2-9 9ZM79 58l13-4-7 9-9 3Z" fill="#777d80"/>
+<path d="m52 55 7-4 7 1-8 5Z" fill="url(#eye)"/>
+<path d="m58 55 5-1-3 3Z" fill="#171719"/>
+<path d="m40 81 10 4 4 12-9-8ZM82 78l11-5-5 13-11 8Z" fill="#51575b"/>
+<path d="m32 92 15-5 7 14-11-5ZM91 82l10-8-4 17-12 8Z" fill="#30363a"/>
+<path d="m47 101 9-10 7 7 8-7 10 10-16-4-8 8Z" fill="url(#gold)" opacity=".9"/>
+</svg>
