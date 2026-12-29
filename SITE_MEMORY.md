@@ -487,3 +487,10 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Added contract tests for the separate five-link global menu, account/hamburger controls, anchor routing, preserved five SPA tabs and founder layout. Updated the older shared-layout contract to expect the new global navigation labels.
 - Latest branch preview deploy is 6b3402a9735eca8a85764400, state ready, commit 7a16ed345c83c17b38a6841158fa54f74a6a70f7; stable preview alias https://deploy-preview-6--veyrathgame.netlify.app/. Build command continues to run JS syntax check and Node contract suite. Ten test cases are present; latest deploy reached ready. Netlify did not return a screenshot URL for the last CSS-only deploy, so do not claim viewport-specific visual review.
 - Changes remain on corporate-portal-migration; production main, Cloudflare Pages settings and live deployment remain untouched.
+
+
+## 2026-12-29 — Shared header viewport alignment
+- Moved the app frame below the shared sticky global header; app-frame min-height now subtracts the global header height. Mobile --header-height is aligned to the shared 70px header so the fixed left rail / mobile layout does not overlap it or create an extra viewport of blank space.
+- Added contract assertions for desktop/mobile shared-header sizing.
+- Latest content deploy: 6b3402e8761c5aec944b74bb, state ready, commit b02aa7a78eaa46b0d1cc3eff2f8c315521194f94. Ten Node contract tests are present in the configured build command; the ready deploy confirms the command exited successfully. Preview alias: https://deploy-preview-6--veyrathgame.netlify.app/.
+- No post-change browser session or viewport-specific screenshots were available. Source syntax checks passed for both shared-layout.js and ochre-app.js; global nav routes, anchor parser, founder layout and five-tab preservation were checked from the committed source.
