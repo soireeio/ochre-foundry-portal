@@ -1,4 +1,4 @@
-import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs";
+import { normalizeUsername, passwordPolicyError, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs";
 
 (() => {
   "use strict";
@@ -60,8 +60,11 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     document.querySelectorAll("[data-auth-mode]").forEach((tab) => {
       const selected = tab.dataset.authMode === authMode;
       tab.classList.toggle("is-active", selected);
-      tab.setAttribute("aria-selected", String(selected));
+      if (tab.getAttribute("role") === "tab") tab.setAttribute("aria-selected", String(selected));
+      else tab.removeAttribute("aria-selected");
     });
+    const secondaryActions = $("#auth-secondary-actions");
+    if (secondaryActions) secondaryActions.hidden = authMode === "recover" || authMode === "legacy";
     $("#auth-form").hidden = authMode === "recover" || authMode === "legacy";
     $("#recovery-form").hidden = authMode !== "recover";
     $("#legacy-form").hidden = authMode !== "legacy";
@@ -85,9 +88,9 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     const messages = {
       invalid_credentials: copy("Kullanıcı adı veya parola hatalı.", "Username or password is incorrect."),
       username_unavailable: copy("Bu kullanıcı adı kullanılamıyor. Başka bir ad dene.", "That username is unavailable. Try another one."),
-      password_policy: copy("Parola 12–72 UTF-8 bayt aralığında olmalı.", "Password must be 12–72 UTF-8 bytes."),
-      password_compromised: copy("Bu parola bilinen veri ihlallerinde bulundu. Farklı ve benzersiz bir parola seç.", "This password appears in known data breaches. Choose a different, unique password."),
-      password_check_unavailable: copy("Parola güvenlik kontrolü şu anda çalışmıyor. Güvenlik nedeniyle işlem durduruldu; daha sonra tekrar dene.", "Password security screening is temporarily unavailable. The operation was stopped for safety; try again later."),
+      password_policy: copy("Parola en az 8 karakter olmalı.", "Use a password with at least 8 characters."),
+      password_compromised: copy("Bu parola çok yaygın veya daha önce sızdırılmış. Başka bir parola dene.", "This password is common or has appeared in a data breach. Choose another one."),
+      password_check_unavailable: copy("Güvenlik kontrolü şu anda yapılamıyor. Lütfen biraz sonra tekrar dene.", "The security check is temporarily unavailable. Please try again shortly."),
       invalid_input: copy("Bilgileri kontrol edip tekrar dene.", "Check the details and try again."),
       rate_limited: copy("Çok fazla deneme yapıldı. Bir süre bekleyip tekrar dene.", "Too many attempts. Wait a while and try again."),
       recovery_invalid: copy("Kullanıcı adı veya kurtarma kodu geçersiz ya da daha önce kullanılmış.", "The username or recovery code is invalid or has already been used."),
@@ -101,6 +104,13 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
       recovery_setup_failed: copy("Kurtarma kodları oluşturulamadı. Mevcut kodların korunmuş olabilir; tekrar denemeden önce durumu kontrol et.", "Recovery codes could not be generated. Your previous codes may still be valid; check before retrying.")
     };
     return messages[code] || copy("İşlem tamamlanamadı. Bilgileri kontrol edip tekrar dene.", "The operation could not be completed. Check your details and try again.");
+  }
+
+  function passwordPolicyMessage(value) {
+    const issue = passwordPolicyError(value);
+    if (issue === "too_short") return ["Parola en az 8 karakter olmalı.", "Use at least 8 characters."];
+    if (issue === "too_long") return ["Parola çok uzun; daha kısa bir parola kullan.", "Password is too long; choose a shorter one."];
+    return null;
   }
 
   async function invokeAuth(action, payload = {}, authenticated = false) {
@@ -419,38 +429,59 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     $("#passport-player-name").textContent = passportName;
     $("#passport-player-avatar").textContent = initialsFor(passportName) || "O";
 
-    const [gamesResult, savesResult, entitlementsResult, friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult] = await Promise.all([
+    const [gamesResult, savesResult, entitlementsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
       client.from("ochre_cloud_saves").select("game_id,slot_key,revision,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
-      client.from("ochre_entitlements").select("game_id,platform,status,granted_at,expires_at").eq("user_id", user.id).order("granted_at", { ascending: false }),
-      client.from("ochre_friends").select("id,requester_id,addressee_id,status,created_at").or("requester_id.eq." + user.id + ",addressee_id.eq." + user.id).order("created_at", { ascending: false }),
-      client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(10),
-      client.from("ochre_achievements").select("game_id,achievement_key,title,description,title_en,description_en,points,is_secret,is_active").eq("is_active", true).order("game_id"),
-      client.from("ochre_user_achievements").select("game_id,achievement_key,verification_status,unlocked_at").eq("user_id", user.id).order("unlocked_at", { ascending: false }),
-      client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked,reported_xp,reported_level").eq("user_id", user.id).maybeSingle()
+      client.from("ochre_entitlements").select("game_id,platform,status,granted_at,expires_at").eq("user_id", user.id).order("granted_at", { ascending: false })
     ]);
-    if ([gamesResult,savesResult,entitlementsResult,friendsResult,sessionsResult,catalogueResult,unlocksResult,statsResult].some((result) => result.error)) {
-      setStatus("#dashboard-status", "Oyuncu ağı verileri alınamadı. Veritabanı izinlerini kontrol etmek gerekiyor.", "Could not load player-network data. Database permissions need to be checked.");
+    if ([gamesResult, savesResult, entitlementsResult].some((result) => result.error)) {
+      setStatus("#dashboard-status", "Profilin açıldı ancak bazı temel veriler yüklenemedi. Biraz sonra yenilemeyi dene.", "Your profile opened, but some core data could not be loaded. Try refreshing shortly.");
       return;
     }
 
     const games = gamesResult.data || [];
     const saves = savesResult.data || [];
-    const friends = friendsResult.data || [];
-    const friendIds = [...new Set(friends.flatMap((row) => [row.requester_id, row.addressee_id]).filter((id) => id !== user.id))];
-    let friendProfiles = [];
-    if (friendIds.length) {
-      const profilesResult = await client.from("ochre_profiles").select("user_id,player_id,display_name").in("user_id", friendIds);
-      if (!profilesResult.error) friendProfiles = profilesResult.data || [];
-    }
-
     renderGames(games, saves);
     renderSaves(saves, games);
     renderEntitlements(entitlementsResult.data || [], games);
-    renderFriends(friends, friendProfiles, user.id);
-    renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
-    renderActivity(sessionsResult.data || [], games, statsResult.data || null);
-    setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
+    setStatus("#dashboard-status", "Profilin hazır. Diğer bölümler arka planda yükleniyor…", "Your profile is ready. The remaining sections are loading in the background…");
+
+    const loadSecondaryData = async () => {
+      try {
+        const [friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult] = await Promise.all([
+          client.from("ochre_friends").select("id,requester_id,addressee_id,status,created_at").or("requester_id.eq." + user.id + ",addressee_id.eq." + user.id).order("created_at", { ascending: false }),
+          client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(10),
+          client.from("ochre_achievements").select("game_id,achievement_key,title,description,title_en,description_en,points,is_secret,is_active").eq("is_active", true).order("game_id"),
+          client.from("ochre_user_achievements").select("game_id,achievement_key,verification_status,unlocked_at").eq("user_id", user.id).order("unlocked_at", { ascending: false }),
+          client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked,reported_xp,reported_level").eq("user_id", user.id).maybeSingle()
+        ]);
+        if (currentUser?.id !== user.id) return;
+        if ([friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult].some((result) => result.error)) {
+          setStatus("#dashboard-status", "Profilin hazır. Bazı ek bölümler şu anda yüklenemiyor.", "Your profile is ready. Some additional sections are temporarily unavailable.");
+          return;
+        }
+
+        const friends = friendsResult.data || [];
+        const friendIds = [...new Set(friends.flatMap((row) => [row.requester_id, row.addressee_id]).filter((id) => id !== user.id))];
+        let friendProfiles = [];
+        if (friendIds.length) {
+          const profilesResult = await client.from("ochre_profiles").select("user_id,player_id,display_name").in("user_id", friendIds);
+          if (!profilesResult.error) friendProfiles = profilesResult.data || [];
+        }
+        if (currentUser?.id !== user.id) return;
+        renderFriends(friends, friendProfiles, user.id);
+        renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
+        renderActivity(sessionsResult.data || [], games, statsResult.data || null);
+        setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
+      } catch {
+        if (currentUser?.id === user.id) setStatus("#dashboard-status", "Profilin hazır. Bazı ek bölümler şu anda yüklenemiyor.", "Your profile is ready. Some additional sections are temporarily unavailable.");
+      }
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => { void loadSecondaryData(); }, { timeout: 900 });
+    } else {
+      window.setTimeout(() => { void loadSecondaryData(); }, 0);
+    }
   }
 
   async function refreshPassport() {
@@ -474,7 +505,8 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     const username = normalizeUsername($("#auth-username").value);
     const password = $("#auth-password").value;
     if (!username) { setStatus("#auth-status", "Kullanıcı adı 3–20 karakter olmalı; yalnızca a–z, 0–9 ve alt çizgi kullanılabilir.", "Username must be 3–20 characters and use only a–z, 0–9 and underscore."); return; }
-    if (!validatePassword(password)) { setStatus("#auth-status", "Parola 12–72 UTF-8 bayt aralığında olmalı.", "Password must be 12–72 UTF-8 bytes."); return; }
+    const policyMessage = passwordPolicyMessage(password);
+    if (policyMessage) { setStatus("#auth-status", policyMessage[0], policyMessage[1]); return; }
     const button = $("#auth-submit"), idleText = button.textContent;
     setButtonBusy(button, true, idleText);
     try {
@@ -504,10 +536,10 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     const username = normalizeUsername($("#recovery-username").value), code = normalizeRecoveryCode($("#recovery-code").value);
     const password = $("#recovery-password").value, confirmation = $("#recovery-password-confirm").value;
     if (!username || !isRecoveryCode(code)) { setStatus("#auth-status", "Kullanıcı adını ve 20 karakterlik kurtarma kodunu kontrol et.", "Check your username and 20-character recovery code."); return; }
-    if (!validatePassword(password) || password !== confirmation) {
-      const tr = password !== confirmation ? "Parolalar eşleşmiyor." : "Parola 12–72 UTF-8 bayt aralığında olmalı.";
-      const en = password !== confirmation ? "Passwords do not match." : "Password must be 12–72 UTF-8 bytes.";
-      setStatus("#auth-status", tr, en); return;
+    const policyMessage = passwordPolicyMessage(password);
+    if (policyMessage || password !== confirmation) {
+      const message = password !== confirmation ? ["Parolalar eşleşmiyor.", "Passwords do not match."] : policyMessage;
+      setStatus("#auth-status", message[0], message[1]); return;
     }
     const button = $("#recovery-submit"), idleText = button.textContent;
     setButtonBusy(button, true, idleText);
@@ -543,10 +575,10 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     event.preventDefault();
     if (!currentUser) return showSignedOut();
     const username = normalizeUsername($("#claim-username").value), password = $("#claim-password").value, confirmation = $("#claim-password-confirm").value;
-    if (!username || !validatePassword(password) || password !== confirmation) {
-      const tr = !username ? "Kullanıcı adı biçimini kontrol et." : password !== confirmation ? "Parolalar eşleşmiyor." : "Parola 12–72 UTF-8 bayt aralığında olmalı.";
-      const en = !username ? "Check the username format." : password !== confirmation ? "Passwords do not match." : "Password must be 12–72 UTF-8 bytes.";
-      setStatus("#claim-status", tr, en); return;
+    const policyMessage = passwordPolicyMessage(password);
+    if (!username || policyMessage || password !== confirmation) {
+      const message = !username ? ["Kullanıcı adı biçimini kontrol et.", "Check the username format."] : password !== confirmation ? ["Parolalar eşleşmiyor.", "Passwords do not match."] : policyMessage;
+      setStatus("#claim-status", message[0], message[1]); return;
     }
     const button = $("#claim-account-form button[type=submit]"), idleText = button.textContent;
     setButtonBusy(button, true, idleText);
@@ -617,8 +649,9 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     event.preventDefault();
     const password = $("#game-password").value;
     const confirmation = $("#game-password-confirm").value;
-    if (password.length < 12 || password.length > 72) {
-      setStatus("#password-status", "Ochre ID parolası 12–72 karakter olmalı.", "Ochre ID password must be 12–72 characters.");
+    const policyMessage = passwordPolicyMessage(password);
+    if (policyMessage) {
+      setStatus("#password-status", policyMessage[0], policyMessage[1]);
       return;
     }
     if (password !== confirmation) {
