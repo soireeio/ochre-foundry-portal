@@ -154,3 +154,8 @@ test("preview and detail tilt setup always receives element collections",()=>{
  assert.ok(!js.includes('prepareTiltItems($(".preview-card",host))'));
  assert.ok(!js.includes('prepareTiltItems($(".sheet-description,.sheet-feature-block,.sheet-lore-section,.sheet-media-block,.sheet-actions",sheet)'));
 });
+
+test("active app tab exposes aria-current page and inactive tabs expose false",()=>{
+ const js=read("site/assets/ochre-app.js");
+ assert.ok(js.includes('button.setAttribute("aria-current",active?"page":"false")'));
+});
