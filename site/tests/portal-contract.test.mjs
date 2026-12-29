@@ -174,8 +174,8 @@ test("preview section is a compact vertical game list, not a media feed",()=>{
  assert.ok(js.includes("preview-question-mark"));
  assert.ok(js.includes('Array.from({length:2}'));
  assert.ok(js.includes('state.lang==="tr"?"Yakında":"Coming soon"'));
- assert.ok(css.includes("grid-template-columns:72px minmax(0,1fr) auto"));
- assert.ok(css.includes("min-height:98px"));
+ assert.ok(css.includes("grid-template-columns:108px minmax(0,1fr) auto"));
+ assert.ok(css.includes("min-height:132px"));
  assert.ok(css.includes("preview-coming-state"));
 });
 
