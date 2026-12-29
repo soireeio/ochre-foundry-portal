@@ -579,3 +579,9 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Kullanıcı geri bildirimi üzerine önceki ayrıntılı/arma benzeri kurt çizimi de kaldırıldı. Ana sekme için bronz halka ve arka plan plakası olmayan, küçük ölçekte okunaklı kalacak sade bir kurt başı silüeti hazırlandı. Sivri kulaklar, uzun burun, burun ucu, açık çene/diş ayrımı ve tek kehribar göz vurgusu korundu.
 - Yeni görsel üretilmedi; yalnızca `site/assets/ochre-wolf-crest.svg` değiştirildi. Bu değişiklik henüz gerçek site tarayıcısında doğrulanmadı.
 - Yalnızca `corporate-portal-migration` dalı hedeflendi; üretim `main` ve Cloudflare Pages üretim ayarları değiştirilmedi.
+
+
+## 2026-12-30 — Hazır kurt başı illüstrasyonuna geçiş
+- Kullanıcının açık geri bildirimi üzerine elle çizilmiş geometrik kurt denemeleri bırakıldı. Ana sekme simgesi, Lorc tarafından Game-icons için çizilmiş gerçek kurt başı illüstrasyonuyla değiştirildi: Wikimedia Commons'taki `Wolf-head-1.svg` (512×512) dosyası doğrudan kullanılıyor.
+- Kaynak: https://commons.wikimedia.org/wiki/File:Wolf-head-1.svg — Creative Commons Attribution 3.0. Footer'a eser sahibi ve lisans atfı eklendi. Bu, önceki elle çizilmiş şekillerden farklı olarak hazır, tanınabilir bir kurt başı çizimidir.
+- Site HTML güncellemesi commit: a9c9f5341be73102879c10568dcc7a23f6f91cda. Değişiklik yalnızca `corporate-portal-migration` dalındadır. Harici Wikimedia SVG yüklemesinin tarayıcıda çalışması ve görünümü henüz preview üzerinden doğrulanmadı.
