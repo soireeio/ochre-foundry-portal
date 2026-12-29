@@ -131,3 +131,18 @@ test("founder profile keeps logo left and founder information right on desktop",
  assert.ok(js.includes('new URLSearchParams(query).get("anchor")'));
  assert.ok(js.includes("function scrollGlobalAnchor(anchor)"));
 });
+
+test("mythic navigation uses accessible emoji tabs and a compact glass dock",()=>{
+ const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),shared=read("site/assets/shared-layout.css"),layout=read("site/assets/shared-layout.js"),js=read("site/assets/ochre-app.js");
+ const icons=["🐺","🌳","📜","🏹","🧿"];
+ for(const icon of icons)assert.ok(html.includes(">"+icon+"</span>"),"missing mythic tab icon "+icon);
+ assert.equal((html.match(/class="tab-button/g)||[]).length,5);
+ assert.ok(html.includes('data-aria-tr="Ön İzlemeler"')&&html.includes('data-aria-en="Previews"'));
+ assert.ok(css.includes("grid-template-columns:repeat(5,minmax(0,1fr))"));
+ assert.ok(css.includes("backdrop-filter:blur(30px) saturate(190%)"));
+ assert.ok(css.includes("clip:rect(0,0,0,0)"));
+ assert.ok(css.includes("env(safe-area-inset-bottom)"));
+ assert.ok(shared.includes(".of-account-symbol{display:grid"));
+ assert.ok(layout.includes('class="of-account-symbol" aria-hidden="true">🧿</span>'));
+ assert.ok(js.includes("if(changed)window.scrollTo(0,0)"));
+});
