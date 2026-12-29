@@ -33,6 +33,9 @@ function validPassword(value) {
   const size = new TextEncoder().encode(value).length;
   return characters >= 8 && size <= 72;
 }
+function validNewPassword(value) {
+  return validPassword(value) && Array.from(value).length >= 12;
+}
 function loginEmail(username) { return username + "@" + INTERNAL_DOMAIN; }
 async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -85,11 +88,11 @@ Deno.serve(async (req) => {
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_request" }, 400, origin);
   const action = String(body.action ?? "");
   const username = normalizeUsername(body.username);
-  if (!username && action !== "generate_recovery_codes") return json({ error: "invalid_input" }, 400, origin);
+  if (!username && action !== "generate_recovery_codes" && action !== "change_password") return json({ error: "invalid_input" }, 400, origin);
 
   try {
     if (action === "register") {
-      if (!validPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
+      if (!validNewPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
       const displayName = String(body.display_name ?? username).trim() || username;
       if (displayName.length < 2 || displayName.length > 24) return json({ error: "invalid_input" }, 400, origin);
       if (!await consumeRateLimit(req, "register", "all", 5, 86400)) return json({ error: "rate_limited" }, 429, origin);
@@ -115,7 +118,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, session }, 200, origin);
     }
     if (action === "claim") {
-      if (!validPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
+      if (!validNewPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
       const user = await currentUserFromRequest(req);
       if (!user) return json({ error: "session_required" }, 401, origin);
       if (!await consumeRateLimit(req, "claim", username, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
@@ -140,7 +143,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, username }, 200, origin);
     }
     if (action === "recover") {
-      if (!validPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
+      if (!validNewPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
       const code = normalizeCode(body.recovery_code);
       if (!validRecoveryCode(code)) return json({ error: "recovery_invalid" }, 400, origin);
       if (!await consumeRateLimit(req, "recover", username, 5, 900)) return json({ error: "rate_limited" }, 429, origin);
@@ -157,12 +160,10 @@ Deno.serve(async (req) => {
       return json({ ok: true, password_reset: true, session }, 200, origin);
     }
     if (action === "change_password") {
-      if (!validPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
+      if (!validNewPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
       const user = await currentUserFromRequest(req);
       if (!user) return json({ error: "session_required" }, 401, origin);
       if (!await consumeRateLimit(req, "change_password", user.id, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
-      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("user_id").eq("user_id", user.id).maybeSingle();
-      if (handleError || !handle) return json({ error: "account_handle_required" }, 409, origin);
       if (await isPwnedPassword(body.new_password)) return json({ error: "password_compromised" }, 400, origin);
       const { error: passwordError } = await admin.auth.admin.updateUserById(user.id, { password: body.new_password });
       if (passwordError) return json({ error: "password_update_failed" }, 503, origin);
