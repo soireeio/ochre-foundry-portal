@@ -112,6 +112,74 @@
           "en": "Alp is the story's sole protagonist, a young warrior raised in Sakin Oba. Korkut Ata is a wise bard and guide who interprets traces of the past. Aybike is an important character Alp meets in Sakin Oba, with her own will and goals."
         }
       }
+    ],
+    "previews": [
+      {
+        "id": "kokvara-first-look",
+        "kind": "image",
+        "image": "/assets/kokvara-hero-background.png",
+        "title": {
+          "tr": "Bozkırın dünyasına ilk bakış",
+          "en": "A first look into the steppe"
+        },
+        "description": {
+          "tr": "Kokvara Oath'ın atmosferine, bozkırın sert coğrafyasına ve Alp'in yolculuğuna ilk bakış. Bu ön izleme, oyunun görsel kimliğini ve anlatı tonunu tanıtıyor.",
+          "en": "An introduction to Kokvara Oath's atmosphere, the rugged steppe and Alp's journey. This preview presents the game's visual identity and narrative tone."
+        },
+        "date": {
+          "tr": "29 Aralık 2026",
+          "en": "December 29, 2026"
+        },
+        "tags": [
+          "#KokvaraOath",
+          "#Preview",
+          "#GameDev"
+        ]
+      },
+      {
+        "id": "stone-pass-scene",
+        "kind": "image",
+        "image": "/assets/kokvara-main-menu-stage.svg",
+        "title": {
+          "tr": "Taş geçit — sahne konsepti",
+          "en": "Stone pass — environment concept"
+        },
+        "description": {
+          "tr": "Terk edilmiş taş geçit ve sisli dağ sırtları, dünyanın sessiz ama tehditkâr atmosferini kuruyor. Sahne tasarımından bir konsept karesi.",
+          "en": "An abandoned stone pass and mist-covered ridges establish the world's quiet yet ominous atmosphere. A concept frame from environment development."
+        },
+        "date": {
+          "tr": "22 Aralık 2026",
+          "en": "December 22, 2026"
+        },
+        "tags": [
+          "#KokvaraOath",
+          "#EnvironmentArt",
+          "#ConceptArt"
+        ]
+      },
+      {
+        "id": "alp-character-concept",
+        "kind": "image",
+        "image": "/assets/kokvara-alp-stage.svg",
+        "title": {
+          "tr": "Alp'in yolculuğundan bir iz",
+          "en": "A glimpse of Alp's journey"
+        },
+        "description": {
+          "tr": "Alp'in karakter tasarımından bir kare. Tek ana karakterin yolculuğu, bozkırın kültürü ve kişisel geçmişi etrafında şekilleniyor.",
+          "en": "A frame from Alp's character design. The single-protagonist journey is shaped by steppe culture and personal history."
+        },
+        "date": {
+          "tr": "15 Aralık 2026",
+          "en": "December 15, 2026"
+        },
+        "tags": [
+          "#KokvaraOath",
+          "#CharacterArt",
+          "#Devlog"
+        ]
+      }
     ]
   }
 ]
