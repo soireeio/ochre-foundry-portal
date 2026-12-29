@@ -340,3 +340,31 @@ body:before{display:none!important}
 .account-card input:focus{border-color:var(--id-copper-light);box-shadow:0 0 0 3px rgba(197,138,85,.1)}
 @media(hover:none){.account-card,.account-intro,.passport-card{backdrop-filter:none!important}.auth-secondary-actions button{min-height:48px}}
 @media(max-width:600px){.auth-secondary-actions{align-items:flex-start;flex-direction:column;gap:2px}.account-card{padding:24px 20px}.auth-mode-switch [role=tab]{font-size:.72rem}}
+
+/* Ochre ID: tablet/desktop-mode layouts and consistent form sizing. */
+.account-header{width:min(1280px,calc(100% - 40px));min-width:0;gap:18px}
+.account-header nav{min-width:0;gap:clamp(10px,1.8vw,22px)}.account-header nav a{white-space:nowrap}
+.account-layout{width:min(1120px,calc(100% - 40px))}
+@media(max-width:1024px){
+.account-layout{width:min(720px,calc(100% - 40px));grid-template-columns:minmax(0,1fr);gap:28px;padding:clamp(38px,6vw,64px) 0 54px}
+.account-intro{padding:0}.account-intro h1{max-width:680px;font-size:clamp(3.1rem,8vw,5.2rem)}
+.account-intro>p:not(.eyebrow){max-width:650px}.account-card{width:100%;max-width:720px;padding:clamp(24px,4vw,34px);border:1px solid #e9dfcf35}
+.passport-card,.account-footnote{grid-column:auto}
+}
+@media(max-width:700px){
+.account-header{width:calc(100% - 32px);height:auto;min-height:68px;gap:10px}.account-header .brand{gap:8px}
+.account-header .brand img{width:34px;height:34px}.account-header .brand strong{font-size:.62rem;letter-spacing:.12em}
+.account-header .brand small{font-size:.43rem;letter-spacing:.14em}.account-header nav{gap:10px}
+.account-header nav a{font-size:.54rem;letter-spacing:.05em}.language-toggle{width:40px;height:40px;flex:0 0 40px}
+.account-layout{width:calc(100% - 32px);padding:34px 0 44px;gap:20px}
+.account-intro h1{font-size:clamp(2.9rem,11vw,4.2rem);margin:18px 0 14px}.account-intro>p:not(.eyebrow){font-size:.92rem;line-height:1.78}
+.account-card{padding:23px 18px}.account-card h2{font-size:1.75rem}.auth-mode-switch [role=tab]{min-height:48px}
+.passport-card{padding-top:30px}.passport-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.passport-nav a{min-height:44px;margin:0;padding:0 8px;font-size:.58rem}
+.game-password-form{grid-template-columns:1fr}.game-password-form>.button{grid-column:auto}.account-footer{width:calc(100% - 32px)}
+}
+@media(max-width:390px){.account-header nav{gap:6px}.account-header nav a{font-size:.49rem}.account-header .brand small{display:none}.account-intro h1{font-size:2.75rem}.account-card{padding:21px 15px}}
+@media(max-height:620px) and (min-width:701px){
+.account-layout{padding-top:34px;padding-bottom:38px;gap:24px}.account-intro h1{margin-block:16px;font-size:clamp(2.8rem,5.5vw,4.2rem)}
+.account-intro>p:not(.eyebrow){line-height:1.65}
+}

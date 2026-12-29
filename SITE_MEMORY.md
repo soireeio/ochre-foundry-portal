@@ -483,3 +483,16 @@ Updated: 2026-12-29
 - Final source verification: all application JavaScript modules and test-file syntax checks passed after module-import normalization; CSS brace checks passed; bilingual region keys 1–9, all nine region names, the two-tab auth UI, client/server password policy, and homepage mobile image suppression were confirmed. Boundary cases for ASCII, Turkish UTF-8 characters and emoji passed the policy checks. This is source-level validation only; it is not a substitute for running the complete Node test suite or visual browser QA.
 
 - Mobile hero refinement: retained a lightweight landscape image on mobile using `kokvara-hero-landscape.svg` (5.3 KB), avoiding the 1.4 MB PNG without leaving the hero visually empty. Commit: `d4738825`.
+
+
+## 2026-12-29 — Whole-site responsive and compact-viewport correction
+- Owner reported severe desktop-mode layout failures in Chrome on Android: excessive empty space, overlapping header controls, inconsistent spacing and sluggish interaction. Scope expanded to the complete portal, not only the homepage.
+- Added a final responsive-stability layer to each route's existing last-loaded stylesheet, avoiding an extra CSS network request:
+  - Homepage: desktop navigation is now a true inline link row on wide screens; from 1100px down it becomes the same accessible left drawer used on mobile. Tablet editorial columns and section spacing are tightened. Short landscape viewports receive compact hero/section heights.
+  - KOKVARA OATH: the six-link navigation becomes a compact dropdown at 980px and below; atlas/content grids and section rhythm adapt to tablet widths; short landscape hero spacing is reduced.
+  - Founder page: hero collapses cleanly before the text/orbit columns become cramped; value columns and header wrap at appropriate widths.
+  - Ochre ID: account intro and auth panel use a single readable column on tablet/desktop-mode widths; header links, auth tabs, passport navigation and password forms retain usable tap targets.
+  - Player Platform: tablet widths use the existing off-canvas sidebar behavior rather than squeezing the fixed desktop sidebar; topbar and welcome area adapt to narrow/short viewports.
+  - 404: vertical spacing adapts to narrow and landscape displays. /games/ canonical destination now points to the current ochre-foundry.pages.dev host.
+- No account/auth backend, database, player data, game lore, assets or deployment configuration changed. No Actions workflow or Cloudflare deployment was started.
+- Verification planned: CSS brace and breakpoint checks, source-route/link checks, and commit read-back. Obscura visual verification is still required; Chrome will not be used as a substitute.

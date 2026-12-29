@@ -8,3 +8,26 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{border-color:#c58a55!important;box-shadow:0 0 0 3px #c58a551c}
 @keyframes ochreFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Responsive stability for the Kokvara detail page and shared portal surfaces. */
+@media(max-width:980px){
+.studio-backlink{min-height:42px;gap:8px;padding-inline:18px;font-size:.58rem}
+header{height:68px;z-index:70}.head{position:relative;height:68px;gap:12px}.head .brand{min-width:0}
+.head .brand-name{font-size:1rem;letter-spacing:.12em}.head .brand-caption{font-size:.42rem}
+.head .menu-toggle{width:44px;height:44px;display:flex;flex:0 0 44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid rgba(190,157,111,.32);background:rgba(8,12,10,.88);color:#e7d5b5;cursor:pointer}
+.head .menu-toggle span{display:block;width:18px;height:1.5px;background:#e7d5b5;transition:transform .2s,opacity .2s}
+.head .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(6.5px) rotate(45deg)}.head .menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.head .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+.head .nav{position:absolute;top:100%;left:0;right:0;z-index:75;display:none;align-items:stretch;flex-direction:column;gap:0;margin:0;padding:8px 18px 16px;border:1px solid rgba(190,157,111,.22);border-top:0;background:rgba(7,11,10,.98);box-shadow:0 20px 36px rgba(0,0,0,.32)}
+.head .nav.is-open{display:flex}.head .nav a{min-height:48px;display:flex;align-items:center;padding:0 8px;font-size:.72rem;letter-spacing:.08em}
+.head .nav a:after{display:none}.head .nav a:focus-visible{outline-offset:-2px}
+.hero{min-height:620px}.hero-inner{padding-top:94px;padding-bottom:72px}
+.atlas-layout{grid-template-columns:1fr;gap:28px}.atlas-visual{width:min(100%,620px);margin-inline:auto}.atlas-detail{padding:0}
+section.content{padding-block:clamp(64px,8vw,88px)}.section-head{margin-bottom:38px}.section-head h2{font-size:clamp(2.7rem,5.5vw,4.4rem)}
+.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.social-links{grid-template-columns:repeat(2,minmax(0,1fr))}.support{grid-template-columns:1fr}
+}
+@media(max-width:700px){.hero{min-height:600px;min-height:88svh}.hero-inner{padding:84px 0 62px}.grid.three,.social-links{grid-template-columns:1fr}.atlas-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:620px) and (min-width:701px){
+.hero{min-height:510px;padding-block:0}.hero-inner{padding-top:88px;padding-bottom:52px}.hero h1{font-size:clamp(3rem,6.5vw,5rem)}
+.hero-actions{margin-top:22px}.hero-meta{margin-top:18px}section.content{padding-block:64px}
+}
+@media(prefers-reduced-motion:reduce){.head .menu-toggle span{transition:none!important}}
