@@ -413,7 +413,7 @@ body.sheet-open .app-frame{transform:scale(.975) translateY(10px);filter:brightn
 
 /* Compact Google Play-style game catalogue */
 .preview-feed{width:min(100%,780px);max-width:780px;align-items:stretch;gap:11px}
-.preview-card{display:grid!important;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:98px;max-width:100%;padding:12px 16px;border:1px solid rgba(218,187,151,.18);border-radius:15px;background:linear-gradient(115deg,rgba(28,29,28,.92),rgba(13,15,16,.94));color:var(--app-paper);text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.14);transform:none!important}
+.preview-card{display:grid!important;grid-template-columns:108px minmax(0,1fr) auto;align-items:center;gap:18px;width:100%;min-height:132px;max-width:100%;padding:12px 16px;border:1px solid rgba(218,187,151,.18);border-radius:15px;background:linear-gradient(115deg,rgba(28,29,28,.92),rgba(13,15,16,.94));color:var(--app-paper);text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.14);transform:none!important}
 .preview-card:hover{border-color:rgba(197,138,85,.56);background:linear-gradient(115deg,rgba(38,32,27,.94),rgba(15,17,18,.96))}
 .preview-game-icon{width:108px;height:108px;flex:0 0 108px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(202,154,107,.3);border-radius:15px;background:radial-gradient(circle at 50% 35%,#34271e,#111416 72%);color:#d6a477}
 .preview-game-icon img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:4px;background:#111416}
