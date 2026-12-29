@@ -71,7 +71,7 @@ import { normalizeUsername, passwordPolicyError, normalizeRecoveryCode, isRecove
     $("#register-fields").hidden = authMode !== "register";
     const modes = {
       login: [copy("Ochre ID'ye giriş yap.", "Sign in to Ochre ID."), copy("Kullanıcı adın ve parolan Ochre hesabını açar. E-posta gerekmez.", "Your username and password open your Ochre account. No email required."), copy("Giriş yap", "Sign in")],
-      register: [copy("Kendi Ochre ID'ni oluştur.", "Create your Ochre ID."), copy("Bir kullanıcı adı ve güçlü parola belirle. E-posta adresi veya telefon numarası istemiyoruz.", "Choose a username and strong password. No email address or phone number is required."), copy("Hesap oluştur", "Create account")],
+      register: [copy("Kendi Ochre ID'ni oluştur.", "Create your Ochre ID."), copy("Bir kullanıcı adı ve en az 8 karakterli parola belirle. E-posta adresi veya telefon numarası gerekmez.", "Choose a username and a password with at least 8 characters. No email address or phone number is needed."), copy("Hesap oluştur", "Create account")],
       recover: [copy("Hesabına yeniden eriş.", "Recover your account."), copy("Daha önce kaydettiğin tek kullanımlık kurtarma kodlarından birini kullanarak parolanı yenile.", "Reset your password with one of the one-time recovery codes you saved earlier."), copy("Kurtarma koduyla devam et", "Continue with recovery code")],
       legacy: [copy("Mevcut hesabına bağlan.", "Access your existing account."), copy("Eski e-posta tabanlı hesabın için daha önce belirlediğin parolayı kullan. Bu işlem e-posta göndermez.", "Use the password you previously set for your legacy email-based account. This does not send an email."), copy("Eski hesapla giriş yap", "Sign in to legacy account")]
     };
