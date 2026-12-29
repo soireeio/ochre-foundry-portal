@@ -32,7 +32,8 @@ test("the app has exactly five requested sections and no games tab",()=>{
  for(const id of ["ana-sayfa","on-izlemeler","duyurular","indir","profil"])assert.ok(html.includes('data-section="'+id+'"'));
  assert.equal((html.match(/class="tab-button/g)||[]).length,5);
  assert.ok(!html.includes('data-section="oyunlar"'));
- for(const id of ["announcements-feed","downloads-grid","preview-feed","home-featured"])assert.ok(html.includes('id="'+id+'"'));
+ for(const id of ["announcements-feed","downloads-grid","preview-feed"])assert.ok(html.includes('id="'+id+'"'));
+ assert.ok(html.includes("studio-journey")&&!html.includes('id="home-featured"'));
  assert.ok(html.includes('id="game-sheet"'));
  assert.ok(html.includes('id="sheet-close"'));
  assert.ok(html.includes("ochre-app.js"));
@@ -145,7 +146,7 @@ test("mythic navigation uses accessible vector icons and a compact glass dock",(
  assert.ok(css.includes("env(safe-area-inset-bottom)"));
  assert.ok(shared.includes(".of-account-symbol{display:grid"));
  assert.ok(layout.includes("of-mobile-account-link"));
- assert.ok(layout.includes("founderIcon"));
+ assert.ok(layout.includes("icons.founder")&&layout.includes("icons.account"));
  assert.ok(js.includes("if(changed)window.scrollTo(0,0)"));
 });
 
@@ -168,7 +169,8 @@ test("preview section is a compact vertical game list, not a media feed",()=>{
  assert.equal(games.length,1);
  assert.equal(games[0].id,"kokvara-oath");
  assert.ok(js.includes('games.map(game=>openButton(game,"preview-card"'));
- assert.ok(js.includes("/assets/kokvara-oath-mark.svg"));
+ assert.ok(js.includes("/assets/ulukayin-tree-mark.svg"));
+ assert.ok(js.includes("preview-question-mark"));
  assert.ok(js.includes('Array.from({length:2}'));
  assert.ok(js.includes('state.lang==="tr"?"Yakında":"Coming soon"'));
  assert.ok(css.includes("grid-template-columns:72px minmax(0,1fr) auto"));
@@ -207,4 +209,53 @@ test("Ochre ID exposes separate passwordless create-account and existing-account
  assert.ok(js.includes('function setAuthMode(mode)'));
  assert.ok(css.includes(".auth-mode-switch"));
  assert.ok(css.includes(".auth-mode-button.is-active"));
+});
+
+
+test("home page promotes Ochre Foundry and its creative process, never a game card",()=>{
+ const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),js=read("site/assets/ochre-app.js");
+ assert.ok(html.includes("studio-journey"));
+ assert.ok(html.includes("studio-manifesto"));
+ for(const step of ["Bir fikir doğar","Bir evren kurulur","Dünya oynanır hâle gelir","Oyuncuyla tamamlanır"])assert.ok(html.includes(step));
+ assert.ok(!html.includes('id="home-featured"'));
+ assert.ok(!js.includes('host.innerHTML=openButton(g,"featured-game"'));
+ assert.ok(css.includes(".studio-process{display:grid"));
+});
+
+test("global mobile menu gives every destination its own icon and supporting copy",()=>{
+ const layout=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
+ for(const key of ["studio","worlds","log","founder","contact","account"])assert.ok(layout.includes(key+':\'')||layout.includes(key+":['"),key+" icon or copy missing");
+ assert.ok(layout.includes("of-menu-copy"));
+ assert.ok(layout.includes("of-menu-arrow"));
+ assert.ok(css.includes(".of-menu-copy strong"));
+ assert.ok(css.includes(".of-global-nav .of-menu-item"));
+ assert.ok(css.includes(".of-global-nav .of-mobile-account-link"));
+});
+
+test("founder uses the connected GitHub avatar, a distinct founder title and centered empty team cards",()=>{
+ const html=read("site/index.html"),css=read("site/assets/ochre-app.css");
+ assert.ok(html.includes("https://avatars.githubusercontent.com/u/361752753?v=4"));
+ assert.ok(html.includes("Kurucu ve Yaratıcı Yönetmen"));
+ assert.ok(html.includes('id="team-title"'));
+ assert.equal((html.match(/class="team-member"/g)||[]).length,3);
+ assert.equal((html.match(/class="team-avatar"/g)||[]).length,3);
+ assert.ok(css.includes(".team-section{text-align:center"));
+ assert.ok(css.includes(".team-avatar{display:grid;place-items:center"));
+});
+
+test("player and founder header symbols are distinct and perfectly centered",()=>{
+ const layout=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
+ assert.ok(layout.includes("founder:'<svg"));
+ assert.ok(layout.includes("account:'<svg"));
+ assert.ok(css.includes(".of-account-symbol{width:22px;height:22px;margin:0!important"));
+ assert.ok(css.includes("justify-self:center;align-self:center"));
+});
+
+test("primary account action keeps its icon when the mode label changes",()=>{
+ const html=read("site/account/index.html"),js=read("site/assets/ochre-id.js"),css=read("site/assets/ochre-account.css");
+ assert.ok(html.includes('class="auth-submit-icon"'));
+ assert.ok(html.includes('id="auth-submit-label"'));
+ assert.ok(js.includes('$("#auth-submit-label").textContent'));
+ assert.ok(!js.includes('$("#auth-submit").textContent'));
+ assert.ok(css.includes("#auth-submit{display:flex;align-items:center;justify-content:center"));
 });
