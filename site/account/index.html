@@ -39,12 +39,13 @@
 
   <section class="account-card" id="auth-panel" aria-labelledby="auth-title">
     <div class="card-kicker">01 / OCHRE ID</div>
-    <h2 id="auth-title" data-tr="Hesabına bağlan." data-en="Connect to your account.">Hesabına bağlan.</h2>
-    <p class="card-copy" data-tr="E-posta adresini gir. Sana güvenli, tek kullanımlık bir giriş bağlantısı gönderelim. İlk girişin aynı zamanda Ochre ID hesabını oluşturur." data-en="Enter your email address. We'll send you a secure, one-time sign-in link. Your first sign-in also creates your Ochre ID account.">E-posta adresini gir. Sana güvenli, tek kullanımlık bir giriş bağlantısı gönderelim. İlk girişin aynı zamanda Ochre ID hesabını oluşturur.</p>
-    <form id="auth-form" novalidate>
+<h2 id="auth-title" data-tr="Oyuncu hesabın." data-en="Your player account.">Oyuncu hesabın.</h2>
+<p class="card-copy" id="auth-copy" data-tr="Yeni bir Ochre ID oluştur veya mevcut hesabına güvenli e-posta bağlantısıyla giriş yap." data-en="Create a new Ochre ID or securely sign in to your existing account with an email link.">Yeni bir Ochre ID oluştur veya mevcut hesabına güvenli e-posta bağlantısıyla giriş yap.</p>
+<div class="auth-mode-switch" role="group" aria-label="Hesap işlemi"><button class="auth-mode-button is-active" id="auth-mode-signup" type="button" data-auth-mode="signup" aria-pressed="true"><span class="auth-mode-icon" aria-hidden="true">＋</span><span data-tr="Yeni hesap oluştur" data-en="Create account">Yeni hesap oluştur</span></button><button class="auth-mode-button" id="auth-mode-login" type="button" data-auth-mode="login" aria-pressed="false"><span class="auth-mode-icon" aria-hidden="true">↗</span><span data-tr="Hesaba giriş yap" data-en="Sign in">Hesaba giriş yap</span></button></div>
+      <label for="email" data-tr="E-posta adresi" data-en="Email address">E-posta adresi</label>
       <label for="email" data-tr="E-posta adresi" data-en="Email address">E-posta adresi</label>
       <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="name@example.com">
-      <button class="button primary" id="auth-submit" type="submit" data-tr="Giriş bağlantısı gönder" data-en="Send sign-in link">Giriş bağlantısı gönder</button>
+      <button class="button primary" id="auth-submit" type="submit" data-tr="Hesap oluştur" data-en="Create account">Hesap oluştur</button>
     </form>
     <button class="text-action auth-reset-link" id="reset-password" type="button" data-tr="Parolamı unuttum" data-en="Forgot password">Parolamı unuttum</button>
     <form class="recovery-form" id="recovery-form" hidden>
