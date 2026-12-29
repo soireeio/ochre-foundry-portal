@@ -423,3 +423,11 @@ Updated: 2026-12-29
 - Canlı `https://ochre-foundry.pages.dev/assets/ochre-homepage.css` isteği 404 döndürüyordu. Production Pages dalı `ochre-foundry-portal` içindeki `site/index.html` dosyası bu CSS dosyasını çağırıyor, ancak aynı dalın `site/assets/` dizininde dosya bulunmuyordu. Dosyanın kendisi yalnızca başka bir refte (commit `120e6e9`) bulunuyordu.
 - 15.4 KB'lık `site/assets/ochre-homepage.css` dosyası doğrulanmış kaynak commitinden alınıp doğrudan `ochre-foundry-portal` dalına eklendi. Kaynak commit: `91f77f0816415db0fffd56977479de30df407327`.
 - Bu commit, Cloudflare Pages'in production branch ayarı `ochre-foundry-portal` ise otomatik dağıtımı tetiklemelidir. Canlı CSS yanıtı henüz tekrar doğrulanmadı; deployment tamamlanmadan düzeltme yayında sayılmayacak.
+
+
+## 2026-12-29 — Ochre ID giriş ve kayıt arayüzü
+- Kullanıcının isteğiyle yalnızca /account/ giriş/kayıt yüzeyi görsel olarak yenilendi. Yeni son katman site/assets/ochre-id-auth-visual.css, mevcut sayfanın sonuna yükleniyor.
+- Giriş ve hesap oluşturma sekmeleri daha belirgin birincil seçenekler olarak; hesap kurtarma ve eski hesap erişimi daha sakin ikincil seçenekler olarak görsel hiyerarşiye alındı. Form alanları, parola gösterme kontrolü, ana işlem düğmesi, durum mesajı ve güvenlik bilgilendirmesi yeniden biçimlendirildi.
+- Masaüstü/tablet/telefon kırılımları, 44px üzeri etkileşim alanları, klavye odak görünürlüğü ve reduced-motion davranışı eklendi.
+- Supabase, Edge Function, kayıt/giriş/parola/kurtarma iş mantığı ve kullanıcı verileri değiştirilmedi. HTML'e yalnızca yeni CSS bağlantısı eklendi.
+- Kaynak commitleri: e071fe9695b7b86a55ab00eb1503a9435de4327d (CSS), 4ad3ff64b31908618639128a4754db5ba0f7e721 (HTML bağlantısı). GitHub Actions manuel olarak başlatılmadı. Cloudflare canlı dağıtımı ve tarayıcı ekran görüntüsü henüz doğrulanmadı.
