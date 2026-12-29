@@ -498,3 +498,7 @@ Updated: 2026-12-29
 - Verification planned: CSS brace and breakpoint checks, source-route/link checks, and commit read-back. Obscura visual verification is still required; Chrome will not be used as a substitute.
 
 - Performance follow-up: the 1.4 MB hero PNG preload is now restricted to widths above 1100px. At 1100px and below, including Android Chrome desktop mode, the hero uses the existing 5.3 KB landscape SVG. The homepage menu's focus restoration and resize-close breakpoint now match the 1100px drawer breakpoint.
+
+
+- Responsive-pass source verification completed: **13/13 checks passed**. Verified balanced CSS blocks across all five affected stylesheets; desktop homepage inline navigation and 1100px drawer behavior; homepage focus/resize breakpoint alignment; tablet SVG delivery and desktop-only PNG preload; Kokvara Oath menu CSS/JS selector agreement; Founder/Ochre ID/Player Platform breakpoints and navigation hooks; final stylesheet order on account/founder routes; 404 compact-height rules; and the /games/ canonical host. This is source-level validation, not a rendered layout test.
+- Remaining verification limits: no Obscura browser/screenshot integration is available in this chat, so no Obscura visual QA is claimed. Chrome was not used. The complete Node test suite was not run. No GitHub Actions workflow or Cloudflare deployment was started.
