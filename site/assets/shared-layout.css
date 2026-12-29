@@ -40,3 +40,32 @@
  .of-game-nav a{font-size:.55rem}.of-all-games{display:none}
 }
 @media(prefers-reduced-motion:reduce){.of-global-nav a,.of-account-link{transition:none}}
+
+
+/* Global studio navigation — shared by the portal and standalone pages */
+.of-global-header{height:78px}
+.of-global-head{width:min(1440px,calc(100% - 72px));gap:clamp(14px,2vw,30px)}
+.of-global-nav{gap:clamp(12px,1.55vw,24px);min-width:0}
+.of-global-nav a{white-space:nowrap;font-size:clamp(.54rem,.62vw,.66rem);letter-spacing:.1em}
+.of-global-actions{gap:10px}
+.of-nav-mobile-footer{display:none}
+@media(max-width:1020px) and (min-width:768px){
+ .of-global-head{width:calc(100% - 40px);gap:14px}
+ .of-brand{gap:8px}.of-brand-name{font-size:.75rem;letter-spacing:.14em}
+ .of-global-nav{gap:10px}.of-global-nav a{font-size:.52rem;letter-spacing:.06em}
+ .of-account-link{padding-inline:10px;font-size:.54rem}
+ .of-global-actions{gap:7px}
+}
+@media(max-width:767px){
+ .of-global-header{height:70px}
+ .of-global-head{width:calc(100% - 28px);gap:8px}
+ .of-global-nav{display:none;position:fixed;top:70px;left:0;right:0;bottom:0;z-index:1001;padding:24px 24px calc(34px + env(safe-area-inset-bottom));background:#090a0b;overflow-y:auto;align-items:stretch;flex-direction:column;gap:0}
+ .of-global-nav.is-open{display:flex}
+ .of-global-nav a{display:flex;align-items:center;min-height:66px;border-bottom:1px solid var(--of-line);font-size:.82rem;letter-spacing:.15em;white-space:normal}
+ .of-global-actions{gap:7px}
+ .of-account-link{min-height:40px;padding:0 10px;font-size:.54rem;letter-spacing:.07em}
+ .of-global-header .lang{display:none}
+ .of-global-header .menu-toggle{display:inline-grid;place-items:center}
+ .of-nav-mobile-footer{display:flex;padding-top:22px}
+ .of-mobile-language{min-width:52px;height:42px;border:1px solid var(--of-line);background:#ffffff04;color:var(--of-paper);font-size:.68rem;letter-spacing:.12em}
+}
