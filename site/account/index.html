@@ -38,29 +38,31 @@
   </section>
 
   <section class="account-card" id="auth-panel" aria-labelledby="auth-title">
-    <div class="card-kicker">01 / OCHRE ID</div>
+    <div class="card-kicker">OCHRE ID</div>
     <h2 id="auth-title" data-tr="Ochre ID'ye giriş yap." data-en="Sign in to Ochre ID.">Ochre ID'ye giriş yap.</h2>
     <p class="card-copy" id="auth-description" data-tr="E-posta adresi gerekmez. Kullanıcı adın ve parolan Ochre ekosistemindeki hesabını açar." data-en="No email address required. Your username and password unlock your Ochre ecosystem account.">E-posta adresi gerekmez. Kullanıcı adın ve parolan Ochre ekosistemindeki hesabını açar.</p>
     <div class="auth-mode-switch" role="tablist" aria-label="Hesap işlemi">
       <button type="button" role="tab" aria-selected="true" class="is-active" data-auth-mode="login" data-tr="Giriş yap" data-en="Sign in">Giriş yap</button>
       <button type="button" role="tab" aria-selected="false" data-auth-mode="register" data-tr="Hesap oluştur" data-en="Create account">Hesap oluştur</button>
-      <button type="button" role="tab" aria-selected="false" data-auth-mode="recover" data-tr="Hesabı kurtar" data-en="Recover account">Hesabı kurtar</button>
-      <button type="button" role="tab" aria-selected="false" data-auth-mode="legacy" data-tr="Eski hesap" data-en="Existing account">Eski hesap</button>
     </div>
     <form id="auth-form" class="auth-form" novalidate>
       <div class="auth-field"><label for="auth-username" data-tr="Kullanıcı adı" data-en="Username">Kullanıcı adı</label><input id="auth-username" name="username" type="text" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="ornek_oyuncu"><small class="field-hint" data-tr="3–20 karakter · a–z, 0–9 ve alt çizgi" data-en="3–20 characters · a–z, 0–9 and underscore">3–20 karakter · a–z, 0–9 ve alt çizgi</small></div>
-      <div class="auth-field"><label for="auth-password" data-tr="Parola" data-en="Password">Parola</label><div class="password-input-wrap"><input id="auth-password" name="password" type="password" minlength="12" maxlength="72" autocomplete="current-password" required><button type="button" class="password-visibility" data-password-toggle="auth-password" aria-label="Parolayı göster" data-show-tr="Göster" data-hide-tr="Gizle" data-show-en="Show" data-hide-en="Hide">Göster</button></div></div>
+      <div class="auth-field"><label for="auth-password" data-tr="Parola" data-en="Password">Parola</label><div class="password-input-wrap"><input id="auth-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" required><button type="button" class="password-visibility" data-password-toggle="auth-password" aria-label="Parolayı göster" data-show-tr="Göster" data-hide-tr="Gizle" data-show-en="Show" data-hide-en="Hide">Göster</button></div><small class="field-hint password-policy-hint" data-tr="En az 8 karakter." data-en="At least 8 characters.">En az 8 karakter.</small></div>
       <div id="register-fields" hidden>
         <div class="auth-field"><label for="auth-display-name" data-tr="Görünen ad (isteğe bağlı)" data-en="Display name (optional)">Görünen ad (isteğe bağlı)</label><input id="auth-display-name" name="display-name" type="text" maxlength="24" autocomplete="nickname" placeholder="Alp"></div>
-        <div class="auth-field"><label for="auth-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="auth-password-confirm" name="password-confirm" type="password" minlength="12" maxlength="72" autocomplete="new-password"></div>
+        <div class="auth-field"><label for="auth-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="auth-password-confirm" name="password-confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password"></div>
       </div>
       <button class="button primary" id="auth-submit" type="submit" data-tr="Giriş yap" data-en="Sign in">Giriş yap</button>
     </form>
+    <div class="auth-secondary-actions" id="auth-secondary-actions">
+      <button type="button" data-auth-mode="recover" data-tr="Hesabımı kurtar" data-en="Recover account">Hesabımı kurtar</button>
+      <button type="button" data-auth-mode="legacy" data-tr="Eski hesabım var" data-en="I have an existing account">Eski hesabım var</button>
+    </div>
     <form id="recovery-form" class="auth-form" novalidate hidden>
       <div class="auth-field"><label for="recovery-username" data-tr="Kullanıcı adı" data-en="Username">Kullanıcı adı</label><input id="recovery-username" type="text" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" required></div>
       <div class="auth-field"><label for="recovery-code" data-tr="Tek kullanımlık kurtarma kodu" data-en="One-time recovery code">Tek kullanımlık kurtarma kodu</label><input id="recovery-code" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" required></div>
-      <div class="auth-field"><label for="recovery-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="recovery-password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
-      <div class="auth-field"><label for="recovery-password-confirm" data-tr="Yeni parolayı tekrar gir" data-en="Confirm new password">Yeni parolayı tekrar gir</label><input id="recovery-password-confirm" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
+      <div class="auth-field"><label for="recovery-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="recovery-password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
+      <div class="auth-field"><label for="recovery-password-confirm" data-tr="Yeni parolayı tekrar gir" data-en="Confirm new password">Yeni parolayı tekrar gir</label><input id="recovery-password-confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
       <button class="button primary" id="recovery-submit" type="submit" data-tr="Hesabı kurtar" data-en="Recover account">Hesabı kurtar</button>
     </form>
     <form id="legacy-form" class="auth-form" novalidate hidden>
@@ -70,13 +72,12 @@
       <p class="field-hint" data-tr="Bu seçenek yalnızca daha önce parola belirlemiş eski hesaplar içindir. E-posta bağlantısı gönderilmez." data-en="For legacy accounts that already have a password. No email link is sent.">Bu seçenek yalnızca daha önce parola belirlemiş eski hesaplar içindir. E-posta bağlantısı gönderilmez.</p>
     </form>
     <p class="status-message" id="auth-status" role="status" aria-live="polite"></p>
-    <div class="auth-assurance-note"><span aria-hidden="true">✳</span><p data-tr="Ochre ID e-posta veya SMS göndermez. Hesap erişimi kullanıcı adı, parola ve tek kullanımlık kurtarma kodlarıyla yönetilir. Bu yöntem e-posta adresinin veya gerçek kimliğin sahipliğini doğrulamaz." data-en="Ochre ID sends no email or SMS. Account access uses a username, password and one-time recovery codes. This does not verify ownership of an email address or a real-world identity.">Ochre ID e-posta veya SMS göndermez. Hesap erişimi kullanıcı adı, parola ve tek kullanımlık kurtarma kodlarıyla yönetilir. Bu yöntem e-posta adresinin veya gerçek kimliğin sahipliğini doğrulamaz.</p></div>
-    <p class="field-hint" data-tr="Yeni ve değiştirilen parolalar, Have I Been Pwned ihlal veritabanına gizlilik korumalı bir yöntemle karşı kontrol edilir. Parolanın kendisi bu servise gönderilmez." data-en="New and changed passwords are screened against Have I Been Pwned breach data using a privacy-preserving method. Your password itself is never sent to that service.">Yeni ve değiştirilen parolalar, Have I Been Pwned ihlal veritabanına gizlilik korumalı bir yöntemle karşı kontrol edilir. Parolanın kendisi bu servise gönderilmez.</p>
+    <p class="auth-assurance-note" data-tr="E-posta veya telefon gerekmez. Kurtarma kodlarını güvenli bir yerde sakla." data-en="No email or phone is needed. Keep your recovery codes somewhere safe.">E-posta veya telefon gerekmez. Kurtarma kodlarını güvenli bir yerde sakla.</p>
   </section>
 
   <section class="passport-card" id="passport-panel" hidden aria-labelledby="passport-title">
     <div class="passport-top">
-      <div><div class="card-kicker">02 / PLAYER PROFILE</div><h2 id="passport-title" data-tr="Oyuncu profilin." data-en="Your player profile.">Oyuncu profilin.</h2></div>
+      <div><div class="card-kicker">PLAYER PROFILE</div><h2 id="passport-title" data-tr="Oyuncu profilin." data-en="Your player profile.">Oyuncu profilin.</h2></div>
       <button class="button subtle" id="sign-out" type="button" data-tr="Çıkış yap" data-en="Sign out">Çıkış yap</button>
     </div>
     <nav class="passport-nav" aria-label="Hesap bölümleri"><a href="#identity-section" data-tr="Genel bakış" data-en="Overview">Genel bakış</a><a href="#profile-form" data-tr="Profil" data-en="Profile">Profil</a><a href="#games-section" data-tr="Oyunlar" data-en="Games">Oyunlar</a><a href="#purchases-section" data-tr="Satın alımlar" data-en="Purchases">Satın alımlar</a><a href="#cloud-section" data-tr="Bulut kayıtları" data-en="Cloud saves">Bulut kayıtları</a><a href="#friends-section" data-tr="Arkadaşlar" data-en="Friends">Arkadaşlar</a><a href="#achievements-section" data-tr="Başarımlar" data-en="Achievements">Başarımlar</a><a href="#history-section" data-tr="Oyun geçmişi" data-en="Game history">Oyun geçmişi</a></nav>
@@ -103,14 +104,14 @@
       <p class="status-message" id="profile-status" role="status" aria-live="polite"></p>
     </form>
     <div class="passport-section" id="security-section">
-      <div class="section-heading"><span>03 / OCHRE ID SECURITY</span><h3 data-tr="Hesap güvenliğin." data-en="Your account security.">Hesap güvenliğin.</h3></div>
+      <div class="section-heading"><span>HESAP GÜVENLİĞİ</span><h3 data-tr="Hesap güvenliğin." data-en="Your account security.">Hesap güvenliğin.</h3></div>
       <div id="claim-account-panel" class="security-panel" hidden>
         <h4 data-tr="Eski hesabını Ochre ID'ye bağla." data-en="Upgrade your existing account.">Eski hesabını Ochre ID'ye bağla.</h4>
         <p class="form-hint" data-tr="Aktif oturumunu koruyarak kullanıcı adı ve parola ekleyebilirsin. Oyuncu kimliğin ve oyun verilerin değişmez." data-en="Add a username and password while keeping your current session. Your player ID and game data remain unchanged.">Aktif oturumunu koruyarak kullanıcı adı ve parola ekleyebilirsin. Oyuncu kimliğin ve oyun verilerin değişmez.</p>
         <form id="claim-account-form" class="security-form" novalidate>
           <div class="password-field"><label for="claim-username" data-tr="Yeni kullanıcı adı" data-en="New username">Yeni kullanıcı adı</label><input id="claim-username" type="text" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" required></div>
-          <div class="password-field"><label for="claim-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="claim-password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
-          <div class="password-field"><label for="claim-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="claim-password-confirm" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
+          <div class="password-field"><label for="claim-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="claim-password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
+          <div class="password-field"><label for="claim-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="claim-password-confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
           <button class="button primary" type="submit" data-tr="Hesabımı yükselt" data-en="Upgrade account">Hesabımı yükselt</button>
         </form>
         <p class="status-message" id="claim-status" role="status" aria-live="polite"></p>
@@ -118,8 +119,8 @@
       <div id="password-management-panel" class="security-panel" hidden>
         <h4 data-tr="Parolanı yönet." data-en="Manage your password.">Parolanı yönet.</h4>
         <form class="game-password-form" id="game-password-form">
-          <div class="password-field"><label for="game-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="game-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div>
-          <div class="password-field"><label for="game-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="game-password-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div>
+          <div class="password-field"><label for="game-password" data-tr="Yeni parola" data-en="New password">Yeni parola</label><input id="game-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
+          <div class="password-field"><label for="game-password-confirm" data-tr="Parolayı tekrar gir" data-en="Confirm password">Parolayı tekrar gir</label><input id="game-password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
           <button class="button" type="submit" data-tr="Parolayı güncelle" data-en="Update password">Parolayı güncelle</button>
         </form>
         <p class="form-hint" data-tr="Parolan Supabase Auth tarafından güvenli biçimde saklanır; site koduna veya profil tablosuna yazılmaz." data-en="Your password is securely managed by Supabase Auth; it is never written to site code or the profile table.">Parolan Supabase Auth tarafından güvenli biçimde saklanır; site koduna veya profil tablosuna yazılmaz.</p>
@@ -140,20 +141,20 @@
     </div>
 
     <div class="passport-section" id="games-section">
-      <div class="section-heading"><span>03 / OYUNLAR</span><h3 data-tr="Oyun kütüphanen." data-en="Your game library.">Oyun kütüphanen.</h3></div>
+      <div class="section-heading"><span>OYUNLAR</span><h3 data-tr="Oyun kütüphanen." data-en="Your game library.">Oyun kütüphanen.</h3></div>
       <div class="game-list" id="games-list"><p class="loading-copy" data-tr="Oyunlar yükleniyor…" data-en="Loading games…">Oyunlar yükleniyor…</p></div>
     </div>
     <div class="passport-section" id="purchases-section">
-      <div class="section-heading"><span>04 / SATIN ALIMLAR</span><h3 data-tr="Satın aldığın oyunlar." data-en="Your owned games.">Satın aldığın oyunlar.</h3></div>
+      <div class="section-heading"><span>SATIN ALIMLAR</span><h3 data-tr="Satın aldığın oyunlar." data-en="Your owned games.">Satın aldığın oyunlar.</h3></div>
       <div class="license-list" id="licenses-list"><p class="loading-copy" data-tr="Lisanslar yükleniyor…" data-en="Loading licenses…">Lisanslar yükleniyor…</p></div>
     </div>
     <div class="passport-section" id="cloud-section">
-      <div class="section-heading"><span>05 / BULUT KAYITLARI</span><h3 data-tr="Bulut kayıtların." data-en="Your cloud saves.">Bulut kayıtların.</h3></div>
+      <div class="section-heading"><span>BULUT KAYITLARI</span><h3 data-tr="Bulut kayıtların." data-en="Your cloud saves.">Bulut kayıtların.</h3></div>
       <div class="save-list" id="saves-list"><p class="loading-copy" data-tr="Kayıtlar yükleniyor…" data-en="Loading saves…">Kayıtlar yükleniyor…</p></div>
     </div>
 
     <div class="passport-section" id="friends-section">
-      <div class="section-heading"><span>06 / ARKADAŞLAR</span><h3 data-tr="Oyuncu arkadaşların." data-en="Your player friends.">Oyuncu arkadaşların.</h3></div>
+      <div class="section-heading"><span>ARKADAŞLAR</span><h3 data-tr="Oyuncu arkadaşların." data-en="Your player friends.">Oyuncu arkadaşların.</h3></div>
       <form class="friend-search-form" id="friend-search-form">
         <label for="friend-player-id" data-tr="Oyuncu ID'si ile bul" data-en="Find by player ID">Oyuncu ID'si ile bul</label>
         <div class="friend-search-row"><input id="friend-player-id" name="player-id" type="text" maxlength="14" placeholder="OCH-XXXXXXXXXX" autocomplete="off" required><button class="button" type="submit" data-tr="İstek gönder" data-en="Send request">İstek gönder</button></div>
@@ -163,12 +164,12 @@
       <div class="friend-list" id="friends-list"><p class="loading-copy">Arkadaşlar yükleniyor…</p></div>
     </div>
     <div class="passport-section" id="achievements-section">
-      <div class="section-heading"><span>07 / BAŞARIMLAR</span><h3 data-tr="Başarımların." data-en="Your achievements.">Başarımların.</h3></div>
+      <div class="section-heading"><span>BAŞARIMLAR</span><h3 data-tr="Başarımların." data-en="Your achievements.">Başarımların.</h3></div>
       <div class="achievement-list" id="achievements-list"><p class="loading-copy">Başarımlar yükleniyor…</p></div>
       <p class="form-hint" data-tr="XP ve oyun oturumları oyun istemcisinin bildirdiği ilerlemedir; sunucu tarafından doğrulanmış rekabetçi skor değildir. Başarımların resmî doğrulaması oyun sunucusu entegrasyonuyla etkinleşecek." data-en="XP and play sessions are reported by the game client; they are not server-verified competitive scores. Official achievement verification will follow game-server integration.">İstemciden bildirilen başarımlar doğrulanmış rozet sayılmaz. Resmî doğrulama, oyun sunucusu entegrasyonu tamamlandığında etkinleşecek.</p>
     </div>
     <div class="passport-section" id="history-section">
-      <div class="section-heading"><span>08 / OYUN GEÇMİŞİ</span><h3 data-tr="Oyun geçmişin." data-en="Your game history.">Oyun geçmişin.</h3></div>
+      <div class="section-heading"><span>OYUN GEÇMİŞİ</span><h3 data-tr="Oyun geçmişin." data-en="Your game history.">Oyun geçmişin.</h3></div>
       <div class="activity-list" id="activity-list"><p class="loading-copy">Oyun geçmişi yükleniyor…</p></div>
       <p class="form-hint" data-tr="Oyun süresi ve oturum kayıtları, oyun istemcisinin bildirdiği verilerdir; mağaza veya platform tarafından doğrulanmış süre değildir." data-en="Play time and session records are reported by the game client; they are not verified by a store or platform.">Oyun süresi ve oturum kayıtları, oyun istemcisinin bildirdiği verilerdir; mağaza veya platform tarafından doğrulanmış süre değildir.</p>
     </div>
