@@ -404,3 +404,8 @@ Updated: 2026-12-29
 - Refined hero text contrast and scale, header and navigation states, section rhythm, studio editorial columns, full-bleed Kokvara showcase overlays, journal hierarchy, founder/contact surfaces, and footer links.
 - Added explicit narrow-screen spacing/tap-target adjustments and disabled expensive hero/showcase/CTA animation on touch and reduced-motion devices. Preserved bilingual data attributes, routes, account behavior, existing copy, image assets, and the `./site` Pages output.
 - Source commits: `52fea073b054ba94c0fc3addbfd343008348db4a` (new CSS), `2793c7d221efa6935c4e41cffb15d3a6e1c7b450` (stylesheet link). No GitHub Actions workflow was started. Cloudflare deployment and exact 1440×1000 / 390×844 screenshot verification have not yet been run; production visual effect is therefore not claimed as verified.
+
+
+## 2026-12-29 — Visual finish publication trigger
+- The owner requested the Ochre Foundry homepage appearance to be corrected. After committing the isolated final CSS layer and its stylesheet reference, a follow-up source commit without a CI-skip marker was created so the configured branch automation can process the visual update.
+- This is not evidence of a successful Cloudflare deployment. Verify the GitHub Actions and Cloudflare Pages results, then confirm the live CSS asset and browser rendering before marking the visual correction complete.
