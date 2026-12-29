@@ -93,3 +93,20 @@
   -webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%)}
  .of-global-nav a{min-height:62px}
 }
+
+
+/* Compact mobile header: studio identity, player shortcut and menu stay in one row */
+.of-account-symbol{display:none}
+@media(max-width:767px){
+ .of-global-header{background:linear-gradient(115deg,rgba(9,11,12,.78),rgba(23,20,17,.72));-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+ .of-global-head{width:calc(100% - 24px);gap:9px}
+ .of-brand{flex:1 1 auto;min-width:0}
+ .of-brand-name{font-size:clamp(.62rem,2.8vw,.78rem);letter-spacing:.1em}
+ .of-brand-sub{font-size:.38rem;letter-spacing:.105em}
+ .of-global-actions{gap:8px}
+ .of-account-link{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:13px}
+ .of-account-label{display:none}
+ .of-account-symbol{display:grid;place-items:center;font-size:1.22rem;line-height:1}
+ .of-global-header .menu-toggle{width:40px;min-width:40px;height:40px;border-radius:13px}
+ .of-global-nav{background:rgba(8,10,11,.78);-webkit-backdrop-filter:blur(32px) saturate(185%);backdrop-filter:blur(32px) saturate(185%)}
+}
