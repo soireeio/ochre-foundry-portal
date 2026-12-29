@@ -110,6 +110,7 @@ test("account password changes use the server-side screened action", async () =>
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
   assert.match(source, /invokeAuth\("change_password", \{ new_password: password \}, true\)/);
+  assert.match(source, /apikey: SUPABASE_PUBLISHABLE_KEY/);
   assert.doesNotMatch(source, /client\.auth\.updateUser\(\{ password \}\)/);
 });
 

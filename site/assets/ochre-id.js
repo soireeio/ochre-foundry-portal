@@ -22,7 +22,7 @@
     const session = sessionData?.session ?? null;
     if (requireSession && !session) return { data: null, error: { message: "session_required" } };
 
-    const headers = { "Content-Type": "application/json" };
+    const headers = { "Content-Type": "application/json", apikey: SUPABASE_PUBLISHABLE_KEY };
     if (session?.access_token) headers.Authorization = "Bearer " + session.access_token;
     let response;
     try {
