@@ -416,7 +416,7 @@ body.sheet-open .app-frame{transform:scale(.975) translateY(10px);filter:brightn
 .preview-card{display:grid!important;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:98px;max-width:100%;padding:12px 16px;border:1px solid rgba(218,187,151,.18);border-radius:15px;background:linear-gradient(115deg,rgba(28,29,28,.92),rgba(13,15,16,.94));color:var(--app-paper);text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.14);transform:none!important}
 .preview-card:hover{border-color:rgba(197,138,85,.56);background:linear-gradient(115deg,rgba(38,32,27,.94),rgba(15,17,18,.96))}
 .preview-game-icon{width:72px;height:72px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(202,154,107,.3);border-radius:15px;background:radial-gradient(circle at 50% 35%,#34271e,#111416 72%);color:#d6a477}
-.preview-game-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.preview-game-icon img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:0;background:#111416}
 .preview-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0}
 .preview-date{font-size:.54rem;letter-spacing:.14em;color:#c99a70}
 .preview-copy strong{display:block;max-width:100%;overflow:hidden;color:#f0e7da;font:600 1.06rem/1.2 Georgia,serif;text-overflow:ellipsis;white-space:nowrap}
