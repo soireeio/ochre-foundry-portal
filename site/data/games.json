@@ -70,6 +70,48 @@
         }
       }
     ],
-    "downloadUrl": "#"
+    "downloadUrl": "#",
+    "detailSections": [
+      {
+        "title": {
+          "tr": "Hikâyeden bir iz",
+          "en": "A glimpse of the story"
+        },
+        "body": {
+          "tr": "Her şey, kimsenin açıklayamadığı küçük bir işaretle başlar. Bozkırda bazı geceler rüzgâr hiç esmez. Ateşler yanmaya devam eder; yine de yaşlılar kapılarını kapatır, çocuklara dışarı çıkmamalarını söyler. Çünkü kimi zaman toprağın altından gelen sesler, unutulduğu sanılan şeyleri hatırlatır.",
+          "en": "It all begins with a small sign no one can explain. Some nights, the wind stops blowing across the steppe. The fires keep burning, yet the elders close their doors and tell the children to stay inside. Sometimes, voices rising from beneath the earth recall what was thought forgotten."
+        }
+      },
+      {
+        "title": {
+          "tr": "Birbirine bağlı dünya",
+          "en": "An interconnected world"
+        },
+        "body": {
+          "tr": "KOKVARA OATH, tek kıta ve dokuz ana bölgeden oluşan bir dünyada geçer. Merkezdeki tek Ulukayın'ın kökleri bu bölgeleri yeraltından birbirine bağlar. Sakin Oba, dokuz ana bölgeden ayrı güvenli bir prolog alanıdır.",
+          "en": "KOKVARA OATH takes place across one continent and nine main regions. The roots of the single Ulukayın at the centre connect these regions beneath the land. Sakin Oba is a separate safe prologue area, not one of the nine main regions."
+        }
+      },
+      {
+        "title": {
+          "tr": "Mitolojik esinler",
+          "en": "Mythological inspirations"
+        },
+        "body": {
+          "tr": "Oyun; Türk mitolojisinin farklı anlatı ve kaynaklarından, gök, yaşam, koruma ve yeraltı temalarından esinlenen özgün bir fantastik kurgu sunar. Oyundaki olaylar tarihî veya mitolojik kaynakların birebir aktarımı değildir.",
+          "en": "The game is an original fantasy inspired by different Turkic mythological traditions and sources, including themes of sky, life, protection and the underworld. Its events are not direct retellings of historical or mythological sources."
+        }
+      },
+      {
+        "title": {
+          "tr": "Karakterler",
+          "en": "Characters"
+        },
+        "body": {
+          "tr": "Alp, hikâyenin tek ana karakteridir; Sakin Oba'da büyüyen genç bir savaşçıdır. Korkut Ata, geçmişin izlerini yorumlayan bilge ozan ve yol göstericidir. Aybike ise Alp'in Sakin Oba'da karşılaştığı, kendi iradesi ve hedefleri olan önemli bir karakterdir.",
+          "en": "Alp is the story's sole protagonist, a young warrior raised in Sakin Oba. Korkut Ata is a wise bard and guide who interprets traces of the past. Aybike is an important character Alp meets in Sakin Oba, with her own will and goals."
+        }
+      }
+    ]
   }
 ]

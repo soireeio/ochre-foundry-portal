@@ -11,6 +11,7 @@ test("game catalogue provides bilingual game content and preview media",()=>{
  const game=games[0];
  for(const field of ["name","description","genre","tagline","statusLabel"])assert.ok(game[field]?.tr&&game[field]?.en,field+" must be bilingual");
  assert.ok(game.features.length>=1&&game.features.every(x=>x.tr&&x.en));
+ assert.ok(game.detailSections.length>=1&&game.detailSections.every(x=>x.title.tr&&x.title.en&&x.body.tr&&x.body.en));
  assert.ok(game.media.length>=1&&game.media.every(x=>x.image&&x.alt.tr&&x.alt.en));
 });
 test("the root application exposes the four sections and shared detail sheet",()=>{
