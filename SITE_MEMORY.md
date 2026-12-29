@@ -604,3 +604,8 @@ The site is an information, account and release portal, NOT a browser-playable g
 
 
 - Validation correction: GitHub Actions run #138 (commit 7d0bb6b20c44f7037727345283480163d9c35171) executed 27 portal tests; 26 passed and one legacy assertion failed because the wolf tab now has the modifier class `tab-icon wolf-tab-icon`, while the test counted only the exact `class="tab-icon"` string. Updated the assertion to count the four plain tab icons plus the wolf modifier separately. Follow-up test commit: 04ef6b9d9833efbd1262289ce90d8f2025139b22. A fresh workflow result is still pending.
+
+
+- Final verification: GitHub Actions Portal contract tests run #142 (52626523926), on commit 773d16123d03d63feabe500b30c82271418e022e, completed successfully. The earlier failure was only the stale tab-icon class-count assertion; the corrected assertion passes.
+- Desktop browser QA completed against ready preview `https://6b343283fd793745dff5283a--veyrathgame.netlify.app/` (Netlify deploy `6b343283fd793745dff5283a`, commit `773d16123d03d63feabe500b30c82271418e022e`). Passed: full header mark visible; local Lorc wolf illustration visible and attributed; multi-genre studio copy; enlarged Kokvara tree preview artwork; preview heading stable while scrolling; founder name once and portrait/layout; settings category navigation/icons; TR→EN→TR language changes. No forms or data were submitted. Mobile-width QA was not tested because this browser automation session did not expose viewport resizing.
+- Remaining visual note: the header SVG has a small triangular point at its lower edge that QA identified as part of the logo artwork, not clipping. The detail-sheet hero uses an intentional cover crop. No production publish was performed.
