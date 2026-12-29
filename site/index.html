@@ -33,13 +33,13 @@
 
 <link rel="preload" as="image" href="/assets/kokvara-hero-background.png" fetchpriority="high">
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{obsidian:"#0A0A0C",ochre:"#D9822B",bone:"#F4F1EA"},fontFamily:{editorial:["Georgia","Times New Roman","serif"]}}}};</script>
+<script>tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{obsidian:"#0A0A0C",ochre:"#D9822B",bone:"#F4F1EA"},fontFamily:{editorial:["Georgia","Times New Roman","serif"]}}}};</script>
 <link rel="stylesheet" href="/assets/ochre-homepage.css">
 </head>
 <body>
 <div class="topline"></div><a class="skip" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
 <header class="cinematic-header">
-  <div class="cinematic-head-inner">
+  <div class="cinematic-head-inner flex items-center justify-between">
     <a class="brand cinematic-brand" href="/" aria-label="Ochre Foundry ana sayfa">
       <img class="brand-emblem" src="/assets/ochre-mark.svg" alt="" aria-hidden="true" width="42" height="42">
       <span class="brand-wordmark">OCHRE <span>FOUNDRY</span></span>
@@ -59,14 +59,14 @@
   </div>
 </header>
 <main id="main">
-<section class="hero cinematic-hero" aria-labelledby="hero-title">
+<section class="hero cinematic-hero relative flex min-h-screen items-center" aria-labelledby="hero-title">
   <div class="cinematic-hero-art" aria-hidden="true"></div>
   <div class="cinematic-hero-shade" aria-hidden="true"></div>
-  <div class="cinematic-hero-content">
+  <div class="cinematic-hero-content relative">
     <p class="cinematic-overline" data-tr="Özgün dünyalar. Unutulmaz yolculuklar." data-en="Original worlds. Unforgettable journeys.">Özgün dünyalar. Unutulmaz yolculuklar.</p>
     <h1 id="hero-title" data-tr="Efsaneler<br><em>yeniden doğar.</em>" data-en="Legends<br><em>are reborn.</em>">Efsaneler<br><em>yeniden doğar.</em></h1>
     <p class="hero-copy cinematic-hero-copy" data-tr="Kadim anlatılardan ilham alan, keşif ve macera duygusuyla şekillenen oyun dünyaları yaratıyoruz." data-en="We create game worlds shaped by ancient stories, discovery, and the spirit of adventure.">Kadim anlatılardan ilham alan, keşif ve macera duygusuyla şekillenen oyun dünyaları yaratıyoruz.</p>
-    <div class="hero-actions cinematic-hero-actions">
+    <div class="hero-actions cinematic-hero-actions flex items-center">
       <a class="button primary cinematic-primary" href="#worlds" data-tr="Dünyaları keşfet" data-en="Explore our worlds">Dünyaları keşfet</a>
       <a class="cinematic-text-link" href="#studio"><span data-tr="Stüdyoyu tanı" data-en="Discover the studio">Stüdyoyu tanı</span><span class="cinematic-arrow" aria-hidden="true">→</span></a>
     </div>
