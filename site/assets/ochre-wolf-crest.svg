@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kurt başı">
+  <path d="M10 8 25 19 34 12 45 23 52 27 59 35 54 39 46 39 42 45 49 51 43 57 34 52 27 58 18 54 22 43 13 37 7 28 12 25Z"
+        fill="#c9c4b8" stroke="#8e6849" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m13 12 10 9-7 1Z" fill="#34383a"/>
+  <path d="m36 16 7 8-9-3Z" fill="#34383a"/>
+  <path d="M20 27 31 22 43 27 50 33 40 34 31 31 23 35 16 32Z" fill="#8e9695"/>
+  <path d="m43 29 9 5 7 1-5 5-11-1-8-5Z" fill="#e8e1d5"/>
+  <path d="m55 34 6 2-3 5-7-1Z" fill="#25292b"/>
+  <path d="M29 35 40 37 49 43 45 48 37 44 31 40 24 42 18 37Z" fill="#24282a"/>
+  <path d="m34 38 5 2-2 7-4-4Z" fill="#f1e9dc"/>
+  <path d="m43 41 4 2-2 5-4-3Z" fill="#f1e9dc"/>
+  <path d="m18 39 10 5-4 10-8-3 4-7-7-5Z" fill="#737b7c"/>
+  <path d="m25 23 6-5 6 5-7-1Z" fill="#e8e1d5"/>
+  <path d="M27 29q5-4 10-1" fill="none" stroke="#303537" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="35" cy="29" r="2.2" fill="#c58a55"/>
+  <circle cx="35.5" cy="29" r=".9" fill="#17191a"/>
+</svg>
