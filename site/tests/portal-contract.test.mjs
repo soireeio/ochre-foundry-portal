@@ -29,8 +29,7 @@ test("announcements are a bilingual text-first feed",()=>{
 
 test("the app has exactly five requested sections and no games tab",()=>{
  const html=read("site/index.html");
- const sections=["ana-sayfa","on-izlemeler","duyurular","indir","profil"];
- for(const id of sections)assert.match(html,new RegExp('data-section="'+id+'"'));
+ for(const id of ["ana-sayfa","on-izlemeler","duyurular","indir","profil"])assert.match(html,new RegExp('data-section="'+id+'"'));
  assert.equal((html.match(/class="tab-button/g)||[]).length,5);
  assert.doesNotMatch(html,/data-section="oyunlar"/);
  for(const id of ["announcements-feed","downloads-grid","preview-feed","home-featured"])assert.match(html,new RegExp('id="'+id+'"'));
