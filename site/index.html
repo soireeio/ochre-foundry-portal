@@ -45,12 +45,33 @@
       <span class="brand-wordmark">OCHRE <span>FOUNDRY</span></span>
     </a>
     <nav class="primary-nav cinematic-nav" id="primary-nav" aria-label="Ana menü">
-      <a href="#studio" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
-      <a href="#worlds" data-tr="Dünyalar" data-en="Worlds">Dünyalar</a>
-      <a href="#journal" data-tr="Geliştirme günlüğü" data-en="Dev journal">Geliştirme günlüğü</a>
-      <a href="#founder" data-tr="Kurucu" data-en="Founder">Kurucu</a>
-      <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
-      <a class="nav-account" href="/account/" data-tr="Oyuncu hesabı" data-en="Player account">Oyuncu hesabı</a>
+      <div class="menu-panel-heading">
+        <span class="menu-panel-mark">OCHRE <i> / </i> MENU</span>
+        <span class="menu-panel-caption" data-tr="Stüdyo rehberi" data-en="Studio guide">Stüdyo rehberi</span>
+      </div>
+      <div class="menu-group">
+        <button class="menu-group-toggle" type="button" aria-expanded="false" aria-controls="menu-explore">
+          <span data-tr="Keşfet" data-en="Explore">Keşfet</span><span class="menu-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="menu-group-links" id="menu-explore" hidden>
+          <a href="#studio" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
+          <a href="#worlds" data-tr="Dünyalar" data-en="Worlds">Dünyalar</a>
+          <a href="#journal" data-tr="Geliştirme günlüğü" data-en="Dev journal">Geliştirme günlüğü</a>
+        </div>
+      </div>
+      <div class="menu-group">
+        <button class="menu-group-toggle" type="button" aria-expanded="false" aria-controls="menu-studio">
+          <span data-tr="Ochre Foundry" data-en="Ochre Foundry">Ochre Foundry</span><span class="menu-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="menu-group-links" id="menu-studio" hidden>
+          <a href="#founder" data-tr="Kurucu" data-en="Founder">Kurucu</a>
+          <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
+        </div>
+      </div>
+      <div class="menu-panel-footer">
+        <a class="nav-account" href="/account/" data-tr="Oyuncu hesabı" data-en="Player account">Oyuncu hesabı <span aria-hidden="true">↗</span></a>
+        <span data-tr="Özgün dünyalar. Unutulmaz yolculuklar." data-en="Original worlds. Unforgettable journeys.">Özgün dünyalar. Unutulmaz yolculuklar.</span>
+      </div>
     </nav>
     <div class="head-actions cinematic-actions">
       <button class="lang" type="button" aria-label="EN">EN</button>
@@ -157,9 +178,11 @@
  function setLanguage(lang){root.lang=lang;translations.forEach(el=>{const value=el.dataset[lang];if(value!==undefined)el.innerHTML=value});langButton.textContent=lang==="tr"?"EN":"TR";langButton.setAttribute("aria-label",langButton.textContent);menu.setAttribute("aria-label",lang==="tr"?(menu.getAttribute("aria-expanded")==="true"?"Menüyü kapat":"Menüyü aç"):(menu.getAttribute("aria-expanded")==="true"?"Close menu":"Open menu"));document.title=lang==="tr"?"Ochre Foundry — Bağımsız Oyun Stüdyosu":"Ochre Foundry — Independent Game Studio"}
  langButton.addEventListener("click",()=>setLanguage(root.lang==="tr"?"en":"tr"));
  const menuLinks=Array.from(nav.querySelectorAll("a[href]"));
- const menuFocusables=()=>[...menuLinks,langButton,menu].filter(el=>el&&!el.disabled&&el.offsetParent!==null);
+ const groupToggles=Array.from(nav.querySelectorAll(".menu-group-toggle"));
+ const menuFocusables=()=>[...nav.querySelectorAll("a[href],button[aria-expanded]"),langButton,menu].filter(el=>el&&!el.disabled&&el.offsetParent!==null);
  const closeMenu=(restoreFocus=false)=>{const wasOpen=menu.getAttribute("aria-expanded")==="true";nav.classList.remove("is-open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label",root.lang==="tr"?"Menüyü aç":"Open menu");document.body.style.overflow="";if(restoreFocus&&wasOpen&&matchMedia("(max-width: 767px)").matches)menu.focus()};
- const openMenu=()=>{nav.classList.add("is-open");menu.setAttribute("aria-expanded","true");menu.setAttribute("aria-label",root.lang==="tr"?"Menüyü kapat":"Close menu");document.body.style.overflow="hidden";menuLinks[0]?.focus()};
+ const openMenu=()=>{nav.classList.add("is-open");menu.setAttribute("aria-expanded","true");menu.setAttribute("aria-label",root.lang==="tr"?"Menüyü kapat":"Close menu");document.body.style.overflow="hidden";groupToggles[0]?.focus()};
+ groupToggles.forEach(toggle=>toggle.addEventListener("click",()=>{const expanded=toggle.getAttribute("aria-expanded")==="true";const panel=document.getElementById(toggle.getAttribute("aria-controls"));toggle.setAttribute("aria-expanded",String(!expanded));panel.hidden=expanded;toggle.closest(".menu-group").classList.toggle("is-expanded",!expanded)}));
  menu.addEventListener("click",()=>menu.getAttribute("aria-expanded")==="true"?closeMenu():openMenu());
  nav.addEventListener("click",event=>{if(event.target===nav)closeMenu(true)});
  menuLinks.forEach(a=>a.addEventListener("click",()=>closeMenu(true)));
