@@ -494,3 +494,11 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Added contract assertions for desktop/mobile shared-header sizing.
 - Latest content deploy: 6b3402e8761c5aec944b74bb, state ready, commit b02aa7a78eaa46b0d1cc3eff2f8c315521194f94. Ten Node contract tests are present in the configured build command; the ready deploy confirms the command exited successfully. Preview alias: https://deploy-preview-6--veyrathgame.netlify.app/.
 - No post-change browser session or viewport-specific screenshots were available. Source syntax checks passed for both shared-layout.js and ochre-app.js; global nav routes, anchor parser, founder layout and five-tab preservation were checked from the committed source.
+
+
+## 2026-12-29 — Kurucu alanı tablet genişlik düzeltmesi
+- Kullanıcının düzeltmesi: logo solda ve kurucu metni sağda mevcutken, orta genişlikteki görünümde sağ sütun daralıp metni tek tek satırlara/uzun dikey listeye dönüştürüyordu. Önceki yanıt bu mevcut hatalı durumu istenen tasarım gibi yanlış aktardı; bu yorum geçersizdir.
+- `site/assets/ochre-app.css` içindeki 681–900px tablet kuralı düzeltildi: logo sütunu 112px tabanlı daha dar bir pay alıyor, kurucu metni kalan genişliği kullanıyor; aralık ve iç boşluklar azaltıldı, isim başlığında gereksiz kelime kırılması engellendi. Geniş masaüstü düzeni ve 680px altındaki mevcut mobil davranış değiştirilmedi.
+- `site/tests/portal-contract.test.mjs` tablet sütun oranı ve başlık kırılma davranışı için ek sözleşme kontrolleri içeriyor. Testler henüz çalıştırılmış sayılmaz; preview build sonucu ayrıca kontrol edilmeli.
+- CSS commit: `663220849dd40142fbf0a7f462123942f81ccb95`; test commit: `a17f1bc1600d205f06746ddbe3d6ec18c80a0c79`. Yalnızca `corporate-portal-migration` dalı değiştirildi; `main`, Cloudflare Pages ayarları ve production yayınına dokunulmadı.
+- Gerçek masaüstü/tablet tarayıcı ekran görüntüsüyle görsel kabul henüz yapılmadı.
