@@ -115,6 +115,8 @@ test("founder profile keeps logo left and founder information right on desktop",
  assert.ok(html.includes("Ufuk Yusuf Bükük"));
  assert.ok(html.includes('id="contact"'));
  assert.ok(css.includes(".founder-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr)"));
+ assert.ok(css.includes("grid-template-columns:minmax(112px,.36fr) minmax(0,1fr);gap:18px;padding:20px"));
+ assert.ok(css.includes(".founder-info h1{font-size:clamp(1.8rem,4vw,3.2rem);overflow-wrap:normal;word-break:normal}"));
  assert.ok(css.includes("@media(max-width:680px)"));
  assert.ok(js.includes('new URLSearchParams(query).get("anchor")'));
  assert.ok(js.includes("function scrollGlobalAnchor(anchor)"));
