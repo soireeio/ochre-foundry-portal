@@ -573,3 +573,9 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Önceki kurt arması kullanıcı geri bildirimi doğrultusunda yetersiz bulundu ve değiştirildi. Yeni SVG, mevcut site paletini (kömür, gümüş-gri, kemik beyazı ve bronz) korurken daha okunaklı bir sola bakan kurt profili olarak yeniden çizildi: iki kulak, alın/kafa kütlesi, göz yuvası ve kehribar göz, uzun burun köprüsü, belirgin siyah burun, açık çene ve görünür köpek dişleri ile katmanlı boyun kürkü.
 - Yeni bir raster görsel üretilmedi; mevcut `site/assets/ochre-wolf-crest.svg` dosyası güncellendi. SVG yerel raster önizlemede açılarak temel silüet ve diş/çene okunabilirliği kontrol edildi. Site içi tarayıcı/Netlify preview QA bu değişiklik için henüz yapılmadı.
 - Yalnızca `corporate-portal-migration` dalı değiştirildi; `main`, Cloudflare üretim ayarları ve üretim yayınına dokunulmadı.
+
+
+## 2026-12-30 — Kurt simgesini sadeleştirme
+- Kullanıcı geri bildirimi üzerine önceki ayrıntılı/arma benzeri kurt çizimi de kaldırıldı. Ana sekme için bronz halka ve arka plan plakası olmayan, küçük ölçekte okunaklı kalacak sade bir kurt başı silüeti hazırlandı. Sivri kulaklar, uzun burun, burun ucu, açık çene/diş ayrımı ve tek kehribar göz vurgusu korundu.
+- Yeni görsel üretilmedi; yalnızca `site/assets/ochre-wolf-crest.svg` değiştirildi. Bu değişiklik henüz gerçek site tarayıcısında doğrulanmadı.
+- Yalnızca `corporate-portal-migration` dalı hedeflendi; üretim `main` ve Cloudflare Pages üretim ayarları değiştirilmedi.
