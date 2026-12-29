@@ -24,12 +24,14 @@ test("the root application exposes the four sections and shared detail sheet",()
 test("game detail supports deep links, browser back, shared-element motion and swipe close",()=>{
  const js=read("site/assets/ochre-app.js");
  assert.match(js,/route\(section,id\)/);
- assert.match(js,/addEventListener\("popstate"/);\n assert.match(js,/addEventListener\("hashchange"/);
+ assert.match(js,/addEventListener\("popstate"/);
+ assert.match(js,/addEventListener\("hashchange"/);
  assert.match(js,/duration:450/);
  assert.match(js,/history\.back\(\)/);
  assert.match(js,/delta>110/);
  assert.match(js,/document\.body\.style\.position="fixed"/);
- assert.match(js,/window\.scrollTo\(0,state\.scrollY\)/);\n assert.match(read("site/assets/ochre-app.css"),/\.sheet-grab-area\\{[^}]*touch-action:none/);
+ assert.match(js,/window\.scrollTo\(0,state\.scrollY\)/);
+ assert.match(read("site/assets/ochre-app.css"),/\.sheet-grab-area\\{[^}]*touch-action:none/);
 });
 test("legacy Kokvara routes converge on one in-app detail and shared layout remains",()=>{
  const redirects=read("site/_redirects");
