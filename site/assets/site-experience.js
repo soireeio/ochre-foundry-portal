@@ -79,26 +79,26 @@
   const atlasText = doc.querySelector("#atlas-selection-text");
   const regionCopy = {
     tr: [
-      { title: "Ak Dağlar", text: "Kıtanın kuzeyindeki yüksek dağ geçitleri, kar çizgisi, kaynak suları ve yaylalar. Bu bölgenin temel gerilimi geçit hakkı ve sert coğrafyada yaşamın sürdürülmesidir." },
-      { title: "Boz Orman", text: "Boz Orman, kıtanın dokuz ana bölgesinden biridir. Bölgenin yerleşimleri, rotaları ve hikâyesi geliştirme sürecinde şekilleniyor." },
-      { title: "Kara Irmak", text: "Kıtanın doğu ve güneydoğu vadisinde uzanan büyük su yolu; nehir kıvrımları, sazlıklar, koyu orman cepleri ve taş köprüler. Yerel yaşamın merkezinde suya erişim ve nehir kıyısı yerleşimleri bulunur." },
       { title: "Kül Bozkırı", text: "Kıtanın güneybatı yaklaşımındaki açık bozkır; kül rengi taşlıklar, otlaklar ve eski göç yolları. İttifakın parçalanmasının ve Tek Buyruk'un sahadaki izlerinin görüldüğü ilk ana bölge." },
+      { title: "Ak Dağlar", text: "Kıtanın kuzeyindeki yüksek dağ geçitleri, kar çizgisi, kaynak suları ve yaylalar. Bu bölgenin temel gerilimi geçit hakkı ve sert coğrafyada yaşamın sürdürülmesidir." },
+      { title: "Kara Irmak", text: "Kıtanın doğu ve güneydoğu vadisinde uzanan büyük su yolu; nehir kıvrımları, sazlıklar, koyu orman cepleri ve taş köprüler. Yerel yaşamın merkezinde suya erişim ve nehir kıyısı yerleşimleri bulunur." },
       { title: "Ulukayın", text: "Kıtanın coğrafi merkezindeki tek dev dünya ağacı ve çevresindeki merkezî havza. Dokuz ana kökün tamamı buradan yeraltına uzanarak dokuz bölgeyle bağ kurar." },
-      { title: "Ak Tuz Düzlüğü", text: "Ak Tuz Düzlüğü, kıtanın dokuz ana bölgesinden biridir. Bölgenin ayrıntılı coğrafyası ve keşif alanları geliştirme sürecinde şekilleniyor." },
-      { title: "Kızıl Kıyılar", text: "Kızıl Kıyılar, kıtanın dokuz ana bölgesinden biridir. Bölgenin ayrıntılı coğrafyası ve keşif alanları geliştirme sürecinde şekilleniyor." },
-      { title: "Kara Camlık", text: "Kara Camlık, kıtanın dokuz ana bölgesinden biridir. Bölgenin ayrıntılı coğrafyası ve keşif alanları geliştirme sürecinde şekilleniyor." },
-      { title: "Taşkent", text: "Taşkent, kıtanın dokuz ana bölgesinden biridir. Bölgenin ayrıntılı coğrafyası ve keşif alanları geliştirme sürecinde şekilleniyor." }
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." }
     ],
     en: [
-      { title: "White Mountains", text: "High northern passes, the snow line, spring waters and upland pastures. The region's central tension concerns passage rights and sustaining life in a severe mountain environment." },
-      { title: "Grey Forest", text: "Grey Forest is one of the continent's nine main regions. Its settlements, routes and story are taking shape during development." },
-      { title: "Black River", text: "A great watercourse through the eastern and southeastern valley: river bends, reed beds, dark forest pockets and stone bridges. Access to water and riverside settlements shape local life." },
       { title: "Ash Steppe", text: "Open steppe on the continent's southwestern approach, marked by ash-coloured stone, pastureland and old migration routes. The first major region where the fractured alliance and the Single Command's reach become visible." },
+      { title: "White Mountains", text: "High northern passes, the snow line, spring waters and upland pastures. The region's central tension concerns passage rights and sustaining life in a severe mountain environment." },
+      { title: "Black River", text: "A great watercourse through the eastern and southeastern valley: river bends, reed beds, dark forest pockets and stone bridges. Access to water and riverside settlements shape local life." },
       { title: "Ulukayin", text: "The single colossal world tree and its central basin at the continent's geographic heart. All nine principal roots extend underground from here and connect to the nine regions." },
-      { title: "White Salt Flats", text: "White Salt Flats is one of the continent's nine main regions. Its detailed geography and exploration areas are taking shape during development." },
-      { title: "Red Shores", text: "Red Shores is one of the continent's nine main regions. Its detailed geography and exploration areas are taking shape during development." },
-      { title: "Black Glasslands", text: "Black Glasslands is one of the continent's nine main regions. Its detailed geography and exploration areas are taking shape during development." },
-      { title: "Tashkent", text: "Tashkent is one of the continent's nine main regions. Its detailed geography and exploration areas are taking shape during development." }
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." }
     ]
   };
   const setRegion = value => {
@@ -114,7 +114,7 @@
   };
   atlasButtons.forEach(button => button.addEventListener("click", () => setRegion(button.dataset.region)));
   if (atlasButtons.length) setRegion(1);
-  window.addEventListener("veyrath:languagechange", () => {
+  window.addEventListener("ochre:languagechange", () => {
     const selected = atlasButtons.find(button => button.getAttribute("aria-pressed") === "true");
     if (selected) setRegion(selected.dataset.region);
     topButton.setAttribute("aria-label", locale() === "en" ? "Back to top" : "Yukarı çık");
