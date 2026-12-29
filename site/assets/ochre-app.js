@@ -34,7 +34,7 @@ function updatePreviewHeader(){
  const progress=Math.max(0,Math.min(1,(window.scrollY-Number(heading.dataset.shrinkStart))/140));
  const base=Number(heading.dataset.baseTitleSize)||parseFloat(getComputedStyle(title).fontSize);
  title.style.fontSize=Math.max(27,base-progress*24)+"px";
- if(description){description.style.opacity=String(1-progress);description.style.maxHeight=Math.max(0,description.scrollHeight*(1-progress))+"px";description.style.marginBottom=Math.max(0,parseFloat(getComputedStyle(description).marginBottom||"0")*(1-progress))+"px"}
+ if(description){const margin=Number(heading.dataset.descriptionMargin??parseFloat(getComputedStyle(description).marginBottom||"0"));heading.dataset.descriptionMargin=String(margin);description.style.opacity=String(1-progress);description.style.maxHeight=Math.max(0,description.scrollHeight*(1-progress))+"px";description.style.marginBottom=Math.max(0,margin*(1-progress))+"px"}
  if(eyebrow){eyebrow.style.opacity=String(1-progress);eyebrow.style.maxHeight=Math.max(0,eyebrow.scrollHeight*(1-progress))+"px";eyebrow.style.marginBottom=Math.max(0,18*(1-progress))+"px"}
 }
 function runCountUps(root=document){
