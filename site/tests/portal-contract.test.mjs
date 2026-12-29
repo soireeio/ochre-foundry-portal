@@ -170,7 +170,7 @@ test("preview section is a compact vertical game list, not a media feed",()=>{
  assert.equal(games[0].id,"kokvara-oath");
  assert.ok(js.includes('games.map(game=>openButton(game,"preview-card"'));
  assert.ok(js.includes("https://raw.githubusercontent.com/ufukyusufbukuk/Kokvara-Oath/main/assets/branding/kokvara-oath-icon.jpg"));
- assert.ok(css.includes(".preview-game-icon img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:0;background:#111416}"));
+ assert.ok(css.includes(".preview-game-icon img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:4px;background:#111416}"));
  assert.ok(js.includes("preview-question-mark"));
  assert.ok(js.includes('Array.from({length:2}'));
  assert.ok(js.includes('state.lang==="tr"?"Yakında":"Coming soon"'));
@@ -262,13 +262,13 @@ test("primary account action keeps its icon when the mode label changes",()=>{
 });
 
 
-test("home navigation uses the original Ochre wolf crest asset without clipping",()=>{
- const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),svg=read("site/assets/ochre-wolf-crest.svg");
- assert.ok(html.includes('/assets/ochre-wolf-crest.svg'));
+test("home navigation uses the licensed local Lorc wolf illustration",()=>{
+ const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),svg=read("site/assets/wolf-head-lorc.svg");
+ assert.ok(html.includes('/assets/wolf-head-lorc.svg'));
  assert.ok(html.includes('class="tab-icon wolf-tab-icon"'));
- assert.ok(svg.includes('viewBox="0 0 128 128"'));
- assert.ok(svg.includes('aria-label="Ochre Foundry kurt arması"'));
- assert.ok(css.includes('.wolf-tab-icon img{display:block;width:30px;height:30px;object-fit:contain;object-position:center'));
+ assert.ok(svg.includes('viewBox="0 0 512 512"'));
+ assert.ok(svg.includes('fill="#d1a36d"'));
+ assert.ok(css.includes('.wolf-tab-icon img{display:block;width:42px;height:42px;object-fit:contain;object-position:center'));
 });
 
 test("settings drawer replaces the header language switch and exposes distinct categories",()=>{
