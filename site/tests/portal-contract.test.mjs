@@ -47,7 +47,7 @@ test("detail routes use new sections and preserve old hash compatibility",()=>{
  assert.ok(js.includes('addEventListener("hashchange"'));
  assert.ok(js.includes("history.back()"));
  assert.ok(js.includes("const sourceEntry=state.source?.dataset.entry"));
- assert.ok(js.includes('"preview:"+item.id'));
+ assert.ok(js.includes('"preview:game:"+game.id'));
 });
 
 test("game detail preserves shared-element timing, 92dvh sheet and scroll lock",()=>{
