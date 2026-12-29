@@ -107,6 +107,16 @@ test("global studio menu is separate from the five app tabs",()=>{
  assert.ok(read("site/assets/ochre-app.css").includes(":root{--header-height:70px}"));
  assert.equal((html.match(/class="tab-button/g)||[]).length,5);
 });
+test("mobile navigation uses five equal liquid-glass tabs without wrapping",()=>{
+ const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),shared=read("site/assets/shared-layout.css");
+ assert.equal((html.match(/class="tab-button/g)||[]).length,5);
+ assert.ok(css.includes("grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr"));
+ assert.ok(css.includes("backdrop-filter:blur(26px) saturate(175%)"));
+ assert.ok(css.includes("white-space:nowrap"));
+ assert.ok(shared.includes("Liquid-glass shared header"));
+ assert.ok(shared.includes("flex:0 0 40px;min-width:40px;width:40px"));
+ assert.ok(css.includes("@keyframes portalSectionEnter"));
+});
 test("founder profile keeps logo left and founder information right on desktop",()=>{
  const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),js=read("site/assets/ochre-app.js");
  assert.ok(html.includes('class="founder-layout" id="founder"'));
