@@ -84,7 +84,7 @@ test("preview heading, one-shot tilt-in and count-up honor reduced motion",()=>{
  assert.ok(js.includes("function updatePreviewHeader()"));
  assert.ok(js.includes("function prepareTiltItems("));
  assert.ok(js.includes("Math.min(index,7)*80"));
- assert.ok(js.includes("const duration=900"));
+ assert.ok(js.includes("duration=900"));
  assert.ok(js.includes("IntersectionObserver"));
  assert.ok(js.includes('window.addEventListener("scroll",updatePreviewHeader'));
  assert.ok(css.includes("rotateX(18deg)"));
