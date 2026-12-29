@@ -560,3 +560,10 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Replaced the temporary invented tree SVG in the Ochre Foundry preview row with the exact source image URL. The preview icon uses `object-fit:contain`, centered positioning and a matching dark backing; no cropping, masking, clipping or image modification is applied, so the complete artwork and all four edges remain visible.
 - User also supplied PNG All wolf artwork URL. Its page identifies the PNG as personal-use only / non-commercial, and its usage FAQ says not to redistribute the file or link directly to the image. Since Ochre Foundry is a studio website, that asset is not copied, hotlinked or embedded without commercial permission. Existing original wolf vector remains in place pending a commercially authorized source or permission.
 - Updated the preview asset contract test to require the exact Kokvara Oath image URL and centered contain behavior. Production and `main` remain untouched; only `corporate-portal-migration` is targeted.
+
+
+## 2026-12-30 — Original Ochre wolf crest asset
+- Created a custom left-facing, open-jaw wolf crest for the home navigation icon, designed to match the site's charcoal, aged-bronze and warm ivory visual language. The crest includes visible fangs, amber eye, fur detailing and a circular bronze frame.
+- Added it as a standalone SVG asset at `site/assets/ochre-wolf-crest.svg`; home tab now loads the asset rather than relying on a small hand-drawn inline glyph. It is centered in a fixed 30×30 icon box and uses contain sizing, preserving the full crest without clipping.
+- Added a contract test for the SVG asset, markup and non-cropping fit. This is an original studio asset; the PNG All personal-use image was not copied or hotlinked.
+- Changes target `corporate-portal-migration` only. Production and `main` remain untouched. Visual browser QA and a new Netlify preview deploy are pending.
