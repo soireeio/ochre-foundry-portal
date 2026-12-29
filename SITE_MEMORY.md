@@ -426,3 +426,7 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Eski Kokvara ana/dünya/karakter/mitoloji/indirme rotaları ile eski `/games/` kataloğu tek SPA hash rotalarına yönlendirilir. Legacy HTML içerikleri ve asset'ler silinmedi.
 - `shared-layout.js` kaldırılmadı: kaynak denetiminde 14 HTML rotasının bu dosyayı yüklediği görüldü. Eski sayfaların ortak header bağlantıları yeni dört ana bölüme bağlandı; dosyanın mevcut sayfa bağımlılıkları korunuyor.
 - Henüz Cloudflare preview, gerçek tarayıcı ekran görüntüsü, fiziksel Android geri tuşu testi veya masaüstü tarayıcı testi çalıştırılmadı. Source commit bu doğrulamaların yapıldığı anlamına gelmez.
+
+- İçerik taşıma tamamlayıcısı: oyun sheet'ine iki dilde hikâye özeti, tek kıta/dokuz bölge/Ulukayın dünya bilgisi, mitolojik esinlerin kurgu sınırı ve Alp/Korkut Ata/Aybike karakter tanıtımları `games.json` içinden eklendi. Bu metinler mevcut doğrulanmış Kokvara sayfa/i18n içeriğinden taşındı.
+- Eski kısa `/world`, `/characters`, `/mythology`, `/download` yolları da aynı Kokvara detay hash'ine yönlendirildi. Studio, devlog, founder ve contact sayfaları için yönlendirme eklenmedi; bu sayfaların mevcut içerikleri doğrudan erişilebilir bırakıldı.
+- `site/tests/portal-contract.test.mjs` içine veri, bölüm, sheet, geri gezinme, shared-element ve eski rota sözleşmeleri için Node yerleşik testleri eklendi. Bu ortamda Node/browser çalıştırma veya preview deploy imkânı bulunmadığından test dosyası henüz yürütülmedi; kaynak sözleşmeleri GitHub üzerinden statik olarak kontrol edildi.
