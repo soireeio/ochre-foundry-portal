@@ -29,19 +29,15 @@
 <title>Ochre Foundry — Bağımsız Oyun Stüdyosu</title>
 <link rel="stylesheet" href="/assets/design-tokens.css">
 <link rel="stylesheet" href="/assets/ochre-portal.css">
+<link rel="stylesheet" href="/assets/shared-layout.css">
 <link rel="stylesheet" href="/assets/ochre-app.css">
 <script src="/assets/ochre-app.js" defer></script>
 </head>
 <body class="ochre-app">
 <a class="skip-link" href="#app-content" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
+<div id="of-site-header"></div>
+<script src="/assets/shared-layout.js"></script>
 <div class="app-frame" id="app-frame">
- <header class="app-header">
-  <a class="app-brand" href="#ana-sayfa" aria-label="Ochre Foundry ana sayfa" data-aria-tr="Ochre Foundry ana sayfa" data-aria-en="Ochre Foundry home">
-   <img src="/assets/ochre-mark.svg" alt="" width="42" height="42">
-   <span><strong>OCHRE FOUNDRY</strong><small data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</small></span>
-  </a>
-  <div class="header-actions"><span class="header-caption" data-tr="ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR." data-en="ORIGINAL WORLDS. UNFORGETTABLE JOURNEYS.">ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR.</span><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button></div>
- </header>
  <nav class="primary-tabs" id="primary-tabs" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Primary navigation">
   <span class="tab-indicator" aria-hidden="true"></span>
   <button class="tab-button is-active" type="button" data-section="ana-sayfa" aria-current="page"><span class="tab-icon" aria-hidden="true">⌂</span><span data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</span></button>
@@ -69,12 +65,12 @@
    <div class="downloads-grid" id="downloads-grid"></div>
   </section>
   <section class="app-section" id="section-profil" data-section-panel="profil" aria-labelledby="profile-title" hidden>
-   <div class="profile-hero"><div class="profile-emblem"><img src="/assets/ochre-mark.svg" alt="Ochre Foundry" width="88" height="88"></div><p class="eyebrow" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</p><h1 id="profile-title">OCHRE FOUNDRY</h1><p data-tr="Özgün dünyalar, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar. Ochre Foundry, oyunları yalnızca oynanan deneyimler değil, içinde yaşanacak evrenler olarak tasarlar." data-en="Original worlds, rich narratives and journeys waiting to be discovered. Ochre Foundry approaches games as universes to inhabit, not just experiences to play.">Özgün dünyalar, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar. Ochre Foundry, oyunları yalnızca oynanan deneyimler değil, içinde yaşanacak evrenler olarak tasarlar.</p></div>
-   <div class="profile-details">
-    <article class="profile-panel"><span class="panel-index" data-tr="01 / STÜDYO" data-en="01 / STUDIO">01 / STÜDYO</span><h2 data-tr="Dünyaların ardındaki fikir." data-en="The idea behind the worlds.">Dünyaların ardındaki fikir.</h2><p data-tr="Kültürel mirastan, mitolojiden ve insan hikâyelerinden beslenen özgün oyun evrenleri geliştiriyoruz." data-en="We create original game universes shaped by cultural heritage, mythology and human stories.">Kültürel mirastan, mitolojiden ve insan hikâyelerinden beslenen özgün oyun evrenleri geliştiriyoruz.</p></article>
-    <article class="profile-panel"><span class="panel-index" data-tr="02 / KURUCU" data-en="02 / FOUNDER">02 / KURUCU</span><h2>Ufuk Yusuf Bükük</h2><p data-tr="Kurucu ve Oyun Yönetmeni" data-en="Founder & Game Director">Kurucu ve Oyun Yönetmeni</p></article>
-   </div>
-   <div class="social-section"><div><p class="eyebrow" data-tr="BAĞLANTIDA KAL" data-en="STAY CONNECTED">BAĞLANTIDA KAL</p><h2 data-tr="Ochre Foundry'yi takip et." data-en="Follow Ochre Foundry.">Ochre Foundry'yi takip et.</h2></div>
+   <div class="founder-layout" id="founder">
+     <div class="founder-brand-panel"><div class="founder-emblem"><img src="/assets/ochre-mark.svg" alt="Ochre Foundry" width="112" height="112"></div><strong>OCHRE FOUNDRY</strong><span data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</span></div>
+     <div class="founder-info"><p class="eyebrow" data-tr="KURUCU / OYUN YÖNETMENİ" data-en="FOUNDER / GAME DIRECTOR">KURUCU / OYUN YÖNETMENİ</p><h1 id="profile-title">Ufuk Yusuf Bükük</h1><p class="founder-role" data-tr="Ochre Foundry Kurucusu ve Oyun Yönetmeni" data-en="Founder and Game Director of Ochre Foundry">Ochre Foundry Kurucusu ve Oyun Yönetmeni</p><p class="founder-description" data-tr="Ochre Foundry; kültürel mirastan, mitolojiden ve insan hikâyelerinden beslenen özgün oyun evrenleri geliştiren bağımsız bir stüdyodur." data-en="Ochre Foundry is an independent studio creating original game universes shaped by cultural heritage, mythology and human stories.">Ochre Foundry; kültürel mirastan, mitolojiden ve insan hikâyelerinden beslenen özgün oyun evrenleri geliştiren bağımsız bir stüdyodur.</p></div>
+    </div>
+    <div class="profile-studio-note"><span class="panel-index" data-tr="STÜDYO HAKKINDA" data-en="ABOUT THE STUDIO">STÜDYO HAKKINDA</span><h2 data-tr="Dünyaların ardındaki fikir." data-en="The idea behind the worlds.">Dünyaların ardındaki fikir.</h2><p data-tr="Özgün dünyalar, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar. Oyunları yalnızca oynanan deneyimler değil, içinde yaşanacak evrenler olarak tasarlıyoruz." data-en="Original worlds, rich narratives and journeys waiting to be discovered. We design games as universes to inhabit, not just experiences to play.">Özgün dünyalar, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar. Oyunları yalnızca oynanan deneyimler değil, içinde yaşanacak evrenler olarak tasarlıyoruz.</p></div>
+    <div class="social-section" id="contact"><div><p class="eyebrow" data-tr="BAĞLANTIDA KAL" data-en="STAY CONNECTED">BAĞLANTIDA KAL</p><h2 data-tr="Ochre Foundry'yi takip et." data-en="Follow Ochre Foundry.">Ochre Foundry'yi takip et.</h2></div>
     <div class="social-links">
      <a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
      <a href="https://www.tiktok.com/@soire_e0" target="_blank" rel="noopener noreferrer">TikTok <span>↗</span></a>
