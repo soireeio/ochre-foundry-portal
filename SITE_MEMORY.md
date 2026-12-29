@@ -496,3 +496,5 @@ Updated: 2026-12-29
   - 404: vertical spacing adapts to narrow and landscape displays. /games/ canonical destination now points to the current ochre-foundry.pages.dev host.
 - No account/auth backend, database, player data, game lore, assets or deployment configuration changed. No Actions workflow or Cloudflare deployment was started.
 - Verification planned: CSS brace and breakpoint checks, source-route/link checks, and commit read-back. Obscura visual verification is still required; Chrome will not be used as a substitute.
+
+- Performance follow-up: the 1.4 MB hero PNG preload is now restricted to widths above 1100px. At 1100px and below, including Android Chrome desktop mode, the hero uses the existing 5.3 KB landscape SVG. The homepage menu's focus restoration and resize-close breakpoint now match the 1100px drawer breakpoint.
