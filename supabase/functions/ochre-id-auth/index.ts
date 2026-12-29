@@ -29,8 +29,9 @@ function normalizeUsername(value) {
 }
 function validPassword(value) {
   if (typeof value !== "string") return false;
+  const characters = Array.from(value).length;
   const size = new TextEncoder().encode(value).length;
-  return size >= 12 && size <= 72;
+  return characters >= 8 && size <= 72;
 }
 function loginEmail(username) { return username + "@" + INTERNAL_DOMAIN; }
 async function sha256(value) {
