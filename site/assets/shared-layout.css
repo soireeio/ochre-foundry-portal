@@ -229,3 +229,11 @@ body.of-high-contrast{--of-muted:#e3dbcf;--of-line:rgba(255,236,210,.34)}
 body.of-reduce-motion *,body.of-reduce-motion *:before,body.of-reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 @media(max-width:767px){.of-brand img{width:40px;height:40px;flex-basis:40px}.of-settings-trigger{width:40px;height:40px;flex-basis:40px}.of-global-actions{gap:6px}.of-account-link{min-height:40px}}
 @media(max-width:520px){.of-settings-layout{grid-template-columns:1fr;gap:20px}.of-settings-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.of-settings-category{justify-content:center;flex-direction:column;gap:4px;min-height:66px;padding:7px 4px;font-size:.62rem}.of-settings-category-icon{width:24px;height:24px}.of-settings-category-icon svg{width:19px;height:19px}.of-settings-panel{padding:22px 18px}}
+
+/* Keep the portal header aligned to the same charcoal / earth / ochre palette */
+.of-global-header{background:#0d100eF2;border-bottom-color:rgba(211,190,160,.18)}
+.of-account-link{border-color:rgba(193,139,92,.55);background:#211c16;color:#eeeae2}
+.of-account-link:hover{background:#352719;border-color:#d1a36d}
+.of-global-nav a:hover,.of-global-nav a[aria-current=page]{color:#d1a36d}
+.of-settings-category-icon svg,.of-setting-toggle-icon svg{display:block;width:22px;height:22px}
+.of-setting-toggle-icon svg{width:21px;height:21px}
