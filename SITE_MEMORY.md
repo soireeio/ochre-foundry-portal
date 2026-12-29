@@ -468,7 +468,7 @@ Updated: 2026-12-29
 
 
 ## 2026-12-29 — Performance, Ochre ID and Kokvara page refinement
-- Homepage performance: removed the runtime Tailwind CDN and its runtime config; removed utility-only classes already covered by the site's own CSS. The 1.4 MB Kokvara hero PNG is now preloaded only on desktop, while the mobile hero uses a gradient-only treatment. Removed the duplicate pseudo-element hero image layer and disabled nonessential touch-device animation.
+- Homepage performance: removed the runtime Tailwind CDN and its runtime config; removed utility-only classes already covered by the site's own CSS. The 1.4 MB Kokvara hero PNG is now preloaded only on desktop, while the mobile hero uses the existing 5.3 KB Ulukayin SVG instead of the large PNG. Removed the duplicate pseudo-element hero image layer and disabled nonessential touch-device animation.
 - Ochre ID password policy: changed the user-facing minimum from 12 to 8 characters. The server still enforces the bcrypt 72-byte ceiling, but the interface now explains only the useful rule and gives a plain-language message if a password is too long. Passwords known to be compromised remain blocked by the privacy-preserving HIBP range check.
 - Ochre ID interface: reduced the primary auth choices to Sign in / Create account; recovery and legacy-account access are secondary links. Removed technical security copy and section numbering. Removed the fixed grain filter on the account page and simplified the auth panel styling.
 - Ochre ID loading: initial profile render now waits only for profile, game catalogue, cloud saves and entitlements. Friends, achievements and activity are requested after the first profile paint via requestIdleCallback (or a zero-delay fallback).
@@ -481,3 +481,5 @@ Updated: 2026-12-29
 
 - Follow-up copy adjustment: the account-creation description now states the eight-character minimum directly. Commit: `846b25d2`.
 - Final source verification: all application JavaScript modules and test-file syntax checks passed after module-import normalization; CSS brace checks passed; bilingual region keys 1–9, all nine region names, the two-tab auth UI, client/server password policy, and homepage mobile image suppression were confirmed. Boundary cases for ASCII, Turkish UTF-8 characters and emoji passed the policy checks. This is source-level validation only; it is not a substitute for running the complete Node test suite or visual browser QA.
+
+- Mobile hero refinement: retained a lightweight landscape image on mobile using `kokvara-hero-landscape.svg` (5.3 KB), avoiding the 1.4 MB PNG without leaving the hero visually empty. Commit: `d4738825`.
