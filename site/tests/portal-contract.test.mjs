@@ -99,7 +99,7 @@ test("global studio menu is separate from the five app tabs",()=>{
  assert.ok(nav.includes('href="/account/"')||nav.includes('href=\"/account/\"'));
  assert.ok(nav.includes('const globalNavId="primary-nav"'));
  assert.ok(nav.includes('class="menu-toggle"'));
- assert.ok(nav.includes('id="mobile-language-toggle"'));
+ assert.ok(!nav.includes("mobile-language-toggle"));
  assert.ok(nav.includes('anchor=founder')&&nav.includes('anchor=contact'));
  assert.ok(css.includes(".of-global-nav.is-open{display:flex}"));
  assert.ok(css.includes("position:fixed"));
@@ -291,5 +291,5 @@ test("founder identity appears once in the visible founder layout and studio cop
  assert.equal((profile.match(/<h1/g)||[]).length,1);
  assert.ok(!profile.includes("<strong>UFUK YUSUF BÜKÜK</strong>"));
  assert.ok(html.includes("farklı türlerde ve ölçeklerde özgün oyunlar"));
- assert.ok(html.includes("different genres and scales"));
+ assert.ok(html.includes("across genres and scales"));
 });
