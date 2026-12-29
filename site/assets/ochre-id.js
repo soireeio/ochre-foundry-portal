@@ -56,8 +56,6 @@
     document.querySelectorAll("[data-tr][data-en]").forEach((node) => {
       node.innerHTML = node.dataset[locale];
     });
-    $("#language-toggle").textContent = locale === "tr" ? "EN" : "TR";
-    $("#language-toggle").setAttribute("aria-label", locale === "tr" ? "Switch language" : "Türkçe'ye geç");
     document.title = "Ochre ID — Ochre Passport | Ochre Foundry";
     setAuthMode(authMode);
   }
@@ -442,7 +440,7 @@
     if (currentUser) await loadPassport(currentUser, true);
   }
 
-  $("#language-toggle").addEventListener("click", () => setLanguage(locale === "tr" ? "en" : "tr"));
+  document.addEventListener("ochre-language-change", (event) => setLanguage(event.detail?.lang || "tr"));
 
   document.querySelectorAll("[data-auth-mode]").forEach((button) => button.addEventListener("click", () => {
     setAuthMode(button.dataset.authMode);
