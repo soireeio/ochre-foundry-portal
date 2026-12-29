@@ -10,7 +10,7 @@ const close=()=>{menu.setAttribute("aria-expanded","false");menu.setAttribute("a
 menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?(document.documentElement.lang==="en"?"Close menu":"Menüyü kapat"):(document.documentElement.lang==="en"?"Open menu":"Menüyü aç"));navNode.classList.toggle("is-open",open);document.body.style.overflow=open?"hidden":""});
 navNode.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
 const updateActive=()=>{const current=location.hash.replace(/^#/,""),[currentPath,currentQuery=""]=current.split("?"),currentAnchor=new URLSearchParams(currentQuery).get("anchor");navNode.querySelectorAll("a").forEach(a=>{const target=(a.getAttribute("href").split("#")[1]||""),[targetPath,targetQuery=""]=target.split("?"),targetAnchor=new URLSearchParams(targetQuery).get("anchor"),active=targetPath===currentPath&&(targetAnchor?targetAnchor===currentAnchor:!currentAnchor);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})};
-window.addEventListener("hashchange",updateActive);updateActive();
+window.addEventListener("hashchange",updateActive);window.addEventListener("load",updateActive);updateActive();
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 window.addEventListener("resize",()=>{if(window.innerWidth>767)close()});
 document.querySelectorAll("#year,#catalog-year").forEach(el=>el.textContent=String(new Date().getFullYear()));
