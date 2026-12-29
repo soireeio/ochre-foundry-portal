@@ -169,7 +169,8 @@ test("preview section is a compact vertical game list, not a media feed",()=>{
  assert.equal(games.length,1);
  assert.equal(games[0].id,"kokvara-oath");
  assert.ok(js.includes('games.map(game=>openButton(game,"preview-card"'));
- assert.ok(js.includes("/assets/ulukayin-tree-mark.svg"));
+ assert.ok(js.includes("https://raw.githubusercontent.com/ufukyusufbukuk/Kokvara-Oath/main/assets/branding/kokvara-oath-icon.jpg"));
+ assert.ok(css.includes(".preview-game-icon img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:0;background:#111416}"));
  assert.ok(js.includes("preview-question-mark"));
  assert.ok(js.includes('Array.from({length:2}'));
  assert.ok(js.includes('state.lang==="tr"?"Yakında":"Coming soon"'));
