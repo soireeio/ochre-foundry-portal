@@ -460,3 +460,8 @@ Updated: 2026-12-29
 - Added tactile pressed-state scale feedback, CTA glow feedback, hover lift for pointer devices, and reduced-motion overrides.
 - Source validation confirms two menu groups, matching controlled panels, drawer/backdrop CSS, compact link typography, responsive sizing, keyboard focus inclusion, and reduced-motion support. Browser screenshot QA and deployment were not performed; changes remain isolated to the portal branch.
 - Source commits: 356794935441c2329b5138d196e5cfb12cff9d76 (homepage HTML), 3806d02274b17a25e03168601d276f409cb904b2 (homepage CSS).
+
+
+- Follow-up interaction correction: the drawer backdrop is now a separate fixed button layer behind the panel, so taps outside the left panel close the menu. The backdrop itself carries the blur/dim effect; the panel remains sharp and opaque. Opening/closing toggles its hidden/visible state and preserves the existing focus restoration.
+- Follow-up source commits: `8b5054f5d8c22fbb43ae40505e68721b936cfcd3` (backdrop behavior), `c35b80b83310a30a189faa39e991951520e2f90a` (backdrop layering).
+- Latest source read-back confirms the drawer, backdrop button, two accordion groups, responsive typography and tactile button states. No production deployment or rendered screenshot has been performed.
