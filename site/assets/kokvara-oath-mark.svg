@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<defs><linearGradient id="bronze" x1="18" y1="12" x2="110" y2="118" gradientUnits="userSpaceOnUse"><stop stop-color="#E0B17D"/><stop offset=".52" stop-color="#A96D3F"/><stop offset="1" stop-color="#68442E"/></linearGradient></defs>
+<path d="M64 5 113 33v62l-49 28L15 95V33L64 5Z" stroke="url(#bronze)" stroke-width="3"/>
+<path d="M28 34 48 45 64 24l16 21 20-11-8 28-12 25-16 14-16-14-12-25-8-28Z" fill="#151719" stroke="url(#bronze)" stroke-width="3" stroke-linejoin="round"/>
+<path d="m44 56 12 7-7 9-5-16Zm40 0-12 7 7 9 5-16Z" fill="#D7A16E"/>
+<path d="m54 78 10-8 10 8-10 11-10-11Z" fill="url(#bronze)"/>
+<path d="M64 17v-7M64 118v-7M22 64h8m68 0h8" stroke="#D7A16E" stroke-width="2" stroke-linecap="round"/>
+</svg>
