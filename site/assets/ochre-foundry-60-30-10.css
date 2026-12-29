@@ -1,0 +1,162 @@
+/* OCHRE FOUNDRY palette system — 60/30/10 refinement for KOKVARA OATH
+   60% coal / 30% bone-neutral surfaces / 10% restrained ochre-orange accents. */
+:root {
+  color-scheme: dark;
+  --night: #0B0B0C;
+  --night2: #111113;
+  --surface: #171719;
+  --surface2: #202023;
+  --ivory: #E8E2D6;
+  --muted: #BDB7AD;
+  --faint: #918B82;
+  --bronze: #C66A32;
+  --bronze2: #E18A55;
+  --steppe: #77736D;
+  --bone: #E8E2D6;
+  --bone-soft: #CFC8BC;
+  --quiet: #918B82;
+  --panel: #171719;
+  --panel-2: #202023;
+  --copper: #C66A32;
+  --copper-bright: #E18A55;
+  --moss: #77736D;
+  --line: rgba(198,106,50,.22);
+  --line-soft: rgba(232,226,214,.11);
+}
+html, body { background: #0B0B0C; color: #E8E2D6; }
+body {
+  background:
+    radial-gradient(ellipse at 78% 8%, rgba(232,226,214,.035), transparent 34rem),
+    linear-gradient(180deg, #0B0B0C 0%, #101012 52%, #0B0B0C 100%);
+}
+body:before {
+  opacity: .035;
+  background: repeating-linear-gradient(135deg, transparent 0 150px, rgba(232,226,214,.045) 151px, transparent 152px 300px);
+}
+::selection { background: #C66A32; color: #0B0B0C; }
+:focus-visible { outline-color: #E18A55; }
+header { background: rgba(11,11,12,.96); border-bottom-color: rgba(232,226,214,.12); }
+.brand-name, .hero h1, .section-head h2, .panel h3, .character-card h3,
+.lore-card h3, .myth-card h3, .roadmap-copy h3, .platform strong,
+.faq-item summary, .foot strong { color: #E8E2D6; }
+.brand-caption, .hero-sub, .eyebrow, .section-kicker { color: #D8A17D; }
+.nav a, .language-toggle { color: #CFC8BC; }
+.nav a:hover, .nav a:focus-visible, .language-toggle:hover { color: #E18A55; }
+.nav a:after, .hero-scroll:before { background: #C66A32; }
+.nav .nav-download {
+  border-color: rgba(198,106,50,.72);
+  color: #E18A55;
+}
+.nav .nav-download:hover { background: rgba(198,106,50,.12); }
+.hero { background: #0B0B0C; border-bottom-color: rgba(232,226,214,.12); }
+.hero:before {
+  background-image:
+    linear-gradient(90deg,rgba(5,5,6,.97) 0%,rgba(5,5,6,.88) 34%,rgba(5,5,6,.43) 70%,rgba(5,5,6,.28) 100%),
+    linear-gradient(0deg,#0B0B0C 0%,transparent 31%,rgba(11,11,12,.14) 100%),
+    url("./kokvara-hero-background.png");
+}
+.hero:after { background: linear-gradient(90deg,transparent 45%,rgba(11,11,12,.12)), linear-gradient(0deg,rgba(11,11,12,.32),transparent 35%); }
+.hero p, .hero-meta span { color: #CFC8BC; }
+.hero-meta { border-color: rgba(232,226,214,.14); }
+.btn {
+  border-color: rgba(232,226,214,.22);
+  background: #171719;
+  color: #E8E2D6;
+}
+.btn:hover { background: #242427; border-color: rgba(198,106,50,.65); }
+.btn.primary {
+  background: #C66A32;
+  border-color: #C66A32;
+  color: #0B0B0C;
+}
+.btn.primary:hover { background: #E18A55; border-color: #E18A55; color: #0B0B0C; }
+.v2-worldline { background: #141416; border-color: rgba(232,226,214,.12); }
+.v2-worldline:before { opacity: .12; }
+.v2-worldline-lead small, .v2-world-stat b { color: #E18A55; }
+.v2-worldline-lead strong { color: #E8E2D6; }
+.v2-world-stat { border-left-color: rgba(232,226,214,.13); }
+.v2-world-stat span { color: #BDB7AD; }
+section.content { border-bottom-color: rgba(232,226,214,.09); }
+section.content:nth-of-type(even), #mythic-world, #bestiary, #story,
+#updates, #media, #faq, #community, #downloads, #world-atlas {
+  background: #101012;
+}
+.panel, .character-card, .lore-card, .atlas-detail, .roadmap-card,
+.faq-item, .myth-card, .platform, .history-item, .story-prose {
+  background: #171719;
+  border-color: rgba(232,226,214,.12);
+  box-shadow: none;
+}
+.panel:before, .myth-note, .story-prose { border-left-color: #C66A32; }
+.panel:hover, .lore-card:hover, .character-card:hover, .faq-item:hover,
+.faq-item[open], .gallery figure:hover {
+  border-color: rgba(198,106,50,.42);
+  background-color: #1D1D20;
+}
+.symbol, .lore-card .rune, .myth-glyph, .roadmap-emblem {
+  border-color: rgba(232,226,214,.2);
+  background-color: rgba(232,226,214,.035);
+  color: #D8A17D;
+}
+.myth-card:after { background: linear-gradient(180deg,rgba(5,5,6,.06),rgba(5,5,6,.34) 36%,rgba(5,5,6,.94) 100%); }
+.myth-card.sky:before { background: linear-gradient(150deg,#393B3D,#222326 66%,#111113); }
+.myth-card.umay:before { background: linear-gradient(150deg,#3B3A35,#242321 66%,#111113); }
+.myth-card.erlik:before { background: linear-gradient(150deg,#40312B,#26201D 66%,#111113); }
+.myth-card .eyeline, .character-label, .atlas-overline { color: #D8A17D; }
+.myth-card p, .panel p, .lore-card p, .character-card p,
+.section-head p, .roadmap-copy>p, .faq-item p { color: #BDB7AD; }
+.myth-note { background: #171719; color: #BDB7AD; }
+.myth-note strong { color: #E18A55; }
+.character-card { border-top-color: rgba(232,226,214,.2); }
+.character-card:nth-child(1), .character-card:nth-child(2), .character-card:nth-child(3) { border-top-color: rgba(198,106,50,.42); }
+.character-card .num { color: rgba(232,226,214,.55); }
+.story-prose { background: #171719; }
+.story-prose p { color: #CFC8BC; }
+.story-prose p:last-child { color: #E8E2D6; }
+.roadmap-card { border-color: rgba(198,106,50,.3); }
+.roadmap-emblem { color: #E18A55; }
+.pill { border-color: rgba(232,226,214,.2); background: rgba(232,226,214,.035); color: #D8A17D; }
+.roadmap-link, .history-item a, .history-actions a { color: #E18A55; }
+.history-item { border-left-color: #C66A32; }
+.history-item .v { color: #E18A55; }
+.empty { border-color: rgba(232,226,214,.2); }
+.gallery figure { background: #171719; border-color: rgba(232,226,214,.14); }
+.gallery figcaption { color: #E8E2D6; }
+.faq-item summary { color: #E8E2D6; }
+.faq-item summary:after { color: #E18A55; }
+.atlas-visual {
+  border-color: rgba(232,226,214,.14);
+  background: radial-gradient(circle at 50% 50%,rgba(198,106,50,.07),transparent 30%), #141416;
+}
+.atlas-visual:before, .atlas-visual:after { border-color: rgba(232,226,214,.12); }
+.atlas-node { background: #171719; border-color: rgba(232,226,214,.22); }
+.atlas-node:hover, .atlas-node[aria-pressed=true] {
+  background: #C66A32; border-color: #E18A55; color: #0B0B0C;
+  box-shadow: 0 0 0 4px rgba(198,106,50,.12);
+}
+.atlas-index button { background: #111113; border-color: rgba(232,226,214,.14); color: #CFC8BC; }
+.atlas-index button:hover, .atlas-index button[aria-pressed=true] {
+  background: rgba(198,106,50,.12); border-color: rgba(198,106,50,.55); color: #E8E2D6;
+}
+.atlas-detail:before { background: #C66A32; }
+.scroll-progress { background: rgba(232,226,214,.08); }
+.scroll-progress span { background: #C66A32; box-shadow: none; }
+.back-to-top { border-color: rgba(232,226,214,.2); background: #171719; color: #E18A55; }
+.back-to-top:hover { background: #C66A32; border-color: #E18A55; color: #0B0B0C; }
+.social-links a { border-color: rgba(232,226,214,.16); background: #171719; color: #E8E2D6; }
+.social-links a:hover, .social-links a:focus-visible { border-color: rgba(198,106,50,.62); background: rgba(198,106,50,.09); }
+.social-mark { border-color: rgba(232,226,214,.2); color: #E18A55; }
+.social-arrow, .footer-social a:hover { color: #E18A55; }
+footer { background: #09090A; border-top-color: rgba(232,226,214,.12); }
+.foot { color: #918B82; }
+@media (max-width: 980px) {
+  .nav { background: rgba(11,11,12,.985); }
+  .menu-toggle { background: #171719 !important; border-color: rgba(232,226,214,.2); }
+  .menu-toggle span { background: #E18A55; }
+}
+@media (max-width: 620px) {
+  .hero:before { background-position: center,center,60% center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*:before,*:after { transition:none!important; animation:none!important; }
+}
