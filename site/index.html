@@ -20,16 +20,12 @@
 <meta name="twitter:description" content="Original worlds. Unforgettable journeys.">
 <meta name="twitter:image" content="https://ochre-foundry.pages.dev/assets/kokvara-hero-background.png">
 <script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@graph":[
-  {"@type":"Organization","@id":"https://ochre-foundry.pages.dev/#organization","name":"Ochre Foundry","url":"https://ochre-foundry.pages.dev/","description":"Özgün dünyalar ve güçlü anlatılar geliştiren bağımsız oyun stüdyosu.","founder":{"@id":"https://ochre-foundry.pages.dev/#founder"},"sameAs":["https://www.instagram.com/ochrefoundry/","https://www.youtube.com/@ochrefoundryy","https://x.com/OchreFoundryDev","https://www.threads.com/@ochrefoundry","https://www.tiktok.com/@soire_e0"]},
-  {"@type":"Person","@id":"https://ochre-foundry.pages.dev/#founder","name":"Ufuk Yusuf Bükük","jobTitle":"Founder & Game Director","url":"https://ochre-foundry.pages.dev/#profil","worksFor":{"@id":"https://ochre-foundry.pages.dev/#organization"}},
-  {"@type":"VideoGame","@id":"https://ochre-foundry.pages.dev/#kokvara-oath","name":"Kokvara Oath","url":"https://ochre-foundry.pages.dev/#oyunlar/kokvara-oath","gamePlatform":["Windows PC","Android"],"applicationCategory":"Game","genre":["Action-adventure","Role-playing game"],"description":"Türk mitolojisi ve Orta Asya bozkır kültüründen ilham alan, Alp'in yolculuğunu konu alan tek oyunculu 3D aksiyon-macera RPG.","inLanguage":["tr","en"],"author":{"@id":"https://ochre-foundry.pages.dev/#organization"},"publisher":{"@id":"https://ochre-foundry.pages.dev/#organization"}}
- ]
-}
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://ochre-foundry.pages.dev/#organization","name":"Ochre Foundry","url":"https://ochre-foundry.pages.dev/","description":"Independent studio creating original worlds and stories.","founder":{"@id":"https://ochre-foundry.pages.dev/#founder"},"sameAs":["https://www.instagram.com/ochrefoundry/","https://www.youtube.com/@ochrefoundryy","https://x.com/OchreFoundryDev","https://www.threads.com/@ochrefoundry","https://www.tiktok.com/@soire_e0"]},
+ {"@type":"Person","@id":"https://ochre-foundry.pages.dev/#founder","name":"Ufuk Yusuf Bükük","jobTitle":"Founder & Game Director","url":"https://ochre-foundry.pages.dev/#profil","worksFor":{"@id":"https://ochre-foundry.pages.dev/#organization"}},
+ {"@type":"VideoGame","@id":"https://ochre-foundry.pages.dev/#kokvara-oath","name":"Kokvara Oath","url":"https://ochre-foundry.pages.dev/#on-izlemeler/kokvara-oath","gamePlatform":["Windows PC","Android"],"applicationCategory":"Game","genre":["Action-adventure","Role-playing game"],"inLanguage":["tr","en"],"author":{"@id":"https://ochre-foundry.pages.dev/#organization"},"publisher":{"@id":"https://ochre-foundry.pages.dev/#organization"}}
+]}
 </script>
-<meta name="twitter:card" content="summary_large_image">
 <title>Ochre Foundry — Bağımsız Oyun Stüdyosu</title>
 <link rel="stylesheet" href="/assets/design-tokens.css">
 <link rel="stylesheet" href="/assets/ochre-portal.css">
@@ -39,85 +35,79 @@
 <body class="ochre-app">
 <a class="skip-link" href="#app-content" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
 <div class="app-frame" id="app-frame">
-  <header class="app-header">
-    <a class="app-brand" href="#ev" aria-label="Ochre Foundry ana sayfa">
-      <img src="/assets/ochre-mark.svg" alt="" width="42" height="42">
-      <span><strong>OCHRE FOUNDRY</strong><small data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</small></span>
-    </a>
-    <div class="header-actions">
-      <span class="header-caption" data-tr="ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR." data-en="ORIGINAL WORLDS. UNFORGETTABLE JOURNEYS.">ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR.</span>
-      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+ <header class="app-header">
+  <a class="app-brand" href="#ana-sayfa" aria-label="Ochre Foundry ana sayfa">
+   <img src="/assets/ochre-mark.svg" alt="" width="42" height="42">
+   <span><strong>OCHRE FOUNDRY</strong><small data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</small></span>
+  </a>
+  <div class="header-actions"><span class="header-caption" data-tr="ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR." data-en="ORIGINAL WORLDS. UNFORGETTABLE JOURNEYS.">ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR.</span><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button></div>
+ </header>
+ <nav class="primary-tabs" id="primary-tabs" aria-label="Ana gezinme">
+  <span class="tab-indicator" aria-hidden="true"></span>
+  <button class="tab-button is-active" type="button" data-section="ana-sayfa" aria-current="page"><span class="tab-icon" aria-hidden="true">⌂</span><span data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</span></button>
+  <button class="tab-button" type="button" data-section="on-izlemeler"><span class="tab-icon" aria-hidden="true">▤</span><span data-tr="Ön İzlemeler" data-en="Previews">Ön İzlemeler</span></button>
+  <button class="tab-button" type="button" data-section="duyurular"><span class="tab-icon" aria-hidden="true">◷</span><span data-tr="Duyurular" data-en="News">Duyurular</span></button>
+  <button class="tab-button" type="button" data-section="indir"><span class="tab-icon" aria-hidden="true">↓</span><span data-tr="İndir" data-en="Download">İndir</span></button>
+  <button class="tab-button" type="button" data-section="profil"><span class="tab-icon" aria-hidden="true">◉</span><span data-tr="Profil" data-en="Profile">Profil</span></button>
+ </nav>
+ <main class="app-content" id="app-content" tabindex="-1">
+  <section class="app-section is-active" id="section-ana-sayfa" data-section-panel="ana-sayfa" aria-labelledby="home-title">
+   <div class="home-intro"><p class="eyebrow" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</p><h1 id="home-title"><span data-tr="Dünyalar inşa ediyoruz." data-en="Worlds worth entering.">Dünyalar inşa ediyoruz.</span></h1><p data-tr="Ochre Foundry; kendine özgü evrenler, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar geliştiren bağımsız bir oyun stüdyosudur." data-en="Ochre Foundry is an independent game studio creating original universes, rich narratives and journeys waiting to be discovered.">Ochre Foundry; kendine özgü evrenler, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar geliştiren bağımsız bir oyun stüdyosudur.</p></div>
+   <div id="home-featured" class="home-featured" aria-live="polite"></div>
+   <div class="home-footnote"><span>OCHRE FOUNDRY</span><span data-tr="YENİ DÜNYALAR YOLDA" data-en="NEW WORLDS ARE ON THE WAY">YENİ DÜNYALAR YOLDA</span></div>
+  </section>
+  <section class="app-section" id="section-on-izlemeler" data-section-panel="on-izlemeler" aria-labelledby="previews-title" hidden>
+   <div class="section-heading"><p class="eyebrow" data-tr="STÜDYODAN GÖRSEL NOTLAR" data-en="VISUAL NOTES FROM THE STUDIO">STÜDYODAN GÖRSEL NOTLAR</p><h1 id="previews-title" data-tr="Ön İzlemeler" data-en="Previews">Ön İzlemeler</h1><p data-tr="Oyun dünyalarından ekran görüntüleri, kısa videolar ve geliştirme günlükleri." data-en="Screenshots, short videos and development logs from our game worlds.">Oyun dünyalarından ekran görüntüleri, kısa videolar ve geliştirme günlükleri.</p></div>
+   <div class="preview-feed" id="preview-feed"></div>
+  </section>
+  <section class="app-section" id="section-duyurular" data-section-panel="duyurular" aria-labelledby="announcements-title" hidden>
+   <div class="section-heading"><p class="eyebrow" data-tr="OCHRE FOUNDRY HABERLERİ" data-en="OCHRE FOUNDRY NEWS">OCHRE FOUNDRY HABERLERİ</p><h1 id="announcements-title" data-tr="Duyurular" data-en="News">Duyurular</h1><p data-tr="Stüdyodan haberler ve önemli geliştirme notları." data-en="Studio news and important development notes.">Stüdyodan haberler ve önemli geliştirme notları.</p></div>
+   <div class="announcement-feed" id="announcements-feed"></div>
+  </section>
+  <section class="app-section" id="section-indir" data-section-panel="indir" aria-labelledby="downloads-title" hidden>
+   <div class="section-heading"><p class="eyebrow" data-tr="OYUNLAR VE YAYINLAR" data-en="GAMES AND RELEASES">OYUNLAR VE YAYINLAR</p><h1 id="downloads-title" data-tr="İndir" data-en="Download">İndir</h1><p data-tr="Ochre Foundry oyunlarının resmî indirme ve launcher bağlantıları." data-en="Official downloads and launcher links for Ochre Foundry games.">Ochre Foundry oyunlarının resmî indirme ve launcher bağlantıları.</p></div>
+   <div class="downloads-grid" id="downloads-grid"></div>
+  </section>
+  <section class="app-section" id="section-profil" data-section-panel="profil" aria-labelledby="profile-title" hidden>
+   <div class="profile-hero"><div class="profile-emblem"><img src="/assets/ochre-mark.svg" alt="Ochre Foundry" width="88" height="88"></div><p class="eyebrow" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</p><h1 id="profile-title">OCHRE FOUNDRY</h1><p data-tr="Özgün dünyalar, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar. Ochre Foundry, oyunları yalnızca oynanan deneyimler değil, içinde yaşanacak evrenler olarak tasarlar." data-en="Original worlds, rich narratives and journeys waiting to be discovered. Ochre Foundry approaches games as universes to inhabit, not just experiences to play.">Özgün dünyalar, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar. Ochre Foundry, oyunları yalnızca oynanan deneyimler değil, içinde yaşanacak evrenler olarak tasarlar.</p></div>
+   <div class="profile-details">
+    <article class="profile-panel"><span class="panel-index" data-tr="01 / STÜDYO" data-en="01 / STUDIO">01 / STÜDYO</span><h2 data-tr="Dünyaların ardındaki fikir." data-en="The idea behind the worlds.">Dünyaların ardındaki fikir.</h2><p data-tr="Kültürel mirastan, mitolojiden ve insan hikâyelerinden beslenen özgün oyun evrenleri geliştiriyoruz." data-en="We create original game universes shaped by cultural heritage, mythology and human stories.">Kültürel mirastan, mitolojiden ve insan hikâyelerinden beslenen özgün oyun evrenleri geliştiriyoruz.</p></article>
+    <article class="profile-panel"><span class="panel-index" data-tr="02 / KURUCU" data-en="02 / FOUNDER">02 / KURUCU</span><h2>Ufuk Yusuf Bükük</h2><p data-tr="Kurucu ve Oyun Yönetmeni" data-en="Founder & Game Director">Kurucu ve Oyun Yönetmeni</p></article>
+   </div>
+   <div class="social-section"><div><p class="eyebrow" data-tr="BAĞLANTIDA KAL" data-en="STAY CONNECTED">BAĞLANTIDA KAL</p><h2 data-tr="Ochre Foundry'yi takip et." data-en="Follow Ochre Foundry.">Ochre Foundry'yi takip et.</h2></div>
+    <div class="social-links">
+     <a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
+     <a href="https://www.tiktok.com/@soire_e0" target="_blank" rel="noopener noreferrer">TikTok <span>↗</span></a>
+     <a href="https://x.com/OchreFoundryDev" target="_blank" rel="noopener noreferrer">X <span>↗</span></a>
+     <a href="https://www.youtube.com/@ochrefoundryy" target="_blank" rel="noopener noreferrer">YouTube <span>↗</span></a>
+     <a href="https://www.threads.com/@ochrefoundry" target="_blank" rel="noopener noreferrer">Threads <span>↗</span></a>
+     <a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer" data-tr="Instagram üzerinden iletişim" data-en="Contact via Instagram">Instagram üzerinden iletişim</a>
     </div>
-  </header>
-
-  <nav class="primary-tabs" id="primary-tabs" aria-label="Ana gezinme">
-    <span class="tab-indicator" aria-hidden="true"></span>
-    <button class="tab-button is-active" type="button" data-section="ev" aria-current="page"><span class="tab-icon" aria-hidden="true">⌂</span><span data-tr="Ev" data-en="Home">Ev</span></button>
-    <button class="tab-button" type="button" data-section="oyunlar"><span class="tab-icon" aria-hidden="true">◇</span><span data-tr="Oyunlar" data-en="Games">Oyunlar</span></button>
-    <button class="tab-button" type="button" data-section="on-izlemeler"><span class="tab-icon" aria-hidden="true">▤</span><span data-tr="Ön İzlemeler" data-en="Previews">Ön İzlemeler</span></button>
-    <button class="tab-button" type="button" data-section="profil"><span class="tab-icon" aria-hidden="true">◉</span><span data-tr="Profil" data-en="Profile">Profil</span></button>
-  </nav>
-
-  <main class="app-content" id="app-content" tabindex="-1">
-    <section class="app-section is-active" id="section-ev" data-section-panel="ev" aria-labelledby="home-title">
-      <div class="home-intro">
-        <p class="eyebrow" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</p>
-        <h1 id="home-title"><span data-tr="Dünyalar inşa ediyoruz." data-en="Worlds worth entering.">Dünyalar inşa ediyoruz.</span></h1>
-        <p data-tr="Ochre Foundry; kendine özgü evrenler, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar geliştiren bağımsız bir oyun stüdyosudur." data-en="Ochre Foundry is an independent game studio creating original universes, rich narratives and journeys waiting to be discovered.">Ochre Foundry; kendine özgü evrenler, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar geliştiren bağımsız bir oyun stüdyosudur.</p>
-      </div>
-      <div id="home-featured" class="home-featured" aria-live="polite"></div>
-      <div class="home-footnote"><span>OCHRE FOUNDRY</span><span data-tr="YENİ DÜNYALAR YOLDA" data-en="NEW WORLDS ARE ON THE WAY">YENİ DÜNYALAR YOLDA</span></div>
-    </section>
-
-    <section class="app-section" id="section-oyunlar" data-section-panel="oyunlar" aria-labelledby="games-title" hidden>
-      <div class="section-heading"><p class="eyebrow" data-tr="OYUN KÜTÜPHANESİ" data-en="GAME LIBRARY">OYUN KÜTÜPHANESİ</p><h1 id="games-title" data-tr="Oyunlar" data-en="Games">Oyunlar</h1><p data-tr="Ochre Foundry dünyalarını keşfet. Her oyun, kendi yolculuğuna açılan bir kapı." data-en="Explore the worlds of Ochre Foundry. Every game is a doorway to a different journey.">Ochre Foundry dünyalarını keşfet. Her oyun, kendi yolculuğuna açılan bir kapı.</p></div>
-      <div class="games-grid" id="games-grid"></div>
-    </section>
-
-    <section class="app-section" id="section-on-izlemeler" data-section-panel="on-izlemeler" aria-labelledby="previews-title" hidden>
-      <div class="section-heading"><p class="eyebrow" data-tr="STÜDYODAN SON GELİŞMELER" data-en="FROM THE STUDIO">STÜDYODAN SON GELİŞMELER</p><h1 id="previews-title" data-tr="Ön İzlemeler" data-en="Previews">Ön İzlemeler</h1><p data-tr="Geliştirdiğimiz dünyalardan görsel notlar, sahne konseptleri ve kısa tanıtımlar." data-en="Visual notes, scene concepts and short introductions from the worlds we are building.">Geliştirdiğimiz dünyalardan görsel notlar, sahne konseptleri ve kısa tanıtımlar.</p></div>
-      <div class="preview-feed" id="preview-feed"></div>
-    </section>
-
-    <section class="app-section" id="section-profil" data-section-panel="profil" aria-labelledby="profile-title" hidden>
-      <div class="profile-hero">
-        <div class="profile-emblem"><img src="/assets/ochre-mark.svg" alt="Ochre Foundry" width="88" height="88"></div>
-        <p class="eyebrow" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</p>
-        <h1 id="profile-title">OCHRE FOUNDRY</h1>
-        <p data-tr="Özgün dünyalar, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar. Ochre Foundry, oyunları yalnızca oynanan deneyimler değil, içinde yaşanacak evrenler olarak tasarlar." data-en="Original worlds, rich narratives and journeys waiting to be discovered. Ochre Foundry approaches games as universes to inhabit, not just experiences to play.">Özgün dünyalar, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar. Ochre Foundry, oyunları yalnızca oynanan deneyimler değil, içinde yaşanacak evrenler olarak tasarlar.</p>
-      </div>
-      <div class="profile-details">
-        <article class="profile-panel"><span class="panel-index">01 / STÜDYO</span><h2 data-tr="Dünyaların ardındaki fikir." data-en="The idea behind the worlds.">Dünyaların ardındaki fikir.</h2><p data-tr="Kültürel mirastan, mitolojiden ve insan hikâyelerinden beslenen özgün oyun evrenleri geliştiriyoruz." data-en="We create original game universes shaped by cultural heritage, mythology and human stories.">Kültürel mirastan, mitolojiden ve insan hikâyelerinden beslenen özgün oyun evrenleri geliştiriyoruz.</p></article>
-        <article class="profile-panel"><span class="panel-index">02 / KURUCU</span><h2>Ufuk Yusuf Bükük</h2><p data-tr="Kurucu ve Oyun Yönetmeni" data-en="Founder & Game Director">Kurucu ve Oyun Yönetmeni</p></article>
-      </div>
-      <div class="social-section"><div><p class="eyebrow" data-tr="BAĞLANTIDA KAL" data-en="STAY CONNECTED">BAĞLANTIDA KAL</p><h2 data-tr="Ochre Foundry'yi takip et." data-en="Follow Ochre Foundry.">Ochre Foundry'yi takip et.</h2></div>
-        <div class="social-links">
-          <a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
-          <a href="https://www.tiktok.com/@soire_e0" target="_blank" rel="noopener noreferrer">TikTok <span>↗</span></a>
-          <a href="https://x.com/OchreFoundryDev" target="_blank" rel="noopener noreferrer">X <span>↗</span></a>
-          <a href="https://www.youtube.com/@ochrefoundryy" target="_blank" rel="noopener noreferrer">YouTube <span>↗</span></a>
-          <a href="https://www.threads.com/@ochrefoundry" target="_blank" rel="noopener noreferrer">Threads <span>↗</span></a>
-          <a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">İletişim <span>↗</span></a>
-        </div>
-      </div>
-    </section>
-    <footer class="app-footer"><span>© <span id="footer-year"></span> OCHRE FOUNDRY</span><span data-tr="ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR." data-en="ORIGINAL WORLDS. UNFORGETTABLE JOURNEYS.">ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR.</span></footer>
-  </main>
+   </div>
+  </section>
+  <footer class="app-footer"><span>© <span id="footer-year"></span> OCHRE FOUNDRY</span><span data-tr="ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR." data-en="ORIGINAL WORLDS. UNFORGETTABLE JOURNEYS.">ÖZGÜN DÜNYALAR. UNUTULMAZ YOLCULUKLAR.</span></footer>
+ </main>
 </div>
-
 <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true"></div>
 <aside class="game-sheet" id="game-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
-  <div class="sheet-grab-area" id="sheet-grab-area"><span class="sheet-grab" aria-hidden="true"></span><button class="sheet-close" id="sheet-close" type="button" aria-label="Kapat">×</button></div>
-  <div class="sheet-scroll" id="sheet-scroll">
-    <div class="sheet-cover-wrap"><img class="sheet-cover" data-sheet-cover alt=""><span class="sheet-cover-shade"></span><span class="sheet-cover-tag" data-sheet-status></span></div>
-    <div class="sheet-body">
-      <p class="eyebrow" data-sheet-tagline></p><h2 id="sheet-title" data-sheet-name></h2><p class="sheet-genre" data-sheet-genre></p><p class="sheet-description" data-sheet-description></p>
-      <div class="sheet-feature-block"><h3 data-tr="Öne çıkan özellikler" data-en="Key features">Öne çıkan özellikler</h3><ul data-sheet-features></ul></div>
-      <div class="sheet-lore" data-sheet-lore></div>
-      <div class="sheet-media-block"><div class="sheet-section-title"><h3 data-tr="Görsel arşiv" data-en="Media gallery">Görsel arşiv</h3><span data-tr="KONSEPT GÖRSELLERİ" data-en="CONCEPT ART">KONSEPT GÖRSELLERİ</span></div><div class="sheet-gallery" data-sheet-gallery></div></div>
-      <div class="sheet-actions"><a class="download-cta" data-sheet-download href="#" aria-disabled="true"><span data-tr="İndir / Oyna" data-en="Download / Play">İndir / Oyna</span><span aria-hidden="true">↗</span></a><p data-tr="Resmî oyun paketi yayımlandığında indirme bağlantısı etkinleştirilecek." data-en="The download link will be enabled when an official game build is released.">Resmî oyun paketi yayımlandığında indirme bağlantısı etkinleştirilecek.</p></div>
+ <div class="sheet-grab-area" id="sheet-grab-area"><span class="sheet-grab" aria-hidden="true"></span><button class="sheet-close" id="sheet-close" type="button" aria-label="Kapat">×</button></div>
+ <div class="sheet-scroll" id="sheet-scroll">
+  <div class="sheet-cover-wrap"><img class="sheet-cover" data-sheet-cover alt=""><span class="sheet-cover-shade"></span><span class="sheet-cover-tag" data-sheet-status></span></div>
+  <div class="sheet-body">
+   <p class="eyebrow" data-sheet-tagline></p><h2 id="sheet-title" data-sheet-name></h2><p class="sheet-genre" data-sheet-genre></p><p class="sheet-description" data-sheet-description></p>
+   <div class="sheet-feature-block"><h3 data-tr="Öne çıkan özellikler" data-en="Key features">Öne çıkan özellikler</h3><ul data-sheet-features></ul></div>
+   <div class="sheet-lore" data-sheet-lore></div>
+   <div class="sheet-media-block"><div class="sheet-section-title"><h3 data-tr="Görsel arşiv" data-en="Media gallery">Görsel arşiv</h3><span data-tr="KONSEPT GÖRSELLERİ" data-en="CONCEPT ART">KONSEPT GÖRSELLERİ</span></div><div class="sheet-gallery" data-sheet-gallery></div></div>
+   <div class="sheet-actions">
+    <div class="sheet-action-buttons">
+     <a class="download-cta" data-sheet-action="download" href="#" aria-disabled="true"><span data-tr="İndir" data-en="Download">İndir</span><span aria-hidden="true">↓</span></a>
+     <a class="download-cta secondary" data-sheet-action="play" href="#" aria-disabled="true"><span data-tr="Oyna" data-en="Play">Oyna</span><span aria-hidden="true">↗</span></a>
+     <a class="download-cta secondary" data-sheet-action="steam" href="#" aria-disabled="true"><span data-tr="Steam'de Gör" data-en="View on Steam">Steam'de Gör</span><span aria-hidden="true">↗</span></a>
     </div>
+    <p data-tr="Resmî indirme, oynama ve mağaza bağlantıları yayımlandıklarında etkinleştirilecek." data-en="Official download, play and store links will be enabled when they are released.">Resmî indirme, oynama ve mağaza bağlantıları yayımlandıklarında etkinleştirilecek.</p>
+   </div>
   </div>
+ </div>
 </aside>
 <div class="transition-layer" id="transition-layer" aria-hidden="true"></div>
 </body>
