@@ -25,7 +25,7 @@
     });
     $("#auth-title").textContent = copy(authMode === "signup" ? "Yeni Ochre ID oluştur." : "Ochre ID hesabına giriş yap.", authMode === "signup" ? "Create your Ochre ID." : "Sign in to your Ochre ID.");
     $("#auth-copy").textContent = copy(authMode === "signup" ? "E-posta adresini doğrulayarak yeni oyuncu hesabını oluştur." : "Mevcut hesabının e-posta adresini gir. Sana tek kullanımlık güvenli giriş bağlantısı gönderelim.", authMode === "signup" ? "Verify your email address to create your new player account." : "Enter the email address for your existing account. We will send a secure, one-time sign-in link.");
-    $("#auth-submit").textContent = copy(authMode === "signup" ? "Hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create account" : "Send sign-in link");
+    $("#auth-submit-label").textContent = copy(authMode === "signup" ? "Hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create account" : "Send sign-in link");
     $("#reset-password").hidden = authMode !== "login";
   }
   setAuthMode(authMode);
