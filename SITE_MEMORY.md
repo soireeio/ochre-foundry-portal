@@ -417,3 +417,9 @@ Updated: 2026-12-29
 - New art direction: restrained dark steppe palette, clear editorial typography, full-bleed hero artwork, consistent section rhythm, unboxed studio principles, separate Ulukayın landscape art in the Kokvara feature, quiet journal/social layout, minimal founder/contact sections, and a simplified responsive menu. Hero line-height was corrected to avoid clipping Turkish glyphs.
 - Previous `ochre-visual-finish.css` remains in the repository but is no longer loaded by the homepage.
 - Source commits: `120e6e937731da87b7d0b504553e2f3baee358b0` (new stylesheet), `c88654eb401cd01068cb6f3258643f040bbcf6ed` (homepage refactor). The live site has not yet been verified to serve the new stylesheet; direct live fetch returned 404 for `/assets/ochre-homepage.css`. Do not call the redesign deployed until Cloudflare Pages publishes the source and live HTML/CSS are rechecked. Exact viewport and PNG QA remain outstanding.
+
+
+## 2026-12-29 — Ana sayfa CSS yayın dalı düzeltmesi
+- Canlı `https://ochre-foundry.pages.dev/assets/ochre-homepage.css` isteği 404 döndürüyordu. Production Pages dalı `ochre-foundry-portal` içindeki `site/index.html` dosyası bu CSS dosyasını çağırıyor, ancak aynı dalın `site/assets/` dizininde dosya bulunmuyordu. Dosyanın kendisi yalnızca başka bir refte (commit `120e6e9`) bulunuyordu.
+- 15.4 KB'lık `site/assets/ochre-homepage.css` dosyası doğrulanmış kaynak commitinden alınıp doğrudan `ochre-foundry-portal` dalına eklendi. Kaynak commit: `91f77f0816415db0fffd56977479de30df407327`.
+- Bu commit, Cloudflare Pages'in production branch ayarı `ochre-foundry-portal` ise otomatik dağıtımı tetiklemelidir. Canlı CSS yanıtı henüz tekrar doğrulanmadı; deployment tamamlanmadan düzeltme yayında sayılmayacak.
