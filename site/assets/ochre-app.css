@@ -226,3 +226,5 @@ body.sheet-open .app-frame{transform:scale(.975) translateY(10px);filter:brightn
  .downloads-grid{grid-template-columns:1fr}
  .sheet-action-buttons{display:grid;grid-template-columns:1fr}
 }
+
+.sheet-cover[hidden]{display:none!important}
