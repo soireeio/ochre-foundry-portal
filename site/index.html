@@ -32,24 +32,47 @@
 </script>
 
 <link rel="preload" as="image" href="/assets/kokvara-hero-background.png" fetchpriority="high">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{obsidian:"#0A0A0C",ochre:"#D9822B",bone:"#F4F1EA"},fontFamily:{editorial:["Georgia","Times New Roman","serif"]}}}};</script>
 <link rel="stylesheet" href="/assets/ochre-homepage.css">
 </head>
 <body>
 <div class="topline"></div><a class="skip" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
-<header><div class="wrap head">
-<a class="brand" href="/"  ><img class="brand-emblem" src="/assets/ochre-mark.svg" alt="" aria-hidden="true" width="42" height="42"><span><span class="brand-name">OCHRE FOUNDRY</span><span class="brand-sub" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</span></span></a>
-<nav class="primary-nav" id="primary-nav" aria-label="Ana menü">
-<a href="#studio" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="#worlds" data-tr="Dünyalar" data-en="Worlds">Dünyalar</a><a href="#journal" data-tr="Geliştirme günlüğü" data-en="Dev journal">Geliştirme günlüğü</a><a href="#founder" data-tr="Kurucu" data-en="Founder">Kurucu</a><a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a><a class="nav-account" href="/account/" data-tr="Oyuncu hesabı" data-en="Player account">Oyuncu hesabı</a>
-</nav>
-<div class="head-actions"><button class="lang" type="button" aria-label="EN">EN</button><button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="primary-nav"><span class="hamburger"></span></button></div>
-</div></header>
+<header class="cinematic-header">
+  <div class="cinematic-head-inner">
+    <a class="brand cinematic-brand" href="/" aria-label="Ochre Foundry ana sayfa">
+      <img class="brand-emblem" src="/assets/ochre-mark.svg" alt="" aria-hidden="true" width="42" height="42">
+      <span class="brand-wordmark">OCHRE <span>FOUNDRY</span></span>
+    </a>
+    <nav class="primary-nav cinematic-nav" id="primary-nav" aria-label="Ana menü">
+      <a href="#studio" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
+      <a href="#worlds" data-tr="Dünyalar" data-en="Worlds">Dünyalar</a>
+      <a href="#journal" data-tr="Geliştirme günlüğü" data-en="Dev journal">Geliştirme günlüğü</a>
+      <a href="#founder" data-tr="Kurucu" data-en="Founder">Kurucu</a>
+      <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
+      <a class="nav-account" href="/account/" data-tr="Oyuncu hesabı" data-en="Player account">Oyuncu hesabı</a>
+    </nav>
+    <div class="head-actions cinematic-actions">
+      <button class="lang" type="button" aria-label="EN">EN</button>
+      <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="primary-nav"><span class="hamburger"></span></button>
+    </div>
+  </div>
+</header>
 <main id="main">
-<section class="hero"><div class="wrap"><div class="hero-content reveal is-visible">
-<div class="eyebrow" data-tr="Bağımsız oyun stüdyosu" data-en="Independent game studio">Bağımsız oyun stüdyosu</div>
-<h1 data-tr="Dünyalar<br>inşa <span>ediyoruz.</span>" data-en="We forge<br><span>new worlds.</span>">Dünyalar<br>inşa <span>ediyoruz.</span></h1>
-<p class="hero-copy" data-tr="Karanlığın içinden doğan hikâyeler. İz bırakan karakterler. Keşfedilmeyi bekleyen dünyalar. Ochre Foundry, özgün oyun deneyimleri tasarlar ve geliştirir." data-en="Stories born from the dark. Characters that leave a mark. Worlds waiting to be discovered. Ochre Foundry creates original interactive experiences.">Karanlığın içinden doğan hikâyeler. İz bırakan karakterler. Keşfedilmeyi bekleyen dünyalar. Ochre Foundry, özgün oyun deneyimleri tasarlar ve geliştirir.</p>
-<div class="hero-actions"><a class="button primary" href="#worlds" data-tr="Dünyalarımızı keşfet ↗" data-en="Explore our worlds ↗">Dünyalarımızı keşfet ↗</a><a class="button" href="#studio" data-tr="Stüdyoyu tanı" data-en="Discover the studio">Stüdyoyu tanı</a></div>
-</div></div><div class="hero-index">OCHRE FOUNDRY / 001</div></section>
+<section class="hero cinematic-hero" aria-labelledby="hero-title">
+  <div class="cinematic-hero-art" aria-hidden="true"></div>
+  <div class="cinematic-hero-shade" aria-hidden="true"></div>
+  <div class="cinematic-hero-content">
+    <p class="cinematic-overline" data-tr="Özgün dünyalar. Unutulmaz yolculuklar." data-en="Original worlds. Unforgettable journeys.">Özgün dünyalar. Unutulmaz yolculuklar.</p>
+    <h1 id="hero-title" data-tr="Efsaneler<br><em>yeniden doğar.</em>" data-en="Legends<br><em>are reborn.</em>">Efsaneler<br><em>yeniden doğar.</em></h1>
+    <p class="hero-copy cinematic-hero-copy" data-tr="Kadim anlatılardan ilham alan, keşif ve macera duygusuyla şekillenen oyun dünyaları yaratıyoruz." data-en="We create game worlds shaped by ancient stories, discovery, and the spirit of adventure.">Kadim anlatılardan ilham alan, keşif ve macera duygusuyla şekillenen oyun dünyaları yaratıyoruz.</p>
+    <div class="hero-actions cinematic-hero-actions">
+      <a class="button primary cinematic-primary" href="#worlds" data-tr="Dünyaları keşfet" data-en="Explore our worlds">Dünyaları keşfet</a>
+      <a class="cinematic-text-link" href="#studio"><span data-tr="Stüdyoyu tanı" data-en="Discover the studio">Stüdyoyu tanı</span><span class="cinematic-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <a class="hero-world-cue" href="#worlds"><span data-tr="Kokvara Oath dünyasına" data-en="Into the world of Kokvara Oath">Kokvara Oath dünyasına</span><span aria-hidden="true">↓</span></a>
+</section>
 <section id="studio"><div class="wrap">
 <div class="section-intro reveal"><div class="eyebrow" data-tr="Stüdyo" data-en="The studio">Stüdyo</div><h2 data-tr="Her dünyanın<br>bir ruhu vardır." data-en="Every world<br>has a soul.">Her dünyanın<br>bir ruhu vardır.</h2><p data-tr="Bizim için oyun geliştirmek, yalnızca mekanikler inşa etmek değil; kendi tarihine, kültürüne ve hafızasına sahip yaşayan evrenler yaratmaktır." data-en="To us, game development is more than building mechanics. It is the craft of creating living worlds with their own history, culture, and memory.">Bizim için oyun geliştirmek, yalnızca mekanikler inşa etmek değil; kendi tarihine, kültürüne ve hafızasına sahip yaşayan evrenler yaratmaktır.</p></div>
 <div class="studio-grid reveal"><article class="studio-point"><span class="point-no">01 / <span data-tr="DÜNYALAR" data-en="WORLDS">DÜNYALAR</span></span><h3 data-tr="Kimliği olan evrenler" data-en="Worlds with identity">Kimliği olan evrenler</h3><p data-tr="Sanat yönetimi, çevre anlatımı ve kültürel dokuyla şekillenen özgün mekânlar." data-en="Distinct places shaped by art direction, environmental storytelling, and cultural texture.">Sanat yönetimi, çevre anlatımı ve kültürel dokuyla şekillenen özgün mekânlar.</p></article>
