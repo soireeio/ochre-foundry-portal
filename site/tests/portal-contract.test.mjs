@@ -87,9 +87,9 @@ test("preview heading, one-shot tilt-in and count-up honor reduced motion",()=>{
  assert.ok(js.includes("Math.min(index,7)*80"));
  assert.ok(js.includes("duration=900"));
  assert.ok(js.includes("IntersectionObserver"));
- assert.ok(js.includes('window.addEventListener("scroll",updatePreviewHeader'));
+ assert.ok(!js.includes('window.addEventListener("scroll",updatePreviewHeader'));
  assert.ok(css.includes("rotateX(18deg)"));
- assert.ok(css.includes("position:sticky"));
+ assert.ok(css.includes(".section-heading.is-shrink-header{position:relative"));
  assert.ok(js.includes('window.matchMedia("(prefers-reduced-motion: reduce)")'));
 });
 
@@ -269,4 +269,27 @@ test("home navigation uses the original Ochre wolf crest asset without clipping"
  assert.ok(svg.includes('viewBox="0 0 128 128"'));
  assert.ok(svg.includes('aria-label="Ochre Foundry kurt arması"'));
  assert.ok(css.includes('.wolf-tab-icon img{display:block;width:30px;height:30px;object-fit:contain;object-position:center'));
+});
+
+test("settings drawer replaces the header language switch and exposes distinct categories",()=>{
+ const layout=read("site/assets/shared-layout.js"),layoutCss=read("site/assets/shared-layout.css"),js=read("site/assets/ochre-app.js");
+ assert.ok(layout.includes("of-settings-panel")&&layout.includes("of-settings-trigger"));
+ assert.ok(layout.includes("data-set-language")&&layout.includes("data-settings-tab"));
+ assert.ok(!layout.includes("language-toggle"));
+ assert.ok(layoutCss.includes(".of-settings-panel.is-open"));
+ assert.ok(js.includes("ochre-language-change"));
+});
+test("preview game artwork is enlarged without cropping",()=>{
+ const css=read("site/assets/ochre-app.css"),js=read("site/assets/ochre-app.js");
+ assert.ok(css.includes(".preview-game-icon{width:108px;height:108px"));
+ assert.ok(css.includes("object-fit:contain;object-position:center;padding:4px"));
+ assert.ok(js.includes("kokvara-oath-icon.jpg"));
+});
+test("founder identity appears once in the visible founder layout and studio copy supports multiple genres",()=>{
+ const html=read("site/index.html");
+ const profile=html.slice(html.indexOf('class="founder-layout"'),html.indexOf('class="team-section"'));
+ assert.equal((profile.match(/<h1/g)||[]).length,1);
+ assert.ok(!profile.includes("<strong>UFUK YUSUF BÜKÜK</strong>"));
+ assert.ok(html.includes("farklı türlerde ve ölçeklerde özgün oyunlar"));
+ assert.ok(html.includes("different genres and scales"));
 });
