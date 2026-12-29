@@ -121,7 +121,7 @@ test("mobile navigation uses five equal liquid-glass tabs without wrapping",()=>
 test("founder profile keeps logo left and founder information right on desktop",()=>{
  const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),js=read("site/assets/ochre-app.js");
  assert.ok(html.includes('class="founder-layout" id="founder"'));
- assert.ok(html.includes('class="founder-brand-panel"'));
+ assert.ok(html.includes('class="founder-brand-panel founder-portrait-panel"'));
  assert.ok(html.includes('class="founder-info"'));
  assert.ok(html.includes("Ufuk Yusuf Bükük"));
  assert.ok(html.includes('id="contact"'));
@@ -144,9 +144,9 @@ test("mythic navigation uses accessible vector icons and a compact glass dock",(
  assert.ok(css.includes("backdrop-filter:blur(30px) saturate(190%)"));
  assert.ok(css.includes("clip:rect(0,0,0,0)"));
  assert.ok(css.includes("env(safe-area-inset-bottom)"));
- assert.ok(shared.includes(".of-account-symbol{display:grid"));
+ assert.ok(shared.includes(".of-account-symbol{width:22px;height:22px;margin:0!important;padding:0;display:grid"));
  assert.ok(layout.includes("of-mobile-account-link"));
- assert.ok(layout.includes("icons.founder")&&layout.includes("icons.account"));
+ assert.ok(layout.includes("founder:")&&layout.includes("account:"));
  assert.ok(js.includes("if(changed)window.scrollTo(0,0)"));
 });
 
@@ -239,7 +239,7 @@ test("founder uses the connected GitHub avatar, a distinct founder title and cen
  assert.ok(html.includes('id="team-title"'));
  assert.equal((html.match(/class="team-member"/g)||[]).length,3);
  assert.equal((html.match(/class="team-avatar"/g)||[]).length,3);
- assert.ok(css.includes(".team-section{text-align:center"));
+ assert.ok(css.includes(".team-section{max-width:1020px;margin:52px auto 48px;text-align:center"));
  assert.ok(css.includes(".team-avatar{display:grid;place-items:center"));
 });
 
