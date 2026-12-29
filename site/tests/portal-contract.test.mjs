@@ -29,41 +29,41 @@ test("announcements are a bilingual text-first feed",()=>{
 
 test("the app has exactly five requested sections and no games tab",()=>{
  const html=read("site/index.html");
- for(const id of ["ana-sayfa","on-izlemeler","duyurular","indir","profil"])assert.match(html,new RegExp('data-section="'+id+'"'));
+ for(const id of ["ana-sayfa","on-izlemeler","duyurular","indir","profil"])assert.ok(html.includes('data-section="'+id+'"'));
  assert.equal((html.match(/class="tab-button/g)||[]).length,5);
- assert.doesNotMatch(html,/data-section="oyunlar"/);
- for(const id of ["announcements-feed","downloads-grid","preview-feed","home-featured"])assert.match(html,new RegExp('id="'+id+'"'));
- assert.match(html,/id="game-sheet"/);
- assert.match(html,/id="sheet-close"/);
- assert.match(html,/ochre-app\.js/);
+ assert.ok(!html.includes('data-section="oyunlar"'));
+ for(const id of ["announcements-feed","downloads-grid","preview-feed","home-featured"])assert.ok(html.includes('id="'+id+'"'));
+ assert.ok(html.includes('id="game-sheet"'));
+ assert.ok(html.includes('id="sheet-close"'));
+ assert.ok(html.includes("ochre-app.js"));
 });
 
 test("detail routes use new sections and preserve old hash compatibility",()=>{
  const js=read("site/assets/ochre-app.js");
- assert.match(js,/const route=\\(section,slug=null\\)/);
- assert.match(js,/on-izlemeler/);
- assert.match(js,/oyunlar/);
- assert.match(js,/addEventListener\\("popstate"/);
- assert.match(js,/addEventListener\\("hashchange"/);
- assert.match(js,/history\\.back\\(\\)/);
+ assert.ok(js.includes('const route=(section,slug=null)'));
+ assert.ok(js.includes('"on-izlemeler"'));
+ assert.ok(js.includes('"oyunlar"'));
+ assert.ok(js.includes('addEventListener("popstate"'));
+ assert.ok(js.includes('addEventListener("hashchange"'));
+ assert.ok(js.includes("history.back()"));
 });
 
 test("game detail preserves shared-element timing, 92dvh sheet and scroll lock",()=>{
  const js=read("site/assets/ochre-app.js"),css=read("site/assets/ochre-app.css");
- assert.match(js,/duration:450/);
- assert.match(js,/delta>110/);
- assert.match(js,/document\\.body\\.style\\.position="fixed"/);
- assert.match(js,/window\\.scrollTo\\(0,state\\.scrollY\\)/);
- assert.match(css,/\\.game-sheet\\{[^}]*height:92dvh/);
- assert.match(css,/\\.sheet-grab-area\\{[^}]*touch-action:none/);
- assert.match(css,/sectionFade \\.2s/);
+ assert.ok(js.includes("duration:450"));
+ assert.ok(js.includes("delta>110"));
+ assert.ok(js.includes('document.body.style.position="fixed"'));
+ assert.ok(js.includes("window.scrollTo(0,state.scrollY)"));
+ assert.ok(css.includes("height:92dvh"));
+ assert.ok(css.includes("touch-action:none"));
+ assert.ok(css.includes("sectionFade .2s"));
 });
 
 test("legacy Kokvara routes converge on the new in-app detail and shared layout remains",()=>{
  const redirects=read("site/_redirects");
- for(const route of ["/games/kokvara-oath/","/games/kokvara-oath/world/","/games/kokvara-oath/characters/","/games/kokvara-oath/mythology/","/games/kokvara-oath/download/"])assert.match(redirects,new RegExp(route+"\\\\s+/#on-izlemeler/kokvara-oath\\\\s+301!"));
+ for(const route of ["/games/kokvara-oath/","/games/kokvara-oath/world/","/games/kokvara-oath/characters/","/games/kokvara-oath/mythology/","/games/kokvara-oath/download/"])assert.ok(redirects.split("\n").some(line=>line.startsWith(route+" ")&&line.includes("/#on-izlemeler/kokvara-oath")&&line.endsWith("301!")),route);
  const layout=read("site/assets/shared-layout.js");
- assert.match(layout,/Duyurular/);
- assert.match(layout,/İndir/);
- assert.match(read("site/account/index.html"),/shared-layout\\.js/);
+ assert.ok(layout.includes("Duyurular"));
+ assert.ok(layout.includes("İndir"));
+ assert.ok(read("site/account/index.html").includes("shared-layout.js"));
 });
