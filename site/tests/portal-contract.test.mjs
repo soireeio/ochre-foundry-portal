@@ -69,3 +69,25 @@ test("legacy Kokvara routes converge on the new in-app detail and shared layout 
  assert.ok(layout.includes("İndir"));
  assert.ok(read("site/account/index.html").includes("shared-layout.js"));
 });
+
+test("preview cards are compact vertical cards with responsive five-tab navigation",()=>{
+ const css=read("site/assets/ochre-app.css");
+ assert.ok(css.includes(".preview-card{display:flex;flex-direction:column"));
+ assert.ok(css.includes("width:min(100%,700px)"));
+ assert.ok(css.includes("grid-template-columns:repeat(5,minmax(0,1fr))"));
+ assert.ok(css.includes("-webkit-line-clamp:2"));
+ assert.ok(css.includes(".app-section{min-height:0}"));
+ assert.ok(css.includes("@media(prefers-reduced-motion:reduce)"));
+});
+test("preview heading, one-shot tilt-in and count-up honor reduced motion",()=>{
+ const js=read("site/assets/ochre-app.js"),css=read("site/assets/ochre-app.css");
+ assert.ok(js.includes("function updatePreviewHeader()"));
+ assert.ok(js.includes("function prepareTiltItems("));
+ assert.ok(js.includes("Math.min(index,7)*80"));
+ assert.ok(js.includes("const duration=900"));
+ assert.ok(js.includes("IntersectionObserver"));
+ assert.ok(js.includes('window.addEventListener("scroll",updatePreviewHeader'));
+ assert.ok(css.includes("rotateX(18deg)"));
+ assert.ok(css.includes("position:sticky"));
+ assert.ok(js.includes('window.matchMedia("(prefers-reduced-motion: reduce)")'));
+});
