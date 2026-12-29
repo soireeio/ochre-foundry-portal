@@ -397,3 +397,10 @@ Updated: 2026-12-29
 - PR regression CI run `52401716438` passed on the pre-merge synchronized source commit `4b9ea9b7844a0928947f67cdcbb6d70cfcf6a5eb`: Node.js 22, `node --test tests/*.test.mjs`, 21 passed, 0 failed, 0 skipped. The only subsequent PR-head change before merge was the `SITE_MEMORY.md` documentation commit `8f1d121c7e53d07d07b516bcc861b8e4da746f00`; application/test source was unchanged.
 - Cloudflare Pages production deployment is **not verified and was not directly invoked**. The connected tools expose no Cloudflare Pages deployment integration. The repo's `wrangler.toml` targets Pages project `ochre-foundry` with output `./site`; do not infer that the production domain updated merely because the Git branch was updated. Live URL/browser verification is still pending.
 - Supabase Auth `Allow new users to sign up` remains unverified because the connected Supabase integration cannot read or change this setting. Do not deploy the public `ochre-id-auth` Edge Function until direct public signup bypass is prevented and verified. No Supabase Edge Function was deployed.
+
+
+## 2026-12-29 — Ochre Foundry visual finish pass
+- Added `site/assets/ochre-visual-finish.css` as the final homepage stylesheet and loaded it after the existing motion/menu layer in `site/index.html`.
+- Refined hero text contrast and scale, header and navigation states, section rhythm, studio editorial columns, full-bleed Kokvara showcase overlays, journal hierarchy, founder/contact surfaces, and footer links.
+- Added explicit narrow-screen spacing/tap-target adjustments and disabled expensive hero/showcase/CTA animation on touch and reduced-motion devices. Preserved bilingual data attributes, routes, account behavior, existing copy, image assets, and the `./site` Pages output.
+- Source commits: `52fea073b054ba94c0fc3addbfd343008348db4a` (new CSS), `2793c7d221efa6935c4e41cffb15d3a6e1c7b450` (stylesheet link). No GitHub Actions workflow was started. Cloudflare deployment and exact 1440×1000 / 390×844 screenshot verification have not yet been run; production visual effect is therefore not claimed as verified.
