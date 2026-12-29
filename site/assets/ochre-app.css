@@ -173,3 +173,56 @@ body.sheet-open .app-frame{transform:scale(.975) translateY(10px);filter:brightn
  .sheet-scroll{height:calc(100% - 46px)}
 }
 @media(prefers-reduced-motion:reduce){.app-frame,.game-sheet,.sheet-backdrop,.tab-indicator,.app-section,.game-card,.featured-art img,.preview-media img{transition:none!important;animation:none!important}}
+
+
+/* Five-section portal navigation and editorial feeds */
+.primary-tabs{gap:6px}
+.announcement-feed{max-width:920px;border-top:1px solid var(--app-line)}
+.announcement-item{padding:28px 0 30px;border-bottom:1px solid var(--app-line)}
+.announcement-item time{display:block;margin-bottom:12px;color:var(--app-amber);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase}
+.announcement-item h2{margin:0 0 12px;color:var(--app-paper);font:500 clamp(1.55rem,3vw,2.25rem)/1.15 Georgia,serif}
+.announcement-item p{max-width:780px;margin:0;color:#b9afa3;font:1rem/1.85 Georgia,serif}
+.preview-feed{max-width:960px;display:flex;flex-direction:column;gap:22px}
+.preview-card{position:relative;display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);width:100%;padding:0;border:1px solid var(--app-line);background:#111315;color:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}
+.preview-card:hover{border-color:#c58a5588;background:#151719}
+.preview-media{position:relative;display:block;min-height:220px;overflow:hidden;background:#171411}
+.preview-media img,.preview-media video{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;transition:transform .45s}
+.preview-card:hover .preview-media img,.preview-card:hover .preview-media video{transform:scale(1.025)}
+.preview-media-type{position:absolute;left:14px;bottom:14px;padding:7px 9px;border:1px solid #ffffff30;background:#08090bd9;color:#eee8dd;font-size:.55rem;letter-spacing:.14em}
+.preview-copy{display:flex;flex-direction:column;align-items:flex-start;padding:24px 26px}
+.preview-date{color:#b98a64;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase}
+.preview-copy h2{margin:13px 0 10px;font:500 clamp(1.4rem,2.8vw,2rem)/1.12 Georgia,serif}
+.preview-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:#b7aea2;font: .88rem/1.7 Georgia,serif}
+.preview-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:20px}
+.preview-tags span{color:#d5a47b;font-size:.58rem;letter-spacing:.04em}
+.downloads-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.download-card{border:1px solid var(--app-line);background:#111315}
+.download-card-open{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.download-card-cover{display:block;aspect-ratio:16/9;overflow:hidden;background:#171411}
+.download-card-cover img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s}
+.download-card-open:hover .download-card-cover img{transform:scale(1.025)}
+.download-card-copy{display:block;padding:21px 22px 10px}
+.download-card-copy h2{margin:12px 0 8px;font:500 2rem/1.05 Georgia,serif}
+.download-card-copy p{margin:0;color:#b7aea2;font:.85rem/1.7 Georgia,serif}
+.download-platforms{display:block;margin-top:15px;color:#9b8f82;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase}
+.download-main-cta{display:flex;align-items:center;justify-content:space-between;margin:14px 22px 22px;padding:15px 17px;border:1px solid #d99a66;background:linear-gradient(110deg,#87502e,#54311e);color:#fff0df!important;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.download-main-cta[aria-disabled=true]{opacity:.62;cursor:not-allowed}
+.sheet-action-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.download-cta.secondary{background:#171819;border-color:#8b6a50}
+@media(max-width:900px){.downloads-grid{grid-template-columns:1fr}}
+@media(max-width:680px){
+ .primary-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding-inline:5px}
+ .tab-button{font-size:.5rem;letter-spacing:0;white-space:nowrap}
+ .tab-icon{height:21px}
+ .tab-indicator{left:5px;width:calc((100% - 10px)/5)}
+ .preview-feed{gap:15px}
+ .preview-card{grid-template-columns:1fr}
+ .preview-media{min-height:0;aspect-ratio:16/10}
+ .preview-media img,.preview-media video{min-height:0}
+ .preview-copy{padding:17px 18px 19px}
+ .preview-copy h2{font-size:1.45rem}
+ .preview-copy p{font-size:.83rem}
+ .preview-tags{padding-top:15px}
+ .downloads-grid{grid-template-columns:1fr}
+ .sheet-action-buttons{display:grid;grid-template-columns:1fr}
+}
