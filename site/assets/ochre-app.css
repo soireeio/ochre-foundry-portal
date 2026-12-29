@@ -316,3 +316,39 @@ body.sheet-open .app-frame{transform:scale(.975) translateY(10px);filter:brightn
 /* Account for the shared header now mounted outside the app frame */
 .app-frame{min-height:calc(100vh - var(--header-height))}
 @media(max-width:680px){:root{--header-height:70px}}
+
+/* Responsive liquid-glass navigation and section transitions */
+.app-section{animation:portalSectionEnter .38s cubic-bezier(.2,.72,.2,1) both}
+@keyframes portalSectionEnter{from{opacity:0;transform:translate3d(0,12px,0);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@media(max-width:680px){
+ :root{--header-height:70px}
+ .app-content{padding:clamp(28px,7vw,46px) clamp(16px,5vw,26px) calc(112px + env(safe-area-inset-bottom))}
+ .app-section{min-height:calc(100svh - var(--header-height) - 96px)}
+ .primary-tabs{
+  position:fixed;z-index:1100;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;
+  width:auto;height:68px;padding:6px 7px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr;
+  gap:2px;border:1px solid #f1dfc52c;border-radius:23px;
+  background:linear-gradient(145deg,rgba(38,35,31,.82),rgba(12,14,15,.78));
+  -webkit-backdrop-filter:blur(26px) saturate(175%);backdrop-filter:blur(26px) saturate(175%);
+  box-shadow:0 12px 36px #0008,inset 0 1px #ffffff18;
+ }
+ .tab-button{z-index:2;min-width:0;min-height:54px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:3px 1px;border-radius:15px;
+  color:#aaa39a;font-size:clamp(.47rem,1.65vw,.62rem);font-weight:600;letter-spacing:0;line-height:1.1;text-align:center;white-space:nowrap}
+ .tab-button>span:last-child{display:block;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}
+ .tab-button.is-active{color:#f6e8d7;background:linear-gradient(145deg,#c58a5526,#c58a5508);box-shadow:inset 0 0 0 1px #d6a06b55}
+ .tab-icon{width:auto;height:20px;display:grid;place-items:center;font-size:1.15rem;line-height:1;color:#b5a18b}
+ .tab-button.is-active .tab-icon{color:#e4aa75}
+ .tab-indicator{display:none}
+ .home-intro{padding-top:12px}
+ .home-intro h1{font-size:clamp(2.55rem,10.8vw,4.2rem);line-height:.99}
+ .home-intro>p:last-child,.section-heading>p:last-child{font-size:clamp(.92rem,3.7vw,1.02rem);line-height:1.72}
+ .featured-art{height:clamp(220px,58vw,360px)}
+ .app-footer{padding-bottom:8px}
+}
+@media(max-width:390px){
+ .primary-tabs{left:7px;right:7px;gap:0;padding-inline:4px}
+ .tab-button{font-size:.46rem;letter-spacing:-.015em}
+ .tab-icon{font-size:1.05rem}
+ .app-content{padding-inline:15px}
+}
+@media(prefers-reduced-motion:reduce){.app-section{animation:none!important}}
