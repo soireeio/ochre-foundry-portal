@@ -137,7 +137,8 @@ test("mythic navigation uses accessible vector icons and a compact glass dock",(
  const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),shared=read("site/assets/shared-layout.css"),layout=read("site/assets/shared-layout.js"),js=read("site/assets/ochre-app.js");
  assert.equal((html.match(/class="tab-button/g)||[]).length,5);
  for(const id of ["ana-sayfa","on-izlemeler","duyurular","indir","profil"])assert.ok(html.includes('data-section="'+id+'"'));
- assert.ok((html.match(/class="tab-icon(?:\\s|\")/g)||[]).length===5);
+ assert.equal((html.match(/class="tab-icon"/g)||[]).length,4);
+ assert.ok(html.includes('class="tab-icon wolf-tab-icon"'));
  assert.ok(!["🐺","🌳","📜","🏹","🧿"].some(icon=>html.includes(icon)));
  assert.ok(html.includes('data-aria-tr="Ön İzlemeler"')&&html.includes('data-aria-en="Previews"'));
  assert.ok(css.includes("grid-template-columns:repeat(5,minmax(0,1fr))"));
