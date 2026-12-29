@@ -567,3 +567,9 @@ The site is an information, account and release portal, NOT a browser-playable g
 - Added it as a standalone SVG asset at `site/assets/ochre-wolf-crest.svg`; home tab now loads the asset rather than relying on a small hand-drawn inline glyph. It is centered in a fixed 30×30 icon box and uses contain sizing, preserving the full crest without clipping.
 - Added a contract test for the SVG asset, markup and non-cropping fit. This is an original studio asset; the PNG All personal-use image was not copied or hotlinked.
 - Changes target `corporate-portal-migration` only. Production and `main` remain untouched. Visual browser QA and a new Netlify preview deploy are pending.
+
+
+## 2026-12-30 — Kurt simgesinin yeniden çizimi
+- Önceki kurt arması kullanıcı geri bildirimi doğrultusunda yetersiz bulundu ve değiştirildi. Yeni SVG, mevcut site paletini (kömür, gümüş-gri, kemik beyazı ve bronz) korurken daha okunaklı bir sola bakan kurt profili olarak yeniden çizildi: iki kulak, alın/kafa kütlesi, göz yuvası ve kehribar göz, uzun burun köprüsü, belirgin siyah burun, açık çene ve görünür köpek dişleri ile katmanlı boyun kürkü.
+- Yeni bir raster görsel üretilmedi; mevcut `site/assets/ochre-wolf-crest.svg` dosyası güncellendi. SVG yerel raster önizlemede açılarak temel silüet ve diş/çene okunabilirliği kontrol edildi. Site içi tarayıcı/Netlify preview QA bu değişiklik için henüz yapılmadı.
+- Yalnızca `corporate-portal-migration` dalı değiştirildi; `main`, Cloudflare üretim ayarları ve üretim yayınına dokunulmadı.
