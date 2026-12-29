@@ -431,3 +431,11 @@ Updated: 2026-12-29
 - Masaüstü/tablet/telefon kırılımları, 44px üzeri etkileşim alanları, klavye odak görünürlüğü ve reduced-motion davranışı eklendi.
 - Supabase, Edge Function, kayıt/giriş/parola/kurtarma iş mantığı ve kullanıcı verileri değiştirilmedi. HTML'e yalnızca yeni CSS bağlantısı eklendi.
 - Kaynak commitleri: e071fe9695b7b86a55ab00eb1503a9435de4327d (CSS), 4ad3ff64b31908618639128a4754db5ba0f7e721 (HTML bağlantısı). GitHub Actions manuel olarak başlatılmadı. Cloudflare canlı dağıtımı ve tarayıcı ekran görüntüsü henüz doğrulanmadı.
+
+
+## 2026-12-29 — Homepage opening redesign (Navbar + Hero)
+- User requested a staged cinematic redesign. This delivery is intentionally limited to the homepage navbar and hero; remaining sections are unchanged pending user review.
+- Replaced the boxed header treatment with a fixed translucent editorial navbar, quiet wordmark, text-first links, borderless account link, language control, and 48px mobile hamburger target with fullscreen overlay. Existing menu JS selectors, language switch, keyboard focus loop, Escape handling, and destinations are preserved.
+- Rebuilt the hero as a full-viewport image-led composition using the existing /assets/kokvara-hero-background.png, layered black gradients/vignette, bone-white serif headline, amber emphasis, glowing pill CTA, and unboxed arrow link. Removed hero eyebrow/section number styling from this opening.
+- Added Tailwind CDN configuration with obsidian, ochre, bone, and editorial font tokens; custom CSS handles the precise art direction and responsive behavior. Existing sections, auth route, scripts, metadata, assets, and bilingual toggle remain unchanged.
+- Source changes are isolated to site/index.html and site/assets/ochre-homepage.css. No deployment or Actions run was started. Live visual/browser QA remains pending; review the deployed page before extending the redesign.
