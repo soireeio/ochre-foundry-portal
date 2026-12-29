@@ -1,0 +1,29 @@
+name: Portal contract tests
+
+on:
+  push:
+    branches:
+      - corporate-portal-migration
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "site/**"
+      - ".github/workflows/portal-contract-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portal-contract:
+    name: Node portal contract tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run portal contract tests
+        run: node --test site/tests/portal-contract.test.mjs
