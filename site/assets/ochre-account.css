@@ -309,3 +309,10 @@ body{background:#090a09;color:#eeeae2}
 #auth-submit{margin-top:18px}
 #auth-reset-link{margin-top:12px}
 @media(max-width:560px){.auth-mode-switch{gap:6px}.auth-mode-button{min-height:58px;flex-direction:column;gap:4px;padding:8px 5px;font-size:.59rem}.auth-mode-icon{width:19px;height:19px}}
+
+
+/* Keep the primary account action icon stable when its label changes */
+#auth-submit{display:flex;align-items:center;justify-content:center;gap:11px;text-align:center}
+.auth-submit-icon{width:21px;height:21px;display:inline-grid;place-items:center;flex:0 0 21px;line-height:0}
+.auth-submit-icon svg{display:block;width:21px;height:21px}
+#auth-submit-label{display:inline-block;min-width:0}
