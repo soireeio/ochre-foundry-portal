@@ -91,3 +91,29 @@ test("preview heading, one-shot tilt-in and count-up honor reduced motion",()=>{
  assert.ok(css.includes("position:sticky"));
  assert.ok(js.includes('window.matchMedia("(prefers-reduced-motion: reduce)")'));
 });
+
+test("global studio menu is separate from the five app tabs",()=>{
+ const html=read("site/index.html"),nav=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
+ for(const label of ["Stüdyo","Dünyalar","Geliştirme Günlüğü","Kurucu","İletişim"])assert.ok(nav.includes('"'+label+'"'),label+" global menu link missing");
+ assert.ok(nav.includes('href="/account/"')||nav.includes('href=\"/account/\"'));
+ assert.ok(nav.includes('id="primary-nav"'));
+ assert.ok(nav.includes('class="menu-toggle"'));
+ assert.ok(nav.includes('id="mobile-language-toggle"'));
+ assert.ok(nav.includes('anchor=founder')&&nav.includes('anchor=contact'));
+ assert.ok(css.includes(".of-global-nav.is-open{display:flex}"));
+ assert.ok(css.includes("position:fixed"));
+ assert.ok(html.includes('id="of-site-header"'));
+ assert.equal((html.match(/class="tab-button/g)||[]).length,5);
+});
+test("founder profile keeps logo left and founder information right on desktop",()=>{
+ const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),js=read("site/assets/ochre-app.js");
+ assert.ok(html.includes('class="founder-layout" id="founder"'));
+ assert.ok(html.includes('class="founder-brand-panel"'));
+ assert.ok(html.includes('class="founder-info"'));
+ assert.ok(html.includes("Ufuk Yusuf Bükük"));
+ assert.ok(html.includes('id="contact"'));
+ assert.ok(css.includes(".founder-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr)"));
+ assert.ok(css.includes("@media(max-width:680px)"));
+ assert.ok(js.includes('new URLSearchParams(query).get("anchor")'));
+ assert.ok(js.includes("function scrollGlobalAnchor(anchor)"));
+});
