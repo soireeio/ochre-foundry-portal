@@ -253,3 +253,66 @@ body{background:#090a09;color:#eeeae2}
 .player-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 .player-stats small{font-size:.55rem;letter-spacing:.06em;color:#c58a55}
 @media(max-width:560px){.player-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.player-stats>div:nth-child(3){border-left:0;padding-left:0}.player-stats>div:nth-child(4){border-left:1px solid #e9dfcf28;padding-left:10px}}
+
+/* Account security, platform connections and data portability */
+.recovery-form,.email-change-form{display:grid;gap:10px;max-width:660px;margin-top:22px}
+.recovery-form label,.email-change-form label{font-size:.62rem;letter-spacing:.15em;color:#c5b9a8;text-transform:uppercase}
+.recovery-form input,.email-change-form input{width:100%;min-height:50px;padding:0 14px;background:#10110f;border:1px solid #e9dfcf35;color:#eeeae2;font-size:.85rem}
+.recovery-form input:focus,.email-change-form input:focus{outline:1px solid #c58a55;border-color:#c58a55}
+.auth-reset-link{margin-top:14px}
+.security-actions,.account-data-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:780px;padding:18px 0;border-top:1px solid #e9dfcf24}
+.security-actions strong,.account-data-tools strong{font:500 1rem Georgia,serif;color:#eeeae2}
+.security-actions .form-hint,.account-data-tools .form-hint{margin:6px 0 0}
+.security-actions .button,.account-data-tools .button{flex:0 0 auto}
+.connection-list{display:grid;grid-template-columns:1fr;max-width:780px}
+.connection-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid #e9dfcf28}
+.connection-copy{display:flex;flex-direction:column;gap:5px}
+.connection-copy strong{font:500 1rem Georgia,serif;color:#eeeae2}
+.connection-copy small{font-size:.68rem;color:#9c958a}
+.connection-state{font-size:.52rem;letter-spacing:.13em;color:#8c877e;white-space:nowrap}
+.connection-state.connected{color:#c58a55}
+.save-card .text-action{grid-column:1/-1;justify-self:start}
+.copy-player-id{align-self:flex-start;width:max-content;margin-top:3px}
+@media(max-width:560px){
+ .security-actions,.account-data-tools{align-items:flex-start;flex-direction:column}
+ .security-actions .button,.account-data-tools .button{width:100%}
+ .connection-row{align-items:flex-start;flex-direction:column;gap:8px}
+ .friend-search-row{grid-template-columns:1fr}
+ .friend-search-row .button{width:100%}
+}
+
+.mfa-security-panel{max-width:780px;margin-top:26px;padding:20px 0;border-top:1px solid #e9dfcf24}
+.mfa-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.mfa-heading strong{font:500 1rem Georgia,serif;color:#eeeae2}
+.mfa-heading .form-hint{max-width:560px}
+.mfa-state{font-size:.55rem;letter-spacing:.14em;color:#aaa196;white-space:nowrap}
+.mfa-state.enabled{color:#c58a55}
+.mfa-enroll-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mfa-setup{max-width:480px;margin-top:20px;padding:20px;border:1px solid #e9dfcf25;background:#10110f}
+.mfa-setup>img{display:block;width:180px;height:180px;margin:16px auto;background:#fff;padding:8px;object-fit:contain}
+.mfa-setup>label,.mfa-login-form label{display:block;margin:14px 0 7px;font-size:.62rem;letter-spacing:.12em;color:#c5b9a8;text-transform:uppercase}
+.mfa-setup>code{display:block;overflow-wrap:anywhere;padding:12px;background:#080909;color:#e8e2d6;font-size:.78rem;user-select:all}
+.mfa-setup form,.mfa-login-form{display:grid;gap:10px;margin-top:14px}
+.mfa-setup input,.mfa-login-form input{min-height:48px;padding:0 14px;border:1px solid #e9dfcf35;background:#090a0b;color:#eeeae2;font:500 1rem ui-monospace,monospace;letter-spacing:.2em}
+.mfa-login-form{margin-top:20px;padding:18px;border:1px solid rgba(198,106,50,.3);background:#11110f}
+.mfa-login-form .form-hint{margin:0}
+@media(max-width:560px){.mfa-heading{flex-direction:column}.mfa-enroll-controls{flex-direction:column}.mfa-enroll-controls .button{width:100%}.mfa-setup{padding:14px}}
+
+
+/* Clear, separate account creation and sign-in choices */
+.auth-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 20px}
+.auth-mode-button{min-width:0;min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 12px;border:1px solid rgba(214,179,138,.2);background:rgba(255,255,255,.025);color:#bdb4a8;font-size:.67rem;font-weight:650;letter-spacing:.025em;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.auth-mode-button:hover{border-color:rgba(197,138,85,.55);color:#f0e5d8}
+.auth-mode-button.is-active{border-color:#c58a55a8;background:linear-gradient(120deg,rgba(197,138,85,.19),rgba(197,138,85,.06));color:#f4dfc8;box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.auth-mode-icon{width:20px;height:20px;display:grid;place-items:center;flex:0 0 20px;color:#d6a477}
+.auth-mode-icon svg{width:19px;height:19px;display:block}
+#auth-submit{margin-top:18px}
+#auth-reset-link{margin-top:12px}
+@media(max-width:560px){.auth-mode-switch{gap:6px}.auth-mode-button{min-height:58px;flex-direction:column;gap:4px;padding:8px 5px;font-size:.59rem}.auth-mode-icon{width:19px;height:19px}}
+
+
+/* Keep the primary account action icon stable when its label changes */
+#auth-submit{display:flex;align-items:center;justify-content:center;gap:11px;text-align:center}
+.auth-submit-icon{width:21px;height:21px;display:inline-grid;place-items:center;flex:0 0 21px;line-height:0}
+.auth-submit-icon svg{display:block;width:21px;height:21px}
+#auth-submit-label{display:inline-block;min-width:0}
