@@ -26,7 +26,7 @@ test("the root application exposes the four sections and shared detail sheet",()
 
 test("game detail supports deep links, browser back, shared-element motion and swipe close",()=>{
  const js=read("site/assets/ochre-app.js");
- assert.match(js,/route\(section,id\)/);
+ assert.match(js,/const route=\(section,slug=null\)/);
  assert.match(js,/addEventListener\("popstate"/);
  assert.match(js,/addEventListener\("hashchange"/);
  assert.match(js,/duration:450/);
