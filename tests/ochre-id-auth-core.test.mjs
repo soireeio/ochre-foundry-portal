@@ -110,5 +110,41 @@ test("account password changes use the server-side screened action", async () =>
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
   assert.match(source, /invokeAuth\("change_password", \{ new_password: password \}, true\)/);
+  assert.match(source, /apikey: SUPABASE_PUBLISHABLE_KEY/);
   assert.doesNotMatch(source, /client\.auth\.updateUser\(\{ password \}\)/);
+});
+
+
+test("new and replacement passwords require at least 12 characters while login keeps legacy compatibility", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.match(source, /function validNewPassword\(value\)/);
+  assert.match(source, /Array\.from\(value\)\.length >= 12/);
+  assert.match(source, /if \(!validPassword\(body\.password\)\) return json\(\{ error: "invalid_credentials" \}/);
+  assert.equal((source.match(/validNewPassword\(body\.password\)/g) || []).length, 2);
+  assert.equal((source.match(/validNewPassword\(body\.new_password\)/g) || []).length, 2);
+});
+
+test("change-password rate limiting is permitted by the database table and RPC", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const migration = await readFile(new URL("../supabase/migrations/20261230120000_ochre_auth_change_password_rate_limit.sql", import.meta.url), "utf8");
+  assert.match(migration, /ochre_auth_rate_limits_action/);
+  assert.match(migration, /'change_password'/);
+  assert.match(migration, /consume_ochre_auth_rate_limit/);
+});
+
+test("Cloudflare Pages ships baseline browser security headers and CSP report-only", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const headers = await readFile(new URL("../site/_headers", import.meta.url), "utf8");
+  for (const header of ["Content-Security-Policy-Report-Only:", "X-Frame-Options: DENY", "Referrer-Policy:", "Permissions-Policy:", "X-Content-Type-Options: nosniff"]) {
+    assert.ok(headers.includes(header), "Missing " + header);
+  }
+});
+
+test("gitignore excludes local environment and private key files", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const ignore = await readFile(new URL("../.gitignore", import.meta.url), "utf8");
+  for (const pattern of [".env", ".env.*", "!.env.example", "*.pem", "*.key", "*.p12", "*.pfx"]) {
+    assert.ok(ignore.split(/\r?\n/).includes(pattern), "Missing ignore rule " + pattern);
+  }
 });

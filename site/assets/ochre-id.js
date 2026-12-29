@@ -16,6 +16,40 @@
   let loginChallengeId = null;
 
   const copy = (tr, en) => locale === "en" ? en : tr;
+  async function invokeAuth(action, payload = {}, requireSession = false) {
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    if (sessionError) return { data: null, error: sessionError };
+    const session = sessionData?.session ?? null;
+    if (requireSession && !session) return { data: null, error: { message: "session_required" } };
+
+    const headers = { "Content-Type": "application/json", apikey: SUPABASE_PUBLISHABLE_KEY };
+    if (session?.access_token) headers.Authorization = "Bearer " + session.access_token;
+    let response;
+    try {
+      response = await fetch(SUPABASE_URL + "/functions/v1/ochre-id-auth", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ action, ...payload })
+      });
+    } catch {
+      return { data: null, error: { message: "network_error" } };
+    }
+
+    let data;
+    try { data = await response.json(); }
+    catch { return { data: null, error: { message: "invalid_response" } }; }
+    if (!response.ok) return { data: null, error: { message: data?.error || "request_failed", status: response.status } };
+
+    if (data?.session?.access_token && data?.session?.refresh_token) {
+      const { error } = await client.auth.setSession({
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token
+      });
+      if (error) return { data: null, error };
+    }
+    return { data, error: null };
+  }
+
   function setAuthMode(mode) {
     authMode = mode === "login" ? "login" : "signup";
     document.querySelectorAll("[data-auth-mode]").forEach((button) => {
@@ -507,7 +541,7 @@
         ? "Password must be 12–72 characters." : "Passwords do not match.");
       return;
     }
-    const { error } = await client.auth.updateUser({ password });
+    const { error } = await invokeAuth("change_password", { new_password: password }, true);
     if (error) {
       setStatus("#auth-status", "Parola güncellenemedi. Yeni bir yenileme bağlantısı iste.", "Password could not be updated. Request a new reset link.");
       return;
@@ -727,7 +761,7 @@
       setStatus("#password-status", "Önce Ochre ID hesabına giriş yap.", "Sign in to your Ochre ID account first.");
       return;
     }
-    const { error } = await client.auth.updateUser({ password });
+    const { error } = await invokeAuth("change_password", { new_password: password }, true);
     if (error) {
       setStatus("#password-status", "Ochre ID parolası ayarlanamadı. Lütfen daha sonra tekrar dene.", "The Ochre ID password could not be set. Please try again later.");
       return;
