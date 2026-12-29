@@ -132,18 +132,20 @@ test("founder profile keeps logo left and founder information right on desktop",
  assert.ok(js.includes("function scrollGlobalAnchor(anchor)"));
 });
 
-test("mythic navigation uses accessible emoji tabs and a compact glass dock",()=>{
+test("mythic navigation uses accessible vector icons and a compact glass dock",()=>{
  const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),shared=read("site/assets/shared-layout.css"),layout=read("site/assets/shared-layout.js"),js=read("site/assets/ochre-app.js");
- const icons=["🐺","🌳","📜","🏹","🧿"];
- for(const icon of icons)assert.ok(html.includes(">"+icon+"</span>"),"missing mythic tab icon "+icon);
  assert.equal((html.match(/class="tab-button/g)||[]).length,5);
+ for(const id of ["ana-sayfa","on-izlemeler","duyurular","indir","profil"])assert.ok(html.includes('data-section="'+id+'"'));
+ assert.ok((html.match(/class="tab-icon"/g)||[]).length===5);
+ assert.ok(!["🐺","🌳","📜","🏹","🧿"].some(icon=>html.includes(icon)));
  assert.ok(html.includes('data-aria-tr="Ön İzlemeler"')&&html.includes('data-aria-en="Previews"'));
  assert.ok(css.includes("grid-template-columns:repeat(5,minmax(0,1fr))"));
  assert.ok(css.includes("backdrop-filter:blur(30px) saturate(190%)"));
  assert.ok(css.includes("clip:rect(0,0,0,0)"));
  assert.ok(css.includes("env(safe-area-inset-bottom)"));
  assert.ok(shared.includes(".of-account-symbol{display:grid"));
- assert.ok(layout.includes('class="of-account-symbol" aria-hidden="true">🧿</span>'));
+ assert.ok(layout.includes("of-mobile-account-link"));
+ assert.ok(layout.includes("founderIcon"));
  assert.ok(js.includes("if(changed)window.scrollTo(0,0)"));
 });
 
@@ -158,4 +160,51 @@ test("preview and detail tilt setup always receives element collections",()=>{
 test("active app tab exposes aria-current page and inactive tabs expose false",()=>{
  const js=read("site/assets/ochre-app.js");
  assert.ok(js.includes('button.setAttribute("aria-current",active?"page":"false")'));
+});
+
+
+test("preview section is a compact vertical game list, not a media feed",()=>{
+ const js=read("site/assets/ochre-app.js"),css=read("site/assets/ochre-app.css"),games=JSON.parse(read("site/data/games.json"));
+ assert.equal(games.length,1);
+ assert.equal(games[0].id,"kokvara-oath");
+ assert.ok(js.includes('games.map(game=>openButton(game,"preview-card"'));
+ assert.ok(js.includes("/assets/kokvara-oath-mark.svg"));
+ assert.ok(js.includes('Array.from({length:2}'));
+ assert.ok(js.includes('state.lang==="tr"?"Yakında":"Coming soon"'));
+ assert.ok(css.includes("grid-template-columns:72px minmax(0,1fr) auto"));
+ assert.ok(css.includes("min-height:98px"));
+ assert.ok(css.includes("preview-coming-state"));
+});
+
+test("founder social links use vector brand marks in a consistent order",()=>{
+ const html=read("site/index.html"),css=read("site/assets/ochre-app.css");
+ const order=["instagram.com/ochrefoundry","tiktok.com/@soire_e0","youtube.com/@ochrefoundryy","x.com/OchreFoundryDev","threads.com/@ochrefoundry"];
+ let previous=-1;
+ for(const href of order){const at=html.indexOf(href,html.indexOf('class="social-links"'));assert.ok(at>previous,href+" social order");previous=at;}
+ assert.equal((html.match(/class="social-icon"/g)||[]).length,5);
+ assert.ok(css.includes(".social-icon svg"));
+ assert.ok(css.includes("grid-template-columns:repeat(2,minmax(0,1fr))"));
+});
+
+test("mobile global menu places player account first and opens as a full-height scrollable panel",()=>{
+ const layout=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
+ assert.ok(layout.indexOf("of-mobile-account-link")<layout.indexOf("globalLinks.map"));
+ assert.ok(layout.includes('navNode.setAttribute("aria-hidden",String(!open))'));
+ assert.ok(layout.includes('document.body.classList.toggle("of-menu-open",open)'));
+ assert.ok(css.includes("height:calc(100dvh - 70px)"));
+ assert.ok(css.includes("overflow-y:auto"));
+ assert.ok(css.includes("z-index:1401!important"));
+ assert.ok(css.includes(".of-global-nav .of-mobile-account-link"));
+ assert.ok(css.includes(".of-global-nav a svg"));
+});
+
+test("Ochre ID exposes separate passwordless create-account and existing-account sign-in flows",()=>{
+ const html=read("site/account/index.html"),js=read("site/assets/ochre-id.js"),css=read("site/assets/ochre-account.css");
+ assert.ok(html.includes('id="auth-mode-signup"'));
+ assert.ok(html.includes('id="auth-mode-login"'));
+ assert.ok(js.includes('client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })'));
+ assert.ok(js.includes('shouldCreateUser: false'));
+ assert.ok(js.includes('function setAuthMode(mode)'));
+ assert.ok(css.includes(".auth-mode-switch"));
+ assert.ok(css.includes(".auth-mode-button.is-active"));
 });
