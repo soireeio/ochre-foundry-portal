@@ -399,7 +399,7 @@ footer{padding:32px 0 24px}
 /* Performance pass: the cinematic art layer is the sole hero image source. */
 .cinematic-hero:before,.cinematic-hero:after{content:none!important}
 @media(max-width:767px){
-  .cinematic-hero-art{background-image:none!important;animation:none!important;transform:none!important}
+  .cinematic-hero-art{background-image:url("/assets/kokvara-hero-landscape.svg")!important;background-position:62% center;background-size:cover;animation:none!important;transform:none!important;opacity:.68}
   .cinematic-hero-shade{background:linear-gradient(90deg,rgba(10,10,12,.94),rgba(10,10,12,.68)),linear-gradient(0deg,#0A0A0C 0%,rgba(10,10,12,.5) 25%,transparent 72%)}
 }
 @media(hover:none){
