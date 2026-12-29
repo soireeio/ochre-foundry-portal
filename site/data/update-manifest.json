@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "productId": "kokvara-oath",
+  "productName": "KOKVARA OATH",
+  "generatedAt": null,
+  "channels": {
+    "stable": {
+      "latestVersion": null,
+      "minimumLauncherVersion": null,
+      "releaseNotesUrl": null,
+      "platforms": {
+        "windows-x64": {
+          "architecture": "x86_64",
+          "packageType": "full",
+          "asset": null,
+          "deltaPackages": [],
+          "entryExecutable": null
+        },
+        "android-arm64": {
+          "architecture": "arm64-v8a",
+          "packageType": "apk",
+          "packageName": null,
+          "versionCode": null,
+          "minSdkVersion": null,
+          "asset": null
+        }
+      }
+    }
+  }
+}
