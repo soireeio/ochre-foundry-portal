@@ -110,3 +110,32 @@
  .of-global-header .menu-toggle{width:40px;min-width:40px;height:40px;border-radius:13px}
  .of-global-nav{background:rgba(8,10,11,.78);-webkit-backdrop-filter:blur(32px) saturate(185%);backdrop-filter:blur(32px) saturate(185%)}
 }
+
+
+/* Mobile menu: full-height, independently scrollable glass sheet */
+#of-site-header{z-index:1400}
+.of-global-header{z-index:1400}
+.of-account-symbol{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:8px;color:currentColor}
+.of-account-symbol svg{display:block;width:100%;height:100%}
+.of-mobile-account-link{display:none}
+.of-global-nav a svg{width:18px;height:18px;flex:0 0 18px;margin-right:11px;color:#d6a477}
+@media(max-width:767px){
+ body.of-menu-open{overflow:hidden;overscroll-behavior:none}
+ .of-global-nav{
+  position:fixed!important;inset:70px 0 0!important;width:100%;height:calc(100vh - 70px);height:calc(100dvh - 70px);
+  max-height:calc(100dvh - 70px);z-index:1401!important;display:none;flex-direction:column;align-items:stretch;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:18px 22px calc(28px + env(safe-area-inset-bottom))!important;
+  background:linear-gradient(155deg,rgba(21,22,22,.96),rgba(7,9,10,.98) 62%);
+  border-top:1px solid rgba(228,196,160,.14);
+  -webkit-backdrop-filter:blur(32px) saturate(180%);backdrop-filter:blur(32px) saturate(180%)
+ }
+ .of-global-nav.is-open{display:flex!important}
+ .of-global-nav a{flex:0 0 auto;min-height:58px!important;display:flex;align-items:center;padding:0 5px;border-bottom:1px solid rgba(233,223,207,.12);font-size:.82rem;letter-spacing:.1em}
+ .of-global-nav .of-mobile-account-link{display:flex;min-height:66px!important;margin-bottom:8px;padding:0 14px;border:1px solid rgba(197,138,85,.35);border-radius:13px;background:linear-gradient(120deg,rgba(197,138,85,.16),rgba(255,255,255,.025));color:#f0dfca;font-weight:700}
+ .of-mobile-account-link svg{width:21px;height:21px;flex-basis:21px}
+ .of-global-nav a svg{width:20px;height:20px;flex-basis:20px}
+ .of-global-nav .of-nav-mobile-footer{display:flex;flex:0 0 auto;margin-top:auto;padding-top:22px}
+ .of-global-nav .of-mobile-language{min-width:58px;height:44px;border-radius:11px}
+ .of-global-header .menu-toggle{position:relative;z-index:1402}
+}
