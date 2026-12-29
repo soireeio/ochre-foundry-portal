@@ -8,6 +8,7 @@
   let locale = document.documentElement.lang === "en" ? "en" : "tr";
   let activeUserId = null;
   let currentUser = null;
+  let authMode = "signup";
   let passwordRecoveryActive = false;
   let mfaChallengePending = false;
   let mfaEnrollFactorId = null;
@@ -15,6 +16,18 @@
   let loginChallengeId = null;
 
   const copy = (tr, en) => locale === "en" ? en : tr;
+  function setAuthMode(mode) {
+    authMode = mode === "login" ? "login" : "signup";
+    document.querySelectorAll("[data-auth-mode]").forEach((button) => {
+      const active = button.dataset.authMode === authMode;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $("#auth-title").textContent = copy(authMode === "signup" ? "Yeni Ochre ID oluştur." : "Ochre ID hesabına giriş yap.", authMode === "signup" ? "Create your Ochre ID." : "Sign in to your Ochre ID.");
+    $("#auth-copy").textContent = copy(authMode === "signup" ? "E-posta adresini doğrulayarak yeni oyuncu hesabını oluştur." : "Mevcut hesabının e-posta adresini gir. Sana tek kullanımlık güvenli giriş bağlantısı gönderelim.", authMode === "signup" ? "Verify your email address to create your new player account." : "Enter the email address for your existing account. We will send a secure, one-time sign-in link.");
+    $("#auth-submit").textContent = copy(authMode === "signup" ? "Hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create account" : "Send sign-in link");
+    $("#reset-password").hidden = authMode !== "login";
+  }
   const setStatus = (selector, tr, en) => {
     const node = $(selector);
     if (node) node.textContent = copy(tr, en);
@@ -45,6 +58,7 @@
     $("#language-toggle").textContent = locale === "tr" ? "EN" : "TR";
     $("#language-toggle").setAttribute("aria-label", locale === "tr" ? "Switch language" : "Türkçe'ye geç");
     document.title = "Ochre ID — Ochre Passport | Ochre Foundry";
+    setAuthMode(authMode);
   }
 
   function showSignedOut() {
@@ -55,6 +69,8 @@
     $("#passport-panel").hidden = true;
     $("#auth-form").reset();
     $("#auth-submit").disabled = false;
+    $("#auth-mode-switch").hidden = false;
+    setAuthMode(authMode);
     $("#recovery-form").hidden = true;
     $("#mfa-login-form").hidden = true;
     $("#auth-form").hidden = false;
@@ -78,7 +94,7 @@
 
   function showMfaBlocked(tr, en) {
     $("#auth-panel").hidden = false; $("#passport-panel").hidden = true;
-    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#recovery-form").hidden = true;
+    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#recovery-form").hidden = true; $("#auth-mode-switch").hidden = true;
     $("#mfa-login-form").hidden = false;
     $("#mfa-login-code").disabled = true;
     $("#mfa-login-form button[type='submit']").disabled = true;
@@ -427,6 +443,11 @@
 
   $("#language-toggle").addEventListener("click", () => setLanguage(locale === "tr" ? "en" : "tr"));
 
+  document.querySelectorAll("[data-auth-mode]").forEach((button) => button.addEventListener("click", () => {
+    setAuthMode(button.dataset.authMode);
+    $("#auth-status").textContent = "";
+  }));
+
   $("#auth-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const email = $("#email").value.trim();
@@ -435,20 +456,24 @@
       return;
     }
     $("#auth-submit").disabled = true;
-    setStatus("#auth-status", "Güvenli giriş bağlantısı gönderiliyor…", "Sending your secure sign-in link…");
+    setStatus("#auth-status", authMode === "signup" ? "Yeni Ochre ID oluşturuluyor…" : "Giriş bağlantısı gönderiliyor…", authMode === "signup" ? "Creating your new Ochre ID…" : "Sending your sign-in link…");
     const redirectTo = new URL("/account/", window.location.origin).toString();
-    const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
+    const result = authMode === "signup"
+      ? await client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })
+      : await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
     $("#auth-submit").disabled = false;
-    if (error) {
-      const detail = String(error.message || "");
+    if (result.error) {
+      const detail = String(result.error.message || "");
       if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
         setStatus("#auth-status", "Bu adres Supabase Auth izinli yönlendirme listesinde değil. " + redirectTo + " adresini izinli URL listesine eklemek gerekiyor.", "This address is not in the Supabase Auth redirect allowlist. Add " + redirectTo + " to the allowed URL list.");
+      } else if (authMode === "login" && /not found|no user/i.test(detail)) {
+        setStatus("#auth-status", "Bu e-posta ile bir hesap bulunamadı. Önce yeni hesap oluştur.", "No account was found for this email. Create a new account first.");
       } else {
-        setStatus("#auth-status", "Giriş bağlantısı gönderilemedi. Lütfen daha sonra tekrar dene.", "The sign-in link could not be sent. Please try again later.");
+        setStatus("#auth-status", authMode === "signup" ? "Hesap oluşturma isteği tamamlanamadı. E-posta adresini kontrol edip tekrar dene." : "Giriş bağlantısı gönderilemedi. Lütfen daha sonra tekrar dene.", authMode === "signup" ? "The account could not be created. Check the email address and try again." : "The sign-in link could not be sent. Please try again later.");
       }
       return;
     }
-    setStatus("#auth-status", "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", "A sign-in link has been sent to your email. Check your inbox and spam folder.");
+    setStatus("#auth-status", authMode === "signup" ? "Doğrulama bağlantısı e-posta adresine gönderildi. Adresini doğruladığında Ochre ID hesabın oluşturulacak." : "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", authMode === "signup" ? "A verification link has been sent. Your Ochre ID will be created when you confirm your email." : "A sign-in link has been sent to your email. Check your inbox and spam folder.");
     $("#auth-form").reset();
   });
 
