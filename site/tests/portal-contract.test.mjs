@@ -96,7 +96,7 @@ test("global studio menu is separate from the five app tabs",()=>{
  const html=read("site/index.html"),nav=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
  for(const label of ["Stüdyo","Dünyalar","Geliştirme Günlüğü","Kurucu","İletişim"])assert.ok(nav.includes('"'+label+'"'),label+" global menu link missing");
  assert.ok(nav.includes('href="/account/"')||nav.includes('href=\"/account/\"'));
- assert.ok(nav.includes('id="primary-nav"'));
+ assert.ok(nav.includes('const globalNavId="primary-nav"'));
  assert.ok(nav.includes('class="menu-toggle"'));
  assert.ok(nav.includes('id="mobile-language-toggle"'));
  assert.ok(nav.includes('anchor=founder')&&nav.includes('anchor=contact'));
