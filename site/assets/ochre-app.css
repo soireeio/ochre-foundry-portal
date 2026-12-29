@@ -309,3 +309,7 @@ body.sheet-open .app-frame{transform:scale(.975) translateY(10px);filter:brightn
  .founder-description{font-size:.88rem;line-height:1.7}
  .profile-studio-note{margin-bottom:30px}
 }
+
+/* Account for the shared header now mounted outside the app frame */
+.app-frame{min-height:calc(100vh - var(--header-height))}
+@media(max-width:680px){:root{--header-height:70px}}
