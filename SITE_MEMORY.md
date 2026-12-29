@@ -409,3 +409,11 @@ Updated: 2026-12-29
 ## 2026-12-29 — Visual finish publication trigger
 - The owner requested the Ochre Foundry homepage appearance to be corrected. After committing the isolated final CSS layer and its stylesheet reference, a follow-up source commit without a CI-skip marker was created so the configured branch automation can process the visual update.
 - This is not evidence of a successful Cloudflare deployment. Verify the GitHub Actions and Cloudflare Pages results, then confirm the live CSS asset and browser rendering before marking the visual correction complete.
+
+
+## 2026-12-29 — Homepage art direction rebuilt
+- Replaced the accumulated homepage styling stack with one dedicated stylesheet, `site/assets/ochre-homepage.css`. The previous homepage had a large inline style block plus five overlapping external CSS layers; repeated overrides produced inconsistent spacing, typography, cards, button treatments, and decorative effects.
+- Removed the homepage inline CSS and all five stacked stylesheet links. The homepage now loads one focused stylesheet and preloads the Kokvara hero artwork. Other account/game pages retain their own stylesheets; only the homepage entrypoint changed.
+- New art direction: restrained dark steppe palette, clear editorial typography, full-bleed hero artwork, consistent section rhythm, unboxed studio principles, separate Ulukayın landscape art in the Kokvara feature, quiet journal/social layout, minimal founder/contact sections, and a simplified responsive menu. Hero line-height was corrected to avoid clipping Turkish glyphs.
+- Previous `ochre-visual-finish.css` remains in the repository but is no longer loaded by the homepage.
+- Source commits: `120e6e937731da87b7d0b504553e2f3baee358b0` (new stylesheet), `c88654eb401cd01068cb6f3258643f040bbcf6ed` (homepage refactor). The live site has not yet been verified to serve the new stylesheet; direct live fetch returned 404 for `/assets/ochre-homepage.css`. Do not call the redesign deployed until Cloudflare Pages publishes the source and live HTML/CSS are rechecked. Exact viewport and PNG QA remain outstanding.
