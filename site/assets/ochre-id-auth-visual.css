@@ -321,3 +321,22 @@
   .auth-mode-switch [role=tab],.auth-field input,.password-visibility,#auth-submit,#recovery-submit,#legacy-submit{transition:none!important}
   #auth-submit:hover,#recovery-submit:hover,#legacy-submit:hover{transform:none}
 }
+
+
+/* Simplified Ochre ID: two primary actions, quiet recovery links, no decorative GPU layers. */
+body:before{display:none!important}
+.account-card{border:1px solid rgba(197,138,85,.24);border-radius:0;background:linear-gradient(145deg,#141613,#0c0f0d 78%);box-shadow:none}
+.account-card:after{display:none}
+.auth-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:27px 0 23px;border:0;border-bottom:1px solid var(--id-rule);background:transparent}
+.auth-mode-switch [role=tab]{min-height:48px;padding:12px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--id-muted);font-size:.76rem;letter-spacing:.015em}
+.auth-mode-switch [role=tab].is-active{border-bottom-color:var(--id-copper);background:transparent;color:var(--id-paper)}
+.auth-secondary-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:17px 0 0}
+.auth-secondary-actions button{min-height:44px;padding:8px 0;border:0;background:transparent;color:#c7a47f;font-size:.74rem;text-align:left;cursor:pointer}
+.auth-secondary-actions button:hover{color:#f0c28f}
+.auth-assurance-note,.password-policy-hint{color:#99958a;font-size:.72rem;line-height:1.6}
+.password-policy-hint{display:block;margin-top:8px}
+.account-card .button.primary{min-height:54px;border-radius:999px}
+.account-card input{min-height:52px;border-radius:4px}
+.account-card input:focus{border-color:var(--id-copper-light);box-shadow:0 0 0 3px rgba(197,138,85,.1)}
+@media(hover:none){.account-card,.account-intro,.passport-card{backdrop-filter:none!important}.auth-secondary-actions button{min-height:48px}}
+@media(max-width:600px){.auth-secondary-actions{align-items:flex-start;flex-direction:column;gap:2px}.account-card{padding:24px 20px}.auth-mode-switch [role=tab]{font-size:.72rem}}
