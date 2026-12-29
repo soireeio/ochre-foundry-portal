@@ -415,3 +415,14 @@ The site is an information, account and release portal, NOT a browser-playable g
 - PR #6, main tabanlı 72 commit ahead / 0 behind durumundaydı. Karşılaştırma listesi: 44 eski portal/kimlik/launcher/preview altyapı commit'i, 1 Faz 1 rota mimarisi commit'i (00ea0b4), 27 Faz 2 token/responsive tasarım commit'i (48cc0c0–0120c78). Merge edilirse Faz 1–2 dışında eski portal taşıma, Ochre ID/Auth/MFA, Supabase RLS migration, launcher/updater, ortak update manifest, Windows launcher kaynakları ve preview workflow altyapısı da main'e gelir. Hiçbir commit silinmedi veya rebase edilmedi.
 - Bu ek düzeltmelerin kaynak commitleri: contact page d6ab6c7, Auth setup docs 27df3e2; route, redirects, sitemap, README ve memory güncellemeleri takip eden committe kaydedildi.
 - Preview deployment istenmiş olsa da mevcut bağlı GitHub araçlarında workflow_dispatch başlatma eylemi yoktur; yalnızca workflow ve run okuma araçları mevcuttur. Bu nedenle Actions workflow tetiklenmedi ve preview dağıtımı iddia edilmedi. main ve canlı deploy hedefi değiştirilmedi.
+
+
+## 2026-12-29 — Ochre Foundry tek uygulama navigasyonu
+- Çalışma dalı `corporate-portal-migration`; production `main`, Cloudflare Pages ayarları ve canlı dağıtım değiştirilmedi.
+- Root `site/index.html` dört bölümlü tek uygulama kabuğuna dönüştürüldü: Ev, Oyunlar, Ön İzlemeler, Profil/Hakkımızda. Masaüstünde sol dikey navigasyon; mobilde güvenli alan boşluklu sabit alt navigasyon.
+- Oyun kataloğu `site/data/games.json` içinde TR/EN metin, tür, durum, platform, özellik, kapak ve medya verisiyle tanımlanıyor. Kartlar ve ön izleme akışı veri kaydından üretiliyor.
+- Ortak oyun sheet'i dört bölümden aynı oyun kaydıyla açılır; URL hash'i bölüm/oyun kimliğini taşır. Tarayıcı geri hareketi sheet'i kapatır, kapatma sırasında scroll konumu korunur. Sheet aşağı sürüklemeyle kapatılabilir; açıkken arka plan sabitlenir.
+- Kapak görseli kaynak karttan sheet içindeki büyük görsele 450ms shared-element klon animasyonuyla taşınır; kapanırken kaynak karta geri döner. Tab değişiminde sayfa kaydırma yerine içerik 200ms fade ve gösterge hareketi kullanılır.
+- Eski Kokvara ana/dünya/karakter/mitoloji/indirme rotaları ile eski `/games/` kataloğu tek SPA hash rotalarına yönlendirilir. Legacy HTML içerikleri ve asset'ler silinmedi.
+- `shared-layout.js` kaldırılmadı: kaynak denetiminde 14 HTML rotasının bu dosyayı yüklediği görüldü. Eski sayfaların ortak header bağlantıları yeni dört ana bölüme bağlandı; dosyanın mevcut sayfa bağımlılıkları korunuyor.
+- Henüz Cloudflare preview, gerçek tarayıcı ekran görüntüsü, fiziksel Android geri tuşu testi veya masaüstü tarayıcı testi çalıştırılmadı. Source commit bu doğrulamaların yapıldığı anlamına gelmez.

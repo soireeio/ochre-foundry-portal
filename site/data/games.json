@@ -1,0 +1,75 @@
+[
+  {
+    "id": "kokvara-oath",
+    "slug": "kokvara-oath",
+    "name": {
+      "tr": "KOKVARA OATH",
+      "en": "KOKVARA OATH"
+    },
+    "tagline": {
+      "tr": "BOZKIRIN YEMİNLERİ",
+      "en": "OATHS OF THE STEPPE"
+    },
+    "genre": {
+      "tr": "3D Aksiyon-Macera RPG",
+      "en": "3D Action-Adventure RPG"
+    },
+    "status": "in-development",
+    "statusLabel": {
+      "tr": "GELİŞTİRİLİYOR",
+      "en": "IN DEVELOPMENT"
+    },
+    "platforms": [
+      "Windows PC",
+      "Android"
+    ],
+    "coverImage": "/assets/kokvara-hero-background.png",
+    "description": {
+      "tr": "Türk mitolojisi ve Orta Asya bozkır kültüründen ilham alan, Alp'in yolculuğunu izleyen tek oyunculu 3D aksiyon-macera RPG. Kökleri efsanelere uzanan bir dünyada kader, yemin ve irade iç içe geçiyor.",
+      "en": "A single-player 3D action-adventure RPG inspired by Turkic mythology and Central Asian steppe culture, following Alp's journey. Fate, oath and will intertwine in a world rooted in legend."
+    },
+    "features": [
+      {
+        "tr": "Türk mitolojisinden ve Orta Asya kültüründen ilham alan özgün evren",
+        "en": "An original universe inspired by Turkic mythology and Central Asian culture"
+      },
+      {
+        "tr": "Alp'in yolculuğunu izleyen tek oyunculu anlatı",
+        "en": "A single-player narrative following Alp's journey"
+      },
+      {
+        "tr": "Kılıç ve yay odağında geliştirilen aksiyon sistemi",
+        "en": "An action system built around sword and bow"
+      },
+      {
+        "tr": "Keşif, kadim anlatılar ve birbirine bağlı bir dünya",
+        "en": "Exploration, ancient lore and an interconnected world"
+      }
+    ],
+    "media": [
+      {
+        "image": "/assets/kokvara-main-menu-stage.svg",
+        "alt": {
+          "tr": "Terk edilmiş taş geçit ve bozkır dağlarıyla ana menü sahne konsepti",
+          "en": "Main-menu scene concept featuring an abandoned stone pass and steppe mountains"
+        },
+        "caption": {
+          "tr": "ANA MENÜ · TAŞ GEÇİT VE BOZKIR",
+          "en": "MAIN MENU · STONE PASS AND STEPPE"
+        }
+      },
+      {
+        "image": "/assets/kokvara-alp-stage.svg",
+        "alt": {
+          "tr": "Alp'in savaşçı giysileriyle sisli geçitlere baktığı karakter konsepti",
+          "en": "Character concept of Alp looking toward misty passes in warrior attire"
+        },
+        "caption": {
+          "tr": "ALP · KARAKTER KONSEPTİ",
+          "en": "ALP · CHARACTER CONCEPT"
+        }
+      }
+    ],
+    "downloadUrl": "#"
+  }
+]
