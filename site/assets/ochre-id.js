@@ -28,6 +28,7 @@
     $("#auth-submit").textContent = copy(authMode === "signup" ? "Hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create account" : "Send sign-in link");
     $("#reset-password").hidden = authMode !== "login";
   }
+  setAuthMode(authMode);
   const setStatus = (selector, tr, en) => {
     const node = $(selector);
     if (node) node.textContent = copy(tr, en);
