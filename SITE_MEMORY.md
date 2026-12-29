@@ -451,3 +451,12 @@ Updated: 2026-12-29
 - Source commits: HTML f343f2aa0a701fd226d7b7785be086309bfc757d; CSS 793bbc57f2b94bf73ca87bf397a8dda638000921. No Actions workflow or Cloudflare deployment was started. Live browser screenshot/visual QA remains unverified.
 
 - Source validation after the editorial pass: six homepage sections parse as complete section blocks; IDs are unique; no visible numbered section markers or eyebrow micro-labels remain in the redesigned sections; game/founder/contact destinations, bilingual attributes, mobile breakpoints, scroll reveal, and reduced-motion handling remain present. Validation is source-level only; no browser rendering or production rollout was performed.
+
+
+## 2026-12-29 — Compact navigation and responsive interaction pass
+- Replaced the oversized full-screen mobile link list with a compact left-side drawer. The drawer uses a blurred/dimmed backdrop, restrained panel header/footer, and two expandable navigation groups (Explore and Ochre Foundry). Existing section destinations and /account/ remain unchanged.
+- Added accessible accordion state via aria-expanded/aria-controls, hidden panels, keyboard focus trapping across links and group controls, Escape handling, focus restoration, and language-aware group labels.
+- Reduced mobile hero/section heading scales and body copy sizing; tightened desktop section rhythm and headline scale to reduce excessive empty space.
+- Added tactile pressed-state scale feedback, CTA glow feedback, hover lift for pointer devices, and reduced-motion overrides.
+- Source validation confirms two menu groups, matching controlled panels, drawer/backdrop CSS, compact link typography, responsive sizing, keyboard focus inclusion, and reduced-motion support. Browser screenshot QA and deployment were not performed; changes remain isolated to the portal branch.
+- Source commits: 356794935441c2329b5138d196e5cfb12cff9d76 (homepage HTML), 3806d02274b17a25e03168601d276f409cb904b2 (homepage CSS).
