@@ -260,3 +260,13 @@ test("primary account action keeps its icon when the mode label changes",()=>{
  assert.ok(!js.includes('$("#auth-submit").textContent'));
  assert.ok(css.includes("#auth-submit{display:flex;align-items:center;justify-content:center"));
 });
+
+
+test("home navigation uses the original Ochre wolf crest asset without clipping",()=>{
+ const html=read("site/index.html"),css=read("site/assets/ochre-app.css"),svg=read("site/assets/ochre-wolf-crest.svg");
+ assert.ok(html.includes('/assets/ochre-wolf-crest.svg'));
+ assert.ok(html.includes('class="tab-icon wolf-tab-icon"'));
+ assert.ok(svg.includes('viewBox="0 0 128 128"'));
+ assert.ok(svg.includes('aria-label="Ochre Foundry kurt arması"'));
+ assert.ok(css.includes('.wolf-tab-icon img{display:block;width:30px;height:30px;object-fit:contain;object-position:center'));
+});
