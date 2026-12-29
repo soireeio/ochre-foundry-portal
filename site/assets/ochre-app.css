@@ -296,9 +296,12 @@ body.sheet-open .app-frame{transform:scale(.975) translateY(10px);filter:brightn
 .social-section#contact{scroll-margin-top:105px}
 #founder,#home-title,#previews-title,#announcements-title{scroll-margin-top:105px}
 @media(max-width:900px){
- .founder-layout{grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:26px;padding:28px}
- .founder-emblem{width:126px;height:126px}.founder-emblem img{width:96px;height:96px}
- .founder-info h1{font-size:clamp(2rem,5vw,3.2rem)}
+ .founder-layout{grid-template-columns:minmax(112px,.36fr) minmax(0,1fr);gap:18px;padding:20px}
+ .founder-brand-panel{min-height:220px;padding:16px 10px}
+ .founder-emblem{width:104px;height:104px}.founder-emblem img{width:80px;height:80px}
+ .founder-brand-panel strong{font-size:.7rem;letter-spacing:.14em}
+ .founder-brand-panel>span{font-size:.46rem;letter-spacing:.1em}
+ .founder-info h1{font-size:clamp(1.8rem,4vw,3.2rem);overflow-wrap:normal;word-break:normal}
 }
 @media(max-width:680px){
  .founder-layout{grid-template-columns:1fr;gap:24px;margin:0 auto 34px;padding:22px}
