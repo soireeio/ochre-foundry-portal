@@ -103,6 +103,8 @@ test("global studio menu is separate from the five app tabs",()=>{
  assert.ok(css.includes(".of-global-nav.is-open{display:flex}"));
  assert.ok(css.includes("position:fixed"));
  assert.ok(html.includes('id="of-site-header"'));
+ assert.ok(read("site/assets/ochre-app.css").includes(".app-frame{min-height:calc(100vh - var(--header-height))}"));
+ assert.ok(read("site/assets/ochre-app.css").includes(":root{--header-height:70px}"));
  assert.equal((html.match(/class="tab-button/g)||[]).length,5);
 });
 test("founder profile keeps logo left and founder information right on desktop",()=>{
