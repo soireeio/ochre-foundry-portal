@@ -492,3 +492,47 @@ body.of-account-page .account-card{grid-column:1;max-width:none;width:100%;paddi
 body.of-account-page .passport-card,body.of-account-page .account-footnote{grid-column:1}
 @media(max-width:850px){body.of-account-page .account-layout{width:min(680px,calc(100% - 36px));grid-template-columns:1fr;padding-top:42px}body.of-account-page .account-card{padding:27px 22px}}
 @media(prefers-reduced-motion:reduce){.of-theme-toggle,.of-theme-icon,.of-theme-ornament{transition:none!important;animation:none!important}}
+
+
+/* Account progress: centered labels, consistent marker alignment and green completion. */
+.auth-steps li{
+  align-items:center;
+  text-align:center;
+  min-width:0;
+}
+.auth-steps li>.auth-step-marker{
+  flex:0 0 30px;
+  margin:0 0 5px;
+  font-variant-numeric:tabular-nums;
+}
+.auth-steps li strong,
+.auth-steps li small{
+  display:block;
+  width:100%;
+  min-height:1.35em;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.auth-steps li strong{line-height:1.25}
+.auth-steps li small{line-height:1.35}
+.auth-steps li.is-complete>.auth-step-marker{
+  background:#398b5a;
+  border-color:#398b5a;
+  color:#fff;
+  box-shadow:0 0 0 4px rgba(57,139,90,.12);
+}
+.auth-steps::after{
+  background:linear-gradient(90deg,#398b5a,#63ad78);
+  box-shadow:0 0 8px rgba(57,139,90,.22);
+}
+body.of-theme-light .auth-steps li.is-complete>.auth-step-marker{
+  background:#398b5a;
+  border-color:#398b5a;
+  color:#fff;
+}
+@media(max-width:560px){
+  .auth-steps li{padding-left:2px;padding-right:2px}
+  .auth-steps li+li{padding-left:2px}
+  .auth-steps li strong{font-size:.57rem;line-height:1.2}
+  .auth-steps li small{font-size:.48rem;line-height:1.25}
+}
