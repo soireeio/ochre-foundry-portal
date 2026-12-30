@@ -51,8 +51,8 @@
       <button class="button primary auth-submit-button" id="auth-submit" type="submit" aria-busy="false"><span id="auth-submit-label" data-tr="Ücretsiz hesap oluştur" data-en="Create free account">Ücretsiz hesap oluştur</span><span class="auth-submit-arrow" aria-hidden="true">→</span></button>
       <div class="auth-secure-note"><span aria-hidden="true">⌑</span><span data-tr="Sunucu tarafı parola denetimi · Tek kullanımlık kurtarma kodları" data-en="Server-side password screening · One-time recovery codes">Sunucu tarafı parola denetimi · Tek kullanımlık kurtarma kodları</span></div>
     </form>
-    <button class="text-action auth-reset-link" id="reset-password" type="button" data-tr="Kurtarma koduyla hesabımı kurtar" data-en="Recover with a recovery code">Kurtarma koduyla hesabımı kurtar</button>
-    <button class="text-action auth-reset-link" id="legacy-login-link" type="button" data-tr="Eski e-posta hesabımla giriş yap" data-en="Sign in to a legacy email account">Eski e-posta hesabımla giriş yap</button>
+    <button class="text-action auth-reset-link" id="reset-password" type="button" hidden data-tr="Kurtarma koduyla hesabımı kurtar" data-en="Recover with a recovery code">Kurtarma koduyla hesabımı kurtar</button>
+    <button class="text-action auth-reset-link" id="legacy-login-link" type="button" hidden data-tr="Eski e-posta hesabımla giriş yap" data-en="Sign in to a legacy email account">Eski e-posta hesabımla giriş yap</button>
     <form class="recovery-form" id="recovery-form" hidden>
       <label for="recovery-username" data-tr="Ochre kullanıcı adı" data-en="Ochre username">Ochre kullanıcı adı</label>
       <input id="recovery-username" type="text" autocomplete="username" minlength="3" maxlength="20" required>
