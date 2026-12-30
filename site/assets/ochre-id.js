@@ -481,7 +481,7 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
     if (currentUser) await loadPassport(currentUser, true);
   }
 
-  document.addEventListener("ochre-language-change", (event) => setLanguage(event.detail?.lang || "tr"));
+  document.addEventListener("ochre-language-change", (event) => { setLanguage(event.detail?.lang || "tr"); updatePasswordStrength(); });
 
   document.querySelectorAll("[data-auth-mode]").forEach((button) => button.addEventListener("click", () => {
     setAuthMode(button.dataset.authMode);
@@ -779,6 +779,11 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
       item?.classList.toggle("is-met", passed);
       const mark = item?.querySelector("span");
       if (mark) mark.textContent = passed ? "✓" : "○";
+    });
+    document.querySelectorAll("[data-password-toggle]").forEach(button => {
+      const input = document.getElementById(button.dataset.passwordTarget);
+      const visible = input?.type === "text";
+      button.setAttribute("aria-label", visible ? copy("Parolayı gizle", "Hide password") : copy("Parolayı göster", "Show password"));
     });
   }
   document.querySelectorAll("[data-password-toggle]").forEach(button => {
