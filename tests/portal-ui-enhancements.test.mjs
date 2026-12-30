@@ -161,4 +161,4 @@ test("registration errors identify and focus the invalid field", async () => {
   assert.match(script, /displayInput\.setAttribute\("aria-invalid", "true"\)/);
   assert.match(script, /invalid_display_name/);
   assert.match(script, /This username is invalid or reserved/);
-});\n
+});
