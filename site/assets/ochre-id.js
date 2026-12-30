@@ -615,10 +615,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     button.setAttribute("aria-busy", "true");
     setStatus("#auth-status", authMode === "signup" ? "Parola güvenlik denetimi ve hesap oluşturma başlatıldı…" : "Ochre ID oturumu açılıyor…", authMode === "signup" ? "Password screening and account creation started…" : "Signing in to Ochre ID…");
     try {
-      const action = authMode === "signup" ? "register" : "login";
-      const { data, error } = await invokeAuth(action, authMode === "signup"
-        ? { username, password, display_name: displayName || username }
-        : { username, password });
+      const result = authMode === "signup"
+        ? await invokeAuth("register", { username, password, display_name: displayName || username })
+        : await invokeAuth("login", { username, password });
+      const { data, error } = result;
       if (error) throw new Error(await authErrorCode(error));
       if (!data?.session?.access_token) {
         setAuthMode("login");
