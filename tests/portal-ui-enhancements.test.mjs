@@ -307,7 +307,7 @@ test("Ochre ID desktop tabs follow the PDF handoff with a horizontal top rail, n
 test("Ochre ID handoff hides the global account title and uses rounded horizontal category pills", async () => {
   const css = await read("../site/assets/ochre-id-redesign.css");
   const ui = await read("../site/assets/ochre-id-redesign.js");
-  assert.match(css, /\.passport-top\s+\.card-kicker\s*\{[^}]*display:\s*none/);
+  assert.match(css, /\.passport-top\s+\.card-kicker,\.passport-top\s+h2\s*\{[^}]*display:\s*none/);
   assert.match(css, /\.passport-top\s+h2\s*\{[^}]*display:\s*none/);
   assert.match(css, /\.id-tab-button\s*\{[^}]*border-radius:\s*999px/);
   assert.match(css, /\.id-mobile-nav\s*\{[^}]*border-radius:\s*999px/);
