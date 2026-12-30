@@ -21,6 +21,8 @@ const accountLink=mount.querySelector(".of-account-link");
 if(accountLink&&/^\/account\/?$/.test(window.location.pathname)){
  const accountLabel=accountLink.querySelector(".of-account-label");
  accountLink.href="/#ana-sayfa";
+ const mobileAccountLink=mount.querySelector(".of-mobile-account-link");
+ if(mobileAccountLink)mobileAccountLink.href="/#ana-sayfa";
  accountLink.setAttribute("aria-label",document.documentElement.lang==="en"?"Back to studio":"Stüdyoya dön");
  if(accountLabel){accountLabel.dataset.tr="Stüdyoya dön";accountLabel.dataset.en="Back to studio";accountLabel.textContent=document.documentElement.lang==="en"?"Back to studio":"Stüdyoya dön"}
 }
