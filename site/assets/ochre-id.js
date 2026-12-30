@@ -174,6 +174,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   function showSignedOut() {
     if (window.ochreIDPresenceTimer) { clearInterval(window.ochreIDPresenceTimer); window.ochreIDPresenceTimer = null; }
+    if (window.ochreIDPresencePoller) { clearInterval(window.ochreIDPresencePoller); window.ochreIDPresencePoller = null; }
+    window.ochreIDFriendIds = [];
     if (window.ochreIDUserId && window.ochreIDClient) window.ochreIDClient.from("ochre_player_presence").delete().eq("user_id", window.ochreIDUserId).then(() => {});
     window.ochreIDUserId = null;
     window.ochreIDProfile = null;
