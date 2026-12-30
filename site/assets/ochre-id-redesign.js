@@ -84,8 +84,8 @@ const obs=new MutationObserver(sync);["#stat-games","#stat-playtime","#stat-achi
 profile.append(make("p","id-data-note","Oyun verisi bağlanınca dolacak."));
 }
 const profileSettings=make("div","id-profile-settings"),avatarRow=make("button","id-setting-row","Avatarı Değiştir");avatarRow.type="button";avatarRow.append(make("span","id-row-chevron","›"));avatarRow.addEventListener("click",openAvatar);
-const countryRow=make("div","id-setting-row id-country-setting");countryRow.append(make("span","","Ülke"));
-const countrySelect=make("select","id-country-select");countrySelect.setAttribute("aria-label","Ülke seç");
+const countryRow=make("div","id-setting-row id-country-setting"),countryLabel=make("label","","Ülke");countryLabel.htmlFor="id-country-select";countryRow.append(countryLabel);
+const countrySelect=make("select","id-country-select");countrySelect.id="id-country-select";countrySelect.setAttribute("aria-label","Ülke seç");
 countrySelect.innerHTML='<option value="">Ülke seçilmedi</option><option value="TR">🇹🇷 Türkiye</option><option value="US">🇺🇸 ABD</option><option value="GB">🇬🇧 Birleşik Krallık</option><option value="DE">🇩🇪 Almanya</option><option value="FR">🇫🇷 Fransa</option><option value="AZ">🇦🇿 Azerbaycan</option><option value="KZ">🇰🇿 Kazakistan</option><option value="JP">🇯🇵 Japonya</option><option value="KR">🇰🇷 Güney Kore</option><option value="BR">🇧🇷 Brezilya</option><option value="CA">🇨🇦 Kanada</option><option value="AU">🇦🇺 Avustralya</option>';
 countryRow.append(countrySelect);profileSettings.append(avatarRow,countryRow);profile.append(profileSettings);
 const layers=make("div","id-layer-status");layers.innerHTML='<div><span>Ochre ID</span><strong class="is-active">Aktif</strong></div><div><span>Ochre Play</span><strong>Altyapı hazır</strong></div><div><span>Ochre Cloud</span><strong>Altyapı hazır</strong></div>';profile.append(layers);

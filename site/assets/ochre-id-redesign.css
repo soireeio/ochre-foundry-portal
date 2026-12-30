@@ -206,3 +206,5 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .id-game-return{width:100%;min-height:42px;border:1px solid var(--id-ochre);border-radius:8px;background:var(--id-ochre);color:#17130a;font-size:.72rem;font-weight:650;cursor:pointer}
 
 .of-account-page .id-profile-meta{width:100%;min-width:0}.of-account-page .id-profile-name-line{min-width:0}.of-account-page .id-country-line>span{min-width:0;overflow-wrap:anywhere}.of-account-page .id-inline-action{white-space:nowrap}
+
+.of-account-page .id-country-setting label{color:var(--id-muted);font-size:.68rem}.of-account-page #id-country-select{min-width:0;max-width:100%;width:min(100%,230px)}
