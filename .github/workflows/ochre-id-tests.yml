@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - ochre-foundry-portal
-      - feat/ochre-id-profile-aaa
     paths:
       - "site/**"
       - "supabase/**"
@@ -16,7 +15,6 @@ on:
   pull_request:
     branches:
       - ochre-foundry-portal
-      - feat/ochre-id-profile-aaa
     paths:
       - "site/**"
       - "supabase/**"
