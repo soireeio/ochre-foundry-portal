@@ -61,3 +61,32 @@
 
 ## Completion gate
 This plan is code-complete only after Tasks 1–3 pass. Public registration is operational only after the Edge Function source is deployed and controlled tests pass. Public Supabase signup stays disabled throughout.
+
+
+## Execution status — 2026-12-30
+
+### Task 1 — Edge Function source: complete
+- Added `validNewPassword`: 12+ Unicode characters, 72 UTF-8 byte maximum, lowercase, uppercase, numeric and symbol classes.
+- Applied it to register, claim, recovery and password change. Username login retains the legacy 8–72 policy.
+- Password change now requires a verified session but no longer requires a username field or a handle lookup.
+- HIBP screening remains before account/password mutation and before recovery-code consumption.
+
+### Task 2 — Account UI source: complete
+- Restored username/password registration and login through `ochre-id-auth`.
+- Added legacy email/password sign-in and same-UID claim for existing users.
+- Replaced email reset with one-time recovery-code recovery.
+- Added recovery-code generation, copy and file-save UI.
+- Removed direct browser calls to Auth signup, OTP signup, email password reset and password update.
+- Hid synthetic `.invalid` emails; retained legacy email editing only for real-email accounts.
+- Preserved existing TOTP/MFA challenge and enrollment code.
+
+### Task 3 — Security verification: source-complete, production gate pending
+- Confirmed RLS and grants on all three auth support tables; anon/authenticated access is absent, service_role only.
+- Confirmed both auth RPCs are executable only by service_role and are not SECURITY DEFINER.
+- Confirmed the applied rate-limit constraint already includes `change_password`; no duplicate migration is needed.
+- Confirmed two existing Auth users have confirmed emails/passwords and no Ochre handle; the legacy sign-in/claim path preserves them.
+- Browser JS, Edge Function and auth-core parser checks passed; CSS brace balance is zero; HTML has no duplicate IDs or missing JS ID selectors.
+- New-password core tests passed under Node. Full repository Node tests and browser visual/FPS QA were not run in this environment.
+- Draft PR: [#23](https://github.com/ufukyusufbukuk/ochre-foundry-portal/pull/23).
+- Supabase Edge Function remains deployed at v1; updated source is not deployed. Production website is not merged. Public signup remains disabled.
+- Remaining gate: explicit approval to deploy the Edge Function and publish the site, then controlled end-to-end tests for new registration, legacy account claim, password change, recovery-code reset and TOTP/MFA. Do not enable Supabase public signup.
