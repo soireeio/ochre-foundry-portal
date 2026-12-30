@@ -246,3 +246,14 @@ test("Ochre ID browser QA covers desktop, 390px mobile and real confirmation int
   assert.match(script, /id-confirm-no/);
   assert.match(workflow, /node tests\/ochre-id-browser-qa\.mjs/);
 });
+
+
+test("Ochre ID country selector initializes outside the profile block and keeps save confirmation authoritative", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(ui, /let countrySelect = null/);
+  assert.match(ui, /countrySelect = make\("select"/);
+  assert.doesNotMatch(ui, /const countrySelect=make\("select"/);
+  assert.match(ui, /identityCopy\.prepend\(meta\)/);
+  assert.match(css, /\.id-profile-edit-form \.id-hidden-save\{display:none!important\}/);
+});
