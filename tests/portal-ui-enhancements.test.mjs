@@ -154,7 +154,7 @@ test("mobile navigation allocates a reachable column to all five sections", asyn
   const script = await read("../site/assets/ochre-app.js");
   const nav = html.match(/<nav class="primary-tabs"[\s\S]*?<\/nav>/)?.[0] ?? "";
   assert.equal((nav.match(/class="tab-button/g) || []).length, 5);
-  assert.match(css, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /grid-template-columns:repeat\\(5,minmax\\(0,1fr\\)\\)/);
   assert.match(script, /tabs\.addEventListener\("click",e=>\{const button=e\.target\.closest\("\[data-section\]"\)/);
 });
 
