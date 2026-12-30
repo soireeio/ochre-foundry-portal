@@ -260,4 +260,11 @@ test("privileged account actions enforce verified MFA assurance server-side", as
   assert.match(source, /mfa_status_unavailable/);
   assert.match(source, /mfa_required/);
 });
-\n\ntest("registration returns field-specific errors instead of a generic invalid-input response", async () => {\n  const { readFile } = await import("node:fs/promises");\n  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");\n  assert.match(source, /error: \\"invalid_username\\"/);\n  assert.match(source, /error: \\"invalid_display_name\\"/);\n});\n
+
+
+test("registration returns field-specific errors instead of a generic invalid-input response", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.ok(source.includes('error: "invalid_username"'));
+  assert.ok(source.includes('error: "invalid_display_name"'));
+});\n
