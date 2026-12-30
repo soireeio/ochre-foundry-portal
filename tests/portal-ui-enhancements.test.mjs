@@ -271,3 +271,12 @@ test("Ochre ID game library renders a horizontal recent-played shelf and honest 
   assert.match(css, /\.id-recent-track\{display:flex/);
   assert.match(css, /\.id-game-cover\{/);
 });
+
+
+test("Ochre ID country selector includes a full ISO country list with localized flag labels", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  assert.match(ui, /countryCodes/);
+  assert.match(ui, /Intl\.DisplayNames/);
+  assert.match(ui, /flagFor/);
+  assert.match(ui, /countrySelect\.innerHTML/);
+});
