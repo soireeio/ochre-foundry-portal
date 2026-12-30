@@ -657,3 +657,11 @@ Updated: 2026-12-29
 - Cloudflare Pages production auto-deploy should trigger from the production-branch merge. The live `https://ochre-foundry.pages.dev/account/` URL could not be opened with available free tools in this environment, and no Cloudflare deployment-status connector is available. Do not claim the Pages deployment is confirmed.
 - No real registration/login/recovery/TOTP HTTP E2E or browser screenshot/FPS QA was performed. Outbound DNS/network was unavailable; no paid browser tool was used; no temporary production user was created.
 - Next verification gate: once the live site is reachable, check the account page asset version, then run controlled registration, legacy same-UID claim, password change, recovery-code reset and MFA tests. Keep Supabase public signup disabled.
+
+
+## 2026-12-30 — Ochre ID hesap arayüzü yeniden tasarımı (feat/ochre-id-redesign)
+- Çalışma dalı feat/ochre-id-redesign, taban ochre-foundry-portal commit aa9e76626872195b0f8ef9e445e3e04fde281ae5. Üretim dalı ve main değiştirilmedi.
+- Yalnızca hesap sayfasının görünümü ve istemci tarafı etkileşim katmanı hedeflenir. Supabase Auth, Edge Function, API çağrıları, veritabanı şeması, RLS, kayıt/giriş/parola/MFA ve hesap taşıma akışlarına müdahale edilmez.
+- Yeni görünüm dosyaları site/assets/ochre-id-redesign.css ve site/assets/ochre-id-redesign.js; mevcut site/account/index.html bunları yükler. Var olan ochre-id.js event handler'ları ve mevcut form/DOM kimlikleri korunur.
+- Gerçek verisi olmayan oyun istatistikleri - olarak sunulur. Ülke ve avatar alanları mevcut ochre_profiles şemasında bulunmadığından yalnızca bu cihazın yerel arayüz tercihi olarak saklanır; hesaplar arası eşitleme veya sunucuya kaydetme iddiası yoktur. Kullanıcı adı, cihaz listesi, güvenlik olay zaman çizelgesi, depolama kotası ve çevrimiçi presence verileri mevcut API'de bulunmadığından sahte veri üretilmez.
+- Steam/Google Play platform bağlantısı ve tamamlanmamış platform özellikleri tamamlanmış gibi gösterilmez. CI, Cloudflare preview, 390px/masaüstü tarayıcı ekran görüntüsü ve görsel QA bu aşamada bekleniyor.
