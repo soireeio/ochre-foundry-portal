@@ -772,6 +772,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       button.dataset.copied = "true";
       button.setAttribute("aria-label", copy("Kopyalandı", "Copied"));
       button.title = copy("Kopyalandı", "Copied");
+      setStatus("#dashboard-status", "Kopyalandı", "Copied");
       window.setTimeout(() => {
         delete button.dataset.copied;
         button.setAttribute("aria-label", copy("Ochre ID kimliğini kopyala", "Copy Ochre ID"));
