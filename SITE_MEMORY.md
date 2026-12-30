@@ -759,3 +759,14 @@ Updated: 2026-12-29
 - Son kaynak doğrulaması bu committen sonra yeniden yapılmalı. CI ve Cloudflare Pages preview halen doğrulanmadı; ücretli browser QA cüzdanı kullanılmadı.
 
 - Final cache-key alignment: both ochre-id-redesign.js and ochre-id-redesign.css now use 20261231-profile-3. Account HTML cache update commit: 4672d88ca26ef0f3897bfd76f1cc0cbfa51cb20a. Latest memory update records the state before this final HTML cache-only commit.
+
+## 2026-12-31 — Ochre ID profil regresyon düzeltmeleri
+- Kullanıcının onayıyla yalnızca `feat/ochre-id-profile-aaa` dalındaki Profil sekmesi düzenlendi. `main`, Güvenlik, Oyunlar, Arkadaşlar, Bulut ve diğer sayfalar değiştirilmedi.
+- `.id-profile-hero` için önceki kart tanımları (13px radius, kenarlık, gradient kart zemini, gölge ve ara breakpoint ezmeleri) kaldırıldı. Tek yatay, kart yüzeyi olmayan profil hero tanımı ve iki mobil grid kırılımı bırakıldı.
+- Avatar eylemi teke indirildi: hero içindeki “Avatarı Değiştir” butonu ve profil ayarları içindeki tekrar satırı DOM üretiminden kaldırıldı. Avatar düğmesi tek tıklanabilir avatar kontrolü olarak kaldı.
+- Avatar düğmesinin kendisi en az 44×44px; ülke satırı ve ülke düzenleme kontrolü en az 44px; biyografi kaydetme düğmesi en az 44px yapıldı.
+- Biyografi önizlemesindeki 22px mobil override ve önceki tekrar eden önizleme kuralları kaldırıldı. Tüm ekranlarda 999px yatay kapsül, çok satırlı metin sarımı ve otomatik yükseklik kullanılıyor.
+- CSS doğrudan selector tanımları `.id-profile-hero` için 14'ten 3'e, `.id-profile-settings` için 6'dan 1'e indirildi. Profil dışındaki sekmelerin selector'larına dokunulmadı.
+- Regresyon testine avatar tekilliği, selector sayısı, hero kart tanımının yokluğu, biyografi kapsül geometrisi ve mobil dokunma hedefleri için kontroller eklendi. Kaynak düzeyi statik kontroller: hero 3, settings 1, bio preview 1; 22px override yok; eski kart tanımı yok; avatar tekrar eylemi yok; ülke/bio-save/avatar hedefleri 44px veya üzeri; HTML JS/CSS cache key `20261231-profile-4`.
+- İlgili commitler: test `41ac22c`, CSS `7976379` + `595f86d`, JS `03621f1`, HTML cache `2741734`, regresyon testi güncellemeleri `f910f09` + `86f87aa` + `da807cc`.
+- Tam Node.js regresyon paketi ve browser QA henüz çalıştırılmadı; mevcut araç bağlantısında bu dalı hedefleyen workflow dispatch/runner veya yerel repo checkout bulunmuyor. Bu nedenle testler GREEN olarak raporlanamaz. Gerçek masaüstü/mobil görsel QA yapılmadı. Cloudflare Pages preview URL'si ayrıca doğrulanmalı; production deploy veya merge yapılmadı.
