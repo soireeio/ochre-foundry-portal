@@ -190,7 +190,7 @@ test("password recovery uses one-time recovery codes and never writes a password
 test("authenticated password changes do not require a username in the request or handle lookup", async () => {
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
-  assert.match(source, /action !== "change_password"/);
+  assert.match(source, /!username && !\[.*"change_password".*\]\.includes\(action\)/);
   const start = source.indexOf('if (action === "change_password")');
   const end = source.indexOf('if (action === "generate_recovery_codes")', start + 1);
   const block = source.slice(start, end);

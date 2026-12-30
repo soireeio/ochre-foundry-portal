@@ -1,0 +1,221 @@
+import assert from "node:assert/strict";
+import { spawn, spawnSync } from "node:child_process";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+
+const chromePath = process.env.CHROME_BIN || spawnSync("bash", ["-lc", "command -v google-chrome || command -v google-chrome-stable"], { encoding: "utf8" }).stdout.trim();
+assert.ok(chromePath, "Google Chrome is required on the GitHub-hosted runner.");
+const userData = await mkdtemp(join(tmpdir(), "ochre-id-browser-"));
+const server = spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0.1", "--directory", join(process.cwd(), "site")], { stdio: "ignore" });
+const chrome = spawn(chromePath, [
+  "--headless=new", "--disable-gpu", "--disable-dev-shm-usage",
+  "--no-first-run", "--no-default-browser-check",
+  "--remote-debugging-port=9222", "--remote-allow-origins=*",
+  "--user-data-dir=" + userData, "about:blank"
+], { stdio: "ignore" });
+
+let socket;
+try {
+  let ready = false;
+  for (let i = 0; i < 80; i++) {
+    try {
+      const response = await fetch("http://127.0.0.1:9222/json/version");
+      if (response.ok) { ready = true; break; }
+    } catch {}
+    await delay(250);
+  }
+  assert.ok(ready, "Chrome DevTools endpoint did not become ready.");
+  let serverReady = false;
+  for (let i = 0; i < 40; i++) {
+    try {
+      const response = await fetch("http://127.0.0.1:4173/account/");
+      if (response.ok) { serverReady = true; break; }
+    } catch {}
+    await delay(250);
+  }
+  assert.ok(serverReady, "Local static account preview did not start.");
+
+  const targetResponse = await fetch("http://127.0.0.1:9222/json/new?about:blank", { method: "PUT" });
+  assert.ok(targetResponse.ok, "Could not create an isolated Chrome tab.");
+  const target = await targetResponse.json();
+  socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    socket.addEventListener("open", resolve, { once: true });
+    socket.addEventListener("error", reject, { once: true });
+  });
+
+  let nextId = 0;
+  const pending = new Map();
+  const browserErrors = [];
+  const events = new Map();
+  socket.addEventListener("message", ({ data }) => {
+    const message = JSON.parse(data);
+    if (message.method === "Runtime.exceptionThrown") browserErrors.push(message.params?.exceptionDetails?.exception?.description || message.params?.exceptionDetails?.text || "Runtime exception");
+    if (message.method === "Runtime.consoleAPICalled" && message.params?.type === "error") browserErrors.push(message.params.args?.map(arg => arg.value || arg.description).join(" "));
+    if (message.id && pending.has(message.id)) {
+      const entry = pending.get(message.id);
+      pending.delete(message.id);
+      if (message.error) entry.reject(new Error(message.error.message));
+      else entry.resolve(message.result || {});
+      return;
+    }
+    if (message.method && events.has(message.method)) {
+      for (const resolve of [...events.get(message.method)]) resolve(message.params || {});
+      events.delete(message.method);
+    }
+  });
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++nextId;
+    pending.set(id, { resolve, reject });
+    socket.send(JSON.stringify({ id, method, params }));
+    setTimeout(() => {
+      if (pending.has(id)) { pending.delete(id); reject(new Error("CDP timeout: " + method)); }
+    }, 15000).unref?.();
+  });
+  const waitEvent = (method) => new Promise(resolve => {
+    if (!events.has(method)) events.set(method, []);
+    events.get(method).push(resolve);
+  });
+  const evaluate = async (expression) => {
+    const response = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+    if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
+    return response.result?.value;
+  };
+  const waitFor = async (expression, label) => {
+    for (let i = 0; i < 60; i++) {
+      if (await evaluate(expression)) return;
+      await delay(200);
+    }
+    throw new Error("Timed out waiting for " + label);
+  };
+  const capture = async (name) => {
+    const result = await send("Page.captureScreenshot", { format: "jpeg", quality: 72, captureBeyondViewport: false });
+    console.log("QA_SCREENSHOT_" + name + "_BEGIN");
+    for (let i = 0, part = 0; i < result.data.length; i += 6000, part++) {
+      console.log("QA_SCREENSHOT_" + name + "_" + String(part).padStart(3, "0") + "=" + result.data.slice(i, i + 6000));
+    }
+    console.log("QA_SCREENSHOT_" + name + "_END");
+  };
+
+  await send("Page.enable");
+  await send("Runtime.enable");
+  await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+  const pageLoaded = waitEvent("Page.loadEventFired");
+  await send("Page.navigate", { url: "http://127.0.0.1:4173/account/" });
+  await pageLoaded;
+  await waitFor('document.documentElement.dataset.ochreIdRedesign === "ready"', "Ochre ID redesign initialization");
+  await evaluate('document.querySelector("#auth-panel").hidden = true; document.querySelector("#passport-panel").hidden = false; document.querySelector("#of-account-skeleton")?.remove();');
+  await delay(350);
+  const initState = await evaluate('(() => { const avatar=document.querySelector("#passport-player-avatar"); const save=document.querySelector(".id-hidden-save"); return {active:document.querySelector("#passport-panel").dataset.activeTab,avatarHasSvg:!!avatar?.querySelector("svg"),playerId:document.querySelector("#player-id")?.textContent,playtime:document.querySelector("#id-value-stat-playtime")?.textContent,achievements:document.querySelector("#id-value-stat-achievements")?.textContent,legacySaveDisplay:save?getComputedStyle(save).display:"missing"}; })()');
+  console.log("BROWSER_INIT_STATE=" + JSON.stringify(initState));
+  console.log("BROWSER_ERRORS=" + JSON.stringify(browserErrors));
+  assert.equal(initState.active, "profile", "The Profile tab must initialize as active.");
+  assert.equal(initState.avatarHasSvg, true, "The default avatar icon must render.");
+  assert.equal(initState.legacySaveDisplay, "none", "The old direct-save button must be hidden behind confirmation.");
+  assert.equal(initState.playtime, "-", "Missing playtime must display a dash.");
+  assert.equal(initState.achievements, "-", "Missing achievement data must display a dash.");
+  assert.equal(browserErrors.filter(message => message.includes("ochre-id-redesign.js")).length, 0, "The redesign script must not throw runtime errors.");
+
+  const desktop = await evaluate('(() => { const panel=document.querySelector("#passport-panel"); const identity=document.querySelector("#identity-section"); const stats=document.querySelector(".id-stat-grid"); return {width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth,panelVisible:!!panel&&!panel.hidden,profileOwnsIdentity:identity?.closest("[data-panel]")?.dataset.panel==="profile",profileOwnsStats:stats?.closest("[data-panel]")?.dataset.panel==="profile",headerPosition:getComputedStyle(document.querySelector("#of-site-header")).position}; })()');
+  assert.equal(desktop.panelVisible, true, "Account workspace must be visible in the test fixture.");
+  assert.equal(desktop.profileOwnsIdentity, true, "Profile identity must stay inside the Profile tab.");
+  assert.equal(desktop.profileOwnsStats, true, "Profile statistics must stay inside the Profile tab.");
+  assert.equal(desktop.headerPosition, "static", "Account header must not stick over scrolling content.");
+  assert.equal(desktop.overflow, false, "Desktop viewport must not overflow horizontally.");
+  await capture("DESKTOP");
+
+  const tabResults = [];
+  for (const key of ["security", "games", "friends", "cloud", "profile"]) {
+    await evaluate('document.querySelector(\'.id-tab-nav [data-tab="' + key + '"]\').click()');
+    const state = await evaluate('({active: document.querySelector("#passport-panel").dataset.activeTab, visible: !document.getElementById("' + key + '-panel").hidden})');
+    tabResults.push({ key, ...state });
+  }
+  console.log("TAB_QA_RESULT=" + JSON.stringify(tabResults));
+  assert.ok(tabResults.every(item => item.active === item.key && item.visible), "All five desktop tabs must activate their own panel.");
+
+  await evaluate('document.querySelector(\'[data-tab="profile"]\').click()');
+  await evaluate('window.ochreIDUserId="qa-user";window.ochreIDClient={from:()=>({update:()=>({eq:async()=>({error:null})})})};window.ochreIDProfile={};');
+  const originalAvatar = await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey');
+  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="owl"]\').click()');
+  const confirmation = await evaluate('(() => { const bar=document.querySelector(".id-confirm-bar"); const modal=document.querySelector(".id-avatar-modal"); return {visible:!bar.hidden,barZ:Number(getComputedStyle(bar).zIndex),modalZ:Number(getComputedStyle(modal).zIndex)}; })()');
+  assert.equal(confirmation.visible, true, "Avatar selection must show the confirmation bar.");
+  assert.ok(confirmation.barZ > confirmation.modalZ, "Confirmation must render above the avatar modal.");
+  await evaluate('document.querySelector(".id-confirm-no").click()');
+  const afterCancel = await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey');
+  assert.equal(afterCancel, originalAvatar, "Hayır must restore the previous avatar.");
+  assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true, "Cancelling avatar selection must close the picker.");
+
+  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="cat"]\').click()');
+  await evaluate('document.querySelector(".id-confirm-yes").click()');
+  assert.equal(await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey'), "cat", "Evet must persist the selected avatar through the signed-in profile client.");
+  assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true, "Evet must close the avatar picker.");
+
+  const countryState = await evaluate('(() => { const select=document.querySelector("#id-country-select"); return {exists:!!select,value:select?.value,options:select?.options?.length}; })()');
+  console.log("COUNTRY_SELECT_STATE=" + JSON.stringify(countryState));
+  assert.ok(countryState.options >= 240, "Country selector must include the complete ISO list.");
+  await evaluate('document.querySelector("#id-country-select").value = "TR"; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
+  console.log("BROWSER_ERRORS_AFTER_COUNTRY=" + JSON.stringify(browserErrors));
+  assert.equal(await evaluate('!document.querySelector(".id-confirm-bar").hidden'), true, "Country change must ask for confirmation.");
+  await evaluate('document.querySelector(".id-confirm-no").click()');
+  assert.equal(await evaluate('document.querySelector("#id-country-select").value'), "", "Country cancellation must restore the previous value.");
+  await evaluate('document.querySelector("#id-country-select").value = "TR"; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
+  await evaluate('document.querySelector(".id-confirm-yes").click()');
+  assert.equal(await evaluate('document.querySelector("#id-country-select").value'), "TR", "Country Evet must save the selected local preference.");
+  assert.ok((await evaluate('document.querySelector("#id-country-value").textContent')).includes("Türkiye"));
+  await evaluate('document.querySelector("#id-country-select").value = ""; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
+  await evaluate('document.querySelector(".id-confirm-yes").click()');
+
+  const displayName = await evaluate('document.querySelector("#display-name").value');
+  await evaluate('document.querySelector("#display-name").value = "QA Preview"; document.querySelector("#display-name").dispatchEvent(new Event("input", { bubbles: true }));');
+  assert.equal(await evaluate('!document.querySelector(".id-confirm-bar").hidden'), true, "Display name change must ask for confirmation.");
+  await evaluate('document.querySelector(".id-confirm-no").click()');
+  assert.equal(await evaluate('document.querySelector("#display-name").value'), displayName, "Display name Hayır must restore the previous value.");
+
+  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="bear"]\').click()');
+  await evaluate('document.querySelector(".id-modal-close").click()');
+  assert.equal(await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey'), "cat", "X must discard an unsaved avatar choice.");
+  assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true, "X must close the avatar picker.");
+
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
+  await delay(250);
+  const mobile = await evaluate('(() => { const nav=document.querySelector("#id-mobile-nav"); return {width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth,navDisplay:getComputedStyle(nav).display,profileActive:document.querySelector("#passport-panel").dataset.activeTab==="profile"}; })()');
+  assert.equal(mobile.width, 390, "Mobile QA must run at exactly 390 CSS pixels.");
+  assert.equal(mobile.overflow, false, "390px mobile viewport must not overflow horizontally.");
+  assert.equal(mobile.navDisplay, "grid", "Mobile bottom tabs must be visible.");
+  assert.equal(mobile.profileActive, true, "Mobile Profile tab must activate.");
+  const mobileTabs=[];
+  for(const key of ["security","games","friends","cloud","profile"]){await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="' + key + '"]\').click()');mobileTabs.push(await evaluate('document.querySelector("#passport-panel").dataset.activeTab === "' + key + '" && !document.getElementById("' + key + '-panel").hidden && document.documentElement.scrollWidth <= innerWidth'));}
+  assert.ok(mobileTabs.every(Boolean), "All mobile tabs must activate without horizontal overflow.");
+  await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
+  assert.equal(await evaluate('!!document.querySelector("#games-section .id-recent-track")'), true, "Games tab must include the horizontal recent-played shelf.");
+
+  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  const sheetHeight = await evaluate('document.querySelector(".id-avatar-sheet").getBoundingClientRect().height');
+  assert.ok(sheetHeight >= 840, "Mobile avatar picker must be a full-height sheet.");
+  await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="owl"]\').click()');
+  const mobileBar = await evaluate('(() => { const bar=document.querySelector(".id-confirm-bar").getBoundingClientRect(); const nav=document.querySelector("#id-mobile-nav").getBoundingClientRect(); return {visible:!document.querySelector(".id-confirm-bar").hidden,clear:bar.bottom<=nav.top+1}; })()');
+  assert.equal(mobileBar.visible, true);
+  assert.equal(mobileBar.clear, true, "Mobile confirmation bar must sit above the bottom navigation.");
+  await evaluate('document.querySelector(".id-confirm-no").click()');
+  await evaluate('document.querySelector("[data-avatar-close]").click()');
+  assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true);
+
+  await capture("MOBILE_390");
+  console.log("BROWSER_QA_RESULT=" + JSON.stringify({ desktop, mobile, tabsPassed: tabResults.length, mobileTabsPassed: mobileTabs.length, avatarCancel: true, avatarSave: true, avatarXCancel: true, countryCancel: true, countrySave: true, displayNameCancel: true, mobileConfirmClear: mobileBar.clear }));
+} finally {
+  try { socket?.close(); } catch {}
+  const stop = (child) => new Promise(resolve => {
+    if (child.exitCode !== null || child.signalCode !== null) return resolve();
+    const force = setTimeout(() => child.kill("SIGKILL"), 2500);
+    child.once("exit", () => { clearTimeout(force); resolve(); });
+    child.kill("SIGTERM");
+  });
+  await Promise.all([stop(chrome), stop(server)]);
+  await rm(userData, { recursive: true, force: true }).catch(() => {});
+}

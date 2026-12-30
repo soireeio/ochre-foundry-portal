@@ -84,7 +84,7 @@ async function currentUserFromRequest(req) {
   try {
     const claims = decodeAccessTokenClaims(token);
     if (claims?.sub !== data.user.id) return null;
-    return { user: data.user, aal: claims.aal === "aal2" ? "aal2" : "aal1" };
+    return { user: data.user, aal: claims.aal === "aal2" ? "aal2" : "aal1", sessionId: typeof claims.session_id === "string" ? claims.session_id : null };
   } catch {
     return null;
   }
@@ -94,6 +94,10 @@ async function requireMfaAssurance(auth) {
   if (error || !Array.isArray(data?.factors)) throw new Error("mfa_status_unavailable");
   const hasVerifiedFactor = data.factors.some((factor) => factor.status === "verified");
   return !hasVerifiedFactor || auth.aal === "aal2";
+}
+async function recordSecurityEvent(userId, eventType, summary) {
+  const { error } = await admin.from("ochre_security_events").insert({ user_id: userId, event_type: eventType, summary });
+  if (error) console.error("security_event_write_failed", eventType);
 }
 async function issueSession(email, password) {
   const client = publicClient();
@@ -117,7 +121,7 @@ Deno.serve(async (req) => {
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_request" }, 400, origin);
   const action = String(body.action ?? "");
   const username = normalizeUsername(body.username);
-  if (!username && action !== "generate_recovery_codes" && action !== "change_password") return json({ error: "invalid_input" }, 400, origin);
+  if (!username && !["generate_recovery_codes","change_password","list_sessions","revoke_session","record_mfa_event","delete_account"].includes(action)) return json({ error: "invalid_input" }, 400, origin);
 
   try {
     if (action === "register") {
@@ -131,8 +135,9 @@ Deno.serve(async (req) => {
       if (createError || !created.user) return json({ error: "username_unavailable" }, 409, origin);
       const { error: handleError } = await admin.from("ochre_auth_handles").insert({ user_id: created.user.id, username, login_email: email });
       if (handleError) { await admin.auth.admin.deleteUser(created.user.id); return json({ error: "username_unavailable" }, 409, origin); }
-      const { error: profileError } = await admin.from("ochre_profiles").insert({ user_id: created.user.id, display_name: displayName });
+      const { error: profileError } = await admin.from("ochre_profiles").insert({ user_id: created.user.id, display_name: displayName, username });
       if (profileError) { await admin.auth.admin.deleteUser(created.user.id); return json({ error: "account_setup_failed" }, 503, origin); }
+      await recordSecurityEvent(created.user.id, "account_created", "Ochre ID hesabı oluşturuldu.");
       const session = await issueSession(email, String(body.password));
       if (!session) return json({ ok: true, account_created: true, session: null }, 201, origin);
       return json({ ok: true, session }, 201, origin);
@@ -140,10 +145,11 @@ Deno.serve(async (req) => {
     if (action === "login") {
       if (!validPassword(body.password)) return json({ error: "invalid_credentials" }, 401, origin);
       if (!await consumeRateLimit(req, "login", username, 12, 900)) return json({ error: "rate_limited" }, 429, origin);
-      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("login_email").eq("username", username).maybeSingle();
+      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("user_id,login_email").eq("username", username).maybeSingle();
       if (handleError || !handle) return json({ error: "invalid_credentials" }, 401, origin);
       const session = await issueSession(handle.login_email, String(body.password));
       if (!session) return json({ error: "invalid_credentials" }, 401, origin);
+      if (handle.user_id) await recordSecurityEvent(handle.user_id, "login_succeeded", "Yeni giriş yapıldı.");
       return json({ ok: true, session }, 200, origin);
     }
     if (action === "claim") {
@@ -171,6 +177,8 @@ Deno.serve(async (req) => {
       if (!adminUser.user.email) { attributes.email = email; attributes.email_confirm = true; }
       const { error: updateError } = await admin.auth.admin.updateUserById(user.id, attributes);
       if (updateError) { await admin.from("ochre_auth_handles").delete().eq("user_id", user.id); return json({ error: "account_upgrade_failed" }, 503, origin); }
+      const { error: profileHandleError } = await admin.from("ochre_profiles").update({ username }).eq("user_id", user.id);
+      if (profileHandleError) return json({ error: "account_upgrade_failed" }, 503, origin);
       return json({ ok: true, username }, 200, origin);
     }
     if (action === "recover") {
@@ -187,6 +195,7 @@ Deno.serve(async (req) => {
       if (handleError || !handle) return json({ error: "recovery_invalid" }, 400, origin);
       const { error: passwordError } = await admin.auth.admin.updateUserById(userId, { password: body.new_password });
       if (passwordError) return json({ error: "password_update_failed" }, 503, origin);
+      await recordSecurityEvent(userId, "password_changed", "Kurtarma koduyla parola sıfırlandı.");
       const session = await issueSession(handle.login_email, String(body.new_password));
       return json({ ok: true, password_reset: true, session }, 200, origin);
     }
@@ -200,6 +209,7 @@ Deno.serve(async (req) => {
       if (await isPwnedPassword(body.new_password)) return json({ error: "password_compromised" }, 400, origin);
       const { error: passwordError } = await admin.auth.admin.updateUserById(user.id, { password: body.new_password });
       if (passwordError) return json({ error: "password_update_failed" }, 503, origin);
+      await recordSecurityEvent(user.id, "password_changed", "Hesap parolası değiştirildi.");
       return json({ ok: true }, 200, origin);
     }
     if (action === "generate_recovery_codes") {
@@ -219,7 +229,69 @@ Deno.serve(async (req) => {
         await admin.from("ochre_recovery_codes").delete().eq("user_id", user.id).eq("batch_id", batchId);
         return json({ error: "recovery_setup_failed" }, 503, origin);
       }
+      await recordSecurityEvent(user.id, "recovery_codes_generated", "Kurtarma kodları yenilendi.");
       return json({ ok: true, codes }, 200, origin);
+    }
+    if (action === "delete_account") {
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      if (!await requireMfaAssurance(auth)) return json({ error: "mfa_required" }, 403, origin);
+      if (!await consumeRateLimit(req, "change_password", auth.user.id, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
+      const { data: factors, error: factorError } = await admin.auth.admin.mfa.listFactors({ userId: auth.user.id });
+      if (factorError || !Array.isArray(factors?.factors)) return json({ error: "mfa_status_unavailable" }, 503, origin);
+      const hasVerifiedFactor = factors.factors.some(factor => factor.status === "verified");
+      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("login_email").eq("user_id", auth.user.id).maybeSingle();
+      if (handleError) return json({ error: "service_unavailable" }, 503, origin);
+      if (handle) {
+        if (!validPassword(body.password)) return json({ error: "reauthentication_required" }, 403, origin);
+        const verification = await publicClient().auth.signInWithPassword({ email: handle.login_email, password: String(body.password) });
+        if (verification.error || verification.data.user?.id !== auth.user.id) return json({ error: "reauthentication_failed" }, 403, origin);
+      } else if (!hasVerifiedFactor || auth.aal !== "aal2") {
+        return json({ error: "reauthentication_required" }, 403, origin);
+      }
+      const { error: deleteError } = await admin.auth.admin.deleteUser(auth.user.id);
+      if (deleteError) return json({ error: "account_delete_failed" }, 503, origin);
+      return json({ ok: true, account_deleted: true }, 200, origin);
+    }
+    if (action === "record_mfa_event") {
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      const eventType = body.event_type === "mfa_enabled" ? "mfa_enabled" : body.event_type === "mfa_disabled" ? "mfa_disabled" : null;
+      if (!eventType) return json({ error: "invalid_input" }, 400, origin);
+      const { data, error } = await admin.auth.admin.mfa.listFactors({ userId: auth.user.id });
+      if (error || !Array.isArray(data?.factors)) return json({ error: "mfa_status_unavailable" }, 503, origin);
+      const verified = data.factors.some(factor => factor.status === "verified");
+      if ((eventType === "mfa_enabled") !== verified) return json({ error: "mfa_state_mismatch" }, 409, origin);
+      await recordSecurityEvent(auth.user.id, eventType, eventType === "mfa_enabled" ? "İki adımlı doğrulama etkinleştirildi." : "İki adımlı doğrulama kapatıldı.");
+      return json({ ok: true }, 200, origin);
+    }
+    if (action === "list_sessions") {
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      if (!await requireMfaAssurance(auth)) return json({ error: "mfa_required" }, 403, origin);
+      const { data, error } = await admin.rpc("ochre_list_auth_sessions", { p_user_id: auth.user.id });
+      if (error || !Array.isArray(data)) return json({ error: "sessions_unavailable" }, 503, origin);
+      return json({ ok: true, sessions: data.map((session) => ({
+        id: session.id, created_at: session.created_at, updated_at: session.updated_at,
+        not_after: session.not_after, aal: session.aal,
+        user_agent: String(session.user_agent || "").slice(0, 320), current: session.id === auth.sessionId
+      })) }, 200, origin);
+    }
+    if (action === "revoke_session") {
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      if (!await requireMfaAssurance(auth)) return json({ error: "mfa_required" }, 403, origin);
+      const sessionId = String(body.session_id || "");
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) return json({ error: "invalid_input" }, 400, origin);
+      if (!auth.sessionId || sessionId === auth.sessionId) return json({ error: "cannot_revoke_current_session" }, 400, origin);
+      if (!await consumeRateLimit(req, "change_password", auth.user.id, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
+      const { data: revoked, error } = await admin.rpc("ochre_revoke_auth_session", {
+        p_user_id: auth.user.id, p_session_id: sessionId, p_current_session_id: auth.sessionId
+      });
+      if (error) return json({ error: "session_revoke_failed" }, 503, origin);
+      if (!revoked) return json({ error: "session_not_found" }, 404, origin);
+      await recordSecurityEvent(auth.user.id, "session_revoked", "Başka bir cihazın oturumu kapatıldı.");
+      return json({ ok: true }, 200, origin);
     }
     return json({ error: "unknown_action" }, 400, origin);
   } catch (error) {

@@ -92,6 +92,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     return error?.message || "service_unavailable";
   }
+  window.ochreIDClient = client;
+  window.ochreIDCall = invokeAuth;
   function authErrorText(code) {
     const messages = {
       invalid_username: ["Kullanıcı adı 3–20 karakter olmalı ve yalnızca İngilizce harf, rakam veya alt çizgi içermeli.", "Username must be 3–20 characters and use only English letters, numbers or underscores."],
@@ -171,6 +173,15 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   }
 
   function showSignedOut() {
+    if (window.ochreIDPresenceTimer) { clearInterval(window.ochreIDPresenceTimer); window.ochreIDPresenceTimer = null; }
+    if (window.ochreIDPresencePoller) { clearInterval(window.ochreIDPresencePoller); window.ochreIDPresencePoller = null; }
+    window.ochreIDFriendIds = [];
+    if (window.ochreIDUserId && window.ochreIDClient) window.ochreIDClient.from("ochre_player_presence").delete().eq("user_id", window.ochreIDUserId).then(() => {});
+    window.ochreIDUserId = null;
+    window.ochreIDProfile = null;
+    window.ochreIDSecurityEvents = null;
+    window.ochreIDCloudUsage = null;
+    window.ochreIDBlocks = null;
     activeUserId = null;
     currentUser = null;
     $("#auth-panel").hidden = false;
@@ -360,7 +371,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     });
   }
 
-  function renderFriends(rows, profiles, userId) {
+  function renderFriends(rows, profiles, userId, presenceRows = [], blocks = []) {
     const list = $("#friends-list");
     list.replaceChildren();
     if (!rows.length) {
@@ -368,7 +379,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       empty.className = "empty-state";
       empty.textContent = copy("Henüz arkadaşın yok. OCH- oyuncu kimliğiyle arkadaş ekleyebilirsin.", "You have no friends yet. Add players using their OCH- ID.");
       list.append(empty);
-      return;
     }
     const byId = new Map(profiles.map((profile) => [profile.user_id, profile]));
     rows.forEach((relation) => {
@@ -377,6 +387,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       const profile = byId.get(otherId);
       const row = document.createElement("article");
       row.className = "friend-row";
+      row.dataset.playerUserId = otherId;
+      row.dataset.presenceEnabled = String(profile?.show_presence === true);
       const identity = document.createElement("div");
       identity.className = "friend-identity";
       const name = document.createElement("strong");
@@ -384,6 +396,15 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       const id = document.createElement("small");
       id.textContent = profile?.player_id || "OCH-";
       identity.append(name, id);
+      if (profile?.username) { const handle = document.createElement("small"); handle.className = "friend-handle"; handle.textContent = "@" + profile.username; identity.append(handle); }
+      if (profile?.country_code) { const country = document.createElement("small"); country.className = "friend-country"; country.textContent = profile.country_code; identity.append(country); }
+      const presence = presenceRows.find(item => item.user_id === otherId && Date.now() - new Date(item.last_seen_at).getTime() < 120000);
+      if (profile?.show_presence === true) {
+        const online = Boolean(presence), dot = document.createElement("span");
+        dot.className = "id-presence-dot " + (online ? "is-online" : "is-offline");
+        dot.setAttribute("aria-label", online ? copy("Çevrimiçi", "Online") : copy("Çevrimdışı", "Offline"));
+        identity.append(dot);
+      }
       const state = document.createElement("span");
       state.className = "friend-state";
       state.textContent = relation.status === "accepted"
@@ -401,9 +422,14 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       } else if (relation.status === "accepted") {
         actions.append(makeActionButton("remove", relation.id, copy("Kaldır", "Remove")));
       }
+      if (blocks !== null && !blocks.some(block => block.blocked_id === otherId)) actions.append(makeActionButton("block", otherId, copy("Engelle", "Block")));
       row.append(identity, state, actions);
       list.append(row);
     });
+    if (blocks?.length) {
+      const heading = document.createElement("h4"); heading.textContent = copy("Engellenen oyuncular", "Blocked players"); list.append(heading);
+      blocks.forEach(block => { const row = document.createElement("div"); row.className = "friend-row id-blocked-row"; const label = document.createElement("span"); label.textContent = copy("Engellenen oyuncu", "Blocked player"); row.append(label, makeActionButton("unblock", block.blocked_id, copy("Engeli kaldır", "Unblock"))); list.append(row); });
+    }
   }
 
   function makeActionButton(action, id, label) {
@@ -520,6 +546,18 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
 
     const profile = profileResult.data;
+    const [profileExtrasResult, securityEventsResult, cloudUsageResult, blocksResult] = await Promise.all([
+      client.from("ochre_profiles").select("username,avatar_key,country_code,bio,profile_visibility,show_presence,show_game_activity,show_achievements,allow_friend_requests").eq("user_id", user.id).maybeSingle(),
+      client.from("ochre_security_events").select("id,event_type,summary,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(12),
+      client.from("ochre_cloud_usage").select("save_count,used_bytes,quota_bytes").maybeSingle(),
+      client.from("ochre_player_blocks").select("id,blocked_id,created_at").eq("blocker_id", user.id).order("created_at", { ascending: false })
+    ]);
+    const profileExtras = profileExtrasResult.error ? {} : (profileExtrasResult.data || {});
+    window.ochreIDProfile = { ...profile, ...profileExtras };
+    window.ochreIDSecurityEvents = securityEventsResult.error ? null : (securityEventsResult.data || []);
+    window.ochreIDCloudUsage = cloudUsageResult.error ? null : cloudUsageResult.data;
+    window.ochreIDBlocks = blocksResult.error ? null : (blocksResult.data || []);
+    window.dispatchEvent(new CustomEvent("ochre-profile-ready", { detail: { profile: window.ochreIDProfile } }));
     $("#player-id").textContent = profile.player_id;
     $("#display-name").value = profile.display_name || "";
     const passportName = profile.display_name || copy("Oyuncu", "Player");
@@ -547,9 +585,44 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const saves = savesResult.data || [];
     const friends = friendsResult.data || [];
     const friendIds = [...new Set(friends.flatMap((row) => [row.requester_id, row.addressee_id]).filter((id) => id !== user.id))];
+    const acceptedFriendIds = [...new Set(friends.filter(row => row.status === "accepted").flatMap(row => [row.requester_id, row.addressee_id]).filter(id => id !== user.id))];
+    const presenceEnabled = profileExtras.show_presence === true && profileExtras.profile_visibility !== "private";
+    if (presenceEnabled) await client.from("ochre_player_presence").upsert({ user_id: user.id, last_seen_at: new Date().toISOString() }, { onConflict: "user_id" });
+    else await client.from("ochre_player_presence").delete().eq("user_id", user.id);
+    const presenceResult = acceptedFriendIds.length
+      ? await client.from("ochre_player_presence").select("user_id,last_seen_at").in("user_id", acceptedFriendIds)
+      : { data: [], error: null };
+    const presenceRows = presenceResult.error ? [] : (presenceResult.data || []);
+    window.ochreIDPresence = presenceRows;
+    window.ochreIDUserId = user.id;
+    window.ochreIDFriendIds = acceptedFriendIds;
+    if (!window.ochreIDPresencePoller) {
+      window.ochreIDPresencePoller = window.setInterval(async () => {
+        if (document.visibilityState !== "visible" || !window.ochreIDClient || !window.ochreIDFriendIds?.length) return;
+        const latest = await window.ochreIDClient.from("ochre_player_presence").select("user_id,last_seen_at").in("user_id", window.ochreIDFriendIds);
+        if (latest.error) return;
+        const now = Date.now(), onlineIds = new Set((latest.data || []).filter(item => now - new Date(item.last_seen_at).getTime() < 120000).map(item => item.user_id));
+        document.querySelectorAll(".friend-row[data-player-user-id]").forEach(row => {
+          if (row.dataset.presenceEnabled !== "true") return;
+          const dot = row.querySelector(".id-presence-dot");
+          if (!dot) return;
+          const online = onlineIds.has(row.dataset.playerUserId);
+          dot.classList.toggle("is-online", online); dot.classList.toggle("is-offline", !online);
+          dot.setAttribute("aria-label", online ? "Çevrimiçi" : "Çevrimdışı");
+        });
+      }, 45000);
+    }
+    if (presenceEnabled && !window.ochreIDPresenceTimer) {
+      window.ochreIDPresenceTimer = window.setInterval(async () => {
+        if (document.visibilityState !== "visible" || !window.ochreIDClient || !window.ochreIDUserId) return;
+        if (window.ochreIDProfile?.show_presence !== true) return;
+        await window.ochreIDClient.from("ochre_player_presence").upsert({ user_id: window.ochreIDUserId, last_seen_at: new Date().toISOString() }, { onConflict: "user_id" });
+      }, 45000);
+    }
     let friendProfiles = [];
     if (friendIds.length) {
-      const profilesResult = await client.from("ochre_profiles").select("user_id,player_id,display_name").in("user_id", friendIds);
+      let profilesResult = await client.from("ochre_player_directory").select("user_id,player_id,display_name,username,avatar_key,country_code,show_presence").in("user_id", friendIds);
+      if (profilesResult.error) profilesResult = await client.from("ochre_profiles").select("user_id,player_id,display_name").in("user_id", friendIds);
       if (!profilesResult.error) friendProfiles = profilesResult.data || [];
     }
 
@@ -558,7 +631,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     renderPlatformAccounts(platformAccountsResult.data || []);
     await refreshMfaStatus();
     renderEntitlements(entitlementsResult.data || [], games);
-    renderFriends(friends, friendProfiles, user.id);
+    renderFriends(friends, friendProfiles, user.id, presenceRows, window.ochreIDBlocks);
     renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
     renderActivity(sessionsResult.data || [], games, statsResult.data || null);
     setAuthStep(3);
@@ -788,7 +861,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const button = $("#export-data");
     button.disabled = true;
     setStatus("#export-status", "Hesap verilerin hazırlanıyor…", "Preparing your account data…");
-    const [profile, saves, friends, entitlements, sessions, achievements, platformAccounts, stats] = await Promise.all([
+    const [profile, saves, friends, entitlements, sessions, achievements, platformAccounts, stats, blocks, securityEvents, cloudUsage] = await Promise.all([
       client.from("ochre_profiles").select("*").eq("user_id", currentUser.id).maybeSingle(),
       client.from("ochre_cloud_saves").select("*").eq("user_id", currentUser.id),
       client.from("ochre_friends").select("*").or("requester_id.eq." + currentUser.id + ",addressee_id.eq." + currentUser.id),
@@ -796,7 +869,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       client.from("ochre_game_sessions").select("*").eq("user_id", currentUser.id),
       client.from("ochre_user_achievements").select("*").eq("user_id", currentUser.id),
       client.from("ochre_platform_accounts").select("platform,platform_account_id,linked_at,last_verified_at").eq("user_id", currentUser.id),
-      client.from("ochre_player_stats").select("*").eq("user_id", currentUser.id).maybeSingle()
+      client.from("ochre_player_stats").select("*").eq("user_id", currentUser.id).maybeSingle(),
+      client.from("ochre_player_blocks").select("blocked_id,created_at").eq("blocker_id", currentUser.id),
+      client.from("ochre_security_events").select("event_type,summary,created_at").eq("user_id", currentUser.id).order("created_at", { ascending: false }),
+      client.from("ochre_cloud_usage").select("save_count,used_bytes,quota_bytes").maybeSingle()
     ]);
     const results = [profile,saves,friends,entitlements,sessions,achievements,platformAccounts,stats];
     if (results.some((result) => result.error)) {
@@ -814,7 +890,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       game_sessions: sessions.data || [],
       achievements: achievements.data || [],
       connected_platforms: platformAccounts.data || [],
-      player_stats: stats.data
+      player_stats: stats.data,
+      blocked_players: blocks.error ? [] : (blocks.data || []),
+      security_events: securityEvents.error ? [] : (securityEvents.data || []),
+      cloud_usage: cloudUsage.error ? null : cloudUsage.data
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -859,6 +938,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     button.disabled = false;
     if (verify.error) { setStatus("#mfa-status", "Kod doğrulanamadı. Uygulamadaki güncel kodu kontrol et.", "Code not verified. Check the current code in your app."); return; }
     mfaEnrollFactorId = null; $("#mfa-setup").hidden = true; $("#mfa-enroll-form").reset();
+    await invokeAuth("record_mfa_event", { event_type: "mfa_enabled" }, true);
     await refreshMfaStatus(); await loadPassport(currentUser, true);
     setStatus("#mfa-status", "İki adımlı doğrulama etkin. Diğer cihazlardaki oturumlar güvenlik nedeniyle kapatıldı.", "Two-factor authentication enabled. Other device sessions were signed out for security.");
   });
@@ -874,7 +954,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (assurance.data.currentLevel !== "aal2") { await beginLoginMfa(currentUser); setStatus("#auth-status", "Güvenlik yöntemini kapatmak için önce doğrulama kodunu tamamla; ardından bu bölüme dön.", "Verify your authenticator first, then return here to disable it."); return; }
     const result = await client.auth.mfa.unenroll({ factorId: factor.id });
     if (result.error) { setStatus("#mfa-status", "İki adımlı doğrulama kapatılamadı.", "Could not disable two-factor authentication."); return; }
-    await client.auth.refreshSession(); await refreshMfaStatus();
+    await client.auth.refreshSession(); await invokeAuth("record_mfa_event", { event_type: "mfa_disabled" }, true); await refreshMfaStatus();
     setStatus("#mfa-status", "İki adımlı doğrulama kapatıldı.", "Two-factor authentication disabled.");
   });
 
@@ -1082,8 +1162,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       return;
     }
     setStatus("#friend-status", "Oyuncu aranıyor…", "Searching for player…");
-    const { data: target, error: searchError } = await client.from("ochre_profiles")
-      .select("user_id,player_id,display_name").eq("player_id", playerId).maybeSingle();
+    let targetResult = await client.from("ochre_player_directory")
+      .select("user_id,player_id,display_name,username,avatar_key,country_code").eq("player_id", playerId).maybeSingle();
+    if (targetResult.error) targetResult = await client.from("ochre_profiles").select("user_id,player_id,display_name").eq("player_id", playerId).maybeSingle();
+    const { data: target, error: searchError } = targetResult;
     if (searchError || !target) {
       setStatus("#friend-status", "Bu oyuncu kimliği bulunamadı.", "This player ID was not found.");
       return;
@@ -1114,7 +1196,12 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const id = button.dataset.friendId;
     button.disabled = true;
     let result;
-    if (action === "accept" || action === "decline") {
+    if (action === "block") {
+      result = await client.from("ochre_player_blocks").insert({ blocker_id: currentUser.id, blocked_id: id });
+      if (!result.error) await client.from("ochre_friends").delete().or("and(requester_id.eq." + currentUser.id + ",addressee_id.eq." + id + "),and(requester_id.eq." + id + ",addressee_id.eq." + currentUser.id + ")");
+    } else if (action === "unblock") {
+      result = await client.from("ochre_player_blocks").delete().eq("blocker_id", currentUser.id).eq("blocked_id", id);
+    } else if (action === "accept" || action === "decline") {
       result = await client.from("ochre_friends").update({ status: action === "accept" ? "accepted" : "declined" }).eq("id", id);
     } else if (action === "remove") {
       result = await client.from("ochre_friends").delete().eq("id", id);
