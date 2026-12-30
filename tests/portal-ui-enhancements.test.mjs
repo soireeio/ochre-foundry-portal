@@ -254,6 +254,7 @@ test("Ochre ID profile meta stays grouped and the legacy save button cannot bypa
   assert.match(ui, /countrySelect=make\("select","id-country-select"\)/);
   assert.match(ui, /countrySelect\.id="id-country-select"/);
   assert.match(ui, /countryLabel\.htmlFor="id-country-select"/);
+  assert.match(ui, /mobile\.id="id-mobile-nav"/);
   assert.match(ui, /identityCopy\.prepend\(meta\)/);
   assert.match(css, /\.id-profile-edit-form \.id-hidden-save\{display:none!important\}/);
   assert.match(css, /\.id-country-line\{display:flex;flex-wrap:wrap/);
