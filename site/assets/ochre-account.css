@@ -460,3 +460,28 @@ body{background:radial-gradient(ellipse at 12% 9%,#b86b3518,transparent 34%),rad
 @media(max-width:850px){.of-account-skeleton{grid-template-columns:1fr;gap:12px}.of-account-skeleton-intro{display:none}.of-account-skeleton-card{max-width:620px;width:100%;margin:0 auto}}
 @media(max-width:560px){.password-requirements{grid-template-columns:1fr}.auth-steps li+li{padding-left:7px}.auth-steps li strong{font-size:.58rem}.auth-steps li small{font-size:.5rem}}
 @media(prefers-reduced-motion:reduce){.auth-steps::after,.auth-steps li>.auth-step-marker,.password-visibility svg,.password-strength-fill,.password-requirements li,.of-account-skeleton-intro span,.of-account-skeleton-intro strong,.of-account-skeleton-intro i,.of-account-skeleton-card span,.of-account-skeleton-card strong,.of-account-skeleton-card i,.of-account-skeleton-card b{transition:none!important;animation:none!important}}
+
+/* Account surfaces follow the shared day/night preference */
+body.of-theme-light .account-card,body.of-theme-light .passport-card{background:#fff;color:#111214;border-color:rgba(0,0,0,.14);box-shadow:0 18px 48px rgba(0,0,0,.07)}
+body.of-theme-light .account-intro h1,body.of-theme-light .account-card h2,body.of-theme-light .passport-card h2,body.of-theme-light .passport-card h3{color:#111214}
+body.of-theme-light .account-intro>p:not(.eyebrow),body.of-theme-light .card-copy,body.of-theme-light .form-hint{color:#55575b}
+body.of-theme-light #auth-form .auth-mode-switch,body.of-theme-light .passport-nav{background:#f1f1ee;border-color:rgba(0,0,0,.12)}
+body.of-theme-light #auth-form .auth-mode-button{color:#55575b}
+body.of-theme-light #auth-form .auth-mode-button.is-active{background:rgba(140,87,43,.11);color:#111214;border-color:#8c572b66}
+body.of-theme-light #auth-form>label,body.of-theme-light .password-field label{color:#333538}
+body.of-theme-light #auth-form .auth-input-wrap input,body.of-theme-light .password-input-wrap input{background:#f8f8f5;color:#111214;border-color:rgba(0,0,0,.2)}
+body.of-theme-light .auth-steps::before{background:rgba(0,0,0,.14)}
+body.of-theme-light .auth-steps li>.auth-step-marker{background:#f1f1ee;color:#55575b;border-color:rgba(0,0,0,.18)}
+body.of-theme-light .auth-steps li.is-current>.auth-step-marker{background:#f5e9db;color:#8c572b;border-color:#8c572b}
+body.of-theme-light .auth-steps li.is-complete>.auth-step-marker{background:#8c572b;color:#fff;border-color:#8c572b}
+body.of-theme-light .auth-steps li strong{color:#333538}
+body.of-theme-light .auth-steps li small{color:#6b6d70}
+body.of-theme-light .password-strength-head{color:#44464a}
+body.of-theme-light .password-strength-head span{color:#6b6d70}
+body.of-theme-light .password-strength-track{background:rgba(0,0,0,.1)}
+body.of-theme-light .password-requirements li{color:#626468}
+body.of-theme-light .password-requirements li.is-met{color:#343638}
+body.of-theme-light .password-visibility{color:#8c572b}
+body.of-theme-light .of-account-skeleton{background:#f2f2ef}
+body.of-theme-light .of-account-skeleton-card{background:#fff;border-color:rgba(0,0,0,.13)}
+body.of-theme-light .of-account-skeleton-intro span,body.of-theme-light .of-account-skeleton-intro strong,body.of-theme-light .of-account-skeleton-intro i,body.of-theme-light .of-account-skeleton-card span,body.of-theme-light .of-account-skeleton-card strong,body.of-theme-light .of-account-skeleton-card i,body.of-theme-light .of-account-skeleton-card b{background:linear-gradient(100deg,#00000008 20%,#00000014 38%,#00000008 58%);background-size:220% 100%}
