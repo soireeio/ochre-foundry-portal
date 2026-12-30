@@ -297,7 +297,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page{--profile-nav-clearance:0px}
 @media(max-width:767px){.of-account-page{--profile-nav-clearance:68px}}
 .of-account-page .account-layout:has(#profile-panel.is-active){
-  display:block;width:min(860px,calc(100% - 32px));max-width:860px;
+  display:block;width:calc(100% - 32px);max-width:none;
   margin-inline:auto;padding:18px 0 24px;gap:0;
 }
 .of-account-page #passport-panel[data-active-tab="profile"] .passport-top{
