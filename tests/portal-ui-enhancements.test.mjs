@@ -248,16 +248,17 @@ test("Ochre ID browser QA covers desktop, 390px mobile and real confirmation int
 });
 
 
-test("Ochre ID profile meta stays grouped and the legacy save button cannot bypass confirmation", async () => {
+test("Ochre ID profile is rebuilt as one ordered form with one save action", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
   const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(ui, /identityCopy\.replaceChildren\(playerName,usernameNode\)/);
   assert.match(ui, /countrySelect=make\("select","id-country-select"\)/);
-  assert.match(ui, /countrySelect\.id="id-country-select"/);
-  assert.match(ui, /countryLabel\.htmlFor="id-country-select"/);
+  assert.match(ui, /profileForm\.replaceChildren\(nameField,countryField,bioField,saveButton,formHint,profileStatus\)/);
+  assert.match(ui, /ochre-profile-saved/);
   assert.match(ui, /mobile\.id="id-mobile-nav"/);
-  assert.match(ui, /identityCopy\.prepend\(meta\)/);
-  assert.match(css, /\.id-profile-edit-form \.id-hidden-save\{display:none!important\}/);
-  assert.match(css, /\.id-country-line\{display:flex;flex-wrap:wrap/);
+  assert.match(css, /id-profile-edit-form\{[^}]*display:grid/);
+  assert.match(css, /id-profile-field :is\(input,select,textarea\)/);
+  assert.match(css, /id-profile-save\{[^}]*min-height:52px/);
 });
 
 
@@ -284,13 +285,11 @@ test("Ochre ID country selector includes a full ISO country list with localized 
 });
 
 
-test("Ochre ID handoff precision pass keeps the workspace high and aligns every tab", async () => {
+test("Ochre ID profile uses a 16px single-column page gutter and clears the bottom navigation", async () => {
   const css = await read("../site/assets/ochre-id-redesign.css");
-  assert.ok(css.includes(".account-layout{padding:10px 0 110px}"));
-  assert.ok(css.includes(".id-workspace-shell{grid-template-columns:176px minmax(0,1fr);gap:28px}"));
-  assert.ok(css.includes(".id-tab-button{justify-content:flex-start;min-height:48px"));
-  assert.ok(css.includes(".id-mobile-tab{min-height:52px"));
-  assert.ok(css.includes(".id-profile-cover:after{"));
+  assert.match(css, /account-layout:has\(#profile-panel\.is-active\)\{[^}]*width:min\(860px,calc\(100% - 32px\)\)/);
+  assert.match(css, /#profile-panel\{[^}]*padding:0 0 calc\(92px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /\.id-mobile-tab\{[^}]*min-height:52px/);
 });
 
 
@@ -304,53 +303,62 @@ test("Ochre ID desktop tabs follow the PDF handoff with a horizontal top rail, n
 });
 
 
-test("Ochre ID handoff hides the global account title and uses rounded horizontal category pills", async () => {
+test("Ochre ID profile heading and sign-out stay aligned in the top row", async () => {
   const css = await read("../site/assets/ochre-id-redesign.css");
   const ui = await read("../site/assets/ochre-id-redesign.js");
-  assert.match(css, /\.of-account-page\s+\.passport-top\s+\.card-kicker,\.of-account-page\s+\.passport-top\s+h2\s*\{[^}]*display:\s*none/);
-  assert.match(css, /\.of-account-page\s+\.passport-top\s+h2\s*\{[^}]*display:\s*none/);
+  assert.match(ui, /passportTitle\.textContent=key===\"profile\"\?\"Profil\"/);
+  assert.match(css, /passport-top #sign-out\{[^}]*min-height:48px[^}]*border-radius:999px/);
+  assert.match(css, /passport-top \.card-kicker\{display:none/);
   assert.match(css, /\.id-tab-button\s*\{[^}]*border-radius:\s*999px/);
   assert.match(css, /\.id-mobile-nav\s*\{[^}]*border-radius:\s*999px/);
-  assert.match(ui, /const hd=make\("div","id-panel-heading"\)/);
 });
 
 
-test("Ochre ID profile alone exposes a real username, editable bio and responsive capsule controls", async () => {
+test("Ochre ID profile removes repeated service states and keeps missing usernames actionable", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
   const auth = await read("../site/assets/ochre-id.js");
   const css = await read("../site/assets/ochre-id-redesign.css");
   assert.match(auth, /user_metadata\?\.username/);
-  assert.match(ui, /id-profile-bio-input/);
-  assert.match(ui, /ochre-id-bio:/);
-  assert.match(ui, /Biyografi yalnızca bu cihazda saklanır/);
-  assert.match(ui, /id-profile-completion/);
-  assert.match(ui, /id-profile-bio-preview/);
-  assert.match(css, /grid-template-areas:"cover cover" "avatar identity" "avatar status"/);
-  assert.match(css, /#profile-panel \.profile-status\{[^}]*border-radius:999px/);
-  assert.match(css, /\.id-profile-hero[\s\S]*?overflow-wrap:anywhere/);
-  assert.match(css, /\.id-profile-settings :is\(input,select,textarea\)\{[^}]*border-radius:999px/);
-  assert.match(css, /\.id-profile-bio-input\{[^}]*border-radius:26px/);
-  assert.match(css, /@media\(max-width:600px\)[\s\S]*?\.id-profile-name-line/);
-  assert.doesNotMatch(css, /\.id-profile-settings[^}]*border-radius:0/);
+  assert.match(ui, /id-profile-username/);
+  assert.match(ui, /id-username-warning/);
+  assert.match(ui, /id-username-verify/);
+  assert.match(ui, /warningRow\.hidden=Boolean\(profileUser\)/);
+  assert.doesNotMatch(ui, /id-profile-completion|id-profile-bio-preview|id-account-badges|id-layer-status|Altyapı hazır/);
+  assert.match(ui, /id-profile-status-dot/);
+  assert.match(ui, /profile\.append\(statsShell\)/);
+  assert.match(css, /#profile-panel \.id-profile-status-dot\{[^}]*border-radius:50%/);
+  assert.match(css, /#profile-panel \.id-profile-hero\{[^}]*border-radius:999px/);
+  assert.doesNotMatch(css, /id-profile-cover/);
 });
 
 
-test("Ochre ID profile uses one avatar action, capsule-only hero, and accessible mobile targets", async () => {
+test("Ochre ID profile has one capsule hierarchy, one save control and 48px touch targets", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
   const css = await read("../site/assets/ochre-id-redesign.css");
   const html = await read("../site/account/index.html");
+  const auth = await read("../site/assets/ochre-id.js");
+  const base = await read("../site/assets/ochre-account.css");
 
-  assert.equal((css.match(/\.id-profile-hero\s*\{/g) || []).length, 3);
-  assert.equal((css.match(/\.id-profile-settings\s*\{/g) || []).length, 1);
-  assert.doesNotMatch(css, /\.id-profile-hero\s*\{[^}]*border:\s*1px solid var\(--id-line\)[^}]*border-radius:\s*13px/);
-  assert.doesNotMatch(css, /#profile-panel\s+\.id-profile-bio-preview[^}]*border-radius:\s*22px/);
-  assert.match(css, /#profile-panel\s+\.id-profile-bio-preview\{[^}]*border-radius:\s*999px/);
-  assert.match(css, /#profile-panel\s+\.id-country-line\{[^}]*min-height:\s*44px/);
-  assert.match(css, /#profile-panel\s+\.id-profile-bio-save\{[^}]*min-height:\s*44px/);
-  assert.match(css, /#profile-panel\s+\.id-avatar-button\{[^}]*min-width:\s*44px[^}]*min-height:\s*44px/);
-  assert.doesNotMatch(ui, /id-avatar-edit|Avatarı Değiştir/);
-  assert.doesNotMatch(css, /id-avatar-edit/);
-  assert.doesNotMatch(ui, /avatarRow|profileSettings\.append\(avatarRow/);
-  assert.match(ui, /avatarButton\)avatarButton\.addEventListener\("click",openAvatar\)/);
-  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-4/);
+  assert.equal((css.match(/\.id-profile-hero\s*\{/g) || []).length, 1);
+  assert.equal((css.match(/\.id-stat-capsule\s*\{/g) || []).length, 1);
+  assert.equal((css.match(/\.id-profile-settings\s*\{/g) || []).length, 0);
+  assert.match(css, /#profile-panel \.id-profile-hero\{[^}]*border-radius:999px/);
+  assert.match(css, /#profile-panel \.id-player-id-row\{[^}]*border-radius:999px/);
+  assert.match(css, /#profile-panel \.id-stat-capsule\{[^}]*border-radius:999px/);
+  assert.match(css, /#profile-panel \.id-profile-field :is\(input,select,textarea\)[^}]*min-height:56px;height:56px/);
+  assert.match(css, /#profile-panel \.id-username-verify\{[^}]*min-height:48px/);
+  assert.match(css, /#profile-panel \.id-profile-save\{[^}]*min-height:52px/);
+  assert.match(css, /#profile-panel #copy-player-id\{[^}]*border:0/);
+  assert.match(css, /#profile-panel #id-profile-bio-input\{[^}]*resize:none/);
+  assert.match(css, /#profile-panel\{[^}]*safe-area-inset-bottom/);
+  assert.doesNotMatch(css, /#profile-panel \.id-profile-cover/);
+  assert.doesNotMatch(ui, /id-profile-completion|id-profile-bio-preview|id-profile-bio-save|id-layer-status|id-account-badges|Altyapı hazır/);
+  assert.match(ui, /profileForm\.replaceChildren\(nameField,countryField,bioField,saveButton,formHint,profileStatus\)/);
+  assert.match(ui, /profileForm\.replaceChildren/);
+  assert.match(auth, /ochre-profile-saved/);
+  assert.match(auth, /button\.dataset\.copied = "true"/);
+  assert.doesNotMatch(base, /\.identity-panel\{|\.player-stats\{|\.profile-form\{/);
+  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-5/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-5/);
+  assert.match(html, /ochre-id\.js\?v=20261231-profile-5/);
 });
