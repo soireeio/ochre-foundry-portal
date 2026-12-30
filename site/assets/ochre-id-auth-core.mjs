@@ -20,3 +20,12 @@ export function isRecoveryCode(value) {
 export function formatRecoveryCode(value) {
   return normalizeRecoveryCode(value).match(/.{1,4}/g)?.join("-") ?? "";
 }
+
+export function getPasswordStrength(value) {
+  const password = String(value ?? "");
+  if (!password) return { score: 0, label: "weak" };
+  const checks = [Array.from(password).length >= 12, /\p{Ll}/u.test(password), /\p{Lu}/u.test(password), /\p{N}/u.test(password), /[^\p{L}\p{N}\s]/u.test(password)];
+  const score = Math.max(0, checks.filter(Boolean).length - 1);
+  const label = score >= 4 ? "strong" : score === 3 ? "good" : score === 2 ? "fair" : "weak";
+  return { score, label };
+}
