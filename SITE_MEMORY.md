@@ -717,3 +717,12 @@ Updated: 2026-12-29
 - Live Supabase şeması salt-okunur incelendi: `auth.sessions` listesi için gereken `id,user_id,created_at,updated_at,not_after,aal,user_agent` alanları mevcut; `ochre_cloud_saves.save_data`, `ochre_friends` ve mevcut profil/handle alanları doğrulandı. Canlı veritabanına yazma yapılmadı.
 - Friend-request akışı için migration'a gerekli en dar yetkiler eklendi: `ochre_friends` INSERT ve yalnızca `status` UPDATE. Presence poller ve heartbeat kullanıcı çıkışında temizlenir; gizli profilde presence yayınlanmaz.
 - PR #26 hâlâ draft; migration/Edge Function uygulanmadan özellikler canlı hesaplarda etkin sayılmaz. Geçici Supabase branch için kullanıcı onayı bekleniyor.
+
+
+## 2026-12-30 — Ochre ID profile layout and alignment refinement
+- Account workspace content is pulled closer to the shared site header: desktop top padding reduced to 10px; mobile top padding also reduced to 10px. No header height or shared site navigation behavior was changed.
+- Desktop workspace rail is normalized to a 176px column with a 28px content gutter; five tab buttons use consistent 48px height, centered icon geometry and aligned labels. Active tab receives a restrained ochre inset marker.
+- All profile-workspace action buttons use a shared 40px minimum height and centered flex alignment; profile privacy save, friend search, data export and session-revoke actions receive explicit dimensions. Form controls share consistent sizing and visible keyboard focus.
+- All five panels retain their existing data/behavior; section headings and card rows now use consistent spacing and stretch alignment. Mobile tab rail uses five equal columns with matching 52px hit areas and centered icons; friend search and data export stack cleanly on narrow screens.
+- Cache-busted ochre-id-redesign.css to 20261230-2. No Supabase schema, Edge Function, auth setting, paid service, production deployment or merge was performed.
+- Added regression test: Ochre ID workspace starts higher and keeps tab and action controls geometrically aligned. Browser screenshot QA is not claimed in this pass because the metered remote browser wallet was not used; automated Node test result must be checked before claiming test success.
