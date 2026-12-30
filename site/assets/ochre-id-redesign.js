@@ -123,7 +123,6 @@ const syncProfileStats=()=>{
 const statObserver=new MutationObserver(syncProfileStats);
 ["#stat-games","#stat-playtime","#stat-achievements","#stat-level","#stat-xp"].map(selector=>$(selector)).filter(Boolean).forEach(node=>statObserver.observe(node,{childList:true,characterData:true,subtree:true}));
 syncProfileStats();
-const profileForm=$("#profile-form");
 const displayInput=$("#display-name");
 const profileStatus=$("#profile-status");
 const saveButton=$('button[type="submit"]',profileForm);
