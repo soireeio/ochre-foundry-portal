@@ -46,7 +46,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $fn$
 begin
   insert into public.ochre_player_directory
     (user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests, show_presence, updated_at)
@@ -63,7 +63,7 @@ begin
     updated_at = pg_catalog.now();
   return new;
 end;
-$;
+$fn$;
 revoke all on function private.sync_ochre_player_directory() from public, anon, authenticated;
 create trigger ochre_profiles_sync_player_directory
   after insert or update of player_id, username, display_name, avatar_key, country_code, allow_friend_requests, show_presence, profile_visibility
@@ -242,7 +242,7 @@ returns trigger
 language plpgsql
 security invoker
 set search_path = ''
-as $
+as $fn$
 declare current_bytes bigint;
 begin
   select coalesce(sum(pg_catalog.octet_length(s.save_data::text)), 0)
@@ -254,7 +254,7 @@ begin
   end if;
   return new;
 end;
-$;
+$fn$;
 revoke all on function public.ochre_enforce_cloud_quota() from public, anon, authenticated;
 drop trigger if exists ochre_cloud_saves_enforce_quota on public.ochre_cloud_saves;
 create trigger ochre_cloud_saves_enforce_quota
@@ -266,13 +266,13 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $fn$
 begin
   insert into public.ochre_security_events (user_id, event_type, summary)
   values (new.user_id, 'profile_updated', 'Oyuncu profili veya gizlilik ayarları güncellendi.');
   return new;
 end;
-$;
+$fn$;
 revoke all on function private.record_ochre_profile_security_event() from public, anon, authenticated;
 drop trigger if exists ochre_profiles_security_event on public.ochre_profiles;
 create trigger ochre_profiles_security_event
