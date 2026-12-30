@@ -589,7 +589,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     let friendProfiles = [];
     if (friendIds.length) {
-      const profilesResult = await client.from("ochre_profiles").select("user_id,player_id,display_name,username,avatar_key,country_code,show_game_activity,show_achievements").in("user_id", friendIds);
+      const profilesResult = await client.from("ochre_profiles").select("user_id,player_id,display_name").in("user_id", friendIds);
       if (!profilesResult.error) friendProfiles = profilesResult.data || [];
     }
 

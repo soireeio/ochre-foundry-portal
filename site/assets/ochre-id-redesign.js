@@ -117,10 +117,10 @@ profile.addEventListener("ochre-profile-ready",()=>{});
 window.addEventListener("ochre-profile-ready",event=>{
 const p=event.detail?.profile||{};
 if(p.avatar_key){currentAvatar=p.avatar_key;selectedAvatar=currentAvatar;renderAvatar(currentAvatar);}
-if(p.country_code){currentCountry=p.country_code;selectedCountry=currentCountry;setCountryDisplay(p.country_code);}
+currentCountry=p.country_code||"";selectedCountry=currentCountry;setCountryDisplay(currentCountry);
 bio.value=p.bio||"";bioCount.textContent=bio.value.length+" / 160";visibility.value=p.profile_visibility||"friends";
 toggles.forEach(([key])=>toggleInputs[key].checked=p[key]===true);
-if(p.username)handle.textContent="@"+p.username;
+if(p.username){const profileHandle=$(".id-profile-handle");if(profileHandle)profileHandle.textContent="@"+p.username;}
 });
 function setCountryDisplay(code){countrySelect.value=code;$("#id-country-value").textContent=countryNames[code]||"Ülke seçilmedi";}
 profile.append(profileSettings);
@@ -150,7 +150,7 @@ list.append(row);
 if(!result.data.sessions.length)list.append(make("p","id-data-note","Aktif oturum bulunamadı."));
 if(refresh)refresh.disabled=false;
 }
-$("#id-refresh-sessions")?.addEventListener("click",loadSecuritySessions);loadSecuritySessions();
+$("#id-refresh-sessions")?.addEventListener("click",loadSecuritySessions);loadSecuritySessions();window.addEventListener("ochre-profile-ready",loadSecuritySessions);
 const timeline=make("div","id-security-group");timeline.innerHTML='<h4>Son güvenlik etkinliği</h4><div id="id-security-events"><p class="id-data-note">Güvenlik geçmişi yükleniyor…</p></div>';sec.append(timeline);
 function renderSecurityEvents(events){const list=$("#id-security-events");if(!list)return;list.replaceChildren();if(events===null){list.append(make("p","id-data-note","Güvenlik geçmişi servisi henüz etkin değil."));return;}if(!events.length){list.append(make("p","id-data-note","Henüz kaydedilmiş güvenlik etkinliği yok."));return;}events.forEach(item=>{const row=make("div","id-event-row"),label=make("strong","",item.summary),date=make("small","",new Date(item.created_at).toLocaleString(document.documentElement.lang==="en"?"en":"tr-TR"));row.append(label,date);list.append(row);});}
 renderSecurityEvents(window.ochreIDSecurityEvents??null);window.addEventListener("ochre-profile-ready",()=>renderSecurityEvents(window.ochreIDSecurityEvents??null));
