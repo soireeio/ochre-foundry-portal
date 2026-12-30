@@ -326,7 +326,7 @@ test("Ochre ID profile alone exposes a real username, editable bio and responsiv
   assert.match(ui, /id-profile-bio-preview/);
   assert.match(css, /\.id-profile-hero[\s\S]*?overflow-wrap:anywhere/);
   assert.match(css, /\.id-profile-settings :is\(input,select,textarea\)\{[^}]*border-radius:999px/);
-  assert.match(css, /\.id-profile-bio-input\{[^}]*border-radius:999px/);
+  assert.match(css, /\.id-profile-bio-input\}[\s\S]*?border-radius:26px/);
   assert.match(css, /@media\(max-width:600px\)[\s\S]*?\.id-profile-name-line/);
   assert.doesNotMatch(css, /\.id-profile-settings[^}]*border-radius:0/);
 });
