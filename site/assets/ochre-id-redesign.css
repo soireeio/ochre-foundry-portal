@@ -485,3 +485,51 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
  .of-account-page .id-stat-label{font-size:.52rem}
 }
 @media(prefers-reduced-motion:reduce){.of-account-page .id-tab-button,.of-account-page .id-tab-panel{animation:none!important;transition:none!important}}
+
+
+/* PDF reference finish: category-first screens, pill navigation, no global Ochre ID heading. */
+.of-account-page .passport-top{display:flex;justify-content:flex-end;align-items:center;min-height:34px;margin:0 0 10px;padding:0;border:0}
+.of-account-page .passport-top .card-kicker,.of-account-page .passport-top h2{display:none!important}
+.of-account-page .passport-top>div{display:none}
+.of-account-page #sign-out{min-height:30px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.055);font-size:.66rem}
+.of-account-page .id-workspace-shell{gap:18px}
+.of-account-page .id-tab-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:0 0 8px;border:0}
+.of-account-page .id-tab-button{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:36px;min-width:0;padding:0 15px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.025);color:var(--id-muted);font-size:.72rem;white-space:nowrap}
+.of-account-page .id-tab-button svg{width:15px;height:15px;flex-basis:15px}
+.of-account-page .id-tab-button:hover{border-color:rgba(217,164,65,.35);background:rgba(217,164,65,.07)}
+.of-account-page .id-tab-button[aria-selected=true]{border-color:rgba(217,164,65,.65);background:rgba(217,164,65,.13);color:var(--id-ochre);box-shadow:0 0 0 2px rgba(217,164,65,.045)}
+.of-account-page .id-tab-content{width:min(100%,680px);min-height:0;margin:0 auto;padding-top:5px}
+.of-account-page .id-panel-heading{margin:0 0 15px;padding:0 2px}
+.of-account-page .id-panel-heading h2{font-size:1.08rem;letter-spacing:-.015em}
+.of-account-page .id-tab-panel :is(.security-section,.game-section,.friends-section,.cloud-section),
+.of-account-page .id-tab-panel :is(.security-card,.game-card,.friend-card,.cloud-card){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.of-account-page .id-tab-panel :is(.security-section,.game-section,.friends-section,.cloud-section)>:is(div,article,section){border-radius:0;box-shadow:none}
+.of-account-page .id-tab-panel :is(.security-section,.game-section,.friends-section,.cloud-section) :is(button,a){border-radius:999px}
+.of-account-page .id-profile-hero{border:0;border-radius:0;background:transparent;box-shadow:none}
+.of-account-page .id-stat-grid{border-top:1px solid var(--id-line)}
+.of-account-page .id-stat-item{background:transparent;border-radius:0}
+.of-account-page .id-profile-settings :is(input,select,textarea){border-radius:999px}
+.of-account-page .id-profile-settings button{border-radius:999px}
+.of-account-page .id-friend-group-title{margin-top:18px;padding-bottom:6px;border-bottom:1px solid var(--id-line);font-size:.61rem;letter-spacing:.12em;text-transform:uppercase}
+.of-account-page .id-platform-plan{gap:0;border-top:1px solid var(--id-line)}
+.of-account-page .id-platform-plan>div{padding:12px 2px;border:0;border-bottom:1px solid var(--id-line);border-radius:0;background:transparent}
+@media(max-width:760px){
+ .of-account-page .account-layout{width:calc(100% - 30px);padding:12px 0 calc(92px + env(safe-area-inset-bottom))}
+ .of-account-page .passport-top{min-height:22px;margin-bottom:7px}
+ .of-account-page .id-workspace-shell{gap:0}
+ .of-account-page .id-tab-nav{display:none}
+ .of-account-page .id-tab-content{width:100%;padding-top:0}
+ .of-account-page .id-panel-heading{margin:0 0 12px;padding:0 1px}
+ .of-account-page .id-panel-heading h2{font-size:1.02rem}
+ .of-account-page .id-mobile-nav{position:fixed;z-index:45;left:50%;right:auto;bottom:calc(9px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:min(520px,calc(100% - 22px));padding:7px 9px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(18,18,22,.96);box-shadow:0 8px 30px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
+ .of-account-page .id-mobile-tab{min-height:45px;gap:3px;border-radius:999px;font-size:.56rem}
+ .of-account-page .id-mobile-tab.is-active{background:rgba(217,164,65,.12);color:var(--id-ochre)}
+ .of-account-page .id-mobile-tab svg{width:17px;height:17px}
+ .of-account-page .id-confirm-bar{bottom:calc(68px + env(safe-area-inset-bottom));border-radius:18px}
+ .of-account-page .id-profile-hero{padding:92px 12px 13px;margin-bottom:12px}
+ .of-account-page .id-profile-cover{height:100px;border-radius:9px}
+ .of-account-page .id-avatar-button{width:64px;height:64px;flex-basis:64px;margin-top:-34px}
+ .of-account-page .id-stat-grid{margin-top:10px}
+ .of-account-page .id-tab-panel :is(.security-section,.game-section,.friends-section,.cloud-section){padding:0!important}
+}
+@media(min-width:761px){.of-account-page .id-mobile-nav{display:none!important}}
