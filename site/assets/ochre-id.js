@@ -11,7 +11,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   let activeUserId = null;
   let currentUser = null;
   let authMode = "signup";
-  let passwordRecoveryActive = false;
   let mfaChallengePending = false;
   let mfaEnrollFactorId = null;
   let loginChallengeFactorId = null;
@@ -170,7 +169,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   }
 
   function showSignedOut() {
-    passwordRecoveryActive = false;
     activeUserId = null;
     currentUser = null;
     $("#auth-panel").hidden = false;
@@ -484,7 +482,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   }
 
   async function loadPassport(user, force = false) {
-    if (passwordRecoveryActive || !user) { finishAccountLoading(); return; }
+    if (!user) { finishAccountLoading(); return; }
     const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel();
     if (assurance.error) { setStatus("#auth-status", "Hesap güvenlik seviyesi doğrulanamadı. Giriş durduruldu.", "Could not verify account security level. Sign-in paused."); finishAccountLoading(); return; }
     if (assurance.data.nextLevel === "aal2" && assurance.data.currentLevel !== "aal2") { await beginLoginMfa(user); finishAccountLoading(); return; }
@@ -1134,8 +1132,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   client.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
-      passwordRecoveryActive = false;
-      $("#auth-panel").hidden = false;
+        $("#auth-panel").hidden = false;
       $("#passport-panel").hidden = true;
       setStatus("#auth-status", "E-posta bağlantısıyla parola sıfırlama artık desteklenmiyor. Giriş ekranından tek kullanımlık kurtarma kodu akışını kullan.", "Email-link password resets are no longer supported. Use the one-time recovery-code flow from the sign-in screen.");
       client.auth.signOut({ scope: "local" }).catch(() => {});
