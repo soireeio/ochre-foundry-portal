@@ -560,3 +560,15 @@ Updated: 2026-12-29
 - No production merge or Cloudflare deployment was started.
 
 - Follow-up: the signup progress indicator now advances to the email-verification step after Supabase accepts the request and resets to step one when switching between signup and login. The third step marker is explicitly numbered for consistent alignment.
+
+
+## 2026-12-30 — Monochrome studio theme, newsroom and discovery improvements
+- Reworked the shared settings drawer into four focused categories: General, Appearance, Accessibility and Account. Language remains available in one place only; the separate news-preference panel and multiple accent presets were removed to reduce duplication. The visual system now uses a fixed 60/30/10 balance: 60% black/charcoal, 30% white/ivory and 10% Ochre accent.
+- Added a persistent dark/light control to the shared top bar. The animated moon/sun state is stored as `ochre-theme`, its accessible label follows the selected language, and it respects reduced-motion preferences.
+- Added a bottom save toast for language, theme and accessibility/interface preference changes. The toast uses a live status region and an entrance/exit animation.
+- Rebuilt the announcements feed as an editorial newsroom: featured story treatment, art, category metadata, tags, category filters, search, result count and an empty state. The feed currently contains one verified development update; no additional announcements were fabricated.
+- Added a compact preview metrics strip for rating, downloads and players. The catalogue explicitly stores these values as `null` because Kokvara Oath is unreleased and no verified public counters are connected. The UI displays “Yakında / Coming soon”; numeric count-up animation runs only when a future verified number is supplied.
+- Added answer-first studio FAQ content and matching FAQPage structured data, WebSite/WebPage schema, retained Organization/Person/VideoGame schema, a factual `llms.txt`, and a canonical public-page sitemap. Existing robots.txt already references the sitemap. These are discoverability and semantic-clarity improvements, not a guarantee of search ranking or AI citations.
+- Added restrained newsroom, preview, theme-switch, toast and FAQ micro-interactions. Reduced-motion handling is preserved across the new animations.
+- Contract tests were extended for theme persistence, settings/toast behavior, searchable announcements, truthful preview metrics and AI/search discovery. Fresh source checks confirmed both JavaScript files parse, all three CSS files have balanced braces, game/news JSON parses, JSON-LD parses, and the theme/news/metrics/discovery hooks are present.
+- Full Node test-suite execution and rendered browser QA are still pending. No production merge or Cloudflare deployment has been performed yet.
