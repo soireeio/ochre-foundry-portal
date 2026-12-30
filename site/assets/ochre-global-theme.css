@@ -12,7 +12,6 @@
 body:not(.theme-kokvara){
  background:var(--of-theme-bg)!important;
  color:var(--of-theme-paper);
- transition:background-color .32s ease,color .32s ease;
 }
 body.ochre-app{
  --app-bg:var(--of-theme-bg);

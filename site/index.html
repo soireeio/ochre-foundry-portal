@@ -32,15 +32,15 @@
 <title>Ochre Foundry — Bağımsız Oyun Stüdyosu</title>
 <link rel="stylesheet" href="/assets/design-tokens.css">
 <link rel="stylesheet" href="/assets/ochre-portal.css">
-<link rel="stylesheet" href="/assets/shared-layout.css?v=20261230-3">
-<link rel="stylesheet" href="/assets/ochre-app.css?v=20261230-3">
-<link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-3">
-<script src="/assets/ochre-app.js?v=20261230-3" defer></script>
+<link rel="stylesheet" href="/assets/shared-layout.css?v=20261230-7">
+<link rel="stylesheet" href="/assets/ochre-app.css?v=20261230-7">
+<link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-7">
+<script src="/assets/ochre-app.js?v=20261230-7" defer></script>
 </head>
 <body class="ochre-app">
 <a class="skip-link" href="#app-content" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
 <div id="of-site-header"></div>
-<script src="/assets/shared-layout.js?v=20261230-3"></script>
+<script src="/assets/shared-layout.js?v=20261230-7"></script>
 <div class="app-frame" id="app-frame">
  <nav class="primary-tabs" id="primary-tabs" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Primary navigation">
   <span class="tab-indicator" aria-hidden="true"></span>
@@ -50,7 +50,7 @@
   <button class="tab-button" type="button" data-section="indir" aria-label="İndir" data-aria-tr="İndir" data-aria-en="Download"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-label" data-tr="İndir" data-en="Download">İndir</span></button>
   <button class="tab-button" type="button" data-section="profil" aria-label="Profil" data-aria-tr="Profil" data-aria-en="Profile"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.8-3.5 3.2-5.2 7.5-5.2s6.7 1.7 7.5 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="tab-label" data-tr="Profil" data-en="Profile">Profil</span></button>
  </nav>
- <main class="app-content" id="app-content" tabindex="-1">
+ <main class="app-content" id="app-content" tabindex="-1" aria-busy="true"><div class="of-page-skeleton of-app-skeleton" id="of-app-skeleton" aria-hidden="true"><div class="of-skeleton-hero"><span class="of-skeleton-line short"></span><span class="of-skeleton-title"></span><span class="of-skeleton-line wide"></span><span class="of-skeleton-line medium"></span></div><div class="of-skeleton-grid"><span></span><span></span><span></span></div><div class="of-skeleton-line medium"></div></div>
   <section class="app-section is-active" id="section-ana-sayfa" data-section-panel="ana-sayfa" aria-labelledby="home-title">
    <div class="home-intro"><p class="eyebrow" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</p><h1 id="home-title"><span data-tr="Dünyalar inşa ediyoruz." data-en="Worlds worth entering.">Dünyalar inşa ediyoruz.</span></h1><p data-tr="Ochre Foundry; farklı türlerde ve ölçeklerde özgün oyunlar, kendine özgü evrenler ve oyuncuların iz bırakabileceği deneyimler geliştiren bağımsız bir oyun stüdyosudur." data-en="Ochre Foundry is an independent game studio creating original games across genres and scales, with distinctive worlds and experiences where players can leave their mark.">Ochre Foundry; kendine özgü evrenler, güçlü anlatılar ve keşfedilmeyi bekleyen yolculuklar geliştiren bağımsız bir oyun stüdyosudur.</p></div>
    <div class="studio-journey">
@@ -79,7 +79,7 @@
      <button class="announcement-filter" type="button" data-announcement-filter="development" aria-pressed="false" data-tr="Geliştirme" data-en="Development">Geliştirme</button>
      <button class="announcement-filter" type="button" data-announcement-filter="game" aria-pressed="false" data-tr="Oyunlar" data-en="Games">Oyunlar</button>
     </div>
-    <label class="announcement-search-wrap"><span aria-hidden="true">⌕</span><input id="announcement-search" type="search" autocomplete="off" placeholder="Duyurularda ara" data-placeholder-tr="Duyurularda ara" data-placeholder-en="Search announcements" aria-label="Duyurularda ara" data-aria-tr="Duyurularda ara" data-aria-en="Search announcements"></label>
+    <div class="announcement-search-expand"><button class="announcement-search-toggle" id="announcement-search-toggle" type="button" aria-expanded="false" aria-controls="announcement-search-panel" aria-label="Duyurularda ara" data-aria-tr="Duyurularda ara" data-aria-en="Search announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.4 15.4 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><div class="announcement-search-panel" id="announcement-search-panel" aria-hidden="true" inert><label class="announcement-search-wrap"><span aria-hidden="true">⌕</span><input id="announcement-search" type="search" autocomplete="off" placeholder="Duyurularda ara" data-placeholder-tr="Duyurularda ara" data-placeholder-en="Search announcements" aria-label="Duyurularda ara" data-aria-tr="Duyurularda ara" data-aria-en="Search announcements"></label><button class="announcement-search-close" id="announcement-search-close" type="button" aria-label="Aramayı kapat" data-aria-tr="Aramayı kapat" data-aria-en="Close search">×</button></div></div>
    </div>
    <div class="announcement-feed-meta"><span data-tr="STÜDYODAN SON GELİŞMELER" data-en="LATEST FROM THE STUDIO">STÜDYODAN SON GELİŞMELER</span><span id="announcement-count" aria-live="polite">1 duyuru</span></div>
    <div class="announcement-feed" id="announcements-feed" aria-live="polite"></div>

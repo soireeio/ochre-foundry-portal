@@ -587,3 +587,39 @@ Updated: 2026-12-29
 - Added a dated query version (`v=20261230-3`) to the changed homepage scripts/styles and shared assets on secondary routes, so the browser requests fresh asset URLs after deployment.
 - Tightened the responsive header policy: horizontal nav collapses into the menu through 1320px, compact typography applies between 1321–1440px, the mobile account shortcut is hidden outside an open menu, and the top account action hides while the menu account shortcut is visible. The menu overlay aligns to the 82px header.
 - Added contract tests for asset versioning and single-account visibility. Source verification and live post-cache-bust verification are pending.
+
+## 2026-12-30 — Türk mitolojisi esintili arayüz etkileşimleri
+- Ortak tema düğmesine güneş/ay dönüşümünü tamamlayan küçük Ulukayın dal motifi eklendi; mevcut `ochre-theme` kalıcılığı korundu. Sağ kenara, kaydırma oranını takip eden, etkileşimsiz ve mobil ölçüye uyarlanan kök/ağaç motifli ilerleme göstergesi eklendi.
+- Duyurular araması kompakt Search Expand kontrolüne dönüştürüldü. Açma/kapatma, Escape, odak yönetimi ve mevcut filtreleme mantığı korunuyor.
+- Ochre ID parola alanlarına bağımsız göster/gizle kontrolleri, canlı güç göstergesi ve 12+ karakter/büyük-küçük harf/rakam/sembol gereksinimleri eklendi. Güç göstergesi formda tüm gereksinimler tamamlanmadan gönderimi engeller; parola değişikliği mevcut `ochre-id-auth` Edge Function üzerinden yapılır ve sunucu tarafındaki ele geçirilmiş parola kontrolü korunur.
+- Hesap ilerleme göstergesi numaralı daireler, dolan bağlantı çizgisi ve tamamlanan adımlarda onay işareti kullanıyor. Üçüncü adım, oyuncu profili başarıyla yüklendiğinde tamamlanır; Passport görünümünde de durum gösterilir.
+- Portal ve hesap ilk yükleme sırasında yerleşime uygun skeleton yüzeyleri gösterir; diğer ortak stüdyo sayfalarında da genel skeleton yükleme kabuğu kullanılır. Veri/oturum veya sayfa yükleme akışı sonuçlandığında skeleton kaldırılır. Animasyonlar `prefers-reduced-motion` ile devre dışı bırakılır. Hesap sayfası açık/koyu tema yüzeyleri de ortak tercihle eşleşir.
+- Kaynak/test sözleşmeleri güncellendi. Tarayıcı ekran görüntüsü ve canlı dağıtım doğrulaması bu değişiklikte yapılmış sayılmaz; production branch'e merge veya Cloudflare deploy yapılmadı.
+
+
+## 2026-12-30 — Tema geçişi performansı ve hesap ekranı sadeleştirmesi
+- Tema değişiminde sayfa arka planı/metni için 320 ms renk geçişi kaldırıldı; tema paleti anında uygulanıyor. Animasyon yalnızca güneş/ay SVG simgesinin opacity/transform hareketine indirildi (180 ms), düğme paint containment kullanıyor. Böylece tüm sayfanın tekrar tekrar boyanmasına yol açan uzun geçiş azaltıldı.
+- Hesap sayfasındaki tekrar eden Ochre Foundry wordmark alt metni yalnızca bu rotada gizlendi; logo işareti korundu. Oyuncu ekosistemi başlığı, açıklaması, servis satırı ve beş bağlantılı rail kaldırıldı. Giriş kartı tek sütunda ortalanmış daha kompakt bir düzene alındı.
+- Tema performansı ve hesap sayfasındaki gereksiz metinlerin yokluğu için kaynak sözleşme testleri eklendi. Kaynak kontrolleri güncellenecek; gerçek tarayıcı animasyon/FPS ölçümü bu aşamada henüz yapılmadı.
+
+
+## 2026-12-30 — Tercih bildirimi, ayar simgesi ve kaydırma performansı
+- “Tercih kaydedildi” bildirimi alt gezinme alanını kapatmaması için güvenli alt boşluğa taşındı (masaüstünde 88px, mobilde 78px + safe-area). Giriş ve çıkış durumları ayrı sınıflarla yönetiliyor; hızlı ardışık kayıtlar eski zamanlayıcıları temizliyor.
+- Ayarlar düğmesindeki dişli SVG'si simetrik, merkezlenmiş bir çark geometrisiyle değiştirildi. SVG kendi kutusunda ortalanıyor ve hover/açık durumunda düşük maliyetli dönüş uyguluyor.
+- Kaydırma göstergesi her scroll frame'inde belge yüksekliğini tekrar ölçmüyor. Kaydırma aralığı resize/load ve ResizeObserver güncellemelerinde ölçülüyor; scroll frame'i yalnızca önceden hesaplanan aralıkla oranı güncelleyip dolum katmanına transform uyguluyor. Böylece tekrarlı layout ölçümü ve height hesaplama azaltıldı.
+- Kaynak sözleşme testleri eklendi. Gerçek cihaz FPS ve tarayıcı ekran görüntüsü doğrulaması henüz yapılmadı; PR #21 taslak kalıyor, production merge/deploy yapılmadı.
+
+
+## 2026-12-30 — Tercih bildirimi ve hesap adımları hizalama düzeltmesi
+- “Tercih kaydedildi” bildirimi masaüstünde 112px, mobilde 98px alt boşluğa taşındı; menüden ayrık kalacak şekilde giriş/çıkış geçişleri sadeleştirildi.
+- Ayarlar düğmesinin SVG dişlisi simetrik 8 çıkıntılı geometriyle yenilendi; düğme ve SVG merkez hizası korunuyor.
+- Kaydırma göstergesinde küçük dekoratif drop-shadow ve dolum gölgesi kaldırıldı; gösterge paint/layout containment aldı. Scroll frame'inde yalnızca önceden ölçülmüş aralıkla transform güncelleniyor; belge yüksekliği scroll callback'inde okunmuyor.
+- Hesap ilerleme adımları eşit kolonlarda ortalandı. Sayı biçimi 1/2/3 oldu; tamamlanan adım yeşil onay işaretine dönüşüyor ve bağlantı çizgisi yeşil animasyonla sonraki daireye ilerliyor.
+- Kaynak sözleşme testleri eklendi. Gerçek tarayıcı/FPS doğrulaması henüz yapılmadı; PR #21 taslak, production merge/deploy yapılmadı.
+
+
+## 2026-12-30 — İlerleme göstergesi sınırı ve hesap adımları
+- Kaydırma dolumu artık JS tarafından hesaplanan ilerleme oranını CSS değişkenine de yazar; dolum çizgisi ölçülü iz içinde kalır ve en alta gelindiğinde tam olarak iz sınırında biter. Alt kök motifi kendi kutusunun içine alındı.
+- Ayar çarkı 8 eşit dişli, merkez deliği olan simetrik bir SVG geometrisiyle yeniden çizildi; 24×24 görünüm alanının dışına taşan koordinat bırakılmadı.
+- Hesap adımları tek sütunlu işaretçi/başlık/açıklama düzenine geçirildi; eski iki sütunlu grid yerleşimi kaldırıldı. Numaralar dairelerin ortasında, başlık ve açıklamalar altlarında merkezli. Tamamlanan adımlar yeşil ✓ olur; bağlantı çizgisi CSS değişkeniyle bir sonraki adıma ilerler.
+- Yeni kaynak sözleşme testi eklendi. Tarayıcı ekran görüntüsü ve gerçek cihaz FPS ölçümü hâlâ yapılmadı; üretim dalına merge/deploy yapılmadı.
