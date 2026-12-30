@@ -173,6 +173,13 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   }
 
   function showSignedOut() {
+    if (window.ochreIDPresenceTimer) { clearInterval(window.ochreIDPresenceTimer); window.ochreIDPresenceTimer = null; }
+    if (window.ochreIDUserId && window.ochreIDClient) window.ochreIDClient.from("ochre_player_presence").delete().eq("user_id", window.ochreIDUserId).then(() => {});
+    window.ochreIDUserId = null;
+    window.ochreIDProfile = null;
+    window.ochreIDSecurityEvents = null;
+    window.ochreIDCloudUsage = null;
+    window.ochreIDBlocks = null;
     activeUserId = null;
     currentUser = null;
     $("#auth-panel").hidden = false;
@@ -899,6 +906,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     button.disabled = false;
     if (verify.error) { setStatus("#mfa-status", "Kod doğrulanamadı. Uygulamadaki güncel kodu kontrol et.", "Code not verified. Check the current code in your app."); return; }
     mfaEnrollFactorId = null; $("#mfa-setup").hidden = true; $("#mfa-enroll-form").reset();
+    await invokeAuth("record_mfa_event", { event_type: "mfa_enabled" }, true);
     await refreshMfaStatus(); await loadPassport(currentUser, true);
     setStatus("#mfa-status", "İki adımlı doğrulama etkin. Diğer cihazlardaki oturumlar güvenlik nedeniyle kapatıldı.", "Two-factor authentication enabled. Other device sessions were signed out for security.");
   });
@@ -914,7 +922,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (assurance.data.currentLevel !== "aal2") { await beginLoginMfa(currentUser); setStatus("#auth-status", "Güvenlik yöntemini kapatmak için önce doğrulama kodunu tamamla; ardından bu bölüme dön.", "Verify your authenticator first, then return here to disable it."); return; }
     const result = await client.auth.mfa.unenroll({ factorId: factor.id });
     if (result.error) { setStatus("#mfa-status", "İki adımlı doğrulama kapatılamadı.", "Could not disable two-factor authentication."); return; }
-    await client.auth.refreshSession(); await refreshMfaStatus();
+    await client.auth.refreshSession(); await invokeAuth("record_mfa_event", { event_type: "mfa_disabled" }, true); await refreshMfaStatus();
     setStatus("#mfa-status", "İki adımlı doğrulama kapatıldı.", "Two-factor authentication disabled.");
   });
 

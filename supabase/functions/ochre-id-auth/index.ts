@@ -195,6 +195,7 @@ Deno.serve(async (req) => {
       if (handleError || !handle) return json({ error: "recovery_invalid" }, 400, origin);
       const { error: passwordError } = await admin.auth.admin.updateUserById(userId, { password: body.new_password });
       if (passwordError) return json({ error: "password_update_failed" }, 503, origin);
+      await recordSecurityEvent(userId, "password_changed", "Kurtarma koduyla parola sıfırlandı.");
       const session = await issueSession(handle.login_email, String(body.new_password));
       return json({ ok: true, password_reset: true, session }, 200, origin);
     }
@@ -230,6 +231,18 @@ Deno.serve(async (req) => {
       }
       await recordSecurityEvent(user.id, "recovery_codes_generated", "Kurtarma kodları yenilendi.");
       return json({ ok: true, codes }, 200, origin);
+    }
+    if (action === "record_mfa_event") {
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      const eventType = body.event_type === "mfa_enabled" ? "mfa_enabled" : body.event_type === "mfa_disabled" ? "mfa_disabled" : null;
+      if (!eventType) return json({ error: "invalid_input" }, 400, origin);
+      const { data, error } = await admin.auth.admin.mfa.listFactors({ userId: auth.user.id });
+      if (error || !Array.isArray(data?.factors)) return json({ error: "mfa_status_unavailable" }, 503, origin);
+      const verified = data.factors.some(factor => factor.status === "verified");
+      if ((eventType === "mfa_enabled") !== verified) return json({ error: "mfa_state_mismatch" }, 409, origin);
+      await recordSecurityEvent(auth.user.id, eventType, eventType === "mfa_enabled" ? "İki adımlı doğrulama etkinleştirildi." : "İki adımlı doğrulama kapatıldı.");
+      return json({ ok: true }, 200, origin);
     }
     if (action === "list_sessions") {
       const auth = await currentUserFromRequest(req);
