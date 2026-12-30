@@ -153,3 +153,4 @@ test("signed-out account shortcuts focus the current username field", async () =
   assert.match(html, /document\.querySelector\('#auth-username'\)\?\.focus/);
   assert.doesNotMatch(html, /document\.querySelector\('#email'\)\?\.focus/);
 });
+\n\ntest("registration errors identify and focus the invalid field", async () => {\n  const script = await read("../site/assets/ochre-id.js");\n  assert.match(script, /usernameInput\.setAttribute\("aria-invalid", "true"\)/);\n  assert.match(script, /displayInput\.setAttribute\("aria-invalid", "true"\)/);\n  assert.match(script, /invalid_display_name/);\n  assert.match(script, /This username is invalid or reserved/);\n});\n
