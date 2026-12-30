@@ -180,6 +180,11 @@
           "#Devlog"
         ]
       }
-    ]
+    ],
+    "metrics": {
+      "rating": null,
+      "downloads": null,
+      "players": null
+    }
   }
 ]
