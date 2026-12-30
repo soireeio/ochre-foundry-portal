@@ -15,10 +15,10 @@ export function validateNewPassword(value) {
   const password = String(value ?? "");
   return passwordPolicyError(password) === null
     && Array.from(password).length >= 12
-    && /\\p{Ll}/u.test(password)
-    && /\\p{Lu}/u.test(password)
-    && /\\p{N}/u.test(password)
-    && /[^\\p{L}\\p{N}\\s]/u.test(password);
+    && /\p{Ll}/u.test(password)
+    && /\p{Lu}/u.test(password)
+    && /\p{N}/u.test(password)
+    && /[^\p{L}\p{N}\s]/u.test(password);
 }
 export function normalizeRecoveryCode(value) {
   return String(value ?? "").toUpperCase().replace(/[\s-]/g, "");
