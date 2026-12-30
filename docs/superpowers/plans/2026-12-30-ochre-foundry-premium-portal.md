@@ -43,5 +43,5 @@
 - [ ] Capture and inspect screenshots at 360–430px, 768–1100px and wide desktop; local browser network access was blocked.
 - [ ] Verify menu/settings interactions, keyboard-only navigation, Escape dismissal, focus return and language persistence in a real browser.
 - [x] Verify page content, canonical metadata, route targets and image references; removed the unverified launcher-readiness claim. Runtime console errors remain unverified without a browser session.
-- [x] Update SITE_MEMORY with head commit 80678def, draft PR #17, preview URLs, CI run 52655299045 and remaining unverified items.
+- [x] Update SITE_MEMORY with validated application commit 80678def, draft PR #17, preview URLs, CI run 52655299045 and remaining unverified items.
 - [x] Keep production unchanged; PR #17 remains draft and unmerged.
