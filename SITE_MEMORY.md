@@ -595,3 +595,9 @@ Updated: 2026-12-29
 - Hesap ilerleme göstergesi numaralı daireler, dolan bağlantı çizgisi ve tamamlanan adımlarda onay işareti kullanıyor. Üçüncü adım, oyuncu profili başarıyla yüklendiğinde tamamlanır; Passport görünümünde de durum gösterilir.
 - Portal ve hesap ilk yükleme sırasında yerleşime uygun skeleton yüzeyleri gösterir; diğer ortak stüdyo sayfalarında da genel skeleton yükleme kabuğu kullanılır. Veri/oturum veya sayfa yükleme akışı sonuçlandığında skeleton kaldırılır. Animasyonlar `prefers-reduced-motion` ile devre dışı bırakılır. Hesap sayfası açık/koyu tema yüzeyleri de ortak tercihle eşleşir.
 - Kaynak/test sözleşmeleri güncellendi. Tarayıcı ekran görüntüsü ve canlı dağıtım doğrulaması bu değişiklikte yapılmış sayılmaz; production branch'e merge veya Cloudflare deploy yapılmadı.
+
+
+## 2026-12-30 — Tema geçişi performansı ve hesap ekranı sadeleştirmesi
+- Tema değişiminde sayfa arka planı/metni için 320 ms renk geçişi kaldırıldı; tema paleti anında uygulanıyor. Animasyon yalnızca güneş/ay SVG simgesinin opacity/transform hareketine indirildi (180 ms), düğme paint containment kullanıyor. Böylece tüm sayfanın tekrar tekrar boyanmasına yol açan uzun geçiş azaltıldı.
+- Hesap sayfasındaki tekrar eden Ochre Foundry wordmark alt metni yalnızca bu rotada gizlendi; logo işareti korundu. Oyuncu ekosistemi başlığı, açıklaması, servis satırı ve beş bağlantılı rail kaldırıldı. Giriş kartı tek sütunda ortalanmış daha kompakt bir düzene alındı.
+- Tema performansı ve hesap sayfasındaki gereksiz metinlerin yokluğu için kaynak sözleşme testleri eklendi. Kaynak kontrolleri güncellenecek; gerçek tarayıcı animasyon/FPS ölçümü bu aşamada henüz yapılmadı.
