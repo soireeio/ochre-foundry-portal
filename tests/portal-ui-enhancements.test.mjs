@@ -292,3 +292,13 @@ test("Ochre ID handoff precision pass keeps the workspace high and aligns every 
   assert.ok(css.includes(".id-mobile-tab{min-height:52px"));
   assert.ok(css.includes(".id-profile-cover:after{"));
 });
+
+
+test("Ochre ID desktop tabs follow the PDF handoff with a horizontal top rail, not a left sidebar", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(ui, /aria-orientation","horizontal"/);
+  assert.match(css, /\.id-tab-nav\{[^}]*flex-direction:row/);
+  assert.match(css, /\.id-workspace-shell\{[^}]*flex-direction:column/);
+  assert.doesNotMatch(css, /\.id-tab-nav\{display:flex;flex-direction:column/);
+});
