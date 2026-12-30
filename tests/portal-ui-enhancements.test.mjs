@@ -259,3 +259,15 @@ test("Ochre ID profile meta stays grouped and the legacy save button cannot bypa
   assert.match(css, /\.id-profile-edit-form \.id-hidden-save\{display:none!important\}/);
   assert.match(css, /\.id-country-line\{display:flex;flex-wrap:wrap/);
 });
+
+
+test("Ochre ID game library renders a horizontal recent-played shelf and honest cover panels", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(ui, /id-recent-track/);
+  assert.match(ui, /id-game-cover/);
+  assert.match(ui, /kokvara-oath-icon\.svg/);
+  assert.match(ui, /Kapak görseli hazırlanıyor/);
+  assert.match(css, /\.id-recent-track\{display:flex/);
+  assert.match(css, /\.id-game-cover\{/);
+});
