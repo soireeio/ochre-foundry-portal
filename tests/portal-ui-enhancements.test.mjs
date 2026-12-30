@@ -86,3 +86,23 @@ test("account page removes the repeated studio introduction and ecosystem rail",
   assert.match(shared, /body\.of-account-page \.of-brand-copy\{display:none!important\}/);
   assert.match(css, /body\.of-account-page \.account-layout\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
 });
+
+
+test("preference toast clears the bottom navigation and has a distinct exit state", async () => {
+  const shared = await read("../site/assets/shared-layout.css");
+  const script = await read("../site/assets/shared-layout.js");
+  assert.match(shared, /\.of-settings-toast\{[^}]*bottom:calc\(88px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(shared, /\.of-settings-toast\.is-leaving\{[^}]*opacity:0/);
+  assert.match(script, /settingsToast\.classList\.add\("is-leaving"\)/);
+  assert.match(script, /settingsToastHideTimer/);
+});
+
+test("settings gear is centered and scroll progress avoids layout reads on every scroll frame", async () => {
+  const shared = await read("../site/assets/shared-layout.css");
+  const script = await read("../site/assets/shared-layout.js");
+  assert.match(shared, /\.of-settings-trigger\{[^}]*align-items:center/);
+  assert.match(shared, /\.of-settings-trigger svg\{[^}]*margin:auto/);
+  assert.match(script, /scrollProgressRange = Math\.max\(root\.scrollHeight, document\.body\.scrollHeight\) - window\.innerHeight/);
+  assert.match(script, /scrollProgressFill\.style\.transform = "scaleY\("/);
+  assert.doesNotMatch(script, /const updateScrollProgress = \(\) => \{[\s\S]{0,300}root\.scrollHeight/);
+});
