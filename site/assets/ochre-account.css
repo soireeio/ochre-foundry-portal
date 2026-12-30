@@ -496,12 +496,18 @@ body.of-account-page .passport-card,body.of-account-page .account-footnote{grid-
 
 /* Account progress: centered labels, consistent marker alignment and green completion. */
 .auth-steps li{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto;
+  justify-items:center;
   align-items:center;
+  gap:5px;
   text-align:center;
   min-width:0;
 }
 .auth-steps li>.auth-step-marker{
-  flex:0 0 30px;
+  grid-row:auto;
+  align-self:center;
   margin:0 0 5px;
   font-variant-numeric:tabular-nums;
 }
