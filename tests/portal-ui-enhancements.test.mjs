@@ -146,3 +146,36 @@ test("account progress labels sit below centered markers and scroll fill reaches
   assert.match(sharedJs, /scrollProgress\.style\.setProperty\("--of-scroll-progress", String\(progress\)\)/);
   assert.match(sharedCss, /\.of-scroll-progress-root\{[^}]*bottom:3px/);
 });
+
+
+test("mobile navigation allocates a reachable column to all five sections", async () => {
+  const html = await read("../site/index.html");
+  const css = await read("../site/assets/ochre-app.css");
+  const script = await read("../site/assets/ochre-app.js");
+  const nav = html.match(/<nav class="primary-tabs"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  assert.equal((nav.match(/class="tab-button/g) || []).length, 5);
+  assert.match(css, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(script, /tabs\.addEventListener\("click",e=>\{const button=e\.target\.closest\("\[data-section\]"\)/);
+});
+
+test("mobile portal disables expensive fixed grain and blur layers", async () => {
+  const css = await read("../site/assets/ochre-app.css");
+  assert.match(css, /@media\(max-width:680px\)[\s\S]*?body\.ochre-app:before\{content:none\}/);
+  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.primary-tabs\{[^}]*backdrop-filter:none/);
+});
+
+test("scroll indicator performs one compositor update without duplicate inline transforms", async () => {
+  const script = await read("../site/assets/shared-layout.js");
+  const css = await read("../site/assets/shared-layout.css");
+  const updater = script.match(/const updateScrollProgress = \(\) => \{([\s\S]*?)\n\};/)?.[1] ?? "";
+  assert.match(updater, /scrollProgress\.style\.setProperty\("--of-scroll-progress"/);
+  assert.doesNotMatch(updater, /style\.transform/);
+  assert.match(css, /\.of-scroll-progress-fill\{[^}]*transform:scaleY\(var\(--of-scroll-progress,0\)\)/);
+  assert.match(css, /\.of-scroll-progress-tree\{[^}]*filter:none/);
+});
+
+test("account explains disabled Supabase signups instead of showing a generic failure", async () => {
+  const script = await read("../site/assets/ochre-id.js");
+  assert.match(script, /signup_disabled|otp_disabled/);
+  assert.match(script, /yeni kayıtlar şu anda kapalı|new account registrations are currently disabled/i);
+});
