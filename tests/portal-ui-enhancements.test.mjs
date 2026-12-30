@@ -197,3 +197,31 @@ test("Ochre ID page disables the shared sticky header and floating scroll rail",
   assert.match(css, /#of-site-header\{position:static!important/);
   assert.match(css, /\.of-scroll-progress\{display:none!important\}/);
 });
+
+
+test("Ochre ID tabs are keyboard-accessible and expose correct tab semantics", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  assert.match(ui, /nav\.setAttribute\("role","tablist"\)/);
+  assert.match(ui, /b\.setAttribute\("role","tab"\)/);
+  assert.match(ui, /p\.setAttribute\("role","tabpanel"\)/);
+  assert.match(ui, /ArrowRight/);
+  assert.match(ui, /ArrowLeft/);
+  assert.match(ui, /aria-selected/);
+});
+
+test("Ochre ID avatar confirmation stays above the modal and mobile navigation", async () => {
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(css, /\.id-confirm-bar\{position:fixed;z-index:70/);
+  assert.match(css, /\.id-avatar-sheet\{[^}]*height:100dvh;max-height:100dvh/);
+  assert.match(css, /\.id-tab-button:focus-visible/);
+  assert.match(css, /\.id-mobile-tab:focus-visible/);
+});
+
+test("Ochre ID friend grouping handles Turkish and English labels without inventing presence", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(ui, /INCOMING REQUEST\|GELEN İSTEK/);
+  assert.match(ui, /id-presence-dot/);
+  assert.match(ui, /Çevrimiçi durumu bağlı değil/);
+  assert.match(css, /\.id-presence-dot/);
+});
