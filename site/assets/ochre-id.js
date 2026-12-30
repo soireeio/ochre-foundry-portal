@@ -627,7 +627,12 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     const button = $("#game-password-form button[type=submit]"), idleText = button.textContent;
     setButtonBusy(button, true, idleText);
     try {
-      await invokeAuth("change_password", { new_password: password }, true);
+      const username = normalizeUsername(currentUser.user_metadata?.username);
+      if (!username) {
+        setStatus("#password-status", "Önce Ochre kullanıcı adını oluşturmalısın.", "Set up your Ochre username first.");
+        return;
+      }
+      await invokeAuth("change_password", { username, new_password: password }, true);
       $("#game-password-form").reset();
       setStatus("#password-status", "Parolan güncellendi. Yeni parolanla tüm Ochre ID oturumlarını açabilirsin.", "Your password was updated. Use it for future Ochre ID sign-ins.");
     } catch (error) {

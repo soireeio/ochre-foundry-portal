@@ -65,7 +65,7 @@ test("Ochre ID exposes two primary account tabs and secondary recovery paths", a
   assert.match(page, /minlength="8"/);
   assert.doesNotMatch(page, /minlength="12"/);
   const auth = await read("site/assets/ochre-id.js");
-  assert.match(auth, /invokeAuth\("change_password"/);
+  assert.match(auth, /invokeAuth\("change_password", \{ username, new_password: password \}, true\)/);
   assert.match(auth, /validatePassword\(password\)/);
   assert.match(auth, /secondaryLinks\.hidden/);
   assert.match(auth, /ochre-language-change/);
