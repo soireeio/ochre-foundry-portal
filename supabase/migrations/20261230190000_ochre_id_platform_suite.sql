@@ -30,6 +30,7 @@ create table if not exists public.ochre_player_directory (
   avatar_key text not null default 'star',
   country_code text,
   allow_friend_requests boolean not null default true,
+  show_presence boolean not null default false,
   updated_at timestamptz not null default now()
 );
 create index if not exists ochre_player_directory_player_id_idx
@@ -48,9 +49,9 @@ set search_path = ''
 as $
 begin
   insert into public.ochre_player_directory
-    (user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests, updated_at)
+    (user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests, show_presence, updated_at)
   values
-    (new.user_id, new.player_id, new.username, new.display_name, new.avatar_key, new.country_code, new.allow_friend_requests, pg_catalog.now())
+    (new.user_id, new.player_id, new.username, new.display_name, new.avatar_key, new.country_code, new.allow_friend_requests, (new.show_presence and new.profile_visibility <> 'private'), pg_catalog.now())
   on conflict (user_id) do update set
     player_id = excluded.player_id,
     username = excluded.username,
@@ -58,23 +59,24 @@ begin
     avatar_key = excluded.avatar_key,
     country_code = excluded.country_code,
     allow_friend_requests = excluded.allow_friend_requests,
+    show_presence = excluded.show_presence,
     updated_at = pg_catalog.now();
   return new;
 end;
 $;
 revoke all on function private.sync_ochre_player_directory() from public, anon, authenticated;
 create trigger ochre_profiles_sync_player_directory
-  after insert or update of player_id, username, display_name, avatar_key, country_code, allow_friend_requests
+  after insert or update of player_id, username, display_name, avatar_key, country_code, allow_friend_requests, show_presence, profile_visibility
   on public.ochre_profiles
   for each row execute function private.sync_ochre_player_directory();
 insert into public.ochre_player_directory
-  (user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests)
-select user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests
+  (user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests, show_presence)
+select user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests, (show_presence and profile_visibility <> 'private')
 from public.ochre_profiles
 on conflict (user_id) do update set
   player_id=excluded.player_id, username=excluded.username, display_name=excluded.display_name,
   avatar_key=excluded.avatar_key, country_code=excluded.country_code,
-  allow_friend_requests=excluded.allow_friend_requests, updated_at=now();
+  allow_friend_requests=excluded.allow_friend_requests, show_presence=excluded.show_presence, updated_at=now();
 
 alter table public.ochre_profiles
   drop constraint if exists ochre_profiles_avatar_key_check,

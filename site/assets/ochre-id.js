@@ -595,7 +595,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     let friendProfiles = [];
     if (friendIds.length) {
-      let profilesResult = await client.from("ochre_player_directory").select("user_id,player_id,display_name,username,avatar_key,country_code").in("user_id", friendIds);
+      let profilesResult = await client.from("ochre_player_directory").select("user_id,player_id,display_name,username,avatar_key,country_code,show_presence").in("user_id", friendIds);
       if (profilesResult.error) profilesResult = await client.from("ochre_profiles").select("user_id,player_id,display_name").in("user_id", friendIds);
       if (!profilesResult.error) friendProfiles = profilesResult.data || [];
     }
