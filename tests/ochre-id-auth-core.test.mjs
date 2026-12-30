@@ -121,7 +121,8 @@ test("new and replacement passwords enforce the full server-side policy while le
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
   assert.match(source, /function validNewPassword\(value\)/);
-  assert.match(source, /Array\.from\(value\)\.length >= 12/);
+  assert.match(source, /const characters = Array\.from\(value\)\.length/);
+  assert.match(source, /return characters >= 12/);
   assert.match(source, /\\p\{Ll\}/);
   assert.match(source, /\\p\{Lu\}/);
   assert.match(source, /\\p\{N\}/);
