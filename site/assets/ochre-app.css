@@ -518,3 +518,8 @@ body.ochre-app{background:linear-gradient(145deg,#111410 0%,#0d100e 58%,#12110e 
 .founder-info h1{font-size:clamp(2.6rem,4.5vw,4.4rem);overflow-wrap:normal;word-break:normal}
 @media(max-width:900px){.founder-layout{grid-template-columns:minmax(150px,.55fr) minmax(0,1fr)}.founder-emblem{width:136px;height:136px}}
 @media(max-width:680px){.founder-layout{grid-template-columns:1fr}.founder-emblem{width:132px;height:132px}}
+
+
+/* Kokvara Oath preview uses the same optical mark size as the upcoming-project question mark. */
+.preview-game-icon img.preview-tree-mark{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;object-fit:contain;object-position:center;padding:0;margin:0;background:transparent}
+@media(max-width:680px){.preview-game-icon img.preview-tree-mark{width:38px;height:38px;min-width:38px;min-height:38px;max-width:38px;max-height:38px}}
