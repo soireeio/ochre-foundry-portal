@@ -209,7 +209,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   function showMfaBlocked(tr, en) {
     $("#auth-panel").hidden = false; $("#passport-panel").hidden = true;
     $("#auth-mode-switch").hidden = true;
-    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#legacy-login-link").hidden = true; $("#recovery-form").hidden = true; $("#legacy-form").hidden = true; $("#auth-mode-switch").hidden = true;
+    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#legacy-login-link").hidden = true; $("#recovery-form").hidden = true; $("#legacy-form").hidden = true;
     $("#mfa-login-form").hidden = false;
     $("#mfa-login-code").disabled = true;
     $("#mfa-login-form button[type='submit']").disabled = true;
