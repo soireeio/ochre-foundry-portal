@@ -241,6 +241,7 @@ test("privileged account actions enforce verified MFA assurance server-side", as
   const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
   assert.match(source, /admin\.auth\.admin\.mfa\.listFactors\(\{ userId:/);
   assert.match(source, /claims\.aal === "aal2"/);
+  assert.match(source, /userClient\.auth\.getUser\(token\)/);
   for (const [action, nextAction] of [
     ["claim", "recover"],
     ["change_password", "generate_recovery_codes"],
