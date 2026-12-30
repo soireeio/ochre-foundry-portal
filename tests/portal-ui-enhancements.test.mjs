@@ -330,3 +330,13 @@ test("Ochre ID profile controls persist server-side and security/cloud panels us
   assert.match(auth, /ochre_player_blocks/);
   assert.match(auth, /ochre_player_presence/);
 });
+
+test("Ochre ID presence stops on sign-out and MFA audit events are state-verified", async () => {
+  const auth = await read("../site/assets/ochre-id.js");
+  const edge = await read("../supabase/functions/ochre-id-auth/index.ts");
+  assert.match(auth, /ochreIDPresenceTimer\)\s*\{\s*clearInterval/);
+  assert.match(auth, /record_mfa_event/);
+  assert.match(edge, /action === "record_mfa_event"/);
+  assert.match(edge, /mfa_state_mismatch/);
+  assert.match(edge, /recordSecurityEvent\(auth\.user\.id, eventType/);
+});
