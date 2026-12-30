@@ -27,6 +27,31 @@ test("announcements are a bilingual text-first feed",()=>{
  assert.ok(announcements.every(x=>x.date?.tr&&x.date?.en&&x.title?.tr&&x.title?.en&&x.body?.tr&&x.body?.en));
 });
 
+
+test("announcements render as a searchable, categorized editorial feed",()=>{
+ const html=read("site/index.html"),js=read("site/assets/ochre-app.js"),css=read("site/assets/ochre-app.css");
+ const announcements=JSON.parse(read("site/data/announcements.json"));
+ assert.ok(html.includes('id="announcement-search"'));
+ assert.ok(html.includes('data-announcement-filter="development"'));
+ assert.ok(html.includes('id="announcement-count"'));
+ assert.ok(js.includes("function renderAnnouncements()"));
+ assert.ok(js.includes("ochre-news-default-change"));
+ assert.ok(js.includes("announcement-card"));
+ assert.ok(css.includes(".announcement-card.is-featured"));
+ assert.ok(announcements.every(x=>x.publishedAt&&x.category&&x.title?.tr&&x.title?.en));
+});
+test("settings provide a compact single language selector and persistent news preferences",()=>{
+ const layout=read("site/assets/shared-layout.js"),layoutCss=read("site/assets/shared-layout.css"),js=read("site/assets/ochre-app.js");
+ for(const tab of ["general","appearance","accessibility","news","account"])assert.ok(layout.includes('data-settings-tab=\\\"'+tab+'\\\"'),tab+" settings tab missing");
+ for(const page of ["general","appearance","accessibility","news","account"])assert.ok(layout.includes('data-settings-page=\\\"'+page+'\\\"'),page+" settings page missing");
+ assert.ok(layout.includes("data-news-default"));
+ assert.ok(layout.includes('localStorage.setItem("ochre-news-default"'));
+ assert.ok(layout.includes("ochre-news-default-change"));
+ assert.ok(layoutCss.includes(".of-news-preference-options"));
+ assert.ok(layoutCss.includes("grid-template-columns:repeat(2,minmax(0,1fr))"));
+ assert.ok(js.includes('const languageToggle=$("#language-toggle");if(languageToggle)'));
+});
+
 test("the app has exactly five requested sections and no games tab",()=>{
  const html=read("site/index.html");
  for(const id of ["ana-sayfa","on-izlemeler","duyurular","indir","profil"])assert.ok(html.includes('data-section="'+id+'"'));
