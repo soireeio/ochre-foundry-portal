@@ -677,3 +677,10 @@ Updated: 2026-12-29
 - Tarayıcıda masaüstü/390px mobil ekran görüntüsü ve gerçek etkileşim QA'sı yapılamadı: preview URL mevcut web açma aracında erişilemedi; yerel çalışma ortamında dış DNS erişimi yok; ücretli screenshot/browsing servisi kullanılmadı. Bu kabul maddeleri tamamlanmış sayılmaz.
 
 - Hesap rotasında ortak portal üst başlığı `position:static` olarak zorlandı ve ortak sabit kaydırma göstergesi gizlendi; böylece scroll sırasında içerik üzerine çubuk binmez.
+
+## 2026-12-30 — Ochre ID son kabul kontrolü
+- Son kod commit'i `5d2bdd4f2d75b0eb16fd202d091388ffd4e5c1d2`; Cloudflare Pages branch preview başarıyla dağıtıldı: `https://6e68efda.ochre-foundry.pages.dev/account/` (branch alias: `https://feat-ochre-id-redesign.ochre-foundry.pages.dev/account/`).
+- GitHub Actions run `52807690517`: 49 test geçti, 0 başarısız. Cloudflare Pages check: success. JS parse PASS; CSS braces 235/235; HTML duplicate IDs 0.
+- PR #25 açık, merge edilmedi. `main` ve `ochre-foundry-portal` üretim dalı değiştirilmedi; production deployment yok.
+- Masaüstü ve 390px gerçek tarayıcı ekran görüntüsü alınamadı. Web inspection preview adresini açamadı ve çalışma ortamının dış DNS erişimi yok; ücretli screenshot aracı kullanılmadı. Bu görsel QA kabul maddesi açık kalıyor.
+- Profil API'sinde kullanıcı adı handle alanı bulunmadığından arayüz `@username` uydurmaz; mevcut OCH- oyuncu kimliği gösterilir. Avatar/ülke cihaz yerel tercihi olarak kalır. Cihaz geçmişi, güvenlik olay günlüğü, presence ve bulut kota/senkron çatışma verileri mevcut API'de yoktur; UI bunları tamamlanmış gibi göstermez.
