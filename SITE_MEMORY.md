@@ -631,3 +631,4 @@ Updated: 2026-12-29
 - Auth submit akışı artık ağ hatalarında düğme durumunu finally ile geri alıyor ve Supabase'in signup_disabled / otp_disabled yanıtlarını genel hata yerine açıkça bildiriyor.
 - Supabase Auth günlüklerinde 2026-12-30 tarihinde /signup için 422 signup_disabled ve /otp için 422 otp_disabled görüldü. Proje aktif; sorun kayıt sağlayıcısının/instance kayıt ayarının kapalı olması. Mevcut Supabase bağlantı araçları Auth signup ayarını değiştiren bir işlem sunmadığından ayar değişikliği ve başarılı gerçek kayıt doğrulaması henüz yapılamadı.
 - Kaynak testleri eklendi; canlı tarayıcı/FPS doğrulaması bu aşamada mevcut değil.
+- Takip düzeltmesi: 820px genişliğindeki yatay telefon/tablet görünümünde de alt gezinmenin kullanılabilmesi için alt menü ve beş kolon düzeni 900px altına genişletildi; aktif sekme işaretçisi de beş kolonla hizalandı.
