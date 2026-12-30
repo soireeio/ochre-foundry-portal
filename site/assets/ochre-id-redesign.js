@@ -93,6 +93,53 @@ const layers=make("div","id-layer-status");layers.innerHTML='<div><span>Ochre ID
 if(profileForm){
 profileForm.classList.add("id-profile-edit-form");const oldSave=$("button[type=submit]",profileForm);if(oldSave){oldSave.classList.add("id-hidden-save");oldSave.textContent="Kaydet";}
 }
+const profileUser=document.documentElement.dataset.ochreUsername||"";
+const profileUserId=document.documentElement.dataset.ochreUserId||"guest";
+if(identityCopy){
+ const username=make("small","id-profile-username",profileUser?"@"+profileUser:"Kullanıcı adı doğrulanamadı");
+ username.setAttribute("aria-label","Ochre kullanıcı adı");
+ const bioPreview=make("p","id-profile-bio-preview","");
+ const bioKey="ochre-id-bio:"+profileUserId;
+ let savedBio="";
+ try{savedBio=localStorage.getItem(bioKey)||"";}catch{}
+ bioPreview.textContent=savedBio;
+ identityCopy.append(username,bioPreview);
+}
+const bioEditor=make("div","id-profile-bio-editor");
+const bioLabel=make("label","","Hakkımda");bioLabel.htmlFor="id-profile-bio-input";
+const bioInput=make("textarea","id-profile-bio-input");bioInput.id="id-profile-bio-input";bioInput.maxLength=160;bioInput.rows=2;bioInput.placeholder="Kendini kısaca tanıt…";bioInput.setAttribute("aria-describedby","id-profile-bio-meta");
+const bioMeta=make("div","id-profile-bio-meta");bioMeta.id="id-profile-bio-meta";bioMeta.setAttribute("aria-live","polite");
+const bioCount=make("span","id-profile-bio-count","0 / 160");
+const bioSave=make("button","id-profile-bio-save","Biyografiyi kaydet");bioSave.type="button";
+const bioStatus=make("span","id-profile-bio-status","");bioStatus.setAttribute("role","status");bioStatus.setAttribute("aria-live","polite");
+bioMeta.append(bioCount,bioStatus);bioEditor.append(bioLabel,bioInput,bioMeta,bioSave);
+profileSettings.append(bioEditor);
+const bioKey="ochre-id-bio:"+profileUserId;
+let profileBio="";
+try{profileBio=localStorage.getItem(bioKey)||"";}catch{}
+bioInput.value=profileBio;bioCount.textContent=profileBio.length+" / 160";
+const bioPreviewNode=$("#id-profile-bio-preview");
+if(bioPreviewNode){bioPreviewNode.textContent=profileBio;bioPreviewNode.hidden=!profileBio;}
+bioInput.addEventListener("input",()=>{bioCount.textContent=bioInput.value.length+" / 160";bioSave.disabled=bioInput.value.trim()===profileBio;});
+bioSave.disabled=true;
+bioSave.addEventListener("click",()=>{
+ const next=bioInput.value.trim();
+ try{localStorage.setItem(bioKey,next);}catch{bioStatus.textContent="Bu cihazda saklama kullanılamıyor.";return;}
+ profileBio=next;if(bioPreviewNode){bioPreviewNode.textContent=next;bioPreviewNode.hidden=!next;}
+ bioStatus.textContent="Biyografi bu cihazda kaydedildi.";bioSave.disabled=true;
+});
+const completion=make("div","id-profile-completion"),completionTop=make("div","id-profile-completion-top");
+const completionLabel=make("strong","","Profil tamamlama"),completionValue=make("span","","0%");
+const completionTrack=make("div","id-profile-completion-track"),completionFill=make("span","");completionTrack.append(completionFill);
+completionTop.append(completionLabel,completionValue);completion.append(completionTop,completionTrack);profile.insertBefore(completion,profileSettings);
+const syncProfileCompletion=()=>{
+ const fields=[Boolean(profileUser),Boolean($("#display-name")?.value.trim()),Boolean(currentAvatar&&currentAvatar!=="star"),Boolean(currentCountry),Boolean(profileBio)];
+ const score=Math.round(fields.filter(Boolean).length/fields.length*100);
+ completionValue.textContent=score+"%";completionFill.style.width=score+"%";
+};
+syncProfileCompletion();
+$("#display-name")?.addEventListener("input",syncProfileCompletion);
+bioSave.addEventListener("click",syncProfileCompletion);
 if(sec){
 const score=make("div","id-security-overview");score.innerHTML='<div class="id-security-ring"><span>—</span><small>PUAN</small></div><div><strong>Güvenlik durumu</strong><p>Sayısal güvenlik puanı servisi bağlı değil.</p><div class="id-security-tip" id="id-security-tip">İki adımlı doğrulama durumu kontrol ediliyor.</div></div>';
 const secHeading=$(".section-heading",sec);if(secHeading)secHeading.after(score);
