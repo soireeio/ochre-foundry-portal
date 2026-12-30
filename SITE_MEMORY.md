@@ -667,3 +667,5 @@ Updated: 2026-12-29
 - Steam/Google Play platform bağlantısı ve tamamlanmamış platform özellikleri tamamlanmış gibi gösterilmez. CI, Cloudflare preview, 390px/masaüstü tarayıcı ekran görüntüsü ve görsel QA bu aşamada bekleniyor.
 
 - UI denetiminde profil tablosunda yalnızca user_id, player_id, display_name, created_at alanları bulundu; avatar/ülke için sunucu alanı yok. Oturum cihaz envanteri, güvenlik olay günlüğü, presence, bulut kota/boyut alanları da mevcut istemci sorgularında bulunmuyor. Bu nedenle arayüz bu verileri uydurmaz; avatar/ülke yalnızca cihaz yerel tercihi olarak kalır.
+
+- Mobilde alt gezinme yalnızca oturum açılmış Passport görünürken açılır. Avatar seçim penceresinin X ile kapatılması bekleyen onayı da iptal eder. Arkadaş istekleri ve mevcut arkadaşlar ayrı gruplandırılır; çevrimiçi presence uydurulmaz. Oyun kütüphanesinde Kokvara Oath ilk sıraya alınır; son oturum bilgisi varsa son oynanan rafına taşınır.

@@ -150,7 +150,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .account-data-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--id-line)}
 .of-account-page .account-data-tools strong{font-size:.78rem}.of-account-page .account-data-tools .form-hint{max-width:480px}
 .of-account-page .dashboard-status{margin:12px 0;color:var(--id-muted)}
-.of-account-page .id-mobile-nav{display:none}
+.of-account-page .id-mobile-nav{display:none}.of-account-page .id-mobile-nav[hidden]{display:none!important}.of-account-page .id-friend-group-title{margin:18px 0 4px;color:var(--id-muted);font-size:.65rem;font-weight:600;letter-spacing:.04em}.of-account-page .id-platform-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.of-account-page .id-platform-plan>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid var(--id-line);border-radius:8px;background:var(--id-surface)}.of-account-page .id-platform-plan span{color:var(--id-text);font-size:.7rem}.of-account-page .id-platform-plan strong{color:var(--id-muted);font-size:.6rem;font-weight:550}
 @media(max-width:760px){
 .of-account-page .account-layout{width:min(100% - 24px,640px);padding:22px 0 120px}
 .of-account-page .passport-top{margin-bottom:16px;padding-bottom:13px}.of-account-page .passport-top h2{font-size:1.05rem}

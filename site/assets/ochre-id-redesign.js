@@ -78,7 +78,7 @@ if(stats){
 stats.hidden=true;profile.append(statGrid);
 const level=make("div","id-level-row"),levelValue=make("strong","id-level-value","Seviye —"),xpValue=make("span","id-xp-value","— XP"),track=make("div","id-xp-track");track.innerHTML="<span></span>";level.append(levelValue,xpValue);profile.append(level,track);
 const sync=()=>{const gamesValue=$("#stat-games")?.textContent?.trim()||"",play=$("#stat-playtime")?.textContent?.trim()||"",ach=$("#stat-achievements")?.textContent?.trim()||"",empty=(!gamesValue||gamesValue==="0")&&(!play||play==="0 dk");
-const p=$("#id-value-stat-playtime"),a=$("#id-value-stat-achievements");if(p)p.textContent=empty?"-":play;if(a)a.textContent=ach==="0"?"-":ach;
+const p=$("#id-value-stat-playtime"),a=$("#id-value-stat-achievements");if(p)p.textContent=empty?"-":play;if(a)a.textContent=ach==="0"&&!document.querySelector("#achievements-list .achievement-row")?"-":ach;
 levelValue.textContent=empty?"Seviye —":($("#stat-level")?.textContent||"Seviye —");xpValue.textContent=empty?"— XP":($("#stat-xp")?.textContent||"— XP");track.querySelector("span").style.width="0%";};
 const obs=new MutationObserver(sync);["#stat-games","#stat-playtime","#stat-achievements","#stat-level","#stat-xp"].map($).filter(Boolean).forEach(n=>obs.observe(n,{childList:true,characterData:true,subtree:true}));sync();
 profile.append(make("p","id-data-note","Oyun verisi bağlanınca dolacak."));
@@ -118,13 +118,19 @@ if(friendList)new MutationObserver(()=>{
  friendList.replaceChildren();
  groups.forEach(([label,items])=>{const group=make("section","id-friend-group"),heading=make("h4","id-friend-group-title",label);group.append(heading,...items);friendList.append(group);});
 }).observe(friendList,{childList:true});
+const activityRows=$("#activity-list");
+if(activityRows)new MutationObserver(()=>{
+ const first=activityRows.querySelector(".activity-row");
+ const shelf=$("#games-section .id-recent-shelf");
+ if(first&&shelf){const title=first.querySelector("strong")?.textContent||"Oyun";const meta=first.querySelector("span")?.textContent||"Son oturum";shelf.innerHTML="<div><strong>Son Oynanan</strong><span></span></div>";shelf.querySelector("span").textContent=title+" · "+meta;}
+}).observe(activityRows,{childList:true,subtree:true});
 const libraryList=$("#games-list");
 if(libraryList)new MutationObserver(()=>{
  const cards=[...libraryList.querySelectorAll(".game-card")];
  const first=cards.find(card=>(card.querySelector("h4")?.textContent||"").toLocaleLowerCase("tr-TR").includes("kokvara oath"));
  if(first&&libraryList.firstElementChild!==first)libraryList.insertBefore(first,libraryList.firstElementChild);
 }).observe(libraryList,{childList:true,subtree:true});
-if(cloudSec){const storage=make("div","id-storage-overview");storage.innerHTML='<div class="id-storage-ring">—</div><div><strong>Depolama kullanımı</strong><p>Kota ve dosya boyutu ölçümü mevcut kayıt API’sinde bulunmuyor.</p></div>';const list=$(".save-list",cloudSec);if(list)cloudSec.insertBefore(storage,list);cloudSec.append(make("p","id-data-note","Kayıt revizyonları ve güncelleme zamanları gösterilir. Boyut ve senkron çakışması bilgisi mevcut veri modelinde bulunmuyor."));}
+if(cloudSec){const storage=make("div","id-storage-overview");storage.innerHTML='<div class="id-storage-ring">—</div><div><strong>Depolama kullanımı</strong><p>Kota ve dosya boyutu ölçümü mevcut kayıt API’sinde bulunmuyor.</p></div>';const list=$(".save-list",cloudSec);if(list)cloudSec.insertBefore(storage,list);cloudSec.append(make("p","id-data-note","Kayıt revizyonları ve güncelleme zamanları gösterilir. Boyut ve senkron çakışması bilgisi mevcut veri modelinde bulunmuyor."));}const platformPlan=make("div","id-platform-plan");platformPlan.innerHTML='<div><span>Steam</span><strong>Planlanan</strong></div><div><span>Google Play</span><strong>Planlanan</strong></div>';if(connections)connections.append(platformPlan);
 const confirm=make("div","id-confirm-bar");confirm.hidden=true;confirm.setAttribute("role","group");confirm.setAttribute("aria-label","Değişiklik onayı");confirm.innerHTML='<span id="id-confirm-label">Değişiklik kaydedilsin mi?</span><div><button type="button" class="id-confirm-yes">Evet</button><button type="button" class="id-confirm-no">Hayır</button></div>';document.body.append(confirm);
 const modal=make("div","id-avatar-modal");modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","id-avatar-modal-title");
 modal.innerHTML='<div class="id-modal-backdrop" data-avatar-close></div><div class="id-avatar-sheet"><div class="id-modal-top"><div><span>OCHRE ID / PROFİL</span><h2 id="id-avatar-modal-title">Avatar seç</h2></div><button type="button" class="id-modal-close" data-avatar-close aria-label="Kapat">×</button></div><div class="id-avatar-preview"><div id="id-avatar-preview-icon"></div><strong id="id-avatar-preview-name">Oyuncu</strong><small id="id-avatar-preview-handle">Ochre ID</small></div><div class="id-avatar-grid" id="id-avatar-grid"></div><p class="id-local-note">Avatar tercihi bu cihazda saklanır; hesaplar arasında eşitlenmez.</p></div>';document.body.append(modal);
@@ -133,7 +139,7 @@ const countryNames={TR:"🇹🇷 Türkiye",US:"🇺🇸 ABD",GB:"🇬🇧 Birle�
 function renderAvatar(key){if(!avatarButton)return;avatarButton.dataset.avatarKey=key;avatarButton.innerHTML=icon(key)+'<span class="id-avatar-pencil" aria-hidden="true">✎</span>';avatarButton.setAttribute("aria-label","Avatarı değiştir: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));}
 function showConfirm(label,yes,no){pending={yes,no};$("#id-confirm-label",confirm).textContent=label;confirm.hidden=false;confirm.classList.add("is-visible");}
 function hideConfirm(){confirm.hidden=true;confirm.classList.remove("is-visible");pending=null;}
-function closeAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);modal.classList.remove("is-open");modal.hidden=true;}
+function closeAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);modal.classList.remove("is-open");modal.hidden=true;hideConfirm();}
 function saveAvatar(){currentAvatar=selectedAvatar;safeSet("ochre-id-avatar",currentAvatar);renderAvatar(currentAvatar);closeAvatar();hideConfirm();}
 function cancelAvatar(){closeAvatar();hideConfirm();}
 function openAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);$("#id-avatar-preview-icon",modal).innerHTML=icon(currentAvatar);$("#id-avatar-preview-name",modal).textContent=playerName?.textContent||"Oyuncu";$("#id-avatar-preview-handle",modal).textContent=playerId?.textContent||"Ochre ID";$("#id-avatar-grid",modal).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===currentAvatar)));modal.hidden=false;if(motionOK)modal.classList.add("is-open");$(".id-modal-close",modal)?.focus();}
@@ -150,14 +156,15 @@ if(profileForm){
 const input=$("#display-name"),status=$("#profile-status");
 input?.addEventListener("input",()=>{if(input.value.trim()===savedName){hideConfirm();return;}showConfirm("Görünen ad değişikliği kaydedilsin?",()=>profileForm.requestSubmit(),()=>{input.value=savedName;hideConfirm();});});
 if(status)new MutationObserver(()=>{const s=status.textContent||"";if(s.includes("güncellendi")||s.includes("updated")){savedName=input.value;if(playerName)playerName.textContent=savedName||"Oyuncu";hideConfirm();}}).observe(status,{childList:true,characterData:true,subtree:true});
+if(playerName)new MutationObserver(()=>{savedName=input?.value||savedName;}).observe(playerName,{childList:true,characterData:true,subtree:true});
 }
 function activate(key){panels.forEach((p,k)=>{const active=k===key;p.hidden=!active;p.classList.toggle("is-active",active);buttons.get(k)?.setAttribute("aria-selected",String(active));buttons.get(k)?.classList.toggle("is-active",active);});passport.dataset.activeTab=key;syncMobile();}
 nav.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)activate(b.dataset.tab);});
 const mobile=make("nav","id-mobile-nav");mobile.setAttribute("aria-label","Ochre ID alt gezinme");
-defs.forEach(([key])=>{const b=make("button","id-mobile-tab");b.type="button";b.dataset.tab=key;b.innerHTML=buttons.get(key).innerHTML;b.addEventListener("click",()=>activate(key));mobile.append(b);});document.body.append(mobile);
+defs.forEach(([key])=>{const b=make("button","id-mobile-tab");b.type="button";b.dataset.tab=key;b.innerHTML=buttons.get(key).innerHTML;b.addEventListener("click",()=>activate(key));mobile.append(b);});document.body.append(mobile);mobile.hidden=passport.hidden;
 function syncMobile(){mobile.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===passport.dataset.activeTab;b.classList.toggle("is-active",active);b.setAttribute("aria-current",active?"page":"false");});}
 activate("profile");
-function onPassport(){if(passport.hidden)return;const input=$("#display-name");if(input?.value)savedName=input.value;renderAvatar(currentAvatar);if(currentCountry)setCountry(currentCountry);}
+function onPassport(){mobile.hidden=passport.hidden;if(passport.hidden)return;const input=$("#display-name");if(input?.value)savedName=input.value;renderAvatar(currentAvatar);if(currentCountry)setCountry(currentCountry);}
 new MutationObserver(onPassport).observe(passport,{attributes:true,attributeFilter:["hidden"]});if(!passport.hidden)onPassport();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!modal.hidden)closeAvatar();if(!gameModal.hidden)gameModal.hidden=true;}});
 if(copyId)copyId.addEventListener("click",()=>{copyId.textContent="✓";window.setTimeout(()=>copyId.textContent="Kopyala",1100);});

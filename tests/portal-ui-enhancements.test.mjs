@@ -179,3 +179,14 @@ test("Ochre ID redesign keeps auth separate and exposes five responsive account 
   assert.match(css, /prefers-reduced-motion/);
   assert.doesNotMatch(css, /position:\s*sticky/);
 });
+
+
+test("Ochre ID mobile navigation hides while signed out and avatar cancel clears pending confirmation", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(ui, /mobile\.hidden=passport\.hidden/);
+  assert.match(ui, /modal\.hidden=true;hideConfirm\(\)/);
+  assert.match(ui, /platformPlan/);
+  assert.match(ui, /id-friend-group/);
+  assert.match(css, /\.id-mobile-nav\[hidden\]\{display:none!important\}/);
+});
