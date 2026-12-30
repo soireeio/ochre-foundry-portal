@@ -499,25 +499,33 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
     $("#auth-submit").setAttribute("aria-busy", "true");
     setStatus("#auth-status", authMode === "signup" ? "Yeni Ochre ID oluşturuluyor…" : "Giriş bağlantısı gönderiliyor…", authMode === "signup" ? "Creating your new Ochre ID…" : "Sending your sign-in link…");
     const redirectTo = new URL("/account/", window.location.origin).toString();
-    const result = authMode === "signup"
-      ? await client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })
-      : await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
-    $("#auth-submit").disabled = false;
-    $("#auth-submit").setAttribute("aria-busy", "false");
-    if (result.error) {
-      const detail = String(result.error.message || "");
-      if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
-        setStatus("#auth-status", "Bu adres Supabase Auth izinli yönlendirme listesinde değil. " + redirectTo + " adresini izinli URL listesine eklemek gerekiyor.", "This address is not in the Supabase Auth redirect allowlist. Add " + redirectTo + " to the allowed URL list.");
-      } else if (authMode === "login" && /not found|no user/i.test(detail)) {
-        setStatus("#auth-status", "Bu e-posta ile bir hesap bulunamadı. Önce yeni hesap oluştur.", "No account was found for this email. Create a new account first.");
-      } else {
-        setStatus("#auth-status", authMode === "signup" ? "Hesap oluşturma isteği tamamlanamadı. E-posta adresini kontrol edip tekrar dene." : "Giriş bağlantısı gönderilemedi. Lütfen daha sonra tekrar dene.", authMode === "signup" ? "The account could not be created. Check the email address and try again." : "The sign-in link could not be sent. Please try again later.");
+    try {
+      const result = authMode === "signup"
+        ? await client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })
+        : await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
+      if (result.error) {
+        const detail = String(result.error.message || "");
+        const code = String(result.error.code || "");
+        if (code === "signup_disabled" || code === "otp_disabled" || /Signups not allowed/i.test(detail)) {
+          setStatus("#auth-status", "Supabase tarafında yeni hesap kayıtları şu anda kapalı. Ochre ID kayıtları yeniden açılmadan hesap oluşturulamaz.", "New account registrations are currently disabled in Supabase. Account creation will remain unavailable until Ochre ID signups are re-enabled.");
+        } else if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
+          setStatus("#auth-status", "Bu adres Supabase Auth izinli yönlendirme listesinde değil. " + redirectTo + " adresini izinli URL listesine eklemek gerekiyor.", "This address is not in the Supabase Auth redirect allowlist. Add " + redirectTo + " to the allowed URL list.");
+        } else if (authMode === "login" && /not found|no user/i.test(detail)) {
+          setStatus("#auth-status", "Bu e-posta ile bir hesap bulunamadı. Önce yeni hesap oluştur.", "No account was found for this email. Create a new account first.");
+        } else {
+          setStatus("#auth-status", authMode === "signup" ? "Hesap oluşturma isteği tamamlanamadı. E-posta adresini kontrol edip tekrar dene." : "Giriş bağlantısı gönderilemedi. Lütfen daha sonra tekrar dene.", authMode === "signup" ? "The account could not be created. Check the email address and try again." : "The sign-in link could not be sent. Please try again later.");
+        }
+        return;
       }
-      return;
+      setAuthStep(2);
+      setStatus("#auth-status", authMode === "signup" ? "Doğrulama bağlantısı e-posta adresine gönderildi. Adresini doğruladığında Ochre ID hesabın oluşturulacak." : "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", authMode === "signup" ? "A verification link has been sent. Your Ochre ID will be created when you confirm your email." : "A sign-in link has been sent to your email. Check your inbox and spam folder.");
+      $("#auth-form").reset();
+    } catch (error) {
+      setStatus("#auth-status", "Kimlik doğrulama sunucusuna ulaşılamadı. Bağlantını kontrol edip tekrar dene.", "The authentication service could not be reached. Check your connection and try again.");
+    } finally {
+      $("#auth-submit").disabled = false;
+      $("#auth-submit").setAttribute("aria-busy", "false");
     }
-    setAuthStep(2);
-    setStatus("#auth-status", authMode === "signup" ? "Doğrulama bağlantısı e-posta adresine gönderildi. Adresini doğruladığında Ochre ID hesabın oluşturulacak." : "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", authMode === "signup" ? "A verification link has been sent. Your Ochre ID will be created when you confirm your email." : "A sign-in link has been sent to your email. Check your inbox and spam folder.");
-    $("#auth-form").reset();
   });
 
 
