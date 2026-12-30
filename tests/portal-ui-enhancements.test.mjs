@@ -390,3 +390,17 @@ test("Ochre ID workspace starts higher and keeps tab and action controls geometr
   assert.match(css, /\.id-profile-settings>\.id-save-privacy/);
   assert.match(css, /\.friend-search-row\{[^}]*align-items:stretch/);
 });
+
+
+test("Ochre ID AAA visual layer unifies profile identity and every workspace surface", async () => {
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(css, /AAA profile presentation/);
+  assert.match(css, /--id-copper:#c88a45/);
+  assert.match(css, /\.id-profile-hero\{[^}]*min-height:218px/);
+  assert.match(css, /\.id-stat-grid\{[^}]*border-color:var\(--id-border\)/);
+  assert.match(css, /\.id-privacy-toggle\{[^}]*min-height:48px/);
+  assert.match(css, /\.id-device-row\{[^}]*min-height:58px/);
+  assert.match(css, /\.game-card,.of-account-page \.save-card/);
+  assert.match(css, /\.id-mobile-nav\{[^}]*background:rgba\(20,20,22/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+});
