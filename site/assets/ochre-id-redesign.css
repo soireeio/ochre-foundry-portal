@@ -22,8 +22,6 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .id-panel-heading h2{margin:0;color:var(--id-text);font:650 clamp(1.35rem,2.4vw,1.8rem)/1.25 system-ui,sans-serif;letter-spacing:-.035em}
 @keyframes idPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .of-account-page #account-email{display:none!important}
-.of-account-page #player-id{display:block;max-width:100%;overflow:hidden;color:#d6d6dc;font:600 .75rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.04em;white-space:nowrap;text-overflow:ellipsis}
-.of-account-page #copy-player-id{flex:0 0 auto;min-height:28px;margin:0;padding:0 9px;border:1px solid var(--id-line);border-radius:6px;background:#ffffff08;color:var(--id-muted);font-size:.64rem}
 .of-account-page .id-data-note{margin:10px 0;color:var(--id-muted);font-size:.68rem;line-height:1.65}.of-account-page .id-row-chevron{color:var(--id-muted);font-size:1.2rem}
 .of-account-page .passport-section{margin:0;padding:20px 0 24px;border:0;border-top:1px solid var(--id-line);scroll-margin-top:20px}
 .of-account-page .section-heading{margin-bottom:14px}
@@ -110,7 +108,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .id-mobile-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:49px;padding:2px;border:0;background:none;color:var(--id-muted);font-size:.56rem;cursor:pointer}
 .of-account-page .id-mobile-tab.is-active{color:var(--id-ochre)}
 .of-account-page .id-confirm-bar{bottom:calc(66px + env(safe-area-inset-bottom));width:calc(100% - 20px);padding:10px 11px}
-.of-account-page .id-confirm-bar>span{font-size:.66rem}.of-account-page .id-confirm-bar button{min-width:57px;min-height:36px}.of-account-page #player-id{font-size:.67rem;letter-spacing:0}.of-account-page #copy-player-id{min-height:27px;padding:0 7px;font-size:.59rem}
+.of-account-page .id-confirm-bar>span{font-size:.66rem}.of-account-page .id-confirm-bar button{min-width:57px;min-height:36px}
 .of-account-page .game-list,.of-account-page .save-list,.of-account-page .license-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .of-account-page .game-card,.of-account-page .save-card,.of-account-page .license-card{padding:11px}
 .of-account-page .id-avatar-modal,.of-account-page .id-game-detail{place-items:end center}
@@ -241,7 +239,6 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .id-tab-content{width:100%;max-width:760px;min-height:0;margin:0 auto;padding-top:20px}
 .of-account-page .id-panel-heading{margin:0 0 16px}
 .of-account-page .id-panel-heading h2{font-size:1.18rem;letter-spacing:-.02em}
-.of-account-page #player-id{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .of-account-page .id-tab-panel :is(.security-section,.game-section,.friends-section,.cloud-section){border:0;border-radius:0;background:transparent;box-shadow:none}
 @media(max-width:760px){
  .of-account-page .account-layout{width:calc(100% - 28px);padding:10px 0 calc(92px + env(safe-area-inset-bottom))}
