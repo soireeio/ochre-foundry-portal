@@ -328,7 +328,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page #profile-panel>.id-panel-heading{display:none}
 .of-account-page #profile-panel .id-profile-hero{
   display:flex;align-items:center;gap:clamp(12px,2.4vw,22px);
-  width:100%;min-height:112px;margin:0;padding:14px 20px;
+  width:100%;min-height:clamp(88px,10vw,112px);margin:0;padding:clamp(11px,1.6vw,14px) clamp(14px,2.3vw,20px);
   border:1px solid rgba(217,164,65,.24);border-radius:999px;
   background:linear-gradient(110deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
   box-shadow:none;overflow:visible;
@@ -403,7 +403,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
   border-radius:999px;background:transparent;color:#f0c77e;font-size:.78rem;font-weight:650;
 }
 .of-account-page #profile-panel .id-stat-capsule{
-  width:100%;margin:18px 0 0;padding:15px 18px 14px;
+  width:100%;margin:18px 0 0;padding:clamp(12px,1.8vw,15px) clamp(9px,2vw,18px) 14px;
   border:1px solid var(--id-line);border-radius:999px;
   background:rgba(255,255,255,.022);box-shadow:none;
 }
@@ -413,16 +413,16 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 .of-account-page #profile-panel .id-stat-item{
   display:flex;flex-direction:column;justify-content:center;gap:4px;
-  min-width:0;min-height:56px;margin:0;padding:4px 12px;border:0;
+  min-width:0;min-height:56px;margin:0;padding:4px clamp(7px,1.2vw,12px);border:0;
   border-radius:0;background:transparent;box-shadow:none;
 }
 .of-account-page #profile-panel .id-stat-item+.id-stat-item{border-left:1px solid var(--id-line)}
 .of-account-page #profile-panel .id-stat-value{
-  display:block;color:var(--id-text);font:650 1.12rem/1.2 system-ui,sans-serif;
+  display:block;color:var(--id-text);font:650 clamp(1rem,2vw,1.12rem)/1.2 system-ui,sans-serif;
   font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
 }
 .of-account-page #profile-panel .id-stat-label{
-  display:block;color:#c2bcb1;font-size:.68rem;line-height:1.3;
+  display:block;color:#c2bcb1;font-size:clamp(.63rem,.8vw,.68rem);line-height:1.3;
 }
 .of-account-page #profile-panel .id-level-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -501,21 +501,11 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 .of-account-page .id-status-toast{
   position:fixed;z-index:80;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));
-  width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;
+  width:max-content;max-width:calc(100vw - 32px);margin:0;padding:10px 16px;
   border:1px solid rgba(217,164,65,.28);border-radius:999px;
   background:rgba(24,24,28,.96);color:#eee9df;font-size:.76rem;line-height:1.35;
   opacity:0;visibility:hidden;transform:translate(-50%,8px);pointer-events:none;
   transition:opacity .18s ease,transform .18s ease,visibility .18s;
 }
 .of-account-page .id-status-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
-@media(max-width:480px){
-  .of-account-page #profile-panel .id-profile-hero{padding:11px 14px;min-height:88px}
-  .of-account-page #profile-panel .id-stat-capsule{padding:12px 9px 11px}
-  .of-account-page #profile-panel .id-stat-item{padding-inline:7px}
-  .of-account-page #profile-panel .id-stat-value{font-size:1rem}
-  .of-account-page #profile-panel .id-stat-label{font-size:.63rem}
-  .of-account-page #profile-panel .id-profile-field-meta,
-  .of-account-page #profile-panel .id-profile-field-meta small,
-  .of-account-page #profile-panel .id-profile-field-count,
-  .of-account-page #profile-panel .id-profile-bio-count{font-size:.72rem}
-}
+
