@@ -287,7 +287,7 @@ test("Ochre ID country selector includes a full ISO country list with localized 
 
 test("Ochre ID profile uses a 16px single-column page gutter and clears the bottom navigation", async () => {
   const css = await read("../site/assets/ochre-id-redesign.css");
-  assert.match(css, /account-layout:has\(#profile-panel\.is-active\)\{[^}]*width:min\(860px,calc\(100% - 32px\)\)/);
+  assert.match(css, /account-layout:has\(#profile-panel\.is-active\)\{[^}]*width:calc\(100% - 32px\)/);
   assert.match(css, /#profile-panel\{[^}]*var\(--profile-nav-clearance\)/);
   assert.match(css, /\.id-mobile-tab\{[^}]*min-height:52px/);
 });
