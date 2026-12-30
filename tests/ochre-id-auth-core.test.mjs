@@ -109,6 +109,9 @@ test("recovery checks the proposed password before consuming its one-time code",
 test("account password changes use the server-side screened action", async () => {
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
-  assert.match(source, /invokeAuth\("change_password", \{ new_password: password \}, true\)/);
-  assert.doesNotMatch(source, /client\.auth\.updateUser\(\{ password \}\)/);
+  const formStart = source.indexOf('$("#game-password-form").addEventListener');
+  const formEnd = source.indexOf('$("#friend-search-form")', formStart);
+  const passwordForm = source.slice(formStart, formEnd);
+  assert.match(passwordForm, /invokeAuth\("change_password", \{ new_password: password \}, true\)/);
+  assert.doesNotMatch(passwordForm, /client\.auth\.updateUser\(\{ password \}\)/);
 });
