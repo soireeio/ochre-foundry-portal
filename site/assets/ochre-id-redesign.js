@@ -93,8 +93,8 @@ const layers=make("div","id-layer-status");layers.innerHTML='<div><span>Ochre ID
 if(profileForm){
 profileForm.classList.add("id-profile-edit-form");const oldSave=$("button[type=submit]",profileForm);if(oldSave){oldSave.classList.add("id-hidden-save");oldSave.textContent="Kaydet";}
 }
-const profileUser=document.documentElement.dataset.ochreUsername||"";
-const profileUserId=document.documentElement.dataset.ochreUserId||"guest";
+let profileUser=document.documentElement.dataset.ochreUsername||"";
+let profileUserId=document.documentElement.dataset.ochreUserId||"guest";
 if(identityCopy){
  const username=make("small","id-profile-username",profileUser?"@"+profileUser:"Kullanıcı adı doğrulanamadı");
  username.setAttribute("aria-label","Ochre kullanıcı adı");
@@ -114,7 +114,7 @@ const bioSave=make("button","id-profile-bio-save","Biyografiyi kaydet");bioSave.
 const bioStatus=make("span","id-profile-bio-status","");bioStatus.setAttribute("role","status");bioStatus.setAttribute("aria-live","polite");
 bioMeta.append(bioCount,bioStatus);bioEditor.append(bioLabel,bioInput,bioMeta,bioSave);
 profileSettings.append(bioEditor);
-const bioKey="ochre-id-bio:"+profileUserId;
+let bioKey="ochre-id-bio:"+profileUserId;
 let profileBio="";
 try{profileBio=localStorage.getItem(bioKey)||"";}catch{}
 bioInput.value=profileBio;bioCount.textContent=profileBio.length+" / 160";
@@ -208,7 +208,7 @@ defs.forEach(([key])=>{const b=make("button","id-mobile-tab");b.type="button";b.
 function syncMobile(){mobile.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===passport.dataset.activeTab;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});}
 mobile.addEventListener("keydown",event=>moveTab(event,mobile));
 activate("profile");
-function onPassport(){mobile.hidden=passport.hidden;if(passport.hidden)return;const input=$("#display-name");if(input?.value)savedName=input.value;renderAvatar(currentAvatar);if(currentCountry)setCountry(currentCountry);}
+function onPassport(){mobile.hidden=passport.hidden;if(passport.hidden)return;profileUser=document.documentElement.dataset.ochreUsername||"";profileUserId=document.documentElement.dataset.ochreUserId||"guest";bioKey="ochre-id-bio:"+profileUserId;const username=$("#id-profile-username");if(username)username.textContent=profileUser?"@"+profileUser:"Kullanıcı adı doğrulanamadı";profileBio=safeGet(bioKey,"");if(bioInput){bioInput.value=profileBio;bioCount.textContent=profileBio.length+" / 160";bioSave.disabled=true;}if(bioPreviewNode){bioPreviewNode.textContent=profileBio;bioPreviewNode.hidden=!profileBio;}const input=$("#display-name");if(input?.value)savedName=input.value;renderAvatar(currentAvatar);if(currentCountry)setCountry(currentCountry);syncProfileCompletion();}
 new MutationObserver(onPassport).observe(passport,{attributes:true,attributeFilter:["hidden"]});if(!passport.hidden)onPassport();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!modal.hidden)closeAvatar();if(!gameModal.hidden)gameModal.hidden=true;}});
 if(copyId)copyId.addEventListener("click",()=>{copyId.textContent="✓";window.setTimeout(()=>copyId.textContent="Kopyala",1100);});
