@@ -37,15 +37,6 @@ create index if not exists ochre_player_directory_player_id_idx
 alter table public.ochre_player_directory enable row level security;
 revoke all on public.ochre_player_directory from anon, authenticated;
 grant select on public.ochre_player_directory to authenticated;
-create policy ochre_player_directory_select_unblocked
-  on public.ochre_player_directory for select to authenticated
-  using (
-    not exists (
-      select 1 from public.ochre_player_blocks b
-      where (b.blocker_id = (select auth.uid()) and b.blocked_id = ochre_player_directory.user_id)
-         or (b.blocker_id = ochre_player_directory.user_id and b.blocked_id = (select auth.uid()))
-    )
-  );
 
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;
@@ -148,6 +139,16 @@ create policy ochre_player_blocks_insert_owner
 create policy ochre_player_blocks_delete_owner
   on public.ochre_player_blocks for delete to authenticated
   using (blocker_id = (select auth.uid()));
+
+create policy ochre_player_directory_select_unblocked
+  on public.ochre_player_directory for select to authenticated
+  using (
+    not exists (
+      select 1 from public.ochre_player_blocks b
+      where (b.blocker_id = (select auth.uid()) and b.blocked_id = ochre_player_directory.user_id)
+         or (b.blocker_id = ochre_player_directory.user_id and b.blocked_id = (select auth.uid()))
+    )
+  );
 
 drop policy if exists ochre_friends_insert_requester on public.ochre_friends;
 create policy ochre_friends_insert_requester
