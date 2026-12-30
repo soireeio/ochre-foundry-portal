@@ -21,6 +21,8 @@
 <meta name="twitter:image" content="https://ochre-foundry.pages.dev/assets/kokvara-hero-background.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://ochre-foundry.pages.dev/#website","name":"Ochre Foundry","url":"https://ochre-foundry.pages.dev/","inLanguage":["tr","en"],"publisher":{"@id":"https://ochre-foundry.pages.dev/#organization"}},
+ {"@type":"WebPage","@id":"https://ochre-foundry.pages.dev/#webpage","url":"https://ochre-foundry.pages.dev/","name":"Ochre Foundry — Bağımsız Oyun Stüdyosu","isPartOf":{"@id":"https://ochre-foundry.pages.dev/#website"},"about":{"@id":"https://ochre-foundry.pages.dev/#organization"},"inLanguage":["tr","en"]},
  {"@type":"Organization","@id":"https://ochre-foundry.pages.dev/#organization","name":"Ochre Foundry","url":"https://ochre-foundry.pages.dev/","description":"Independent studio creating original worlds and stories.","founder":{"@id":"https://ochre-foundry.pages.dev/#founder"},"sameAs":["https://www.instagram.com/ochrefoundry/","https://www.youtube.com/@ochrefoundryy","https://x.com/OchreFoundryDev","https://www.threads.com/@ochrefoundry","https://www.tiktok.com/@soire_e0"]},
  {"@type":"Person","@id":"https://ochre-foundry.pages.dev/#founder","name":"Ufuk Yusuf Bükük","jobTitle":"Founder & Game Director","url":"https://ochre-foundry.pages.dev/#profil","worksFor":{"@id":"https://ochre-foundry.pages.dev/#organization"}},
  {"@type":"VideoGame","@id":"https://ochre-foundry.pages.dev/#kokvara-oath","name":"Kokvara Oath","url":"https://ochre-foundry.pages.dev/#on-izlemeler/kokvara-oath","gamePlatform":["Windows PC","Android"],"applicationCategory":"Game","genre":["Action-adventure","Role-playing game"],"inLanguage":["tr","en"],"author":{"@id":"https://ochre-foundry.pages.dev/#organization"},"publisher":{"@id":"https://ochre-foundry.pages.dev/#organization"}}
@@ -31,6 +33,7 @@
 <link rel="stylesheet" href="/assets/ochre-portal.css">
 <link rel="stylesheet" href="/assets/shared-layout.css">
 <link rel="stylesheet" href="/assets/ochre-app.css">
+<link rel="stylesheet" href="/assets/ochre-global-theme.css">
 <script src="/assets/ochre-app.js" defer></script>
 </head>
 <body class="ochre-app">
@@ -74,10 +77,11 @@
      <button class="announcement-filter" type="button" data-announcement-filter="development" aria-pressed="false" data-tr="Geliştirme" data-en="Development">Geliştirme</button>
      <button class="announcement-filter" type="button" data-announcement-filter="game" aria-pressed="false" data-tr="Oyunlar" data-en="Games">Oyunlar</button>
     </div>
-    <label class="announcement-search-wrap"><span aria-hidden="true">⌕</span><input id="announcement-search" type="search" autocomplete="off" placeholder="Duyurularda ara" aria-label="Duyurularda ara" data-aria-tr="Duyurularda ara" data-aria-en="Search announcements"></label>
+    <label class="announcement-search-wrap"><span aria-hidden="true">⌕</span><input id="announcement-search" type="search" autocomplete="off" placeholder="Duyurularda ara" data-placeholder-tr="Duyurularda ara" data-placeholder-en="Search announcements" aria-label="Duyurularda ara" data-aria-tr="Duyurularda ara" data-aria-en="Search announcements"></label>
    </div>
    <div class="announcement-feed-meta"><span data-tr="STÜDYODAN SON GELİŞMELER" data-en="LATEST FROM THE STUDIO">STÜDYODAN SON GELİŞMELER</span><span id="announcement-count" aria-live="polite">1 duyuru</span></div>
    <div class="announcement-feed" id="announcements-feed" aria-live="polite"></div>
+   <noscript><article class="announcement-noscript"><p>29 Aralık 2026 · Geliştirme Günlüğü</p><h2>Kokvara Oath geliştirme süreci devam ediyor</h2><p>Kokvara Oath’ın dünyası, anlatısı ve oynanış sistemleri üzerinde çalışmalar sürüyor. Oyun geliştirme aşamasındadır; henüz yayımlanmış bir sürüm veya çıkış tarihi bulunmamaktadır.</p></article></noscript>
   </section>
   <section class="app-section" id="section-indir" data-section-panel="indir" aria-labelledby="downloads-title" hidden>
    <div class="section-heading"><p class="eyebrow" data-tr="OYUNLAR VE YAYINLAR" data-en="GAMES AND RELEASES">OYUNLAR VE YAYINLAR</p><h1 id="downloads-title" data-tr="İndir" data-en="Download">İndir</h1><p data-tr="Ochre Foundry oyunlarının resmî indirme ve launcher bağlantıları." data-en="Official downloads and launcher links for Ochre Foundry games.">Ochre Foundry oyunlarının resmî indirme ve launcher bağlantıları.</p></div>
