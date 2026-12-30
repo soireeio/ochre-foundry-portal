@@ -675,3 +675,5 @@ Updated: 2026-12-29
 - GitHub Actions Node regresyon paketi 48/48 PASS, 0 başarısız (run `52807484270`). Cloudflare Pages branch preview son kod commit'inde başarılı: `https://9f2b11e3.ochre-foundry.pages.dev/account/`; üretim dağıtımı yapılmadı.
 - JavaScript parse PASS, CSS blok dengesi 235/235, HTML duplicate ID 0. Yeni dependency yok. Değişen dosyalar: `site/account/index.html`, `site/assets/ochre-id-redesign.js`, `site/assets/ochre-id-redesign.css`, `tests/portal-ui-enhancements.test.mjs`, `SITE_MEMORY.md`.
 - Tarayıcıda masaüstü/390px mobil ekran görüntüsü ve gerçek etkileşim QA'sı yapılamadı: preview URL mevcut web açma aracında erişilemedi; yerel çalışma ortamında dış DNS erişimi yok; ücretli screenshot/browsing servisi kullanılmadı. Bu kabul maddeleri tamamlanmış sayılmaz.
+
+- Hesap rotasında ortak portal üst başlığı `position:static` olarak zorlandı ve ortak sabit kaydırma göstergesi gizlendi; böylece scroll sırasında içerik üzerine çubuk binmez.

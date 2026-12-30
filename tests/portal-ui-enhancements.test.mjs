@@ -190,3 +190,10 @@ test("Ochre ID mobile navigation hides while signed out and avatar cancel clears
   assert.match(ui, /id-friend-group/);
   assert.match(css, /\.id-mobile-nav\[hidden\]\{display:none!important\}/);
 });
+
+
+test("Ochre ID page disables the shared sticky header and floating scroll rail", async () => {
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(css, /#of-site-header\{position:static!important/);
+  assert.match(css, /\.of-scroll-progress\{display:none!important\}/);
+});

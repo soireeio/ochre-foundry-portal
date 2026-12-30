@@ -196,3 +196,4 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .id-tab-panel,.of-account-page .id-avatar-sheet{animation:none!important}
 .of-account-page .id-tab-button,.of-account-page .id-mobile-tab,.of-account-page .id-avatar-option,.of-account-page .id-confirm-bar{transition:none!important}
 }
+.of-account-page #of-site-header{position:static!important;top:auto!important;z-index:auto!important}.of-account-page .of-scroll-progress{display:none!important}
