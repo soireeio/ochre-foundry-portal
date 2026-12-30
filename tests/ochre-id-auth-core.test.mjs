@@ -133,7 +133,9 @@ test("new and replacement passwords enforce the full server-side policy while le
     ["change_password", "body.new_password", "generate_recovery_codes"]
   ]) {
     const start = source.indexOf('if (action === "' + action + '")');
-    const end = source.indexOf('if (action === "' + nextAction + '")', start + 1);
+    const end = nextAction === "unknown_action"
+      ? source.indexOf('return json({ error: "unknown_action" }', start + 1)
+      : source.indexOf('if (action === "' + nextAction + '")', start + 1);
     assert.ok(start >= 0 && end > start, "Missing action block: " + action);
     assert.match(source.slice(start, end), /validNewPassword\(/, action + " must use the new-password policy");
     assert.ok(source.slice(start, end).includes(passwordField), action + " must validate its password field");
