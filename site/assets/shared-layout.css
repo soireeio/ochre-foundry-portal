@@ -427,6 +427,7 @@ body.of-settings-open .of-scroll-progress{opacity:0}
 
 /* Shared skeleton shell for standalone studio pages */
 .of-global-skeleton{position:fixed;z-index:2000;inset:0;display:grid;grid-template-rows:68px 1fr;gap:clamp(28px,6vh,64px);padding:20px clamp(18px,5vw,72px);background:var(--of-theme-bg,#090a0c);opacity:1;pointer-events:none;transition:opacity .24s}
+@keyframes ofSkeletonShimmer{to{background-position:-220% 0}}
 .of-global-skeleton.is-done{opacity:0}
 .of-global-skeleton-head{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--of-theme-line,rgba(255,255,255,.12))}
 .of-global-skeleton-head i,.of-global-skeleton-head span,.of-global-skeleton-head b,.of-global-skeleton-main i,.of-global-skeleton-main strong,.of-global-skeleton-main span,.of-global-skeleton-main div{display:block;border-radius:6px;background:linear-gradient(100deg,#ffffff09 20%,#ffffff18 38%,#ffffff09 58%);background-size:220% 100%;animation:ofSkeletonShimmer 1.35s linear infinite}
