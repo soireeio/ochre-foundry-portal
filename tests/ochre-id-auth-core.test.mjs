@@ -5,11 +5,12 @@ import { normalizeUsername, validatePassword, validateNewPassword, normalizeReco
 test("normalizes valid usernames to lowercase", () => {
   assert.equal(normalizeUsername("  Soiree_7  "), "soiree_7");
 });
-test("rejects unsupported username characters and lengths", () => {
+test("rejects unsupported, reserved username values and lengths", () => {
   assert.equal(normalizeUsername("ab"), null);
   assert.equal(normalizeUsername("bad name"), null);
   assert.equal(normalizeUsername("name@example.com"), null);
   assert.equal(normalizeUsername("a".repeat(21)), null);
+  for (const reserved of ["admin", "administrator", "support", "ochre", "ochrefoundry", "system", "root", "moderator"]) assert.equal(normalizeUsername(reserved), null);
 });
 test("requires eight characters and respects the 72-byte password ceiling", () => {
   assert.equal(validatePassword("pass1234"), true);
@@ -259,3 +260,4 @@ test("privileged account actions enforce verified MFA assurance server-side", as
   assert.match(source, /mfa_status_unavailable/);
   assert.match(source, /mfa_required/);
 });
+\n\ntest("registration returns field-specific errors instead of a generic invalid-input response", async () => {\n  const { readFile } = await import("node:fs/promises");\n  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");\n  assert.match(source, /error: \\"invalid_username\\"/);\n  assert.match(source, /error: \\"invalid_display_name\\"/);\n});\n
