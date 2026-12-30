@@ -142,16 +142,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     setAuthStep(3);
     setStatus("#recovery-codes-status", "10 kurtarma kodun hazır. Bu ekrandan ayrılmadan güvenli bir yere kaydet.", "Your 10 recovery codes are ready. Save them securely before leaving this screen.");
   }
-  const setStatus = (selector, tr, en) => {
-    const node = $(selector);
-    if (node) node.textContent = copy(tr, en);
-  };
-  async function invokeAuth(action, payload = {}, requireSession = false) {
-    const { data, error } = await client.auth.getSession();
-    if (error) return { data: null, error };
-    if (requireSession && !data.session) return { data: null, error: new Error("session_required") };
-    return client.functions.invoke("ochre-id-auth", { body: { action, ...payload } });
-  }
   const formatDate = (value) => {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "—" : new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
