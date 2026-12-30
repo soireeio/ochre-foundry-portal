@@ -210,7 +210,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   function showMfaBlocked(tr, en) {
     $("#auth-panel").hidden = false; $("#passport-panel").hidden = true;
-    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#recovery-form").hidden = true; $("#auth-mode-switch").hidden = true;
+    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#legacy-login-link").hidden = true; $("#recovery-form").hidden = true; $("#legacy-form").hidden = true; $("#auth-mode-switch").hidden = true;
     $("#mfa-login-form").hidden = false;
     $("#mfa-login-code").disabled = true;
     $("#mfa-login-form button[type='submit']").disabled = true;
@@ -495,7 +495,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     $("#passport-panel").hidden = false;
     const usernameAuth = user.app_metadata?.auth_mode === "ochre_username_password";
     const syntheticEmail = user.app_metadata?.email_is_synthetic === true;
-    $("#account-email").textContent = syntheticEmail ? "" : user.email || "";
+    $("#account-email").textContent = syntheticEmail ? copy("E-posta kullanılmıyor", "No email used") : user.email || "";
     $("#account-email").hidden = syntheticEmail || !user.email;
     $("#email-change-form").hidden = syntheticEmail;
     $("#claim-account-form").hidden = usernameAuth;
@@ -802,7 +802,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     const payload = {
       exported_at: new Date().toISOString(),
-      account: { id: currentUser.id, email: currentUser.email, created_at: currentUser.created_at },
+      account: { id: currentUser.id, email: currentUser.app_metadata?.email_is_synthetic ? null : currentUser.email, created_at: currentUser.created_at },
       profile: profile.data,
       cloud_saves: saves.data || [],
       friends: friends.data || [],
