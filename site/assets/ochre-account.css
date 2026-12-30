@@ -582,3 +582,7 @@ body.of-theme-light #recovery-codes-list li{background:#fff;color:#2a2119;border
   #recovery-codes-list{grid-template-columns:1fr}
   .recovery-code-panel{padding:14px}
 }
+
+
+/* Keep hidden account states hidden even when their base classes define display. */
+#auth-form[hidden],#recovery-form[hidden],#legacy-form[hidden],#claim-account-form[hidden],#game-password-form[hidden],#recovery-code-panel[hidden],#email-change-form[hidden],#mfa-login-form[hidden],#reset-password[hidden],#legacy-login-link[hidden],#auth-register-fields[hidden],#account-email[hidden]{display:none!important}
