@@ -72,6 +72,9 @@ test("Ochre ID exposes two primary account tabs and secondary recovery paths", a
   assert.doesNotMatch(auth, /12–72/);
   assert.doesNotMatch(auth, /password\.length\s*<\s*12/);
   const core = await read("site/assets/ochre-id-auth-core.mjs");
+  const edgeFunction = await read("supabase/functions/ochre-id-auth/index.ts");
+  assert.match(edgeFunction, /if \(!username && action !== "generate_recovery_codes"\)/);
+  assert.match(edgeFunction, /action === "change_password"/);
   assert.match(core, /passwordPolicyError/);
   assert.match(core, /72/);
 });
