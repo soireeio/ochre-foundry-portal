@@ -528,7 +528,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     $("#display-name").value = profile.display_name || "";
     const passportName = profile.display_name || copy("Oyuncu", "Player");
     $("#passport-player-name").textContent = passportName;
-    $("#passport-player-avatar").textContent = initialsFor(passportName) || "O";
+    const passportAvatar = $("#passport-player-avatar");
+    if (passportAvatar && !passportAvatar.classList.contains("id-avatar-button")) passportAvatar.textContent = initialsFor(passportName) || "O";
 
     const [gamesResult, savesResult, entitlementsResult, friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult, platformAccountsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
