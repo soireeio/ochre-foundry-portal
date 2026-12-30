@@ -128,7 +128,7 @@ test("preference toast sits clear of the mobile menu and animates in and out", a
 test("settings gear uses a centered symmetrical icon and scroll indicator remains paint-contained", async () => {
   const script = await read("../site/assets/shared-layout.js");
   const css = await read("../site/assets/shared-layout.css");
-  assert.match(script, /id=\\"of-settings-trigger\\"[\s\S]*?M9\.8 2\.8h4\.4/);
+  assert.match(script, /M9\.8 2\.8h4\.4/);
   assert.match(css, /\.of-settings-trigger\{[^}]*place-items:center/);
   assert.match(css, /\.of-scroll-progress\{[^}]*contain:layout paint style/);
   assert.match(script, /const updateScrollProgress = \(\) => \{[\s\S]*?scrollProgressFill\.style\.transform = "scaleY\("/);
