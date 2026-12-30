@@ -228,7 +228,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (challenge.error) { mfaChallengePending = false; showMfaBlocked("Doğrulama isteği başlatılamadı. Güvenli giriş için oturum durduruldu.", "Could not start the verification challenge. The session was paused for safety."); return; }
     loginChallengeFactorId = factor.id; loginChallengeId = challenge.data.id;
     $("#auth-panel").hidden = false; $("#passport-panel").hidden = true;
-    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#recovery-form").hidden = true;
+    $("#auth-form").hidden = true; $("#reset-password").hidden = true; $("#legacy-login-link").hidden = true; $("#recovery-form").hidden = true; $("#legacy-form").hidden = true;
     $("#mfa-login-form").hidden = false; $("#mfa-login-code").disabled = false; $("#mfa-login-form button[type='submit']").disabled = false; $("#mfa-login-code").value = ""; $("#mfa-login-code").focus();
     setStatus("#auth-status", "Giriş için doğrulama uygulamasındaki kodu gir.", "Enter your authenticator code to sign in.");
   }
