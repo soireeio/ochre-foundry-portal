@@ -1,0 +1,8 @@
+.auth-mode-switch{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.auth-secondary-links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;margin:12px 0 4px}
+.auth-secondary-links[hidden]{display:none!important}
+.auth-secondary-links button{min-height:42px;padding:7px 0;color:#d7a06f;font:650 .72rem/1.35 system-ui,sans-serif;background:transparent;border:0;border-bottom:1px solid rgba(217,138,78,.42);cursor:pointer}
+.auth-secondary-links button:hover{color:#f5d5b3;border-bottom-color:#e4a36b}
+.auth-assurance-note{margin-top:16px;padding:12px 14px;color:#bdb4a8;background:rgba(184,107,53,.08);border-left:2px solid rgba(217,138,78,.6);font-size:.76rem;line-height:1.6}
+.auth-assurance-note p{margin:0}
+@media(max-width:520px){.auth-secondary-links{align-items:stretch;flex-direction:column;gap:2px}.auth-secondary-links button{text-align:left}}

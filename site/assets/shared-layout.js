@@ -1,41 +1,195 @@
-(()=>{"use strict";
-const mount=document.getElementById("of-site-header");if(!mount)return;
-const path=window.location.pathname.replace(/index\.html$/,"");
-const globalNavId="primary-nav";
-const globalLinks=[["/#ana-sayfa?anchor=home-title","Stüdyo","Studio"],["/#on-izlemeler?anchor=previews-title","Dünyalar","Worlds"],["/#duyurular?anchor=announcements-title","Geliştirme Günlüğü","Development Log"],["/#profil?anchor=founder","Kurucu","Founder"],["/#profil?anchor=contact","İletişim","Contact"]];
-const icons={
- studio:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-6h6v6M8 9h.01M12 9h.01M16 9h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- worlds:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8m0 5-5-4m5 1 5-5M12 8 9 4m3 4 4-3M5 21h14M7 18h10" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4 6 5l3 2m7-6 2 3-4 1M7 9 4 8l1 4 4-1m7-3 4-2-1 5-4 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
- log:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h12v16H7a3 3 0 0 1 0-6h12M7 4a3 3 0 0 0 0 6h12M10 8h5m-5 8h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5v13m16-11v13" stroke="currentColor" stroke-width="1.2" opacity=".7"/></svg>',
- founder:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 4 3 4-6 4 6 4-3-2 8H6L4 7Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="M5 19h14M8 15.5v3.5m8-3.5v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
- contact:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
- account:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20c.8-3.5 3.2-5.2 7.5-5.2s6.7 1.7 7.5 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
-};
-const descriptions={studio:['Stüdyoyu tanı','Meet the studio'],worlds:['Oyun evrenlerini keşfet','Explore our game worlds'],log:['Yeni notlar ve gelişmeler','Updates and dev notes'],founder:['Kurucu ve yaratıcı ekip','Founder and creative team'],contact:['Bizimle iletişime geç','Get in touch']};
-const mobileAccount='<a class="of-mobile-account-link" href="/account/">'+icons.account+'<span class="of-menu-copy"><strong data-tr="Oyuncu Hesabı" data-en="Player Account">Oyuncu Hesabı</strong><small data-tr="Profilini ve oyun kimliğini yönet" data-en="Manage your profile and player identity">Profilini ve oyun kimliğini yönet</small></span><span class="of-menu-arrow" aria-hidden="true">↗</span></a>';
-const nav=mobileAccount+globalLinks.map(([href,tr,en],i)=>{const key=['studio','worlds','log','founder','contact'][i],desc=descriptions[key];return '<a class="of-menu-item of-menu-'+key+'" href="'+href+'">'+icons[key]+'<span class="of-menu-copy"><strong data-tr="'+tr+'" data-en="'+en+'">'+tr+'</strong><small data-tr="'+desc[0]+'" data-en="'+desc[1]+'">'+desc[0]+'</small></span><span class="of-menu-arrow" aria-hidden="true">↗</span></a>'}).join("");
-mount.innerHTML='<header class="of-global-header"><div class="of-global-head"><a class="of-brand" href="/#ana-sayfa" aria-label="Ochre Foundry ana sayfa"><img src="/assets/ochre-mark.svg" alt="" aria-hidden="true"><span class="of-brand-copy"><span class="of-brand-name">OCHRE FOUNDRY</span><span class="of-brand-sub" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</span></span></a><nav class="of-global-nav primary-nav" id="'+globalNavId+'" aria-label="Ana menü">'+nav+'</nav><div class="of-global-actions"><a class="of-account-link" href="/account/" aria-label="Oyuncu Hesabı"><span class="of-account-label" data-tr="Oyuncu Hesabı" data-en="Player Account">Oyuncu Hesabı</span><span class="of-account-symbol" aria-hidden="true">'+icons.account+'</span></a><button class="of-settings-trigger" id="of-settings-trigger" type="button" aria-label="Ayarları aç" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m19.2 13.8 1.1 1.8-2 2-1.8-1.1a7.7 7.7 0 0 1-1.5.6l-.5 2.1h-2.9l-.5-2.1a7.7 7.7 0 0 1-1.5-.6l-1.8 1.1-2-2 1.1-1.8a7.7 7.7 0 0 1-.6-1.5l-2.1-.5V8.9l2.1-.5a7.7 7.7 0 0 1 .6-1.5L4.8 5.1l2-2 1.8 1.1a7.7 7.7 0 0 1 1.5-.6l.5-2.1h2.9l.5 2.1a7.7 7.7 0 0 1 1.5.6l1.8-1.1 2 2-1.1 1.8a7.7 7.7 0 0 1 .6 1.5l2.1.5v2.9l-2.1.5a7.7 7.7 0 0 1-.6 1.5Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg></button><button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="'+globalNavId+'"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button></div></div></header>';
-mount.insertAdjacentHTML('beforeend',"<div class=\"of-settings-backdrop\" id=\"of-settings-backdrop\" hidden></div>\n<aside class=\"of-settings-panel\" id=\"of-settings-panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"of-settings-title\" aria-hidden=\"true\">\n<div class=\"of-settings-head\"><div><p class=\"of-settings-kicker\" data-tr=\"KİŞİSELLEŞTİR\" data-en=\"PERSONALIZE\">KİŞİSELLEŞTİR</p><h2 id=\"of-settings-title\" data-tr=\"Ayarlar\" data-en=\"Settings\">Ayarlar</h2></div><button class=\"of-settings-close\" id=\"of-settings-close\" type=\"button\" aria-label=\"Kapat\">×</button></div>\n<div class=\"of-settings-layout\">\n<nav class=\"of-settings-categories\"><button class=\"of-settings-category is-active\" type=\"button\" data-settings-tab=\"general\"><span class=\"of-settings-category-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM8 9h8M8 13h5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></span><span data-tr=\"Genel\" data-en=\"General\">Genel</span></button><button class=\"of-settings-category\" type=\"button\" data-settings-tab=\"appearance\"><span class=\"of-settings-category-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M12 3v18\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span><span data-tr=\"Görünüm\" data-en=\"Appearance\">Görünüm</span></button><button class=\"of-settings-category\" type=\"button\" data-settings-tab=\"accessibility\"><span class=\"of-settings-category-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"4.5\" r=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M4 8h16M12 8v12m0-8-5 8m5-8 5 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span data-tr=\"Erişilebilirlik\" data-en=\"Accessibility\">Erişilebilirlik</span></button></nav>\n<div class=\"of-settings-content\">\n<section class=\"of-settings-page is-active\" data-settings-page=\"general\"><p class=\"of-settings-overline\" data-tr=\"BÖLGESEL TERCİHLER\" data-en=\"REGIONAL PREFERENCES\">BÖLGESEL TERCİHLER</p><h3 data-tr=\"Dil\" data-en=\"Language\">Dil</h3><p data-tr=\"Ochre Foundry arayüzünde kullanmak istediğin dili seç.\" data-en=\"Choose the language you want to use across Ochre Foundry.\">Ochre Foundry arayüzünde kullanmak istediğin dili seç.</p><div class=\"of-language-options\"><button type=\"button\" data-set-language=\"tr\" aria-pressed=\"true\"><span class=\"of-language-code\">TR</span><span><strong>Türkçe</strong><small>Türkiye Türkçesi</small></span><span class=\"of-language-check\">✓</span></button><button type=\"button\" data-set-language=\"en\" aria-pressed=\"false\"><span class=\"of-language-code\">EN</span><span><strong>English</strong><small>English language</small></span><span class=\"of-language-check\">✓</span></button></div></section>\n<section class=\"of-settings-page\" data-settings-page=\"appearance\" hidden><p class=\"of-settings-overline\" data-tr=\"ARAYÜZ\" data-en=\"INTERFACE\">ARAYÜZ</p><h3 data-tr=\"Görünüm\" data-en=\"Appearance\">Görünüm</h3><p data-tr=\"Görsel deneyimin hareket tercihlerini düzenle.\" data-en=\"Adjust motion preferences for the visual experience.\">Görsel deneyimin hareket tercihlerini düzenle.</p><button class=\"of-setting-toggle\" type=\"button\" data-setting=\"reduce-motion\" aria-pressed=\"false\"><span class=\"of-setting-toggle-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h16M7 7l10 10M17 7 7 17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></span><span><strong data-tr=\"Hareketi azalt\" data-en=\"Reduce motion\">Hareketi azalt</strong><small data-tr=\"Geçiş ve animasyonları azaltır.\" data-en=\"Reduces transitions and animations.\">Geçiş ve animasyonları azaltır.</small></span><span class=\"of-toggle-track\"></span></button></section>\n<section class=\"of-settings-page\" data-settings-page=\"accessibility\" hidden><p class=\"of-settings-overline\" data-tr=\"OKUNABİLİRLİK\" data-en=\"READABILITY\">OKUNABİLİRLİK</p><h3 data-tr=\"Erişilebilirlik\" data-en=\"Accessibility\">Erişilebilirlik</h3><p data-tr=\"Metin ve kontrast tercihlerini düzenle.\" data-en=\"Adjust text and contrast preferences.\">Metin ve kontrast tercihlerini düzenle.</p><button class=\"of-setting-toggle\" type=\"button\" data-setting=\"large-text\" aria-pressed=\"false\"><span class=\"of-setting-toggle-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 19 10 5l6 14M6.5 13h7M17 8h5m-2.5-2.5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span><strong data-tr=\"Büyük metin\" data-en=\"Larger text\">Büyük metin</strong><small data-tr=\"Arayüz metinlerini daha rahat okunur hâle getirir.\" data-en=\"Makes interface text easier to read.\">Arayüz metinlerini daha rahat okunur hâle getirir.</small></span><span class=\"of-toggle-track\"></span></button><button class=\"of-setting-toggle\" type=\"button\" data-setting=\"high-contrast\" aria-pressed=\"false\"><span class=\"of-setting-toggle-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M12 3.5v17\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span><span><strong data-tr=\"Yüksek kontrast\" data-en=\"High contrast\">Yüksek kontrast</strong><small data-tr=\"Metin ve arka plan ayrımını güçlendirir.\" data-en=\"Strengthens text and background separation.\">Metin ve arka plan ayrımını güçlendirir.</small></span><span class=\"of-toggle-track\"></span></button></section>\n</div></div></aside>");
-const menu=mount.querySelector(".menu-toggle"),navNode=mount.querySelector("#"+globalNavId),settingsTrigger=mount.querySelector("#of-settings-trigger");
-const close=()=>{menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label",document.documentElement.lang==="en"?"Open menu":"Menüyü aç");navNode.classList.remove("is-open");navNode.setAttribute("aria-hidden","true");document.body.classList.remove("of-menu-open")};
-menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?(document.documentElement.lang==="en"?"Close menu":"Menüyü kapat"):(document.documentElement.lang==="en"?"Open menu":"Menüyü aç"));navNode.classList.toggle("is-open",open);navNode.setAttribute("aria-hidden",String(!open));document.body.classList.toggle("of-menu-open",open);if(open)navNode.scrollTop=0});
-navNode.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
-const updateActive=()=>{const current=location.hash.replace(/^#/,""),[currentPath,currentQuery=""]=current.split("?"),currentAnchor=new URLSearchParams(currentQuery).get("anchor");navNode.querySelectorAll("a").forEach(a=>{const target=(a.getAttribute("href").split("#")[1]||""),[targetPath,targetQuery=""]=target.split("?"),targetAnchor=new URLSearchParams(targetQuery).get("anchor"),active=targetPath===currentPath&&(targetAnchor?targetAnchor===currentAnchor:!currentAnchor);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})};
-window.addEventListener("hashchange",updateActive);window.addEventListener("load",updateActive);updateActive();
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-window.addEventListener("resize",()=>{if(window.innerWidth>767)close()});
-document.querySelectorAll("#year,#catalog-year").forEach(el=>el.textContent=String(new Date().getFullYear()));
-const settingsPanel=mount.querySelector("#of-settings-panel"),settingsBackdrop=mount.querySelector("#of-settings-backdrop"),settingsClose=mount.querySelector("#of-settings-close");
-const updateLanguageButtons=()=>{const current=document.documentElement.lang==="en"?"en":"tr";mount.querySelectorAll("[data-set-language]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.setLanguage===current)))};
-const applyLanguage=lang=>{const next=lang==="en"?"en":"tr";try{localStorage.setItem("ochre-lang",next)}catch(_){}if(!document.getElementById("app-content")){document.documentElement.lang=next;document.querySelectorAll("[data-tr][data-en]").forEach(el=>{if(el.dataset[next]!==undefined)el.innerHTML=el.dataset[next]})}document.dispatchEvent(new CustomEvent("ochre-language-change",{detail:{lang:next}}));updateLanguageButtons()};
-const closeSettings=()=>{settingsPanel.classList.remove("is-open");settingsPanel.setAttribute("aria-hidden","true");settingsBackdrop.hidden=true;document.body.classList.remove("of-settings-open");settingsTrigger.setAttribute("aria-expanded","false")};
-settingsTrigger.addEventListener("click",()=>{settingsBackdrop.hidden=false;settingsPanel.classList.add("is-open");settingsPanel.setAttribute("aria-hidden","false");document.body.classList.add("of-settings-open");settingsTrigger.setAttribute("aria-expanded","true");settingsClose.focus()});
-settingsClose.addEventListener("click",closeSettings);settingsBackdrop.addEventListener("click",closeSettings);
-settingsPanel.querySelectorAll("[data-settings-tab]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.settingsTab;settingsPanel.querySelectorAll("[data-settings-tab]").forEach(item=>item.classList.toggle("is-active",item===button));settingsPanel.querySelectorAll("[data-settings-page]").forEach(page=>{const active=page.dataset.settingsPage===key;page.hidden=!active;page.classList.toggle("is-active",active)})}));
-settingsPanel.querySelectorAll("[data-set-language]").forEach(button=>button.addEventListener("click",()=>applyLanguage(button.dataset.setLanguage)));
-const settingClasses={"reduce-motion":"of-reduce-motion","large-text":"of-large-text","high-contrast":"of-high-contrast"};
-settingsPanel.querySelectorAll("[data-setting]").forEach(button=>{const key=button.dataset.setting,cls=settingClasses[key];let enabled=false;try{enabled=localStorage.getItem("ochre-setting-"+key)==="true"}catch(_){}document.body.classList.toggle(cls,enabled);button.setAttribute("aria-pressed",String(enabled));button.addEventListener("click",()=>{enabled=!enabled;document.body.classList.toggle(cls,enabled);button.setAttribute("aria-pressed",String(enabled));try{localStorage.setItem("ochre-setting-"+key,String(enabled))}catch(_){}})});
-document.addEventListener("ochre-language-change",updateLanguageButtons);
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&settingsPanel.classList.contains("is-open"))closeSettings()});
-try{applyLanguage(localStorage.getItem("ochre-lang")==="en"?"en":"tr")}catch(_){applyLanguage("tr")}
+(() => {
+  "use strict";
+  const mount = document.getElementById("of-site-header");
+  if (!mount || mount.dataset.mounted === "true") return;
+  mount.dataset.mounted = "true";
+  const icons = {
+    studio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M5.5 20.5V8.2l6.5-4.7 6.5 4.7v12.3M9 20.5v-6h6v6M9 9.5h.01M15 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    worlds: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.7 8.3-2.4 5-5 2.4 2.4-5 5-2.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    journal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h13v16H6a2.5 2.5 0 0 1 0-5h13M6 4.5a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 1 6 15.5M9 8h6m-6 4h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    founder: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.1 4.4 4.9.7-3.5 3.4.8 4.9-4.3-2.3-4.3 2.3.8-4.9L5 8.1l4.9-.7L12 3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 21c.8-2.6 3.4-4 8-4s7.2 1.4 8 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    contact: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9h8m-8 4h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c.8-3.4 3.3-5.1 7.5-5.1s6.7 1.7 7.5 5.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    settings: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19.2 13.5a7.5 7.5 0 0 0 0-3l1.3-1-1.5-2.6-1.5.5a7.4 7.4 0 0 0-2.5-1.4L14.7 4h-3l-.4 2a7.4 7.4 0 0 0-2.5 1.4l-1.5-.5-1.5 2.6 1.3 1a7.5 7.5 0 0 0 0 3l-1.3 1 1.5 2.6 1.5-.5a7.4 7.4 0 0 0 2.5 1.4l.4 2h3l.4-2a7.4 7.4 0 0 0 2.5-1.4l1.5.5 1.5-2.6-1.3-1Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>'
+  };
+  const navItems = [
+    { href: "/studio/", key: "studio", tr: "Stüdyo", en: "Studio", descTr: "Ochre Foundry'yi tanı", descEn: "Meet Ochre Foundry", icon: icons.studio },
+    { href: "/games/", key: "worlds", tr: "Dünyalar", en: "Worlds", descTr: "Oyun evrenlerini keşfet", descEn: "Explore our game worlds", icon: icons.worlds },
+    { href: "/devlog/", key: "journal", tr: "Geliştirme günlüğü", en: "Development log", descTr: "Yeni notlar ve ilerleme", descEn: "Notes and development updates", icon: icons.journal },
+    { href: "/founder/", key: "founder", tr: "Kurucu", en: "Founder", descTr: "Kurucu ve yaratıcı yön", descEn: "Founder and creative direction", icon: icons.founder },
+    { href: "/contact/", key: "contact", tr: "İletişim", en: "Contact", descTr: "Resmî kanallarımıza ulaş", descEn: "Find our official channels", icon: icons.contact }
+  ];
+  const accountCard = '<a class="of-menu-item of-mobile-account-link" href="/account/"><span class="of-menu-icon" aria-hidden="true">' + icons.account + '</span><span class="of-menu-copy"><strong data-tr="Oyuncu hesabı" data-en="Player account">Oyuncu hesabı</strong><small data-tr="Ochre ID hesabını yönet" data-en="Manage your Ochre ID">Ochre ID hesabını yönet</small></span><span class="of-menu-arrow" aria-hidden="true">↗</span></a>';
+  const navMarkup = navItems.map((item) =>
+    '<a class="of-menu-item" href="' + item.href + '" data-nav-key="' + item.key + '"><span class="of-menu-icon" aria-hidden="true">' + item.icon + '</span><span class="of-menu-copy"><strong data-tr="' + item.tr + '" data-en="' + item.en + '">' + item.tr + '</strong><small data-tr="' + item.descTr + '" data-en="' + item.descEn + '">' + item.descTr + '</small></span><span class="of-menu-arrow" aria-hidden="true">↗</span></a>'
+  ).join("");
+  const markup = [
+    '<header class="of-global-header"><div class="of-global-head">',
+    '<a class="of-brand" href="/" aria-label="Ochre Foundry — ana sayfa"><img class="of-brand-mark" src="/assets/ochre-wolf-crest.svg" alt="" aria-hidden="true" width="42" height="42" decoding="async"><span class="of-brand-copy"><strong class="of-brand-name">OCHRE FOUNDRY</strong><small class="of-brand-sub">INDEPENDENT GAME STUDIO</small></span></a>',
+    '<nav class="of-global-nav" id="of-global-navigation" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Primary navigation" aria-hidden="false">' + accountCard + navMarkup + '</nav>',
+    '<div class="of-global-actions"><a class="of-account-link" href="/account/" data-nav-account><span class="of-account-icon" aria-hidden="true">' + icons.account + '</span><span data-tr="Oyuncu hesabı" data-en="Player account">Oyuncu hesabı</span></a>',
+    '<button class="of-settings-trigger" type="button" data-settings-open aria-label="Ayarlar" data-aria-tr="Ayarlar" data-aria-en="Settings" aria-controls="of-settings-panel" aria-expanded="false">' + icons.settings + '<span class="of-sr-only" data-tr="Ayarlar" data-en="Settings">Ayarlar</span></button>',
+    '<button class="of-menu-toggle" type="button" data-menu-toggle aria-label="Menüyü aç" data-aria-tr="Menüyü aç" data-aria-en="Open menu" aria-controls="of-global-navigation" aria-expanded="false"><span></span><span></span><span></span></button></div></div>',
+    '<div class="of-nav-foot"><span>OCHRE FOUNDRY</span><span data-tr="Özgün dünyalar. Unutulmaz yolculuklar." data-en="Original worlds. Unforgettable journeys.">Özgün dünyalar. Unutulmaz yolculuklar.</span></div>',
+    '<button class="of-settings-backdrop" type="button" data-settings-backdrop aria-label="Ayarları kapat" data-aria-tr="Ayarları kapat" data-aria-en="Close settings" hidden></button>',
+    '<aside class="of-settings-panel" id="of-settings-panel" role="dialog" aria-modal="true" aria-labelledby="of-settings-title" aria-hidden="true" inert>',
+    '<div class="of-settings-head"><div><span class="of-settings-kicker">OCHRE FOUNDRY / PREFERENCES</span><h2 id="of-settings-title" data-tr="Ayarlar" data-en="Settings">Ayarlar</h2></div><button class="of-settings-close" type="button" data-settings-close aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">×</button></div>',
+    '<div class="of-settings-layout"><div class="of-settings-categories" role="tablist" aria-label="Ayar kategorileri" data-aria-tr="Ayar kategorileri" data-aria-en="Settings categories">',
+    '<button class="of-settings-category is-active" type="button" role="tab" data-settings-tab="general" aria-controls="of-settings-page-general" aria-selected="true" data-tr="Genel" data-en="General">Genel</button>',
+    '<button class="of-settings-category" type="button" role="tab" data-settings-tab="appearance" aria-controls="of-settings-page-appearance" aria-selected="false" data-tr="Görünüm" data-en="Appearance">Görünüm</button>',
+    '<button class="of-settings-category" type="button" role="tab" data-settings-tab="accessibility" aria-controls="of-settings-page-accessibility" aria-selected="false" data-tr="Erişilebilirlik" data-en="Accessibility">Erişilebilirlik</button></div>',
+    '<div class="of-settings-pages">',
+    '<section class="of-settings-page" id="of-settings-page-general" data-settings-page="general" role="tabpanel"><span class="of-settings-overline" data-tr="TERCİHLER" data-en="PREFERENCES">TERCİHLER</span><h3 data-tr="Dil" data-en="Language">Dil</h3><p class="of-settings-description" data-tr="Sitenin görüntüleme dilini seç. Tercihin bu cihazda saklanır." data-en="Choose the display language for the site. Your preference is saved on this device.">Sitenin görüntüleme dilini seç. Tercihin bu cihazda saklanır.</p>',
+    '<div class="of-language-options"><button class="of-language-option" type="button" data-set-language="tr" aria-pressed="true"><span class="of-language-name">Türkçe</span><span class="of-language-code">TR</span><span class="of-language-check" aria-hidden="true">✓</span></button><button class="of-language-option" type="button" data-set-language="en" aria-pressed="false"><span class="of-language-name">English</span><span class="of-language-code">EN</span><span class="of-language-check" aria-hidden="true">✓</span></button></div>',
+    '<p class="of-settings-note" data-tr="Şu anda Türkçe ve İngilizce tam olarak destekleniyor. Yeni diller çevirileri hazır oldukça eklenecek." data-en="Turkish and English are currently fully supported. More languages will be added as translations are completed.">Şu anda Türkçe ve İngilizce tam olarak destekleniyor. Yeni diller çevirileri hazır oldukça eklenecek.</p></section>',
+    '<section class="of-settings-page" id="of-settings-page-appearance" data-settings-page="appearance" role="tabpanel" hidden><span class="of-settings-overline" data-tr="GÖRÜNÜM" data-en="APPEARANCE">GÖRÜNÜM</span><h3 data-tr="Hareket efektleri" data-en="Motion effects">Hareket efektleri</h3><p class="of-settings-description" data-tr="Sayfa geçişleri ve kaydırma animasyonlarını azalt." data-en="Reduce page transitions and scroll animations.">Sayfa geçişleri ve kaydırma animasyonlarını azalt.</p>',
+    '<label class="of-setting-row"><span><strong data-tr="Hareketi azalt" data-en="Reduce motion">Hareketi azalt</strong><small data-tr="Daha sakin geçişler ve animasyonlar kullan." data-en="Use calmer transitions and animations.">Daha sakin geçişler ve animasyonlar kullan.</small></span><span class="of-switch"><input type="checkbox" data-setting="reduce-motion"><span class="of-switch-track" aria-hidden="true"></span></span></label><p class="of-settings-note" data-tr="Koyu Ochre Foundry renk paleti tüm sayfalarda tutarlı kalır." data-en="The dark Ochre Foundry palette remains consistent across all pages.">Koyu Ochre Foundry renk paleti tüm sayfalarda tutarlı kalır.</p></section>',
+    '<section class="of-settings-page" id="of-settings-page-accessibility" data-settings-page="accessibility" role="tabpanel" hidden><span class="of-settings-overline" data-tr="ERİŞİLEBİLİRLİK" data-en="ACCESSIBILITY">ERİŞİLEBİLİRLİK</span><h3 data-tr="Okuma tercihleri" data-en="Reading preferences">Okuma tercihleri</h3>',
+    '<label class="of-setting-row"><span><strong data-tr="Büyük metin" data-en="Larger text">Büyük metin</strong><small data-tr="Gövde metinlerini biraz büyüt." data-en="Increase body text size slightly.">Gövde metinlerini biraz büyüt.</small></span><span class="of-switch"><input type="checkbox" data-setting="large-text"><span class="of-switch-track" aria-hidden="true"></span></span></label>',
+    '<label class="of-setting-row"><span><strong data-tr="Yüksek kontrast" data-en="High contrast">Yüksek kontrast</strong><small data-tr="Metin ve kenarlık ayrımını güçlendir." data-en="Strengthen text and border contrast.">Metin ve kenarlık ayrımını güçlendir.</small></span><span class="of-switch"><input type="checkbox" data-setting="high-contrast"><span class="of-switch-track" aria-hidden="true"></span></span></label></section>',
+    '</div></div><div class="of-settings-footer"><span>OCHRE FOUNDRY</span><span data-tr="Tercihler yalnızca bu cihazda saklanır." data-en="Preferences are stored on this device only.">Tercihler yalnızca bu cihazda saklanır.</span></div></aside></header>'
+  ].join("");
+  mount.innerHTML = markup;
+
+  const nav = mount.querySelector("#of-global-navigation");
+  const menuToggle = mount.querySelector("[data-menu-toggle]");
+  const settingsTrigger = mount.querySelector("[data-settings-open]");
+  const settingsPanel = mount.querySelector("#of-settings-panel");
+  const settingsBackdrop = mount.querySelector("[data-settings-backdrop]");
+  const settingsClose = mount.querySelector("[data-settings-close]");
+  const compactQuery = window.matchMedia("(max-width: 1100px)");
+  let locale = document.documentElement.lang === "en" ? "en" : "tr";
+  const readStorage = (key) => { try { return window.localStorage.getItem(key); } catch (_) { return null; } };
+  const writeStorage = (key, value) => { try { window.localStorage.setItem(key, value); } catch (_) {} };
+  const focusables = (container) => Array.from(container.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter((node) => !node.hidden && node.getAttribute("aria-hidden") !== "true" && node.getClientRects().length);
+
+  function updateMenuLabel() {
+    const open = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-label", locale === "tr" ? (open ? "Menüyü kapat" : "Menüyü aç") : (open ? "Close menu" : "Open menu"));
+  }
+  function applyLanguage(next, persist) {
+    locale = next === "en" ? "en" : "tr";
+    document.documentElement.lang = locale;
+    document.querySelectorAll("[data-tr][data-en]").forEach((node) => { const value = node.dataset[locale]; if (value !== undefined) node.innerHTML = value; });
+    document.querySelectorAll("[data-aria-tr][data-aria-en]").forEach((node) => node.setAttribute("aria-label", locale === "tr" ? node.dataset.ariaTr : node.dataset.ariaEn));
+    document.querySelectorAll("[data-alt-tr][data-alt-en]").forEach((node) => node.setAttribute("alt", locale === "tr" ? node.dataset.altTr : node.dataset.altEn));
+    document.querySelectorAll("[data-placeholder-tr][data-placeholder-en]").forEach((node) => node.setAttribute("placeholder", locale === "tr" ? node.dataset.placeholderTr : node.dataset.placeholderEn));
+    document.querySelectorAll("[data-title-tr][data-title-en]").forEach((node) => node.setAttribute("title", locale === "tr" ? node.dataset.titleTr : node.dataset.titleEn));
+    document.querySelectorAll("[data-content-tr][data-content-en]").forEach((node) => node.setAttribute("content", locale === "tr" ? node.dataset.contentTr : node.dataset.contentEn));
+    document.querySelectorAll("[data-set-language]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.setLanguage === locale)));
+    if (persist !== false) writeStorage("ochre-language", locale);
+    document.dispatchEvent(new CustomEvent("ochre-language-change", { detail: { lang: locale } }));
+    updateMenuLabel();
+  }
+  function updateActiveLinks() {
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    nav.querySelectorAll("a[data-nav-key]").forEach((link) => {
+      const href = link.getAttribute("href").replace(/\/+$/, "") || "/";
+      const active = (href === "/studio" && (path === "/" || path === "/studio")) || (href === "/games" && path.startsWith("/games")) || path === href;
+      if (active) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+    });
+    const accountLink = mount.querySelector("[data-nav-account]");
+    if (accountLink) {
+      if (path === "/account" || path.startsWith("/account/")) accountLink.setAttribute("aria-current", "page");
+      else accountLink.removeAttribute("aria-current");
+    }
+  }
+  function setMenuOpen(open, restoreFocus) {
+    const compact = compactQuery.matches;
+    if (!compact) open = false;
+    const wasOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    nav.classList.toggle("is-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("of-menu-open", open);
+    nav.setAttribute("aria-hidden", String(compact && !open));
+    nav.inert = compact && !open;
+    updateMenuLabel();
+    if (restoreFocus && wasOpen && !open) menuToggle.focus();
+    if (open) { const first = focusables(nav)[0]; if (first) first.focus(); }
+  }
+  function updateResponsiveState() {
+    const compact = compactQuery.matches;
+    if (!compact) setMenuOpen(false, false);
+    else { const open = menuToggle.getAttribute("aria-expanded") === "true"; nav.setAttribute("aria-hidden", String(!open)); nav.inert = !open; }
+  }
+  function setSettingsTab(name) {
+    settingsPanel.querySelectorAll("[data-settings-tab]").forEach((button) => {
+      const active = button.dataset.settingsTab === name;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
+    settingsPanel.querySelectorAll("[data-settings-page]").forEach((page) => { page.hidden = page.dataset.settingsPage !== name; });
+  }
+  function applySetting(key, enabled, persist) {
+    const classes = { "reduce-motion": "of-reduce-motion", "large-text": "of-large-text", "high-contrast": "of-high-contrast" };
+    if (!classes[key]) return;
+    document.body.classList.toggle(classes[key], Boolean(enabled));
+    const input = settingsPanel.querySelector('[data-setting="' + key + '"]');
+    if (input) input.checked = Boolean(enabled);
+    if (persist !== false) writeStorage("ochre-setting-" + key, String(Boolean(enabled)));
+  }
+  function loadSettings() {
+    ["reduce-motion", "large-text", "high-contrast"].forEach((key) => {
+      const stored = readStorage("ochre-setting-" + key);
+      const enabled = stored === null ? (key === "reduce-motion" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) : stored === "true";
+      applySetting(key, enabled, false);
+    });
+  }
+  function setSettingsOpen(open, restoreFocus) {
+    if (open) {
+      setMenuOpen(false, false);
+      settingsBackdrop.hidden = false;
+      settingsPanel.classList.add("is-open");
+      settingsPanel.setAttribute("aria-hidden", "false");
+      settingsPanel.inert = false;
+      document.body.classList.add("of-settings-open");
+      settingsTrigger.setAttribute("aria-expanded", "true");
+      setSettingsTab("general");
+      settingsClose.focus();
+    } else {
+      const wasOpen = settingsPanel.classList.contains("is-open");
+      settingsPanel.classList.remove("is-open");
+      settingsPanel.setAttribute("aria-hidden", "true");
+      settingsPanel.inert = true;
+      settingsBackdrop.hidden = true;
+      document.body.classList.remove("of-settings-open");
+      settingsTrigger.setAttribute("aria-expanded", "false");
+      if (restoreFocus && wasOpen) settingsTrigger.focus();
+    }
+  }
+  menuToggle.addEventListener("click", () => setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true", false));
+  nav.addEventListener("click", (event) => { if (event.target.closest("a[href]") && compactQuery.matches) setMenuOpen(false, false); });
+  settingsTrigger.addEventListener("click", () => setSettingsOpen(!settingsPanel.classList.contains("is-open"), false));
+  settingsClose.addEventListener("click", () => setSettingsOpen(false, true));
+  settingsBackdrop.addEventListener("click", () => setSettingsOpen(false, true));
+  settingsPanel.querySelectorAll("[data-settings-tab]").forEach((button) => button.addEventListener("click", () => setSettingsTab(button.dataset.settingsTab)));
+  settingsPanel.querySelectorAll("[data-set-language]").forEach((button) => button.addEventListener("click", () => applyLanguage(button.dataset.setLanguage, true)));
+  settingsPanel.querySelectorAll("[data-setting]").forEach((input) => input.addEventListener("change", () => applySetting(input.dataset.setting, input.checked, true)));
+  document.addEventListener("keydown", (event) => {
+    if (settingsPanel.classList.contains("is-open")) {
+      if (event.key === "Escape") { event.preventDefault(); setSettingsOpen(false, true); return; }
+      if (event.key === "Tab") {
+        const items = focusables(settingsPanel); if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    if (menuToggle.getAttribute("aria-expanded") === "true") {
+      if (event.key === "Escape") { event.preventDefault(); setMenuOpen(false, true); return; }
+      if (event.key === "Tab") {
+        const items = focusables(nav); if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    }
+  });
+  window.addEventListener("resize", updateResponsiveState, { passive: true });
+  document.querySelectorAll("#year, #catalog-year, #launcher-year").forEach((node) => { node.textContent = String(new Date().getFullYear()); });
+  loadSettings();
+  updateActiveLinks();
+  updateResponsiveState();
+  applyLanguage(readStorage("ochre-language") || document.documentElement.lang || "tr", false);
 })();
