@@ -134,3 +134,15 @@ test("settings gear uses a centered symmetrical icon and scroll indicator remain
   assert.match(script, /const updateScrollProgress = \(\) => \{[\s\S]*?scrollProgressFill\.style\.transform = "scaleY\("/);
   assert.doesNotMatch(script, /const updateScrollProgress = \(\) => \{[\s\S]{0,500}(?:scrollHeight|getBoundingClientRect)/);
 });
+
+
+test("account progress labels sit below centered markers and scroll fill reaches the exact track boundary", async () => {
+  const accountCss = await read("../site/assets/ochre-account.css");
+  const sharedCss = await read("../site/assets/shared-layout.css");
+  const sharedJs = await read("../site/assets/shared-layout.js");
+  assert.match(accountCss, /\.auth-steps li\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(accountCss, /\.auth-steps li>\.auth-step-marker\{[^}]*grid-row:auto/);
+  assert.match(sharedCss, /\.of-scroll-progress-fill\{[^}]*height:100%/);
+  assert.match(sharedJs, /scrollProgress\.style\.setProperty\("--of-scroll-progress", String\(progress\)\)/);
+  assert.match(sharedCss, /\.of-scroll-progress-root\{[^}]*bottom:3px/);
+});
