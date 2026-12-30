@@ -1,6 +1,6 @@
 # Ochre Foundry Premium Portal — Completion Plan
 
-**Status:** Implementation committed. CI and Cloudflare preview are green; all 13 routes passed content verification. Pixel-level and interactive browser QA remain unverified.
+**Status:** Implementation committed. CI passed 33/33 tests, Cloudflare preview is green and all 13 routes passed content verification. Pixel-level and interactive browser QA remain unverified.
 
 **Goal:** Deliver a coherent, responsive, bilingual Ochre Foundry studio portal with reliable navigation, truthful game/account states and one consistent visual identity.
 
@@ -37,8 +37,8 @@
 - [x] Applied and versioned the change_password rate-limit migration.
 
 ## Validation still required
-- [x] Run node --test tests/*.test.mjs in GitHub Actions; 32/32 tests passed (run 52655299045).
-- [x] Confirm Cloudflare Pages preview deployment succeeds (commit preview e24a9f3b).
+- [x] Run node --test tests/*.test.mjs in GitHub Actions; 33/33 tests passed (run 52657166377).
+- [x] Confirm Cloudflare Pages preview deployment succeeds (commit preview 8ab2252f).
 - [x] Verify all 13 public/account routes through live preview content retrieval; no route fell back to the homepage. Pixel-level visual inspection remains pending.
 - [ ] Capture and inspect screenshots at 360–430px, 768–1100px and wide desktop; local browser network access was blocked.
 - [ ] Verify menu/settings interactions, keyboard-only navigation, Escape dismissal, focus return and language persistence in a real browser.
