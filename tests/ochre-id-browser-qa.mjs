@@ -80,7 +80,7 @@ try {
   });
   const evaluate = async (expression) => {
     const response = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
-    if (response.exceptionDetails) throw new Error(response.exceptionDetails.text || "Browser evaluation failed.");
+    if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
     return response.result?.value;
   };
   const waitFor = async (expression, label) => {
@@ -153,7 +153,10 @@ try {
   assert.equal(await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey'), "cat", "Evet must save the selected local avatar.");
   assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true, "Evet must close the avatar picker.");
 
+  const countryState = await evaluate('(() => { const select=document.querySelector("#id-country-select"); return {exists:!!select,value:select?.value,options:select?.options?.length}; })()');
+  console.log("COUNTRY_SELECT_STATE=" + JSON.stringify(countryState));
   await evaluate('document.querySelector("#id-country-select").value = "TR"; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
+  console.log("BROWSER_ERRORS_AFTER_COUNTRY=" + JSON.stringify(browserErrors));
   assert.equal(await evaluate('!document.querySelector(".id-confirm-bar").hidden'), true, "Country change must ask for confirmation.");
   await evaluate('document.querySelector(".id-confirm-no").click()');
   assert.equal(await evaluate('document.querySelector("#id-country-select").value'), "", "Country cancellation must restore the previous value.");
