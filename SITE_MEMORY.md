@@ -709,3 +709,12 @@ Updated: 2026-12-29
 - Only `site/assets/ochre-id-redesign.css`, the stylesheet cache version in `site/account/index.html`, this memory file, and the layout regression assertion were changed. No Auth, Supabase, Edge Function, API, database schema, RLS, signup/login/password/MFA or account migration was changed. No dependency was added.
 - The new layout regression assertion was committed before the CSS refinement. Automated execution is pending; the GitHub workflow did not return a run for the test-only commit. Cloudflare branch preview and fresh desktop/mobile screenshots remain to be verified before acceptance.
 - PR #25 remains open and unmerged. No merge or production deployment was performed.
+
+
+## 2026-12-31 — Ochre ID PDF handoff visual pass verification
+- Latest branch head: `efe11fa228fe549102762eefcd62ed18bff765d8`. GitHub Actions run `52842184730`: Node regression suite **58/58 PASS**; Chrome browser QA job completed successfully.
+- Browser QA verified 1440×1000 desktop and 390×844 mobile; five desktop tabs and five mobile tabs passed; no horizontal overflow; no browser runtime exceptions. Avatar Evet/Hayır/X, country Evet/Hayır, visible-name cancellation, and mobile confirmation-bar clearance all passed.
+- Desktop and mobile screenshots were captured by the browser QA job and visually inspected. Empty-data values remain dashes; no synthetic account, game, friend, presence or cloud quota values were introduced.
+- Static verification: CSS braces 418/418; HTML duplicate IDs 0; stylesheet cache-buster points to `20261231-1`.
+- Cloudflare branch alias `https://feat-ochre-id-redesign.ochre-foundry.pages.dev/account/` is reachable, but the served stylesheet still contains the previous 34px workspace top padding and old 170px rail. The latest CSS is present in GitHub and in the CI screenshots, but the Cloudflare preview has not refreshed. Commit-specific preview hosts tested returned 404. Therefore the fresh Cloudflare preview is **not verified** and must not be represented as deployed.
+- PR #25 remains open and unmerged. No merge, production deployment, Auth/Supabase/Edge Function/API/database/RLS change, or new dependency.
