@@ -106,6 +106,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       account_already_linked: ["Bu hesap zaten bir Ochre kullanıcı adına bağlı.", "This account is already linked to an Ochre username."],
       account_upgrade_failed: ["Mevcut hesap yükseltilemedi. Hesap verilerin korunuyor; daha sonra tekrar dene.", "The existing account could not be upgraded. Your account data remains intact; try again later."],
       session_required: ["Oturumun sona ermiş. Yeniden giriş yap.", "Your session has expired. Sign in again."],
+      mfa_required: ["Bu işlem için iki adımlı doğrulamayı tamamlamalısın. Yeniden giriş yapıp doğrulama kodunu gir.", "Complete two-factor verification for this action. Sign in again and enter your authenticator code."],
+      mfa_status_unavailable: ["İki adımlı doğrulama durumu doğrulanamadı. Güvenlik için işlem durduruldu; daha sonra tekrar dene.", "Could not verify your two-factor status. The operation was stopped for safety; try again later."],
       trusted_client_ip_unavailable: ["Güvenli bağlantı doğrulanamadı. Bir süre sonra tekrar dene.", "The trusted connection could not be verified. Try again later."],
       rate_limit_store_unavailable: ["Güvenlik servisi şu anda yanıt vermiyor. İşlem güvenlik için durduruldu.", "The security service is unavailable. The operation was stopped for safety."],
       service_unavailable: ["Kimlik servisine şu anda ulaşılamıyor. Daha sonra tekrar dene.", "The identity service is temporarily unavailable. Try again later."]
@@ -1059,6 +1061,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
         setStatus("#password-status", "Parola güvenlik denetimi şu anda yapılamıyor. Daha sonra tekrar dene.", "The password safety check is temporarily unavailable. Try again later.");
       } else if (reason === "session_required") {
         setStatus("#password-status", "Oturumun sona ermiş. Yeniden giriş yap.", "Your session has expired. Sign in again.");
+      } else if (reason === "mfa_required" || reason === "mfa_status_unavailable") {
+        setStatus("#password-status", authErrorText(reason), authErrorText(reason));
       } else {
         setStatus("#password-status", "Ochre ID parolası ayarlanamadı. Lütfen daha sonra tekrar dene.", "The Ochre ID password could not be set. Please try again later.");
       }
