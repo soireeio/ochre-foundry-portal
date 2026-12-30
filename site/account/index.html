@@ -38,14 +38,21 @@
   </section>
 
   <section class="account-card" id="auth-panel" aria-labelledby="auth-title">
-    <div class="card-kicker">01 / OCHRE ID</div>
+    <div class="auth-panel-topline"><div class="card-kicker">01 / OCHRE ID</div><span class="auth-account-badge"><span aria-hidden="true"></span><span data-tr="ÜCRETSİZ OYUNCU HESABI" data-en="FREE PLAYER ACCOUNT">ÜCRETSİZ OYUNCU HESABI</span></span></div>
 <h2 id="auth-title" data-tr="Oyuncu hesabın." data-en="Your player account.">Oyuncu hesabın.</h2>
 <p class="card-copy" id="auth-copy" data-tr="Yeni bir Ochre ID oluştur veya mevcut hesabına güvenli e-posta bağlantısıyla giriş yap." data-en="Create a new Ochre ID or securely sign in to your existing account with an email link.">Yeni bir Ochre ID oluştur veya mevcut hesabına güvenli e-posta bağlantısıyla giriş yap.</p>
+<ol class="auth-steps" id="auth-steps" aria-label="Hesap oluşturma adımları">
+<li class="is-current" data-auth-step="1"><span>01</span><strong data-tr="E-posta" data-en="Email">E-posta</strong><small data-tr="Adresini gir" data-en="Enter your address">Adresini gir</small></li>
+<li data-auth-step="2"><span>02</span><strong data-tr="Doğrulama" data-en="Verification">Doğrulama</strong><small data-tr="Bağlantıyı aç" data-en="Open the link">Bağlantıyı aç</small></li>
+<li data-auth-step="3"><strong data-tr="Oyuncu profili" data-en="Player profile">Oyuncu profili</strong><small data-tr="Aramıza katıl" data-en="Join the network">Aramıza katıl</small></li>
+</ol>
 <form id="auth-form">
 <div class="auth-mode-switch" id="auth-mode-switch" role="group" aria-label="Hesap işlemi"><button class="auth-mode-button is-active" id="auth-mode-signup" type="button" data-auth-mode="signup" aria-pressed="true"><span class="auth-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span data-tr="Yeni hesap oluştur" data-en="Create account">Yeni hesap oluştur</span></button><button class="auth-mode-button" id="auth-mode-login" type="button" data-auth-mode="login" aria-pressed="false"><span class="auth-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-tr="Hesaba giriş yap" data-en="Sign in">Hesaba giriş yap</span></button></div>
-      <label for="email" data-tr="E-posta adresi" data-en="Email address">E-posta adresi</label>
-      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="name@example.com">
-      <button class="button primary" id="auth-submit" type="submit"><span class="auth-submit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span id="auth-submit-label" data-tr="Hesap oluştur" data-en="Create account">Hesap oluştur</span></button>
+      <label for="email" data-tr="E-posta adresin" data-en="Your email address">E-posta adresin</label>
+      <div class="auth-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="ornek@eposta.com" aria-describedby="email-help"></div>
+      <p class="auth-input-help" id="email-help" data-tr="Erişebildiğin bir e-posta adresi kullan. Doğrulama bağlantısını buraya göndereceğiz." data-en="Use an email address you can access. We will send your verification link here.">Erişebildiğin bir e-posta adresi kullan. Doğrulama bağlantısını buraya göndereceğiz.</p>
+      <button class="button primary auth-submit-button" id="auth-submit" type="submit" aria-busy="false"><span id="auth-submit-label" data-tr="Ücretsiz hesap oluştur" data-en="Create free account">Ücretsiz hesap oluştur</span><span class="auth-submit-arrow" aria-hidden="true">→</span></button>
+      <div class="auth-secure-note"><span aria-hidden="true">⌑</span><span data-tr="Şifresiz ve güvenli e-posta doğrulaması" data-en="Passwordless, secure email verification">Şifresiz ve güvenli e-posta doğrulaması</span></div>
     </form>
     <button class="text-action auth-reset-link" id="reset-password" type="button" data-tr="Parolamı unuttum" data-en="Forgot password">Parolamı unuttum</button>
     <form class="recovery-form" id="recovery-form" hidden>
@@ -57,7 +64,12 @@
     </form>
     <form class="mfa-login-form" id="mfa-login-form" hidden><p class="form-hint" data-tr="Bu hesapta iki adımlı doğrulama açık. Doğrulama uygulamandaki kodu gir." data-en="Two-factor authentication is enabled. Enter your authenticator code.">Bu hesapta iki adımlı doğrulama açık. Doğrulama uygulamandaki kodu gir.</p><label for="mfa-login-code" data-tr="6 haneli doğrulama kodu" data-en="6-digit verification code">6 haneli doğrulama kodu</label><input id="mfa-login-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button class="button primary" type="submit" data-tr="Giriş işlemini doğrula" data-en="Verify sign-in">Giriş işlemini doğrula</button><button class="text-action" id="mfa-login-cancel" type="button" data-tr="Hesap değiştir" data-en="Switch account">Hesap değiştir</button></form>
     <p class="status-message" id="auth-status" role="status" aria-live="polite"></p>
-    <p class="privacy-note" data-tr="Şifreni bu sitede saklamıyoruz. E-posta doğrulaması Supabase Auth üzerinden yürütülür." data-en="We do not store your password on this site. Email verification is handled by Supabase Auth.">Şifreni bu sitede saklamıyoruz. E-posta doğrulaması Supabase Auth üzerinden yürütülür.</p>
+    <p class="privacy-note auth-privacy-note" data-tr="Devam ederek Ochre ID hesabının oluşturulması için e-posta adresinin kullanılmasını kabul edersin. Şifre istemiyoruz." data-en="By continuing, you agree to use your email address to create an Ochre ID. No password is required.">Devam ederek Ochre ID hesabının oluşturulması için e-posta adresinin kullanılmasını kabul edersin. Şifre istemiyoruz.</p>
+    <div class="auth-benefits" id="auth-benefits">
+      <div><span aria-hidden="true">✦</span><strong data-tr="Tek oyuncu kimliği" data-en="One player identity">Tek oyuncu kimliği</strong><small data-tr="Tüm Ochre dünyalarında" data-en="Across Ochre worlds">Tüm Ochre dünyalarında</small></div>
+      <div><span aria-hidden="true">↗</span><strong data-tr="PC + Android" data-en="PC + Android">PC + Android</strong><small data-tr="Platformlar arası profil" data-en="Cross-platform profile">Platformlar arası profil</small></div>
+      <div><span aria-hidden="true">⌑</span><strong data-tr="Ücretsiz" data-en="Free">Ücretsiz</strong><small data-tr="Hesap açmak ücretsiz" data-en="Free to create">Hesap açmak ücretsiz</small></div>
+    </div>
   </section>
 
   <section class="passport-card" id="passport-panel" hidden aria-labelledby="passport-title">

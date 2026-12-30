@@ -273,3 +273,41 @@ body.of-settings-open{overflow:hidden;overscroll-behavior:none;touch-action:none
 .of-language-check{color:#d0a06e}
 .of-setting-toggle[aria-pressed=true] .of-toggle-track{background:#765334;border-color:#d0a06e}
 @media(max-width:520px){.of-settings-layout{grid-template-columns:1fr;gap:22px}.of-settings-panel{padding:24px 18px}.of-settings-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Expanded settings workspace — real preferences, account hub and accessibility */
+.of-settings-label{margin:0 0 12px;color:#d0a06e;font-size:.58rem;font-weight:750;letter-spacing:.18em}
+.of-accent-block{margin:0 0 23px;padding:17px 0 20px;border-top:1px solid #e9dfcf24;border-bottom:1px solid #e9dfcf24}
+.of-accent-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.of-accent-options button{min-height:70px;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:10px;border:1px solid #e9dfcf2c;border-radius:11px;background:#ffffff04;color:#e9e1d7;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.of-accent-options button:hover{transform:translateY(-2px);border-color:#c58a5580}
+.of-accent-options button[aria-pressed=true]{border-color:#c58a55;background:#c58a5512;box-shadow:inset 0 0 0 1px #c58a5522}
+.of-accent-options strong{font-size:.72rem;font-weight:650}
+.of-accent-swatch{width:25px;height:25px;flex:0 0 25px;border:3px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 1px #ffffff35}
+.of-accent-swatch.ochre{background:linear-gradient(135deg,#d7a16c,#87502f)}
+.of-accent-swatch.forest{background:linear-gradient(135deg,#9ac99c,#315f42)}
+.of-accent-swatch.ice{background:linear-gradient(135deg,#a8d7e8,#527da6)}
+.of-settings-account-link{display:grid;grid-template-columns:42px minmax(0,1fr) 22px;align-items:center;gap:12px;margin:20px 0;padding:16px;border:1px solid #c58a5555;border-radius:12px;background:linear-gradient(120deg,#c58a5518,#ffffff03);color:#eeeae2;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.of-settings-account-link:hover{transform:translateY(-2px);border-color:#d0a06e;background:#c58a5522}
+.of-settings-account-icon{width:40px;height:40px;display:grid;place-items:center;border:1px solid #c58a5555;border-radius:11px;background:#c58a5512;color:#d0a06e;font-size:1.4rem}
+.of-settings-account-link strong,.of-settings-account-link small{display:block}
+.of-settings-account-link strong{font-size:.82rem}
+.of-settings-account-link small{margin-top:4px;color:#aaa49a;font-size:.65rem;line-height:1.45}
+.of-settings-account-link>span:last-child{color:#d0a06e;font-size:1.15rem}
+.of-settings-info-card{margin-top:24px;padding:17px;border:1px solid #e9dfcf24;border-radius:11px;background:#ffffff03}
+.of-settings-info-card>span{display:block;margin-bottom:9px;color:#d0a06e;font-size:.55rem;font-weight:750;letter-spacing:.16em}
+.of-settings-info-card strong{display:block;color:#eeeae2;font:1rem Georgia,serif}
+.of-settings-info-card p{margin:8px 0 0;color:#aaa49a;font-size:.7rem;line-height:1.65}
+body.of-compact-interface .of-settings-category{min-height:44px;padding-block:6px}
+body.of-compact-interface .of-setting-toggle{margin-bottom:7px;padding:10px}
+body.of-compact-interface .of-language-options button{min-height:58px;padding-block:8px}
+body.of-strong-focus :focus-visible{outline:3px solid #f1c99b!important;outline-offset:4px!important;box-shadow:0 0 0 5px #f1c99b25!important}
+body.of-accent-forest .of-settings-kicker,body.of-accent-forest .of-settings-overline,body.of-accent-forest .of-settings-label,body.of-accent-forest .of-settings-category-icon,body.of-accent-forest .of-language-check{color:#9ac99c}
+body.of-accent-forest .of-settings-category.is-active,body.of-accent-forest .of-language-options button[aria-pressed=true],body.of-accent-forest .of-accent-options button[aria-pressed=true]{border-color:#78ad80;background:#78ad8018}
+body.of-accent-forest .of-settings-account-link,body.of-accent-forest .of-settings-account-icon{border-color:#78ad8066}
+body.of-accent-forest .of-settings-account-icon,body.of-accent-forest .of-settings-account-link>span:last-child{color:#9ac99c}
+body.of-accent-ice .of-settings-kicker,body.of-accent-ice .of-settings-overline,body.of-accent-ice .of-settings-label,body.of-accent-ice .of-settings-category-icon,body.of-accent-ice .of-language-check{color:#a8d7e8}
+body.of-accent-ice .of-settings-category.is-active,body.of-accent-ice .of-language-options button[aria-pressed=true],body.of-accent-ice .of-accent-options button[aria-pressed=true]{border-color:#79b9d1;background:#79b9d118}
+body.of-accent-ice .of-settings-account-link,body.of-accent-ice .of-settings-account-icon{border-color:#79b9d166}
+body.of-accent-ice .of-settings-account-icon,body.of-accent-ice .of-settings-account-link>span:last-child{color:#a8d7e8}
+@media(max-width:520px){.of-settings-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.of-accent-options{gap:6px}.of-accent-options button{min-height:62px;gap:6px;padding:8px}.of-accent-options strong{font-size:.65rem}.of-accent-swatch{width:21px;height:21px;flex-basis:21px}}

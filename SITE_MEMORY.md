@@ -550,3 +550,11 @@ Updated: 2026-12-29
 - Settings drawer styling is refined to the studio charcoal/parchment/copper palette. Existing functional language selection, reduced-motion, larger-text and high-contrast controls remain intact and persistent.
 - Ochre ID account page: repaired the missing opening `<form id="auth-form">` tag and removed the duplicated email label. The missing form boundary could prevent the account JavaScript from attaching its auth submit handler. Account/Passport surfaces are visually unified under the studio palette; authentication, MFA, profile and data flows are not otherwise changed.
 - No production merge, Actions workflow or Cloudflare deployment was started. Runtime/browser screenshot QA remains pending.
+
+
+## 2026-12-30 — Ochre ID registration and settings workspace redesign
+- Account creation UI now communicates the actual passwordless email flow with a three-step guide (email, verification, player profile), a clear signup/login segmented control, an email field with contextual helper text, a prominent primary action with loading state, security explanation and three concise ecosystem benefits. No inactive Google/Apple/Steam login buttons were fabricated; current authentication continues through the configured Supabase email flow.
+- Registration CTA wording now says "free account" and reflects the passwordless verification flow. The submit button exposes aria-busy while the existing Supabase request is pending.
+- Settings now has four real categories: General, Appearance, Accessibility and Account. Appearance adds persistent Ochre/Forest/Ice accent presets and compact-interface preference; Accessibility adds a stronger keyboard focus outline; existing language, reduced-motion, large-text and high-contrast settings remain available. Account category links to the existing Ochre ID account center and explains the existing authenticator-based 2FA path.
+- Added portal contract tests for the registration flow, the four settings categories, accent persistence and preference controls. Static source assertions are run before commit; browser screenshot/runtime validation remains pending.
+- No production merge or Cloudflare deployment was started.

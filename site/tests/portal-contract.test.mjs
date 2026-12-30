@@ -294,3 +294,31 @@ test("founder identity appears once in the visible founder layout and studio cop
  assert.ok(html.includes("farklı türlerde ve ölçeklerde özgün oyunlar"));
  assert.ok(html.includes("across genres and scales"));
 });
+
+
+test("account registration uses a guided passwordless email verification flow",()=>{
+ const html=read("site/account/index.html"),js=read("site/assets/ochre-id.js"),css=read("site/assets/ochre-account.css");
+ assert.equal((html.match(/data-auth-step=/g)||[]).length,3);
+ assert.ok(html.includes('id="auth-steps"'));
+ assert.ok(html.includes('class="auth-benefits"'));
+ assert.ok(html.includes('class="auth-submit-arrow"'));
+ assert.ok(html.includes('autocomplete="email"'));
+ assert.ok(html.includes('aria-describedby="email-help"'));
+ assert.ok(html.includes('data-auth-mode="signup"')&&html.includes('data-auth-mode="login"'));
+ assert.ok(js.includes('client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })'));
+ assert.ok(js.includes('client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } })'));
+ assert.ok(js.includes('setAttribute("aria-busy", "true")')&&js.includes('setAttribute("aria-busy", "false")'));
+ assert.ok(css.includes(".auth-steps")&&css.includes(".auth-submit-button")&&css.includes("@media(max-width:560px)"));
+});
+test("settings expose persistent appearance, accessibility and account preferences",()=>{
+ const js=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
+ for(const tab of ["general","appearance","accessibility","account"])assert.ok(js.includes('data-settings-tab=\\"'+tab+'\\"'),tab+" settings tab missing");
+ for(const page of ["general","appearance","accessibility","account"])assert.ok(js.includes('data-settings-page=\\"'+page+'\\"'),page+" settings page missing");
+ for(const accent of ["ochre","forest","ice"])assert.ok(js.includes('data-accent=\\"'+accent+'\\"'),accent+" accent missing");
+ for(const setting of ["reduce-motion","compact-interface","large-text","high-contrast","strong-focus"])assert.ok(js.includes('data-setting=\\"'+setting+'\\"'),setting+" preference missing");
+ assert.ok(js.includes('localStorage.setItem("ochre-accent",selected)'));
+ assert.ok(js.includes('localStorage.getItem("ochre-accent")'));
+ assert.ok(js.includes('of-compact-interface')&&js.includes('of-strong-focus'));
+ assert.ok(js.includes('href=\\"/account/\\"'));
+ assert.ok(css.includes(".of-accent-options")&&css.includes(".of-settings-account-link")&&css.includes("body.of-strong-focus"));
+});

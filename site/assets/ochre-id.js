@@ -25,7 +25,7 @@
     });
     $("#auth-title").textContent = copy(authMode === "signup" ? "Yeni Ochre ID oluştur." : "Ochre ID hesabına giriş yap.", authMode === "signup" ? "Create your Ochre ID." : "Sign in to your Ochre ID.");
     $("#auth-copy").textContent = copy(authMode === "signup" ? "E-posta adresini doğrulayarak yeni oyuncu hesabını oluştur." : "Mevcut hesabının e-posta adresini gir. Sana tek kullanımlık güvenli giriş bağlantısı gönderelim.", authMode === "signup" ? "Verify your email address to create your new player account." : "Enter the email address for your existing account. We will send a secure, one-time sign-in link.");
-    $("#auth-submit-label").textContent = copy(authMode === "signup" ? "Hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create account" : "Send sign-in link");
+    $("#auth-submit-label").textContent = copy(authMode === "signup" ? "Ücretsiz hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create free account" : "Send sign-in link");
     $("#reset-password").hidden = authMode !== "login";
   }
   setAuthMode(authMode);
@@ -455,12 +455,14 @@
       return;
     }
     $("#auth-submit").disabled = true;
+    $("#auth-submit").setAttribute("aria-busy", "true");
     setStatus("#auth-status", authMode === "signup" ? "Yeni Ochre ID oluşturuluyor…" : "Giriş bağlantısı gönderiliyor…", authMode === "signup" ? "Creating your new Ochre ID…" : "Sending your sign-in link…");
     const redirectTo = new URL("/account/", window.location.origin).toString();
     const result = authMode === "signup"
       ? await client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })
       : await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
     $("#auth-submit").disabled = false;
+    $("#auth-submit").setAttribute("aria-busy", "false");
     if (result.error) {
       const detail = String(result.error.message || "");
       if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
