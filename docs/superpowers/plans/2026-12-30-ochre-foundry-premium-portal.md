@@ -1,6 +1,6 @@
 # Ochre Foundry Premium Portal — Completion Plan
 
-**Status:** Implementation committed to the isolated completion branch. Automated checks, preview verification and final browser QA remain in progress.
+**Status:** Implementation committed. CI and Cloudflare preview are green; all 13 routes passed content verification. Pixel-level and interactive browser QA remain unverified.
 
 **Goal:** Deliver a coherent, responsive, bilingual Ochre Foundry studio portal with reliable navigation, truthful game/account states and one consistent visual identity.
 
@@ -37,11 +37,11 @@
 - [x] Applied and versioned the change_password rate-limit migration.
 
 ## Validation still required
-- [ ] Run node --test tests/*.test.mjs in GitHub Actions; all tests must pass.
-- [ ] Confirm Cloudflare Pages preview deployment succeeds.
-- [ ] Browser-check home, studio, games, Kokvara Oath and its subpages, development log, founder, contact, launcher, account and settings.
-- [ ] Check 360–430px, 768–1100px and wide desktop layouts.
-- [ ] Check keyboard-only menu/settings navigation, Escape dismissal, focus return and language persistence.
-- [ ] Confirm no missing assets, uncaught runtime errors or false operational claims.
-- [ ] Update SITE_MEMORY with exact commit, PR/preview URL, test run and remaining unverified items.
-- [ ] Keep production unchanged until separately authorized.
+- [x] Run node --test tests/*.test.mjs in GitHub Actions; 32/32 tests passed (run 52655299045).
+- [x] Confirm Cloudflare Pages preview deployment succeeds (commit preview e24a9f3b).
+- [x] Verify all 13 public/account routes through live preview content retrieval; no route fell back to the homepage. Pixel-level visual inspection remains pending.
+- [ ] Capture and inspect screenshots at 360–430px, 768–1100px and wide desktop; local browser network access was blocked.
+- [ ] Verify menu/settings interactions, keyboard-only navigation, Escape dismissal, focus return and language persistence in a real browser.
+- [x] Verify page content, canonical metadata, route targets and image references; removed the unverified launcher-readiness claim. Runtime console errors remain unverified without a browser session.
+- [x] Update SITE_MEMORY with head commit 80678def, draft PR #17, preview URLs, CI run 52655299045 and remaining unverified items.
+- [x] Keep production unchanged; PR #17 remains draft and unmerged.

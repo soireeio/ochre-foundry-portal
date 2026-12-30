@@ -532,4 +532,6 @@ Updated: 2026-12-30
 - Supabase migration 20261230011212_ochre_auth_change_password_rate_limit was applied to project uwzkkwzchgqrbhpgaott. Verified the rate-limit action constraint includes change_password; consume_ochre_auth_rate_limit is SECURITY INVOKER, not executable by anon or authenticated, and executable by service_role.
 - The existing deployed ochre-id-auth Edge Function was not redeployed or otherwise changed.
 - Previous 2026-12-29 live-browser QA describes the earlier PR #15 production deployment and does not validate this new completion branch.
-- Pending: CI, Cloudflare preview, full route/browser review, responsive and keyboard checks. Do not claim the new design is live; no production merge/deploy has been authorized.
+- Final validation: GitHub Actions run 52655299045 passed 32/32 tests; Cloudflare Pages commit preview e24a9f3b and branch preview succeeded; TinyFish content verification resolved all 13 routes to their own pages and checked titles, descriptions, canonical URLs and image references. The account route remains noindex and excluded from sitemap.
+- Visual limitation: local Chromium could not reach the preview because the execution environment blocked network access. No pixel-level screenshot or interactive menu/settings keyboard test was completed; no metered browser automation was used. Do not claim visual QA is complete.
+- Latest branch head: 80678def574578fa903afb8fa0d08dd19c03fbfa. Draft PR #17 remains open against ochre-foundry-portal. No merge or production website deployment has been performed.
