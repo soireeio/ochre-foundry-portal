@@ -232,3 +232,25 @@ test("MFA challenge hides account mode switching until verification completes", 
   const challenge = source.slice(start, end);
   assert.match(challenge, /\$\("#auth-mode-switch"\)\.hidden = true/);
 });
+
+
+test("privileged account actions enforce verified MFA assurance server-side", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.match(source, /admin\.auth\.admin\.mfa\.listFactors\(\{ userId:/);
+  assert.match(source, /claims\.aal === "aal2"/);
+  for (const [action, nextAction] of [
+    ["claim", "recover"],
+    ["change_password", "generate_recovery_codes"],
+    ["generate_recovery_codes", "unknown_action"]
+  ]) {
+    const start = source.indexOf('if (action === "' + action + '")');
+    const end = source.indexOf('if (action === "' + nextAction + '")', start + 1);
+    assert.ok(start >= 0 && end > start, "Missing action block: " + action);
+    const block = source.slice(start, end);
+    assert.match(block, /requireMfaAssurance\(auth\)/);
+    assert.ok(block.indexOf("requireMfaAssurance(auth)") < block.indexOf("consumeRateLimit"), action + " checks MFA before rate limiting");
+  }
+  assert.match(source, /mfa_status_unavailable/);
+  assert.match(source, /mfa_required/);
+});
