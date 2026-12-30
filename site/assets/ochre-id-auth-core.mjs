@@ -1,6 +1,7 @@
 export function normalizeUsername(value) {
   const username = String(value ?? "").trim().toLowerCase();
-  return /^[a-z0-9_]{3,20}$/.test(username) ? username : null;
+  const reserved = new Set(["admin", "administrator", "support", "ochre", "ochrefoundry", "system", "root", "moderator"]);
+  return /^[a-z0-9_]{3,20}$/.test(username) && !reserved.has(username) ? username : null;
 }
 export function passwordPolicyError(value) {
   const password = String(value ?? "");
