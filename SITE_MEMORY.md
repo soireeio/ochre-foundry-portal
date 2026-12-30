@@ -542,3 +542,11 @@ Updated: 2026-12-29
 
 
 - 2026-12-30 — Kokvara Oath ağacı görünürlük kök nedeni düzeltmesi: Önizleme kartı ağacı, dışarıdaki JPG dosyasını `<image href>` ile çağıran SVG wrapper üzerinden yüklemeye çalışıyordu. SVG bir HTML `<img>` olarak açıldığında tarayıcılar güvenlik nedeniyle iç içe dış kaynak görselini göstermeyebilir; bu, ağacın tamamen kaybolmasına yol açıyordu. Önizleme artık orijinal JPG'yi doğrudan yüklüyor; karanlık zemin `mix-blend-mode: screen` ile kart zeminine karıştırılıyor ve ağaç görseli 44px yerine ikon alanının tamamını kullanıyor. Kaynak kod değişti; gerçek tarayıcı görüntüsü ve dağıtım doğrulaması hâlâ yapılmadı.
+
+
+## 2026-12-30 — Founder, settings and Ochre ID visual/structure refinement
+- Kokvara Oath preview icon retains the original JPG asset and direct image loading. Increased contrast before screen blending to suppress the near-black JPEG compression halo at the icon edges; image padding removed so the artwork uses the full 108px/78px icon surface. This is a source-level treatment; screenshot verification is still pending.
+- Founder page now includes a compact studio/role/active-project identity strip and a dedicated Kokvara Oath project feature with only verified facts (in development, PC/Android, Turkish mythology). The founder emblem receives a restrained circular seal treatment; existing official social links and structured Person data are retained.
+- Settings drawer styling is refined to the studio charcoal/parchment/copper palette. Existing functional language selection, reduced-motion, larger-text and high-contrast controls remain intact and persistent.
+- Ochre ID account page: repaired the missing opening `<form id="auth-form">` tag and removed the duplicated email label. The missing form boundary could prevent the account JavaScript from attaching its auth submit handler. Account/Passport surfaces are visually unified under the studio palette; authentication, MFA, profile and data flows are not otherwise changed.
+- No production merge, Actions workflow or Cloudflare deployment was started. Runtime/browser screenshot QA remains pending.

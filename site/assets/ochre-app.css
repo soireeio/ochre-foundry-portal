@@ -520,8 +520,9 @@ body.ochre-app{background:linear-gradient(145deg,#111410 0%,#0d100e 58%,#12110e 
 @media(max-width:680px){.founder-layout{grid-template-columns:1fr}.founder-emblem{width:132px;height:132px}}
 
 
-/* Render the original emblem JPEG directly: SVG <img> mode can suppress nested external image references. Blend its dark backdrop into the card and use the full icon footprint. */
-.preview-game-icon img.preview-tree-mark{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:2px;margin:auto;background:transparent;mix-blend-mode:screen;filter:drop-shadow(0 2px 5px #0009)}
+/* Suppress near-black JPEG compression halos before screen blending. */
+.preview-game-icon{background:radial-gradient(circle at 50% 42%,#35271e 0%,#171411 70%,#111416 100%)}
+.preview-game-icon img.preview-tree-mark{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:0;margin:auto;background:transparent;mix-blend-mode:screen;filter:brightness(1.08) contrast(2.35) drop-shadow(0 3px 7px #000b)}
 
 /* Stability: avoid scaling the full document during sheet open; transformed ancestors can trap fixed UI and interfere with browser zoom. */
 body.sheet-open .app-frame{transform:none!important;filter:none!important;transition:none!important}

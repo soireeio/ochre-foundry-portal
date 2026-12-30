@@ -316,3 +316,42 @@ body{background:#090a09;color:#eeeae2}
 .auth-submit-icon{width:21px;height:21px;display:inline-grid;place-items:center;flex:0 0 21px;line-height:0}
 .auth-submit-icon svg{display:block;width:21px;height:21px}
 #auth-submit-label{display:inline-block;min-width:0}
+
+
+/* Ochre Passport — unified charcoal, parchment and copper visual system */
+body{background:radial-gradient(ellipse at 12% 9%,#b86b3518,transparent 34%),radial-gradient(ellipse at 88% 55%,#d98a4e09,transparent 34%),linear-gradient(180deg,#0b0d0e,#08090a 72%,#0c0d0c);color:#eeeae2}
+.account-layout{width:min(1180px,calc(100% - 56px));grid-template-columns:minmax(0,.92fr) minmax(360px,1.08fr);gap:48px 64px;padding-top:68px}
+.account-intro h1{max-width:620px;font-size:clamp(3.2rem,6.6vw,6rem)}
+.account-intro h1 em{background:none;color:#d0a06e;-webkit-text-fill-color:initial}
+.account-intro>p:not(.eyebrow){max-width:540px;color:#b8b0a5}
+.service-line{color:#c58a55}
+.ecosystem-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}
+.ecosystem-chip{--chip:#c58a55;min-height:78px;padding:12px 14px 12px 17px;border-color:#c58a5538;background:linear-gradient(135deg,#211b15,#101211 78%);box-shadow:none}
+.ecosystem-chip:after{border-color:#c58a5530;box-shadow:0 0 0 12px #c58a5507,0 0 0 25px #c58a5504}
+.ecosystem-chip span{color:#c58a55}
+.ecosystem-chip strong{font:1.04rem Georgia,serif;color:#eeeae2}
+.ecosystem-chip small{color:#a9a196}
+.ecosystem-chip.identity,.ecosystem-chip.passport,.ecosystem-chip.play,.ecosystem-chip.cloud,.ecosystem-chip.store{--chip:#c58a55}
+.account-card,.passport-card{border:1px solid #c58a5545;background:linear-gradient(145deg,#191714f5,#0d0f0f 76%);box-shadow:0 24px 70px #0006}
+.account-card:before,.passport-card:before{width:110px;background:linear-gradient(90deg,#d0a06e,transparent)}
+.account-card h2,.passport-card h2{color:#eeeae2}
+.card-copy{color:#aaa49a}
+.auth-mode-button.is-active{border-color:#c58a55;background:linear-gradient(120deg,#c58a5524,#c58a5508);color:#f2e3d2}
+.auth-mode-icon{color:#d0a06e}
+.button.primary{background:linear-gradient(120deg,#9a633d,#563823);border-color:#c58a55;color:#fff0df}
+.button:hover{background:#38271b;border-color:#d0a06e}
+.identity-panel{position:relative;overflow:hidden;border-color:#c58a5540;background:radial-gradient(ellipse at 100% 0%,#c58a5512,transparent 48%),#0a0c0c}
+.player-avatar{width:68px;height:68px;flex:0 0 68px;display:grid;place-items:center;border:1px solid #c58a5590;border-radius:50%;background:radial-gradient(circle,#3c2b1c,#11110f 72%);color:#f0d7b8;font:500 1.6rem Georgia,serif;box-shadow:0 0 0 6px #c58a5508}
+.identity-copy strong{color:#eee3d5}
+.identity-copy small{color:#a9a196}
+.profile-status,.mfa-state.enabled,.connection-state.connected{color:#d0a06e}
+.player-stats>div{border-color:#e9dfcf28;background:linear-gradient(145deg,#181714,#0c0e0e)}
+.player-stats strong{color:#f0e5d8}
+.player-stats span{color:#a99f92}
+.passport-nav{border-color:#c58a5538;background:#0a0c0b}
+.passport-nav a:hover,.passport-nav a:focus-visible{color:#f0d7b8;border-color:#c58a5570;background:#c58a5510}
+.passport-section{border-color:#e9dfcf28}
+.game-card,.save-card,.empty-state,.license-card{border-color:#e9dfcf28;background:linear-gradient(145deg,#151614,#0b0d0c)}
+.account-footnote{border-color:#e9dfcf28}
+@media(max-width:850px){.account-layout{grid-template-columns:1fr;gap:34px;padding-top:46px}.account-intro{max-width:760px}.account-card{max-width:none}.passport-card{grid-column:1}}
+@media(max-width:560px){.account-layout{width:calc(100% - 32px);padding-top:34px}.ecosystem-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.ecosystem-chip{min-height:72px}.identity-panel{align-items:flex-start;flex-wrap:wrap;padding:17px}.player-avatar{width:56px;height:56px;flex-basis:56px}.profile-status{margin-left:auto}}
