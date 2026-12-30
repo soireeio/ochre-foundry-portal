@@ -160,6 +160,24 @@ try {
   assert.equal(await evaluate('!document.querySelector(".id-confirm-bar").hidden'), true, "Country change must ask for confirmation.");
   await evaluate('document.querySelector(".id-confirm-no").click()');
   assert.equal(await evaluate('document.querySelector("#id-country-select").value'), "", "Country cancellation must restore the previous value.");
+  await evaluate('document.querySelector("#id-country-select").value = "TR"; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
+  await evaluate('document.querySelector(".id-confirm-yes").click()');
+  assert.equal(await evaluate('document.querySelector("#id-country-select").value'), "TR", "Country Evet must save the selected local preference.");
+  assert.ok((await evaluate('document.querySelector("#id-country-value").textContent')).includes("Türkiye"));
+  await evaluate('document.querySelector("#id-country-select").value = ""; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
+  await evaluate('document.querySelector(".id-confirm-yes").click()');
+
+  const displayName = await evaluate('document.querySelector("#display-name").value');
+  await evaluate('document.querySelector("#display-name").value = "QA Preview"; document.querySelector("#display-name").dispatchEvent(new Event("input", { bubbles: true }));');
+  assert.equal(await evaluate('!document.querySelector(".id-confirm-bar").hidden'), true, "Display name change must ask for confirmation.");
+  await evaluate('document.querySelector(".id-confirm-no").click()');
+  assert.equal(await evaluate('document.querySelector("#display-name").value'), displayName, "Display name Hayır must restore the previous value.");
+
+  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="bear"]\').click()');
+  await evaluate('document.querySelector(".id-modal-close").click()');
+  assert.equal(await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey'), "cat", "X must discard an unsaved avatar choice.");
+  assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true, "X must close the avatar picker.");
 
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
@@ -169,6 +187,11 @@ try {
   assert.equal(mobile.overflow, false, "390px mobile viewport must not overflow horizontally.");
   assert.equal(mobile.navDisplay, "grid", "Mobile bottom tabs must be visible.");
   assert.equal(mobile.profileActive, true, "Mobile Profile tab must activate.");
+  const mobileTabs=[];
+  for(const key of ["security","games","friends","cloud","profile"]){await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="' + key + '"]\').click()');mobileTabs.push(await evaluate('document.querySelector("#passport-panel").dataset.activeTab === "' + key + '" && !document.getElementById("' + key + '-panel").hidden && document.documentElement.scrollWidth <= innerWidth'));}
+  assert.ok(mobileTabs.every(Boolean), "All mobile tabs must activate without horizontal overflow.");
+  await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
+  assert.equal(await evaluate('!!document.querySelector("#games-section .id-recent-track")'), true, "Games tab must include the horizontal recent-played shelf.");
 
   await evaluate('document.querySelector("#passport-player-avatar").click()');
   const sheetHeight = await evaluate('document.querySelector(".id-avatar-sheet").getBoundingClientRect().height');
@@ -182,7 +205,7 @@ try {
   assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true);
 
   await capture("MOBILE_390");
-  console.log("BROWSER_QA_RESULT=" + JSON.stringify({ desktop, mobile, tabsPassed: tabResults.length, avatarCancel: true, avatarSave: true, countryCancel: true, mobileConfirmClear: mobileBar.clear }));
+  console.log("BROWSER_QA_RESULT=" + JSON.stringify({ desktop, mobile, tabsPassed: tabResults.length, mobileTabsPassed: mobileTabs.length, avatarCancel: true, avatarSave: true, avatarXCancel: true, countryCancel: true, countrySave: true, displayNameCancel: true, mobileConfirmClear: mobileBar.clear }));
 } finally {
   try { socket?.close(); } catch {}
   const stop = (child) => new Promise(resolve => {
