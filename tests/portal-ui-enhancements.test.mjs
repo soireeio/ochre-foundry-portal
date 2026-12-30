@@ -286,9 +286,9 @@ test("Ochre ID country selector includes a full ISO country list with localized 
 
 test("Ochre ID handoff precision pass keeps the workspace high and aligns every tab", async () => {
   const css = await read("../site/assets/ochre-id-redesign.css");
-  assert.match(css, /\.account-layout\\{padding:10px 0 110px\\}/);
-  assert.match(css, /\.id-workspace-shell\\{grid-template-columns:176px minmax\\(0,1fr\\);gap:28px\\}/);
-  assert.match(css, /\.id-tab-button\\{[^}]*min-height:48px/);
-  assert.match(css, /\.id-mobile-tab\\{[^}]*min-height:52px/);
-  assert.match(css, /\.id-profile-cover:after/);
+  assert.ok(css.includes(".account-layout{padding:10px 0 110px}"));
+  assert.ok(css.includes(".id-workspace-shell{grid-template-columns:176px minmax(0,1fr);gap:28px}"));
+  assert.ok(css.includes(".id-tab-button{justify-content:flex-start;min-height:48px"));
+  assert.ok(css.includes(".id-mobile-tab{min-height:52px"));
+  assert.ok(css.includes(".id-profile-cover:after{"));
 });
