@@ -244,3 +244,8 @@ body.of-reduce-motion *,body.of-reduce-motion *:before,body.of-reduce-motion *:a
 .of-settings-panel{z-index:1402;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body.of-settings-open{overflow:hidden;overscroll-behavior:none;touch-action:none}
 .of-settings-panel,.of-settings-panel *{touch-action:pan-y}
+
+/* Keep the complete studio emblem visible at every breakpoint; never crop the mark. */
+.of-brand{overflow:visible!important}
+.of-brand img{display:block;width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;object-fit:contain;object-position:center;overflow:visible}
+@media(max-width:767px){.of-brand img{width:38px;height:38px;min-width:38px;min-height:38px;flex-basis:38px}}
