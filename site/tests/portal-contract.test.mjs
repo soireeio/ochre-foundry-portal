@@ -428,3 +428,20 @@ test("shared header collapses safely at tablet widths without duplicating the ac
  assert.ok(css.includes("body.of-menu-open .of-account-link"));
  assert.ok(css.includes("inset:82px 0 0!important"));
 });
+
+
+test("versioned assets force fresh portal CSS and JavaScript after deployment",()=>{
+ const html=read("site/index.html");
+ assert.ok(html.includes("ochre-app.js?v=20261230-3"));
+ assert.ok(html.includes("shared-layout.js?v=20261230-3"));
+ assert.ok(html.includes("shared-layout.css?v=20261230-3"));
+ assert.ok(html.includes("ochre-app.css?v=20261230-3"));
+ assert.ok(html.includes("ochre-global-theme.css?v=20261230-3"));
+});
+
+test("mobile account shortcut is hidden on desktop and appears only inside an open menu",()=>{
+ const css=read("site/assets/shared-layout.css");
+ assert.ok(css.includes(".of-mobile-account-link{display:none!important}"));
+ assert.ok(css.includes(".of-global-nav.is-open .of-mobile-account-link{display:flex!important}"));
+ assert.ok(css.includes("@media(min-width:768px) and (max-width:1320px)"));
+});
