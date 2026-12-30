@@ -133,7 +133,7 @@ const completionLabel=make("strong","","Profil tamamlama"),completionValue=make(
 const completionTrack=make("div","id-profile-completion-track"),completionFill=make("span","");completionTrack.append(completionFill);
 completionTop.append(completionLabel,completionValue);completion.append(completionTop,completionTrack);profile.insertBefore(completion,profileSettings);
 const syncProfileCompletion=()=>{
- const fields=[Boolean(profileUser),Boolean($("#display-name")?.value.trim()),Boolean(currentAvatar&&currentAvatar!=="star"),Boolean(currentCountry),Boolean(profileBio)];
+ const fields=[Boolean(profileUser),Boolean($("#display-name")?.value.trim()),Boolean(safeGet("ochre-id-avatar","")),Boolean(safeGet("ochre-id-country","")),Boolean(profileBio)];
  const score=Math.round(fields.filter(Boolean).length/fields.length*100);
  completionValue.textContent=score+"%";completionFill.style.width=score+"%";
 };
@@ -181,13 +181,13 @@ function renderAvatar(key){if(!avatarButton)return;avatarButton.dataset.avatarKe
 function showConfirm(label,yes,no){pending={yes,no};$("#id-confirm-label",confirm).textContent=label;confirm.hidden=false;confirm.classList.add("is-visible");}
 function hideConfirm(){confirm.hidden=true;confirm.classList.remove("is-visible");pending=null;}
 function closeAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);modal.classList.remove("is-open");modal.hidden=true;hideConfirm();}
-function saveAvatar(){currentAvatar=selectedAvatar;safeSet("ochre-id-avatar",currentAvatar);renderAvatar(currentAvatar);closeAvatar();hideConfirm();}
+function saveAvatar(){currentAvatar=selectedAvatar;safeSet("ochre-id-avatar",currentAvatar);renderAvatar(currentAvatar);syncProfileCompletion();closeAvatar();hideConfirm();}
 function cancelAvatar(){closeAvatar();hideConfirm();}
 function openAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);$("#id-avatar-preview-icon",modal).innerHTML=icon(currentAvatar);$("#id-avatar-preview-name",modal).textContent=playerName?.textContent||"Oyuncu";$("#id-avatar-preview-handle",modal).textContent=playerId?.textContent||"Ochre ID";$("#id-avatar-grid",modal).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===currentAvatar)));modal.hidden=false;if(motionOK)modal.classList.add("is-open");$(".id-modal-close",modal)?.focus();}
 const grid=$("#id-avatar-grid",modal);
 avatars.forEach(([key,label])=>{const b=make("button","id-avatar-option");b.type="button";b.dataset.avatar=key;b.setAttribute("aria-label",label);b.innerHTML=icon(key)+"<span>"+label+"</span>";b.addEventListener("click",()=>{selectedAvatar=key;renderAvatar(key);$("#id-avatar-preview-icon",modal).innerHTML=icon(key);grid.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));showConfirm("Avatar değişikliği kaydedilsin?",saveAvatar,cancelAvatar);});grid.append(b);});
 countrySelect.value=currentCountry;
-function setCountry(code){currentCountry=code;safeSet("ochre-id-country",code);$("#id-country-value").textContent=countryNames[code]||"Ülke seçilmedi";countrySelect.value=code;}
+function setCountry(code){currentCountry=code;safeSet("ochre-id-country",code);$("#id-country-value").textContent=countryNames[code]||"Ülke seçilmedi";countrySelect.value=code;syncProfileCompletion();}
 if(currentCountry)setCountry(currentCountry);
 countrySelect.addEventListener("change",()=>{selectedCountry=countrySelect.value;showConfirm("Ülke değişikliği kaydedilsin?",()=>{setCountry(selectedCountry);hideConfirm();},()=>{countrySelect.value=currentCountry;hideConfirm();});});
 modal.addEventListener("click",e=>{if(e.target.closest("[data-avatar-close]"))closeAvatar();});
