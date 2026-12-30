@@ -237,3 +237,10 @@ body.of-reduce-motion *,body.of-reduce-motion *:before,body.of-reduce-motion *:a
 .of-global-nav a:hover,.of-global-nav a[aria-current=page]{color:#d1a36d}
 .of-settings-category-icon svg,.of-setting-toggle-icon svg{display:block;width:22px;height:22px}
 .of-setting-toggle-icon svg{width:21px;height:21px}
+
+
+/* Settings is a true modal layer: dim the page and keep the document fixed behind it. */
+.of-settings-backdrop{z-index:1401;background:rgba(4,5,5,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.of-settings-panel{z-index:1402;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.of-settings-open{overflow:hidden;overscroll-behavior:none;touch-action:none}
+.of-settings-panel,.of-settings-panel *{touch-action:pan-y}
