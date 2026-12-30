@@ -248,7 +248,9 @@ test("privileged account actions enforce verified MFA assurance server-side", as
     ["generate_recovery_codes", "unknown_action"]
   ]) {
     const start = source.indexOf('if (action === "' + action + '")');
-    const end = source.indexOf('if (action === "' + nextAction + '")', start + 1);
+    const end = nextAction === "unknown_action"
+      ? source.indexOf('return json({ error: "unknown_action" }', start + 1)
+      : source.indexOf('if (action === "' + nextAction + '")', start + 1);
     assert.ok(start >= 0 && end > start, "Missing action block: " + action);
     const block = source.slice(start, end);
     assert.match(block, /requireMfaAssurance\(auth\)/);
