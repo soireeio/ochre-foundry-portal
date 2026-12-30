@@ -1,4 +1,4 @@
-import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
+import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUsername, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs";
 
 (() => {
   "use strict";
@@ -17,6 +17,7 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
   let loginChallengeFactorId = null;
   let loginChallengeId = null;
   let accountLoadingFinished = false;
+  let recoveryCodes = [];
 
   function finishAccountLoading() {
     if (accountLoadingFinished) return;
@@ -54,11 +55,93 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
       button.setAttribute("aria-pressed", String(active));
     });
     $("#auth-title").textContent = copy(authMode === "signup" ? "Yeni Ochre ID oluştur." : "Ochre ID hesabına giriş yap.", authMode === "signup" ? "Create your Ochre ID." : "Sign in to your Ochre ID.");
-    $("#auth-copy").textContent = copy(authMode === "signup" ? "E-posta adresini doğrulayarak yeni oyuncu hesabını oluştur." : "Mevcut hesabının e-posta adresini gir. Sana tek kullanımlık güvenli giriş bağlantısı gönderelim.", authMode === "signup" ? "Verify your email address to create your new player account." : "Enter the email address for your existing account. We will send a secure, one-time sign-in link.");
-    $("#auth-submit-label").textContent = copy(authMode === "signup" ? "Ücretsiz hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create free account" : "Send sign-in link");
+    $("#auth-copy").textContent = copy(
+      authMode === "signup" ? "Kullanıcı adın ve güçlü parolanla ücretsiz hesap oluştur. E-posta veya telefon gerekmez." : "Ochre kullanıcı adını ve parolanı kullanarak giriş yap.",
+      authMode === "signup" ? "Create a free account with a username and strong password. No email or phone required." : "Sign in with your Ochre username and password."
+    );
+    $("#auth-submit-label").textContent = copy(authMode === "signup" ? "Ücretsiz hesap oluştur" : "Giriş yap", authMode === "signup" ? "Create free account" : "Sign in");
+    $("#auth-register-fields").hidden = authMode !== "signup";
+    $("#auth-password").minLength = authMode === "signup" ? 12 : 8;
+    $("#auth-password").autocomplete = authMode === "signup" ? "new-password" : "current-password";
+    $("#auth-password-confirm").disabled = authMode !== "signup";
+    $("#auth-password-confirm").required = authMode === "signup";
+    $("#auth-display-name").disabled = authMode !== "signup";
+    $("#auth-mode-switch").hidden = false;
+    $("#auth-form").hidden = false;
+    $("#recovery-form").hidden = true;
+    $("#legacy-form").hidden = true;
     $("#reset-password").hidden = authMode !== "login";
+    $("#legacy-login-link").hidden = authMode !== "login";
   }
   setAuthMode(authMode);
+  const setStatus = (selector, tr, en) => {
+    const node = $(selector);
+    if (node) node.textContent = copy(tr, en);
+  };
+  async function invokeAuth(action, payload = {}, requireSession = false) {
+    const { data, error } = await client.auth.getSession();
+    if (error) return { data: null, error };
+    if (requireSession && !data.session) return { data: null, error: new Error("session_required") };
+    return client.functions.invoke("ochre-id-auth", { body: { action, ...payload } });
+  }
+  async function authErrorCode(error) {
+    if (error?.context && typeof error.context.clone === "function") {
+      try {
+        const payload = await error.context.clone().json();
+        if (payload?.error) return payload.error;
+      } catch (_) {}
+    }
+    return error?.message || "service_unavailable";
+  }
+  function authErrorText(code) {
+    const messages = {
+      invalid_username: ["Kullanıcı adı 3–20 karakter olmalı ve yalnızca İngilizce harf, rakam veya alt çizgi içermeli.", "Username must be 3–20 characters and use only English letters, numbers or underscores."],
+      invalid_input: ["Girilen bilgileri kontrol et.", "Check the information you entered."],
+      invalid_credentials: ["Kullanıcı adı veya parola hatalı.", "Username or password is incorrect."],
+      username_unavailable: ["Bu kullanıcı adı kullanılamıyor. Başka bir ad seç.", "That username is unavailable. Choose another."],
+      password_policy: ["Parola en az 12 karakter olmalı ve küçük/büyük harf, rakam ve sembol içermeli.", "Password must be at least 12 characters and include lowercase, uppercase, a number and a symbol."],
+      password_compromised: ["Bu parola bilinen veri sızıntılarında bulundu. Farklı bir parola seç.", "This password appears in known data breaches. Choose a different password."],
+      password_check_unavailable: ["Parola güvenlik denetimi şu anda yapılamıyor. Güvenlik için işlem durduruldu; daha sonra tekrar dene.", "The password safety check is unavailable. The operation was stopped for safety; try again later."],
+      rate_limited: ["Çok fazla deneme yapıldı. Bir süre bekleyip tekrar dene.", "Too many attempts. Wait a while and try again."],
+      recovery_invalid: ["Kullanıcı adı veya kurtarma kodu geçersiz ya da daha önce kullanılmış.", "Username or recovery code is invalid or has already been used."],
+      account_already_linked: ["Bu hesap zaten bir Ochre kullanıcı adına bağlı.", "This account is already linked to an Ochre username."],
+      account_upgrade_failed: ["Mevcut hesap yükseltilemedi. Hesap verilerin korunuyor; daha sonra tekrar dene.", "The existing account could not be upgraded. Your account data remains intact; try again later."],
+      session_required: ["Oturumun sona ermiş. Yeniden giriş yap.", "Your session has expired. Sign in again."],
+      trusted_client_ip_unavailable: ["Güvenli bağlantı doğrulanamadı. Bir süre sonra tekrar dene.", "The trusted connection could not be verified. Try again later."],
+      rate_limit_store_unavailable: ["Güvenlik servisi şu anda yanıt vermiyor. İşlem güvenlik için durduruldu.", "The security service is unavailable. The operation was stopped for safety."],
+      service_unavailable: ["Kimlik servisine şu anda ulaşılamıyor. Daha sonra tekrar dene.", "The identity service is temporarily unavailable. Try again later."]
+    };
+    const message = messages[code] || messages.service_unavailable;
+    return copy(message[0], message[1]);
+  }
+  async function applyAuthSession(session) {
+    if (!session?.access_token || !session?.refresh_token) throw new Error("service_unavailable");
+    const { data, error } = await client.auth.setSession({ access_token: session.access_token, refresh_token: session.refresh_token });
+    if (error) throw error;
+    if (data.session?.user) await loadPassport(data.session.user, true);
+  }
+  function renderRecoveryCodes(codes) {
+    recoveryCodes = Array.isArray(codes) ? codes.slice(0, 10) : [];
+    const list = $("#recovery-codes-list");
+    list.replaceChildren();
+    recoveryCodes.forEach((code) => {
+      const item = document.createElement("li");
+      item.textContent = code;
+      list.append(item);
+    });
+    list.hidden = recoveryCodes.length !== 10;
+    $("#recovery-codes-copy").disabled = recoveryCodes.length !== 10;
+    $("#recovery-codes-download").disabled = recoveryCodes.length !== 10;
+  }
+  async function issueInitialRecoveryCodes() {
+    const { data, error } = await invokeAuth("generate_recovery_codes", {}, true);
+    if (error) throw new Error(await authErrorCode(error));
+    renderRecoveryCodes(data?.codes);
+    if (recoveryCodes.length !== 10) throw new Error("recovery_setup_failed");
+    $("#recovery-code-panel").hidden = false;
+    setAuthStep(3);
+    setStatus("#recovery-codes-status", "10 kurtarma kodun hazır. Bu ekrandan ayrılmadan güvenli bir yere kaydet.", "Your 10 recovery codes are ready. Save them securely before leaving this screen.");
+  }
   const setStatus = (selector, tr, en) => {
     const node = $(selector);
     if (node) node.textContent = copy(tr, en);
@@ -103,19 +186,26 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
     $("#auth-panel").hidden = false;
     $("#passport-panel").hidden = true;
     $("#auth-form").reset();
+    $("#recovery-form").reset();
+    $("#legacy-form").reset();
+    $("#claim-account-form").reset();
     $("#auth-submit").disabled = false;
+    $("#auth-submit").setAttribute("aria-busy", "false");
     $("#auth-mode-switch").hidden = false;
-    setAuthMode(authMode);
-    $("#recovery-form").hidden = true;
-    $("#mfa-login-form").hidden = true;
     $("#auth-form").hidden = false;
+    $("#recovery-form").hidden = true;
+    $("#legacy-form").hidden = true;
+    $("#mfa-login-form").hidden = true;
+    $("#claim-account-form").hidden = true;
+    $("#game-password-form").hidden = true;
+    $("#recovery-code-panel").hidden = true;
+    renderRecoveryCodes([]);
+    setAuthMode("signup");
     mfaChallengePending = false;
     loginChallengeFactorId = null;
     loginChallengeId = null;
-    $("#reset-password").hidden = false;
     finishAccountLoading();
   }
-
 
   async function refreshMfaStatus() {
     if (!currentUser) return;
@@ -413,7 +503,14 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
     currentUser = user;
     $("#auth-panel").hidden = true;
     $("#passport-panel").hidden = false;
-    $("#account-email").textContent = user.email || "";
+    const usernameAuth = user.app_metadata?.auth_mode === "ochre_username_password";
+    const syntheticEmail = user.app_metadata?.email_is_synthetic === true;
+    $("#account-email").textContent = syntheticEmail ? "" : user.email || "";
+    $("#account-email").hidden = syntheticEmail || !user.email;
+    $("#email-change-form").hidden = syntheticEmail;
+    $("#claim-account-form").hidden = usernameAuth;
+    $("#game-password-form").hidden = !usernameAuth;
+    $("#recovery-code-panel").hidden = !usernameAuth;
     setStatus("#dashboard-status", "Oyuncu profilin yükleniyor…", "Loading your player profile…");
 
     let profileResult = await client.from("ochre_profiles")
@@ -490,80 +587,147 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
 
   $("#auth-form").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const email = $("#email").value.trim();
-    if (!email) {
-      setStatus("#auth-status", "Geçerli bir e-posta adresi gir.", "Enter a valid email address.");
+    const username = normalizeUsername($("#auth-username").value);
+    const password = $("#auth-password").value;
+    if (!username) {
+      setStatus("#auth-status", authErrorText("invalid_username"), authErrorText("invalid_username"));
       return;
     }
-    $("#auth-submit").disabled = true;
-    $("#auth-submit").setAttribute("aria-busy", "true");
-    setStatus("#auth-status", authMode === "signup" ? "Yeni Ochre ID oluşturuluyor…" : "Giriş bağlantısı gönderiliyor…", authMode === "signup" ? "Creating your new Ochre ID…" : "Sending your sign-in link…");
-    const redirectTo = new URL("/account/", window.location.origin).toString();
-    const result = authMode === "signup"
-      ? await client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })
-      : await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
-    $("#auth-submit").disabled = false;
-    $("#auth-submit").setAttribute("aria-busy", "false");
-    if (result.error) {
-      const detail = String(result.error.message || "");
-      if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
-        setStatus("#auth-status", "Bu adres Supabase Auth izinli yönlendirme listesinde değil. " + redirectTo + " adresini izinli URL listesine eklemek gerekiyor.", "This address is not in the Supabase Auth redirect allowlist. Add " + redirectTo + " to the allowed URL list.");
-      } else if (authMode === "login" && /not found|no user/i.test(detail)) {
-        setStatus("#auth-status", "Bu e-posta ile bir hesap bulunamadı. Önce yeni hesap oluştur.", "No account was found for this email. Create a new account first.");
-      } else {
-        setStatus("#auth-status", authMode === "signup" ? "Hesap oluşturma isteği tamamlanamadı. E-posta adresini kontrol edip tekrar dene." : "Giriş bağlantısı gönderilemedi. Lütfen daha sonra tekrar dene.", authMode === "signup" ? "The account could not be created. Check the email address and try again." : "The sign-in link could not be sent. Please try again later.");
+    if (authMode === "signup" && !validateNewPassword(password)) {
+      setStatus("#auth-status", authErrorText("password_policy"), authErrorText("password_policy"));
+      return;
+    }
+    if (authMode === "login" && !validatePassword(password)) {
+      setStatus("#auth-status", authErrorText("invalid_credentials"), authErrorText("invalid_credentials"));
+      return;
+    }
+    if (authMode === "signup" && password !== $("#auth-password-confirm").value) {
+      setStatus("#auth-status", "Parolalar eşleşmiyor.", "Passwords do not match.");
+      return;
+    }
+    const displayName = $("#auth-display-name").value.trim();
+    if (authMode === "signup" && displayName && (displayName.length < 2 || displayName.length > 24)) {
+      setStatus("#auth-status", "Görünen ad 2–24 karakter olmalı.", "Display name must be 2–24 characters.");
+      return;
+    }
+    const button = $("#auth-submit"), idleText = $("#auth-submit-label").textContent;
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    setStatus("#auth-status", authMode === "signup" ? "Parola güvenlik denetimi ve hesap oluşturma başlatıldı…" : "Ochre ID oturumu açılıyor…", authMode === "signup" ? "Password screening and account creation started…" : "Signing in to Ochre ID…");
+    try {
+      const action = authMode === "signup" ? "register" : "login";
+      const { data, error } = await invokeAuth(action, authMode === "signup"
+        ? { username, password, display_name: displayName || username }
+        : { username, password });
+      if (error) throw new Error(await authErrorCode(error));
+      if (!data?.session?.access_token) {
+        setAuthMode("login");
+        setStatus("#auth-status", "Hesabın oluşturuldu. Şimdi kullanıcı adın ve parolanla giriş yap.", "Your account was created. Sign in with your username and password.");
+        return;
       }
-      return;
+      await applyAuthSession(data.session);
+      if (authMode === "signup") {
+        await issueInitialRecoveryCodes();
+        setStatus("#dashboard-status", "Ochre ID hesabın oluşturuldu. Kurtarma kodlarını güvenli bir yere kaydet.", "Your Ochre ID account was created. Store your recovery codes safely.");
+      } else {
+        setStatus("#dashboard-status", "Ochre ID oturumu açıldı.", "Signed in to Ochre ID.");
+      }
+    } catch (error) {
+      const code = error?.message || "service_unavailable";
+      setStatus("#auth-status", authErrorText(code), authErrorText(code));
+    } finally {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      $("#auth-submit-label").textContent = idleText;
     }
-    setAuthStep(2);
-    setStatus("#auth-status", authMode === "signup" ? "Doğrulama bağlantısı e-posta adresine gönderildi. Adresini doğruladığında Ochre ID hesabın oluşturulacak." : "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", authMode === "signup" ? "A verification link has been sent. Your Ochre ID will be created when you confirm your email." : "A sign-in link has been sent to your email. Check your inbox and spam folder.");
-    $("#auth-form").reset();
   });
 
+  $("#reset-password").addEventListener("click", () => {
+    $("#auth-form").hidden = true;
+    $("#auth-mode-switch").hidden = true;
+    $("#legacy-form").hidden = true;
+    $("#recovery-form").hidden = false;
+    $("#reset-password").hidden = true;
+    $("#legacy-login-link").hidden = true;
+    setStatus("#auth-status", "Kullanıcı adını, tek kullanımlık kurtarma kodunu ve yeni parolanı gir.", "Enter your username, one-time recovery code and new password.");
+  });
 
-  $("#reset-password").addEventListener("click", async () => {
-    const email = $("#email").value.trim();
-    if (!email) {
-      setStatus("#auth-status", "Önce e-posta adresini gir.", "Enter your email address first.");
-      $("#email").focus();
-      return;
-    }
-    $("#reset-password").disabled = true;
-    setStatus("#auth-status", "Parola yenileme bağlantısı gönderiliyor…", "Sending password reset link…");
-    const redirectTo = new URL("/account/", window.location.origin).toString();
-    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
-    $("#reset-password").disabled = false;
-    if (error) {
-      setStatus("#auth-status", "Parola yenileme bağlantısı gönderilemedi. Daha sonra tekrar dene.", "Could not send a password reset link. Try again later.");
-      return;
-    }
-    setStatus("#auth-status", "Parola yenileme bağlantısı gönderildi. E-postanı kontrol et.", "A password reset link was sent. Check your email.");
+  $("#recovery-back").addEventListener("click", () => {
+    $("#recovery-form").reset();
+    setAuthMode("login");
   });
 
   $("#recovery-form").addEventListener("submit", async (event) => {
     event.preventDefault();
+    const username = normalizeUsername($("#recovery-username").value);
+    const recoveryCode = normalizeRecoveryCode($("#recovery-code").value);
     const password = $("#recovery-password").value;
     const confirmation = $("#recovery-password-confirm").value;
-    if (password.length < 12 || password.length > 72 || password !== confirmation) {
-      setStatus("#auth-status", password.length < 12 || password.length > 72
-        ? "Parola 12–72 karakter olmalı." : "Parolalar eşleşmiyor.",
-        password.length < 12 || password.length > 72
-        ? "Password must be 12–72 characters." : "Passwords do not match.");
+    if (!username || !isRecoveryCode(recoveryCode)) {
+      setStatus("#auth-status", authErrorText("recovery_invalid"), authErrorText("recovery_invalid"));
       return;
     }
-    const { error } = await client.auth.updateUser({ password });
-    if (error) {
-      setStatus("#auth-status", "Parola güncellenemedi. Yeni bir yenileme bağlantısı iste.", "Password could not be updated. Request a new reset link.");
+    if (!validateNewPassword(password)) {
+      setStatus("#auth-status", authErrorText("password_policy"), authErrorText("password_policy"));
       return;
     }
-    passwordRecoveryActive = false;
-    $("#recovery-form").reset();
+    if (password !== confirmation) {
+      setStatus("#auth-status", "Parolalar eşleşmiyor.", "Passwords do not match.");
+      return;
+    }
+    const button = $("#recovery-submit"), idleText = button.textContent;
+    button.disabled = true;
+    try {
+      const { data, error } = await invokeAuth("recover", { username, recovery_code: recoveryCode, new_password: password });
+      if (error) throw new Error(await authErrorCode(error));
+      if (data?.session) await applyAuthSession(data.session);
+      setStatus("#dashboard-status", "Parolan yenilendi. Kullanılan kurtarma kodu artık geçersiz.", "Your password was reset. The recovery code is now invalid.");
+    } catch (error) {
+      const code = error?.message || "service_unavailable";
+      setStatus("#auth-status", authErrorText(code), authErrorText(code));
+    } finally {
+      button.disabled = false;
+      button.textContent = idleText;
+    }
+  });
+
+  $("#legacy-login-link").addEventListener("click", () => {
+    $("#auth-form").hidden = true;
+    $("#auth-mode-switch").hidden = true;
     $("#recovery-form").hidden = true;
-    $("#auth-form").hidden = false;
-    $("#reset-password").hidden = false;
-    setStatus("#auth-status", "Parolan güncellendi. Ochre ID hesabın hazır.", "Your password has been updated. Your Ochre ID is ready.");
-    const { data } = await client.auth.getSession();
-    if (data.session?.user) await loadPassport(data.session.user, true);
+    $("#legacy-form").hidden = false;
+    $("#reset-password").hidden = true;
+    $("#legacy-login-link").hidden = true;
+    setStatus("#auth-status", "Mevcut e-posta hesabının adresi ve parolasıyla giriş yap.", "Sign in with the email and password of your existing account.");
+  });
+
+  $("#legacy-back").addEventListener("click", () => {
+    $("#legacy-form").reset();
+    setAuthMode("login");
+  });
+
+  $("#legacy-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = $("#legacy-email").value.trim();
+    const password = $("#legacy-password").value;
+    if (!email || !password) {
+      setStatus("#auth-status", "Mevcut e-posta ve parolanı gir.", "Enter your existing email and password.");
+      return;
+    }
+    const button = $("#legacy-submit"), idleText = button.textContent;
+    button.disabled = true;
+    try {
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error || !data.session?.user) throw new Error("invalid_credentials");
+      await loadPassport(data.session.user, true);
+      setStatus("#dashboard-status", "Eski hesabına giriş yaptın. Güvenlik bölümünden Ochre ID kullanıcı adına geçebilirsin.", "You signed in to your legacy account. Upgrade it to an Ochre ID username in Security.");
+    } catch (error) {
+      const code = error?.message || "invalid_credentials";
+      setStatus("#auth-status", authErrorText(code), authErrorText(code));
+    } finally {
+      button.disabled = false;
+      button.textContent = idleText;
+    }
   });
 
   $("#email-change-form").addEventListener("submit", async (event) => {
@@ -799,6 +963,74 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
   });
   passwordInput?.addEventListener("input", updatePasswordStrength);
   updatePasswordStrength();
+
+  $("#claim-account-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentUser) return showSignedOut();
+    const username = normalizeUsername($("#claim-username").value);
+    const password = $("#claim-password").value;
+    const confirmation = $("#claim-password-confirm").value;
+    if (!username) {
+      setStatus("#claim-status", authErrorText("invalid_username"), authErrorText("invalid_username"));
+      return;
+    }
+    if (!validateNewPassword(password)) {
+      setStatus("#claim-status", authErrorText("password_policy"), authErrorText("password_policy"));
+      return;
+    }
+    if (password !== confirmation) {
+      setStatus("#claim-status", "Parolalar eşleşmiyor.", "Passwords do not match.");
+      return;
+    }
+    const button = $("#claim-account-form button[type=submit]");
+    button.disabled = true;
+    try {
+      const { error } = await invokeAuth("claim", { username, password }, true);
+      if (error) throw new Error(await authErrorCode(error));
+      const { data, error: refreshError } = await client.auth.refreshSession();
+      if (refreshError || !data.session?.user) throw new Error("service_unavailable");
+      await loadPassport(data.session.user, true);
+      await issueInitialRecoveryCodes();
+      setStatus("#claim-status", "Eski hesabın aynı oyuncu kimliği korunarak Ochre ID'ye yükseltildi.", "Your existing account was upgraded to Ochre ID without changing its player identity.");
+    } catch (error) {
+      const code = error?.message || "service_unavailable";
+      setStatus("#claim-status", authErrorText(code), authErrorText(code));
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("#recovery-codes-generate").addEventListener("click", async () => {
+    const button = $("#recovery-codes-generate");
+    button.disabled = true;
+    try { await issueInitialRecoveryCodes(); }
+    catch (error) {
+      const code = error?.message || "service_unavailable";
+      setStatus("#recovery-codes-status", authErrorText(code), authErrorText(code));
+    } finally { button.disabled = false; }
+  });
+
+  $("#recovery-codes-copy").addEventListener("click", async () => {
+    if (recoveryCodes.length !== 10) return;
+    try {
+      await navigator.clipboard.writeText(recoveryCodes.join("\n"));
+      setStatus("#recovery-codes-status", "Kurtarma kodları kopyalandı. Güvenli bir yere kaydet.", "Recovery codes copied. Store them securely.");
+    } catch (_) {
+      setStatus("#recovery-codes-status", "Kodlar kopyalanamadı. Ekrandaki kodları güvenli bir yere kaydet.", "Could not copy the codes. Save the codes shown on screen securely.");
+    }
+  });
+
+  $("#recovery-codes-download").addEventListener("click", () => {
+    if (recoveryCodes.length !== 10) return;
+    const blob = new Blob([recoveryCodes.join("\n") + "\n"], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ochre-id-recovery-codes.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+    setStatus("#recovery-codes-status", "Kurtarma kodları dosyaya kaydedildi. Dosyayı herkese açık alanlarda tutma.", "Recovery codes saved to a file. Do not store the file in a public location.");
+  });
 
   $("#game-password-form").addEventListener("submit", async (event) => {
     event.preventDefault();
