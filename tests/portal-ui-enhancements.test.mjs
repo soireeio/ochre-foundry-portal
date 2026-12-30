@@ -234,3 +234,15 @@ test("Ochre ID game detail uses only recorded session data and has a close actio
   assert.match(ui, /id-game-return/);
   assert.match(ui, /activity-row/);
 });
+
+
+test("Ochre ID browser QA covers desktop, 390px mobile and real confirmation interactions", async () => {
+  const script = await read("../tests/ochre-id-browser-qa.mjs");
+  const workflow = await read("../.github/workflows/ochre-id-tests.yml");
+  assert.match(script, /google-chrome/);
+  assert.match(script, /Page\.captureScreenshot/);
+  assert.match(script, /390/);
+  assert.match(script, /id-confirm-yes/);
+  assert.match(script, /id-confirm-no/);
+  assert.match(workflow, /node tests\/ochre-id-browser-qa\.mjs/);
+});
