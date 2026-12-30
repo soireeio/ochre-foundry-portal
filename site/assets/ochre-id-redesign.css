@@ -607,3 +607,5 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
  .of-account-page #profile-panel .id-stat-label{letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){.of-account-page #profile-panel .id-profile-completion-track span{transition:none}}
+
+.of-account-page #profile-panel .id-profile-bio-hint{padding:0 5px;color:var(--id-muted);font-size:.64rem;line-height:1.4}
