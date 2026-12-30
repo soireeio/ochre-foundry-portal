@@ -119,18 +119,11 @@ if(friendList)new MutationObserver(()=>{
  friendList.replaceChildren();
  groups.forEach(([label,items])=>{const group=make("section","id-friend-group"),heading=make("h4","id-friend-group-title",label);group.append(heading,...items);friendList.append(group);});
 }).observe(friendList,{childList:true});
-const activityRows=$("#activity-list");
-if(activityRows)new MutationObserver(()=>{
- const first=activityRows.querySelector(".activity-row");
- const shelf=$("#games-section .id-recent-shelf");
- if(first&&shelf){const title=first.querySelector("strong")?.textContent||"Oyun";const meta=first.querySelector("span")?.textContent||"Son oturum";shelf.innerHTML="<div><strong>Son Oynanan</strong><span></span></div>";shelf.querySelector("span").textContent=title+" · "+meta;}
-}).observe(activityRows,{childList:true,subtree:true});
-const libraryList=$("#games-list");
-if(libraryList)new MutationObserver(()=>{
- const cards=[...libraryList.querySelectorAll(".game-card")];
- const first=cards.find(card=>(card.querySelector("h4")?.textContent||"").toLocaleLowerCase("tr-TR").includes("kokvara oath"));
- if(first&&libraryList.firstElementChild!==first)libraryList.insertBefore(first,libraryList.firstElementChild);
-}).observe(libraryList,{childList:true,subtree:true});
+const activityRows=$("#activity-list"),libraryList=$("#games-list"),recentShelf=$("#games-section .id-recent-shelf");
+function renderRecentShelf(){if(!activityRows||!recentShelf)return;const rows=[...activityRows.querySelectorAll(".activity-row")].slice(0,6);const heading=make("div","id-recent-heading","Son Oynanan"),track=make("div","id-recent-track");if(!rows.length)track.append(make("p","id-data-note","Oyun verisi bağlanınca dolacak."));rows.forEach(row=>{const title=row.querySelector("strong")?.textContent?.trim()||"Oyun",card=make("button","id-recent-card");card.type="button";card.append(make("strong","",title),make("span","",row.querySelector("span")?.textContent?.trim()||"-"),make("small","",row.querySelector("small")?.textContent?.trim()||"-"));card.addEventListener("click",()=>{const target=[...(libraryList?.querySelectorAll(".game-card")||[])].find(item=>(item.querySelector("h4")?.textContent||"").trim()===title);target?.click();});track.append(card);});recentShelf.replaceChildren(heading,track);}
+if(activityRows){new MutationObserver(renderRecentShelf).observe(activityRows,{childList:true,subtree:true});renderRecentShelf();}
+function decorateGameCards(){if(!libraryList)return;const cards=[...libraryList.querySelectorAll(".game-card")];cards.forEach(card=>{if(card.querySelector(".id-game-cover"))return;const title=card.querySelector("h4")?.textContent?.trim()||"Oyun",cover=make("div","id-game-cover");if(title.toLocaleLowerCase("tr-TR").includes("kokvara oath")){const image=make("img","id-game-cover-image");image.src="/assets/kokvara-oath-icon.svg";image.alt="Kokvara Oath";cover.append(image);}else{cover.append(make("strong","id-game-cover-title",title),make("small","id-game-cover-note","Kapak görseli hazırlanıyor"));}card.prepend(cover);});const first=cards.find(card=>(card.querySelector("h4")?.textContent||"").toLocaleLowerCase("tr-TR").includes("kokvara oath"));if(first&&libraryList.firstElementChild!==first)libraryList.insertBefore(first,libraryList.firstElementChild);}
+if(libraryList){new MutationObserver(decorateGameCards).observe(libraryList,{childList:true,subtree:true});decorateGameCards();}
 if(cloudSec){const storage=make("div","id-storage-overview");storage.innerHTML='<div class="id-storage-ring">—</div><div><strong>Depolama kullanımı</strong><p>Kota ve dosya boyutu ölçümü mevcut kayıt API’sinde bulunmuyor.</p></div>';const list=$(".save-list",cloudSec);if(list)cloudSec.insertBefore(storage,list);cloudSec.append(make("p","id-data-note","Kayıt revizyonları ve güncelleme zamanları gösterilir. Boyut ve senkron çakışması bilgisi mevcut veri modelinde bulunmuyor."));}const platformPlan=make("div","id-platform-plan");platformPlan.innerHTML='<div><span>Steam</span><strong>Planlanan</strong></div><div><span>Google Play</span><strong>Planlanan</strong></div>';if(connections)connections.append(platformPlan);
 const confirm=make("div","id-confirm-bar");confirm.hidden=true;confirm.setAttribute("role","group");confirm.setAttribute("aria-label","Değişiklik onayı");confirm.innerHTML='<span id="id-confirm-label">Değişiklik kaydedilsin mi?</span><div><button type="button" class="id-confirm-yes">Evet</button><button type="button" class="id-confirm-no">Hayır</button></div>';document.body.append(confirm);
 const modal=make("div","id-avatar-modal");modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","id-avatar-modal-title");
