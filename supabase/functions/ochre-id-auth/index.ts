@@ -65,12 +65,35 @@ async function consumeRateLimit(req, action, identity, max, windowSeconds) {
   if (error) throw new Error("rate_limit_store_unavailable");
   return data === true;
 }
+function decodeAccessTokenClaims(token) {
+  const payload = token.split(".")[1];
+  if (!payload) return null;
+  const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, "="));
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
 async function currentUserFromRequest(req) {
   const authorization = req.headers.get("authorization");
   if (!authorization?.startsWith("Bearer ")) return null;
+  const token = authorization.slice(7);
   const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { headers: { Authorization: authorization } }, auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
+  // getUser verifies this exact bearer token with Auth before its signed AAL claim is trusted.
   const { data, error } = await userClient.auth.getUser();
-  return error ? null : data.user;
+  if (error || !data.user) return null;
+  try {
+    const claims = decodeAccessTokenClaims(token);
+    if (claims?.sub !== data.user.id) return null;
+    return { user: data.user, aal: claims.aal === "aal2" ? "aal2" : "aal1" };
+  } catch {
+    return null;
+  }
+}
+async function requireMfaAssurance(auth) {
+  const { data, error } = await admin.auth.admin.mfa.listFactors({ userId: auth.user.id });
+  if (error || !Array.isArray(data?.factors)) throw new Error("mfa_status_unavailable");
+  const hasVerifiedFactor = data.factors.some((factor) => factor.status === "verified");
+  return !hasVerifiedFactor || auth.aal === "aal2";
 }
 async function issueSession(email, password) {
   const client = publicClient();
@@ -125,8 +148,10 @@ Deno.serve(async (req) => {
     }
     if (action === "claim") {
       if (!validNewPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
-      const user = await currentUserFromRequest(req);
-      if (!user) return json({ error: "session_required" }, 401, origin);
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      if (!await requireMfaAssurance(auth)) return json({ error: "mfa_required" }, 403, origin);
+      const user = auth.user;
       if (!await consumeRateLimit(req, "claim", username, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
       if (await isPwnedPassword(body.password)) return json({ error: "password_compromised" }, 400, origin);
       const { data: existingUserHandle } = await admin.from("ochre_auth_handles").select("user_id").eq("user_id", user.id).maybeSingle();
@@ -167,8 +192,10 @@ Deno.serve(async (req) => {
     }
     if (action === "change_password") {
       if (!validNewPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
-      const user = await currentUserFromRequest(req);
-      if (!user) return json({ error: "session_required" }, 401, origin);
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      if (!await requireMfaAssurance(auth)) return json({ error: "mfa_required" }, 403, origin);
+      const user = auth.user;
       if (!await consumeRateLimit(req, "change_password", user.id, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
       if (await isPwnedPassword(body.new_password)) return json({ error: "password_compromised" }, 400, origin);
       const { error: passwordError } = await admin.auth.admin.updateUserById(user.id, { password: body.new_password });
@@ -176,8 +203,10 @@ Deno.serve(async (req) => {
       return json({ ok: true }, 200, origin);
     }
     if (action === "generate_recovery_codes") {
-      const user = await currentUserFromRequest(req);
-      if (!user) return json({ error: "session_required" }, 401, origin);
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      if (!await requireMfaAssurance(auth)) return json({ error: "mfa_required" }, 403, origin);
+      const user = auth.user;
       if (!await consumeRateLimit(req, "recovery_codes", user.id, 3, 3600)) return json({ error: "rate_limited" }, 429, origin);
       const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("user_id").eq("user_id", user.id).maybeSingle();
       if (handleError || !handle) return json({ error: "account_handle_required" }, 409, origin);
@@ -196,6 +225,9 @@ Deno.serve(async (req) => {
   } catch (error) {
     if (error instanceof Error && error.message === "password_check_unavailable") {
       return json({ error: "password_check_unavailable" }, 503, origin);
+    }
+    if (error instanceof Error && error.message === "mfa_status_unavailable") {
+      return json({ error: "mfa_status_unavailable" }, 503, origin);
     }
     return json({ error: "service_unavailable" }, 503, origin);
   }
