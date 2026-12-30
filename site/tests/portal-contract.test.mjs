@@ -411,3 +411,20 @@ test("AI discovery and search metadata remain factual and crawlable",()=>{
  assert.ok(robots.includes("Sitemap:"));
  assert.ok(sitemap.includes("https://ochre-foundry.pages.dev/"));
 });
+
+
+test("announcement filters use array queries so initial rendering cannot abort app navigation",()=>{
+ const js=read("site/assets/ochre-app.js");
+ assert.ok(js.includes('$$("[data-announcement-filter]")'));
+ assert.ok(js.includes('const filters=$$("[data-announcement-filter]")'));
+ assert.ok(js.includes('tabs.addEventListener("click"'));
+ assert.ok(js.includes("function bindNavigation()"));
+});
+
+test("shared header collapses safely at tablet widths without duplicating the account action",()=>{
+ const css=read("site/assets/shared-layout.css");
+ assert.ok(css.includes("@media(min-width:768px) and (max-width:1100px)"));
+ assert.ok(css.includes(".of-global-nav.is-open{display:flex!important}"));
+ assert.ok(css.includes("body.of-menu-open .of-account-link"));
+ assert.ok(css.includes("inset:82px 0 0!important"));
+});
