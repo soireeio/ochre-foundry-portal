@@ -43,6 +43,26 @@ test("shared shell has meaningful routes, responsive collapse and accessible set
   assert.match(css, /env\(safe-area-inset-bottom\)/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /of-global-nav\.is-open/);
+  for (const page of [
+    "site/index.html",
+    "site/studio/index.html",
+    "site/games/index.html",
+    "site/games/kokvara-oath/index.html",
+    "site/games/kokvara-oath/world/index.html",
+    "site/games/kokvara-oath/characters/index.html",
+    "site/games/kokvara-oath/mythology/index.html",
+    "site/games/kokvara-oath/download/index.html",
+    "site/devlog/index.html",
+    "site/founder/index.html",
+    "site/contact/index.html",
+    "site/launcher/index.html",
+    "site/account/index.html",
+    "site/404.html"
+  ]) {
+    const html = await read(page);
+    assert.match(html, /id="of-site-header"/, page + " missing shared header mount");
+    assert.match(html, /shared-layout\.js/, page + " missing shared header script");
+  }
 });
 
 test("language controls live only in the shared settings drawer", async () => {
