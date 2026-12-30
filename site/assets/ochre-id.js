@@ -1134,15 +1134,9 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   client.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
-      passwordRecoveryActive = true;
-      $("#auth-panel").hidden = false;
-      $("#passport-panel").hidden = true;
-      $("#auth-form").hidden = true;
-      $("#reset-password").hidden = true;
-      $("#recovery-form").hidden = false;
-      $("#recovery-password").focus();
-      finishAccountLoading();
-      setStatus("#auth-status", "Yeni parolanı belirle.", "Set your new password.");
+      passwordRecoveryActive = false;
+      setStatus("#auth-status", "E-posta bağlantısıyla parola sıfırlama artık desteklenmiyor. Giriş ekranından tek kullanımlık kurtarma kodu akışını kullan.", "Email-link password resets are no longer supported. Use the one-time recovery-code flow from the sign-in screen.");
+      client.auth.signOut({ scope: "local" }).catch(() => {});
       return;
     }
     if (session?.user) window.setTimeout(() => loadPassport(session.user).catch(() => finishAccountLoading()), 0);
