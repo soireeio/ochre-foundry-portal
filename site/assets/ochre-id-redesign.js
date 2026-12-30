@@ -66,7 +66,7 @@ if(playerName)nameLine.append(playerName);nameLine.append(handle);meta.append(na
 const countryLine=make("div","id-country-line"),countryValue=make("span","","Ülke seçilmedi");countryValue.id="id-country-value";
 const countryEdit=make("button","id-inline-action","Ülkeyi düzenle");countryEdit.type="button";countryEdit.addEventListener("click",()=>countrySelect.focus());
 countryLine.append(countryValue,countryEdit);meta.append(countryLine);if(identityCopy)identityCopy.prepend(meta);else identity.append(meta);
-const edit=make("button","id-avatar-edit","Avatarı Değiştir");edit.type="button";edit.addEventListener("click",openAvatar);identity.append(edit);
+
 const badges=make("div","id-account-badges");badges.innerHTML='<span class="id-status-badge is-active"><i></i>Aktif</span><span class="id-status-badge">Ochre ID · Aktif</span><span class="id-status-badge is-ready">Ochre Play · Altyapı hazır</span><span class="id-status-badge is-ready">Ochre Cloud · Altyapı hazır</span>';profile.append(badges);
 }
 const statGrid=make("div","id-stat-grid");
@@ -83,12 +83,12 @@ levelValue.textContent=empty?"Seviye —":($("#stat-level")?.textContent||"Seviy
 const obs=new MutationObserver(sync);["#stat-games","#stat-playtime","#stat-achievements","#stat-level","#stat-xp"].map(selector=>$(selector)).filter(Boolean).forEach(n=>obs.observe(n,{childList:true,characterData:true,subtree:true}));sync();
 profile.append(make("p","id-data-note","Oyun verisi bağlanınca dolacak."));
 }
-const profileSettings=make("div","id-profile-settings"),avatarRow=make("button","id-setting-row","Avatarı Değiştir");avatarRow.type="button";avatarRow.append(make("span","id-row-chevron","›"));avatarRow.addEventListener("click",openAvatar);
+const profileSettings=make("div","id-profile-settings");
 const countryRow=make("div","id-setting-row id-country-setting"),countryLabel=make("label","","Ülke");countryLabel.htmlFor="id-country-select";countryRow.append(countryLabel);
 const countrySelect=make("select","id-country-select");countrySelect.id="id-country-select";countrySelect.setAttribute("aria-label","Ülke seç");
 const countryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" "),countryLocale=document.documentElement.lang==="en"?"en":"tr",regionNames=new Intl.DisplayNames([countryLocale],{type:"region"}),flagFor=code=>code.toUpperCase().split("").map(char=>String.fromCodePoint(127397+char.charCodeAt(0))).join(""),countryNames=Object.fromEntries(countryCodes.map(code=>{let name=code;try{name=regionNames.of(code)||code;}catch{}return [code,flagFor(code)+" "+name];}));
 countrySelect.innerHTML='<option value="">Ülke seçilmedi</option>'+Object.entries(countryNames).sort((a,b)=>a[1].localeCompare(b[1],countryLocale)).map(([code,label])=>'<option value="'+code+'">'+label+'</option>').join("");
-countryRow.append(countrySelect);profileSettings.append(avatarRow,countryRow);profile.append(profileSettings);
+countryRow.append(countrySelect);profileSettings.append(countryRow);profile.append(profileSettings);
 const layers=make("div","id-layer-status");layers.innerHTML='<div><span>Ochre ID</span><strong class="is-active">Aktif</strong></div><div><span>Ochre Play</span><strong>Altyapı hazır</strong></div><div><span>Ochre Cloud</span><strong>Altyapı hazır</strong></div>';profile.append(layers);
 if(profileForm){
 profileForm.classList.add("id-profile-edit-form");const oldSave=$("button[type=submit]",profileForm);if(oldSave){oldSave.classList.add("id-hidden-save");oldSave.textContent="Kaydet";}
