@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, session }, 201, origin);
     }
     if (action === "login") {
-      if (!validPassword(body.password)) return json({ error: "invalid_credentials" }, 401, origin);
+      if (!validNewPassword(body.password)) return json({ error: "invalid_credentials" }, 401, origin);
       if (!await consumeRateLimit(req, "login", username, 12, 900)) return json({ error: "rate_limited" }, 429, origin);
       const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("login_email").eq("username", username).maybeSingle();
       if (handleError || !handle) return json({ error: "invalid_credentials" }, 401, origin);
@@ -122,7 +122,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, session }, 200, origin);
     }
     if (action === "claim") {
-      if (!validPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
+      if (!validNewPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
       const user = await currentUserFromRequest(req);
       if (!user) return json({ error: "session_required" }, 401, origin);
       if (!await consumeRateLimit(req, "claim", username, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
@@ -164,7 +164,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, password_reset: true, session }, 200, origin);
     }
     if (action === "change_password") {
-      if (!validPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
+      if (!validNewPassword(body.new_password)) return json({ error: "password_policy" }, 400, origin);
       const user = await currentUserFromRequest(req);
       if (!user) return json({ error: "session_required" }, 401, origin);
       if (!await consumeRateLimit(req, "change_password", user.id, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
