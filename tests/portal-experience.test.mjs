@@ -14,6 +14,7 @@ test("home page is an editorial studio landing page with real local artwork", as
   assert.match(home, /\/assets\/shared-layout\.js/);
   assert.match(home, /hero-wolf-mark/);
   assert.match(home, /showcase-emblem/);
+  assert.match(home, /class="showcase-content reveal"/);
   assert.match(home, /kokvara-main-menu-stage\.svg/);
   assert.match(home, /kokvara-alp-stage\.svg/);
   assert.match(home, /ulukayin-tree-mark\.svg/);
