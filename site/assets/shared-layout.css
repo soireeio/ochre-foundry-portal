@@ -417,7 +417,7 @@ body.of-theme-light .of-theme-ornament{transform:rotate(180deg);opacity:.9;color
 .of-scroll-progress-track,.of-scroll-progress-fill{position:absolute;top:22px;bottom:22px;left:9px;width:2px;border-radius:99px}
 .of-scroll-progress-track{background:linear-gradient(180deg,#c58b4a55,#eeeae222)}
 .of-scroll-progress-fill{bottom:auto;height:calc(104px * var(--of-scroll-progress));max-height:104px;background:linear-gradient(180deg,#e1b06d,#8c572b);box-shadow:0 0 8px #c58b4a55;transform-origin:top}
-.of-scroll-progress-tree{position:absolute;top:0;left:0;width:20px;height:28px;color:#c58b4a;filter:drop-shadow(0 0 4px #c58b4a44)}
+.of-scroll-progress-tree{position:absolute;top:0;left:0;width:20px;height:28px;color:#c58b4a;filter:none}
 .of-scroll-progress-root{position:absolute;bottom:0;left:5px;width:10px;height:10px;border:1px solid #c58b4a88;border-top:0;border-left:0;transform:rotate(45deg);border-radius:0 0 7px}
 body.of-theme-light .of-scroll-progress-track{background:linear-gradient(180deg,#8c572b55,#17171922)}
 body.of-theme-light .of-scroll-progress-fill{background:linear-gradient(180deg,#8c572b,#c58b4a)}

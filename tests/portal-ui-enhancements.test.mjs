@@ -103,7 +103,7 @@ test("settings gear is centered and scroll progress avoids layout reads on every
   assert.match(shared, /\.of-settings-trigger\{[^}]*align-items:center/);
   assert.match(shared, /\.of-settings-trigger svg\{[^}]*margin:auto/);
   assert.match(script, /scrollProgressRange = Math\.max\(root\.scrollHeight, document\.body\.scrollHeight\) - window\.innerHeight/);
-  assert.match(script, /scrollProgressFill\.style\.transform = "scaleY\("/);
+  assert.match(script, /scrollProgress\.style\.setProperty\("--of-scroll-progress", String\(progress\)\)/);
   assert.doesNotMatch(script, /const updateScrollProgress = \(\) => \{[\s\S]{0,300}root\.scrollHeight/);
 });
 
@@ -131,7 +131,7 @@ test("settings gear uses a centered symmetrical icon and scroll indicator remain
   assert.match(script, /M9\.8 2\.8h4\.4/);
   assert.match(css, /\.of-settings-trigger\{[^}]*place-items:center/);
   assert.match(css, /\.of-scroll-progress\{[^}]*contain:layout paint style/);
-  assert.match(script, /const updateScrollProgress = \(\) => \{[\s\S]*?scrollProgressFill\.style\.transform = "scaleY\("/);
+  assert.match(script, /const updateScrollProgress = \(\) => \{[\s\S]*?scrollProgress\.style\.setProperty\("--of-scroll-progress"/);
   assert.doesNotMatch(script, /const updateScrollProgress = \(\) => \{[\s\S]{0,500}(?:scrollHeight|getBoundingClientRect)/);
 });
 
@@ -145,4 +145,38 @@ test("account progress labels sit below centered markers and scroll fill reaches
   assert.match(sharedCss, /\.of-scroll-progress-fill\{[^}]*height:auto;max-height:none;bottom:22px/);
   assert.match(sharedJs, /scrollProgress\.style\.setProperty\("--of-scroll-progress", String\(progress\)\)/);
   assert.match(sharedCss, /\.of-scroll-progress-root\{[^}]*bottom:3px/);
+});
+
+
+test("mobile and compact tablet navigation exposes all five sections in one row", async () => {
+  const html = await read("../site/index.html");
+  const css = await read("../site/assets/ochre-app.css");
+  const script = await read("../site/assets/ochre-app.js");
+  const nav = html.match(/<nav class="primary-tabs"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  assert.equal((nav.match(/class="tab-button/g) || []).length, 5);
+  assert.match(css, /@media\(max-width:900px\)[\s\S]*?grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.tab-indicator\{[^}]*width:calc\(\(100% - 14px\)\/5\)/);
+  assert.match(script, /matchMedia\("\(max-width:900px\)"\)/);
+  assert.match(script, /tabs\.addEventListener\("click",e=>\{const button=e\.target\.closest\("\[data-section\]"/);
+});
+
+test("compact mobile and tablet layouts disable expensive fixed visual layers", async () => {
+  const css = await read("../site/assets/ochre-app.css");
+  assert.match(css, /@media\(max-width:900px\)[\s\S]*?body\.ochre-app:before\{content:none\}/);
+  assert.match(css, /@media\(max-width:900px\)[\s\S]*?\.primary-tabs\{[^}]*backdrop-filter:none/);
+});
+test("scroll indicator performs one compositor update without duplicate inline transforms", async () => {
+  const script = await read("../site/assets/shared-layout.js");
+  const css = await read("../site/assets/shared-layout.css");
+  const updater = script.match(/const updateScrollProgress = \(\) => \{([\s\S]*?)\n\};/)?.[1] ?? "";
+  assert.match(updater, /scrollProgress\.style\.setProperty\("--of-scroll-progress"/);
+  assert.doesNotMatch(updater, /style\.transform/);
+  assert.match(css, /\.of-scroll-progress-fill\{[^}]*transform:scaleY\(var\(--of-scroll-progress,0\)\)/);
+  assert.match(css, /\.of-scroll-progress-tree\{[^}]*filter:none/);
+});
+
+test("account explains disabled Supabase signups instead of showing a generic failure", async () => {
+  const script = await read("../site/assets/ochre-id.js");
+  assert.match(script, /signup_disabled|otp_disabled/);
+  assert.match(script, /yeni kayıtlar şu anda kapalı|new account registrations are currently disabled/i);
 });
