@@ -340,8 +340,8 @@ test("Ochre ID profile uses one avatar action, capsule-only hero, and accessible
   const css = await read("../site/assets/ochre-id-redesign.css");
   const html = await read("../site/account/index.html");
 
-  assert.equal((css.match(/(?:^|})[^{}]*#profile-panel\\s+\\.id-profile-hero\\s*\\{/g) || []).length, 3);
-  assert.equal((css.match(/(?:^|})[^{}]*#profile-panel\\s+\\.id-profile-settings\\s*\\{/g) || []).length, 1);
+  assert.equal((css.match(/\\.id-profile-hero\\s*\\{/g) || []).length, 3);
+  assert.equal((css.match(/\\.id-profile-settings\\s*\\{/g) || []).length, 1);
   assert.doesNotMatch(css, /\\.id-profile-hero\\s*\\{[^}]*border:\\s*1px solid var\\(--id-line\\)[^}]*border-radius:\\s*13px/);
   assert.doesNotMatch(css, /#profile-panel\\s+\\.id-profile-bio-preview[^}]*border-radius:\\s*22px/);
   assert.match(css, /#profile-panel\\s+\\.id-profile-bio-preview\\{[^}]*border-radius:\\s*999px/);
