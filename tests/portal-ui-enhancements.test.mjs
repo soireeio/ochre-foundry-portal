@@ -384,7 +384,7 @@ test("Ochre ID workspace starts higher and keeps tab and action controls geometr
   assert.match(css, /\.id-workspace-shell\{grid-template-columns:176px minmax\(0,1fr\);gap:28px/);
   assert.match(css, /\.id-tab-button\{justify-content:flex-start;min-height:48px/);
   assert.match(css, /\.id-tab-button svg\{[^}]*display:block/);
-  assert.match(css, /\.id-mobile-tab\{[^}]*min-height:52px/);
+  assert.match(css, /\.id-mobile-tab\{min-height:52px/);
   assert.match(css, /\.id-workspace-shell button:not\(\.id-tab-button\)/);
   assert.match(css, /\.id-workspace-shell :is\(button,input,select,textarea\):focus-visible/);
   assert.match(css, /\.id-profile-settings>\.id-save-privacy/);
