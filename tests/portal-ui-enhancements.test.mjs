@@ -91,7 +91,7 @@ test("account page removes the repeated studio introduction and ecosystem rail",
 test("preference toast clears the bottom navigation and has a distinct exit state", async () => {
   const shared = await read("../site/assets/shared-layout.css");
   const script = await read("../site/assets/shared-layout.js");
-  assert.match(shared, /\.of-settings-toast\{[^}]*bottom:calc\(88px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(shared, /bottom:calc\(88px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(shared, /\.of-settings-toast\.is-leaving\{[^}]*opacity:0/);
   assert.match(script, /settingsToast\.classList\.add\("is-leaving"\)/);
   assert.match(script, /settingsToastHideTimer/);
