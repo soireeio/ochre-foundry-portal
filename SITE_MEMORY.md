@@ -700,3 +700,12 @@ Updated: 2026-12-29
 - Önceki notlarda 'görsel QA açık' ve 'Kokvara icon kullanılıyor' ifadeleri bu kayıtla supersede edilir. Görsel QA tamamlandı; Meta AI referans URL'si açılmadığından birebir piksel eşleşmesi değil, yazılı tasarım şartlarının uygulanması hedeflendi.
 - PR #25 açık ve merge edilmedi; production branch ve `main` değiştirilmedi. Cloudflare production deploy yok. Auth, Supabase, Edge Function, API ve DB şeması değiştirilmedi; yeni dependency yok.
 - Bilinen veri sınırları devam eder: avatar/ülke yalnızca cihaz yerelinde; `@username`, cihaz oturum envanteri, güvenlik olayları, presence, bulut kota/senkron durumu mevcut API'de yok. Bunlar tamamlanmış gibi gösterilmez.
+
+
+## 2026-12-31 — Ochre ID PDF handoff visual alignment pass
+- Applied the presentation-only refinement layer from the newer platform-suite stylesheet to the existing `feat/ochre-id-redesign` branch. The account workspace now starts 10px below the shared header; desktop navigation uses a 176px rail with a 28px gutter and 48px tab rows; mobile navigation uses five equal 52px touch targets; shared action controls align to a consistent 40px minimum height.
+- Refined the profile cover, avatar ring, name hierarchy, stat grid, XP track, form controls and focus states. The existing five-tab DOM assembly and avatar/country/name confirmation behavior remain in the branch's existing presentation script.
+- Security device inventory and event history remain honest unavailable states; cloud quota/sync conflict metadata and online presence are not fabricated. Avatar and country remain device-local in this branch because its current profile API has no server fields for them.
+- Only `site/assets/ochre-id-redesign.css`, the stylesheet cache version in `site/account/index.html`, this memory file, and the layout regression assertion were changed. No Auth, Supabase, Edge Function, API, database schema, RLS, signup/login/password/MFA or account migration was changed. No dependency was added.
+- The new layout regression assertion was committed before the CSS refinement. Automated execution is pending; the GitHub workflow did not return a run for the test-only commit. Cloudflare branch preview and fresh desktop/mobile screenshots remain to be verified before acceptance.
+- PR #25 remains open and unmerged. No merge or production deployment was performed.
