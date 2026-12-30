@@ -441,3 +441,44 @@ body.of-theme-light .of-global-skeleton-head i,body.of-theme-light .of-global-sk
 
 /* Account page: keep the shared mark, remove repeated studio wordmark. */
 body.of-account-page .of-brand-copy{display:none!important}
+
+
+/* Toast stays clear of the mobile bottom navigation and exits cleanly. */
+.of-settings-toast{
+  bottom:calc(88px + env(safe-area-inset-bottom));
+  will-change:transform,opacity;
+  transition:opacity .2s ease,transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.of-settings-toast.is-visible{animation:settingsToastIn .22s cubic-bezier(.2,.8,.2,1) both}
+.of-settings-toast.is-leaving{opacity:0;transform:translate(-50%,10px) scale(.97);animation:none}
+.of-settings-trigger{
+  align-items:center;
+  justify-items:center;
+  line-height:0;
+  overflow:hidden;
+}
+.of-settings-trigger svg{
+  width:21px;
+  height:21px;
+  flex:0 0 21px;
+  margin:auto;
+  transform-origin:50% 50%;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1);
+}
+.of-settings-trigger:hover svg{transform:rotate(24deg)}
+.of-settings-trigger[aria-expanded="true"] svg{transform:rotate(45deg)}
+.of-scroll-progress-fill{
+  height:100%;
+  max-height:none;
+  transform:scaleY(0);
+  transform-origin:top center;
+  will-change:transform;
+}
+@media(max-width:767px){
+  .of-settings-toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .of-scroll-progress-fill{height:100%;max-height:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .of-settings-toast,.of-settings-trigger svg{transition:none!important;animation:none!important}
+  .of-settings-trigger:hover svg,.of-settings-trigger[aria-expanded="true"] svg{transform:none}
+}
