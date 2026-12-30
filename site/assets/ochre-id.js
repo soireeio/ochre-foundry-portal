@@ -385,6 +385,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       const profile = byId.get(otherId);
       const row = document.createElement("article");
       row.className = "friend-row";
+      row.dataset.playerUserId = otherId;
+      row.dataset.presenceEnabled = String(profile?.show_presence === true);
       const identity = document.createElement("div");
       identity.className = "friend-identity";
       const name = document.createElement("strong");
@@ -582,7 +584,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const friends = friendsResult.data || [];
     const friendIds = [...new Set(friends.flatMap((row) => [row.requester_id, row.addressee_id]).filter((id) => id !== user.id))];
     const acceptedFriendIds = [...new Set(friends.filter(row => row.status === "accepted").flatMap(row => [row.requester_id, row.addressee_id]).filter(id => id !== user.id))];
-    const presenceEnabled = profileExtras.show_presence === true;
+    const presenceEnabled = profileExtras.show_presence === true && profileExtras.profile_visibility !== "private";
     if (presenceEnabled) await client.from("ochre_player_presence").upsert({ user_id: user.id, last_seen_at: new Date().toISOString() }, { onConflict: "user_id" });
     else await client.from("ochre_player_presence").delete().eq("user_id", user.id);
     const presenceResult = acceptedFriendIds.length
@@ -591,6 +593,23 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const presenceRows = presenceResult.error ? [] : (presenceResult.data || []);
     window.ochreIDPresence = presenceRows;
     window.ochreIDUserId = user.id;
+    window.ochreIDFriendIds = acceptedFriendIds;
+    if (!window.ochreIDPresencePoller) {
+      window.ochreIDPresencePoller = window.setInterval(async () => {
+        if (document.visibilityState !== "visible" || !window.ochreIDClient || !window.ochreIDFriendIds?.length) return;
+        const latest = await window.ochreIDClient.from("ochre_player_presence").select("user_id,last_seen_at").in("user_id", window.ochreIDFriendIds);
+        if (latest.error) return;
+        const now = Date.now(), onlineIds = new Set((latest.data || []).filter(item => now - new Date(item.last_seen_at).getTime() < 120000).map(item => item.user_id));
+        document.querySelectorAll(".friend-row[data-player-user-id]").forEach(row => {
+          if (row.dataset.presenceEnabled !== "true") return;
+          const dot = row.querySelector(".id-presence-dot");
+          if (!dot) return;
+          const online = onlineIds.has(row.dataset.playerUserId);
+          dot.classList.toggle("is-online", online); dot.classList.toggle("is-offline", !online);
+          dot.setAttribute("aria-label", online ? "Çevrimiçi" : "Çevrimdışı");
+        });
+      }, 45000);
+    }
     if (presenceEnabled && !window.ochreIDPresenceTimer) {
       window.ochreIDPresenceTimer = window.setInterval(async () => {
         if (document.visibilityState !== "visible" || !window.ochreIDClient || !window.ochreIDUserId) return;
