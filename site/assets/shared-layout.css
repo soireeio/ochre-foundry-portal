@@ -482,3 +482,32 @@ body.of-account-page .of-brand-copy{display:none!important}
   .of-settings-toast,.of-settings-trigger svg{transition:none!important;animation:none!important}
   .of-settings-trigger:hover svg,.of-settings-trigger[aria-expanded="true"] svg{transform:none}
 }
+
+
+/* Lightweight feedback and scroll affordances. */
+.of-settings-toast{
+  bottom:calc(112px + env(safe-area-inset-bottom));
+  contain:layout paint style;
+  will-change:transform,opacity;
+  transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.of-settings-toast.is-visible{
+  animation:settingsToastIn .22s cubic-bezier(.2,.8,.2,1) both;
+}
+.of-settings-toast.is-leaving{
+  opacity:0;
+  transform:translate(-50%,9px) scale(.97);
+  animation:none;
+}
+.of-scroll-progress{
+  contain:layout paint style;
+  will-change:opacity,transform;
+}
+.of-scroll-progress-tree{filter:none}
+.of-scroll-progress-fill{box-shadow:none}
+@media(max-width:767px){
+  .of-settings-toast{bottom:calc(98px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .of-settings-toast{transition:none!important;animation:none!important}
+}
