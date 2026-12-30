@@ -322,6 +322,7 @@ test("Ochre ID profile alone exposes a real username, editable bio and responsiv
   assert.match(auth, /user_metadata\?\.username/);
   assert.match(ui, /id-profile-bio-input/);
   assert.match(ui, /ochre-id-bio:/);
+  assert.match(ui, /Biyografi yalnızca bu cihazda saklanır/);
   assert.match(ui, /id-profile-completion/);
   assert.match(ui, /id-profile-bio-preview/);
   assert.match(css, /\.id-profile-hero[\s\S]*?overflow-wrap:anywhere/);
