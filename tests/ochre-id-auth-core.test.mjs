@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryCode, formatRecoveryCode } from "../site/assets/ochre-id-auth-core.mjs";
+import { normalizeUsername, validatePassword, validateNewPassword, normalizeRecoveryCode, isRecoveryCode, formatRecoveryCode } from "../site/assets/ochre-id-auth-core.mjs";
 
 test("normalizes valid usernames to lowercase", () => {
   assert.equal(normalizeUsername("  Soiree_7  "), "soiree_7");
@@ -195,4 +195,17 @@ test("authenticated password changes do not require a username in the request or
   assert.match(block, /isPwnedPassword\(body\.new_password\)/);
   assert.match(block, /updateUserById\(user\.id/);
   assert.doesNotMatch(block, /ochre_auth_handles/);
+});
+
+
+test("new passwords require 12 characters, all character groups and stay within 72 UTF-8 bytes", async () => {
+  const { validateNewPassword } = await import("../site/assets/ochre-id-auth-core.mjs");
+  assert.equal(validateNewPassword("StrongPass12!"), true);
+  assert.equal(validateNewPassword("longpassword12"), false);
+  assert.equal(validateNewPassword("Longpassword12"), false);
+  assert.equal(validateNewPassword("StrongPass12"), false);
+  assert.equal(validateNewPassword("StrongPass!"), false);
+  assert.equal(validateNewPassword("Abcdefghijk1!"), true);
+  assert.equal(validateNewPassword("A".repeat(12) + "1!"), false);
+  assert.equal(validateNewPassword("Abcdefghijk1!" + "ş".repeat(30)), false);
 });
