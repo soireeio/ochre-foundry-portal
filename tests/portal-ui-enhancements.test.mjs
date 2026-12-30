@@ -106,3 +106,31 @@ test("settings gear is centered and scroll progress avoids layout reads on every
   assert.match(script, /scrollProgressFill\.style\.transform = "scaleY\("/);
   assert.doesNotMatch(script, /const updateScrollProgress = \(\) => \{[\s\S]{0,300}root\.scrollHeight/);
 });
+
+
+test("account progress aligns each numbered step and marks completed steps green", async () => {
+  const script = await read("../site/assets/ochre-id.js");
+  const css = await read("../site/assets/ochre-account.css");
+  assert.match(script, /marker\.textContent = complete \? "✓" : String\(index \+ 1\)/);
+  assert.match(css, /\.auth-steps li\{[^}]*align-items:center;[^}]*text-align:center/);
+  assert.match(css, /\.auth-steps li\.is-complete>\.auth-step-marker\{[^}]*#(?:3f8f62|398b5a|2f855a)/i);
+  assert.match(css, /--auth-step-progress/);
+});
+
+test("preference toast sits clear of the mobile menu and animates in and out", async () => {
+  const css = await read("../site/assets/shared-layout.css");
+  assert.match(css, /\.of-settings-toast\{[\s\S]*?bottom:calc\(112px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /@media\(max-width:767px\)\{[\s\S]*?\.of-settings-toast\{bottom:calc\(98px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /\.of-settings-toast\.is-visible\{[^}]*animation:settingsToastIn/);
+  assert.match(css, /\.of-settings-toast\.is-leaving\{[^}]*opacity:0/);
+});
+
+test("settings gear uses a centered symmetrical icon and scroll indicator remains paint-contained", async () => {
+  const script = await read("../site/assets/shared-layout.js");
+  const css = await read("../site/assets/shared-layout.css");
+  assert.match(script, /id=\\"of-settings-trigger\\"[\s\S]*?M9\.8 2\.8h4\.4/);
+  assert.match(css, /\.of-settings-trigger\{[^}]*place-items:center/);
+  assert.match(css, /\.of-scroll-progress\{[^}]*contain:layout paint style/);
+  assert.match(script, /const updateScrollProgress = \(\) => \{[\s\S]*?scrollProgressFill\.style\.transform = "scaleY\("/);
+  assert.doesNotMatch(script, /const updateScrollProgress = \(\) => \{[\s\S]{0,500}(?:scrollHeight|getBoundingClientRect)/);
+});
