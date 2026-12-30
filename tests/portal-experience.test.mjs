@@ -152,3 +152,15 @@ test("public pages have page-specific localized metadata", async () => {
   assert.match(mythology, /data-tr="Kokvara Oath Mitolojisi \| Ochre Foundry"/);
   assert.match(download, /data-tr="Kokvara Oath İndirme ve Platformlar \| Ochre Foundry"/);
 });
+
+test("contact, founder and main game page expose localized metadata", async () => {
+  const contact = await read("site/contact/index.html");
+  const founder = await read("site/founder/index.html");
+  const game = await read("site/games/kokvara-oath/index.html");
+  assert.match(contact, /data-tr="İletişim \| Ochre Foundry" data-en="Contact \| Ochre Foundry"/);
+  assert.match(contact, /data-content-tr="Ochre Foundry resmî iletişim kanalları\."/);
+  assert.match(founder, /data-tr="Ufuk Yusuf Bükük — Kurucu ve Oyun Yönetmeni \| Ochre Foundry"/);
+  assert.match(founder, /data-content-en="Ufuk Yusuf Bükük is the founder of Ochre Foundry/);
+  assert.match(game, /data-tr="KOKVARA OATH — Bozkırın Yeminleri"/);
+  assert.match(game, /data-content-en="KOKVARA OATH is a single-player/);
+});
