@@ -1,5 +1,5 @@
 # OCHRE FOUNDRY — WEBSITE PROJECT MEMORY
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 ## Identity
 - Official studio brand: **Ochre Foundry**. Public copy must not use the legacy VeyRath/Veyrath identity.
@@ -516,3 +516,20 @@ Updated: 2026-12-29
 - Live Cloudflare Pages browser verification completed at `https://ochre-foundry.pages.dev/` (TinyFish run `178e425d-eb3a-4d53-a205-dc41595747bb`): deployment status SUCCESS. Passed: shared header, brand mark visible, Lorc wolf illustration and attribution, multi-genre copy, enlarged tree artwork, stable preview heading while scrolling, founder name shown once, settings categories/icons, TR→EN→TR language switching, all checked assets loaded, no visible console/runtime errors. Screenshot evidence: `https://i.imgur.com/vHqgC8M.png`. Mobile viewport was not tested.
 - Founder-route QA reports a text-focused layout with no portrait photograph; the requested single-name treatment and clean layout pass. A founder portrait image remains a possible follow-up, not part of this production promotion.
 - GitHub Actions run `52632198385` (run #49, Ochre ID and Portal Tests) executed 22 tests: 21 passed, 1 failed. The failing assertion is in `tests/ochre-id-auth-core.test.mjs` and checks that `site/assets/ochre-id.js` uses the server-side `invokeAuth("change_password", ...)` path rather than `client.auth.updateUser({ password })`. This is an account-security/auth implementation mismatch outside the visual site promotion; do not mark the full suite green. Live visual QA showed no browser/runtime errors. Investigate this security-path test separately before claiming CI fully green.
+
+
+## 2026-12-30 — Premium portal completion pass (isolated branch)
+
+- Work is isolated on site/complete-premium-portal-2026-12-30, based on the Cloudflare production branch ochre-foundry-portal. The production branch and main have not been modified by this work.
+- Design direction: premium editorial-cinematic Ochre Foundry identity with charcoal surfaces, restrained copper/amber accents, parchment typography, wolf crest as the studio mark and a larger Ulukayın tree emblem for Kokvara Oath.
+- Replaced the old inconsistent site shell with one shared responsive header and settings drawer. Wide desktop uses compact text navigation; at 1100px and below it switches to a full-screen destination menu with icons, descriptions, keyboard focus handling and safe-area spacing.
+- Language selection is now in Settings, not a separate header button. Turkish and English are the only fully translated languages. Settings also persist reduced-motion, larger-text and high-contrast preferences.
+- Homepage uses existing local game/character SVG assets; missing concept-image paths were removed. The wolf crest and enlarged Ulukayın mark are included. The desktop hero raster is suppressed at tablet/mobile widths to avoid a large mobile download.
+- Restored the username/password Ochre ID frontend from the previously accepted implementation, with two primary tabs (sign-in/create account) and secondary recovery/legacy-account actions. The current account experience does not expose email magic-link or TOTP/MFA controls. Password changes use the server-side change_password action and the deployed 8–72 UTF-8 byte policy.
+- Removed broken language-toggle event listeners from games, founder and launcher pages. Added a shared reveal observer to studio and development-log pages, a custom 404 page, and a truthful development-status note.
+- Restored real /games/ and /games/kokvara-oath/ routes by removing redirects that previously sent those routes to the homepage. Updated sitemap to include public routes and exclude /account/.
+- Added Cloudflare Pages security headers with CSP in Report-Only mode and strengthened .gitignore for environment files and private keys.
+- Supabase migration 20261230011212_ochre_auth_change_password_rate_limit was applied to project uwzkkwzchgqrbhpgaott. Verified the rate-limit action constraint includes change_password; consume_ochre_auth_rate_limit is SECURITY INVOKER, not executable by anon or authenticated, and executable by service_role.
+- The existing deployed ochre-id-auth Edge Function was not redeployed or otherwise changed.
+- Previous 2026-12-29 live-browser QA describes the earlier PR #15 production deployment and does not validate this new completion branch.
+- Pending: CI, Cloudflare preview, full route/browser review, responsive and keyboard checks. Do not claim the new design is live; no production merge/deploy has been authorized.

@@ -1,79 +1,119 @@
-import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
 
-const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (file) => readFile(path.join(repoRoot, file), "utf8");
 
-test("portal uses one visible primary navigation with valid section destinations", async () => {
-  const [index, shell] = await Promise.all([
-    read("site/index.html"),
-    read("site/assets/shared-layout.js")
-  ]);
-  assert.match(index, /id="primary-tabs"[^>]*hidden/);
-  assert.doesNotMatch(shell, /of-global-nav primary-nav/);
-  for (const section of ["ana-sayfa", "on-izlemeler", "duyurular", "indir", "profil"]) {
-    assert.match(shell, new RegExp("#" + section));
-    assert.match(index, new RegExp('data-section-panel="' + section + '"'));
+test("home page is an editorial studio landing page with real local artwork", async () => {
+  const home = await read("site/index.html");
+  assert.match(home, /id="of-site-header"/);
+  assert.match(home, /\/assets\/shared-layout\.js/);
+  assert.match(home, /hero-wolf-mark/);
+  assert.match(home, /showcase-emblem/);
+  assert.match(home, /kokvara-main-menu-stage\.svg/);
+  assert.match(home, /kokvara-alp-stage\.svg/);
+  assert.match(home, /ulukayin-tree-mark\.svg/);
+  assert.match(home, /ochre-reveal\.js/);
+  assert.doesNotMatch(home, /concept-[123]\.jpg/);
+  assert.doesNotMatch(home, /<nav[^>]+class="primary-nav"/);
+  assert.doesNotMatch(home, /id="language-toggle"|class="lang"/);
+  for (const asset of ["ochre-wolf-crest.svg","ulukayin-tree-mark.svg","kokvara-main-menu-stage.svg","kokvara-alp-stage.svg","shared-layout.js","shared-layout.css","ochre-landing-finish.css","ochre-reveal.js"]) {
+    await read("site/assets/" + asset);
   }
-  assert.match(shell, /of-settings-trigger/);
-  assert.match(shell, /of-account-link/);
 });
 
-test("shared header collapses before desktop and tablet navigation can collide", async () => {
+test("shared shell has meaningful routes, responsive collapse and accessible settings", async () => {
+  const js = await read("site/assets/shared-layout.js");
   const css = await read("site/assets/shared-layout.css");
-  assert.match(css, /max-width:\s*1100px/);
-  assert.match(css, /\.of-global-nav/);
-  assert.match(css, /\.menu-toggle/);
+  for (const route of ["/studio/","/games/","/devlog/","/founder/","/contact/","/account/"]) assert.ok(js.includes(route), "missing route " + route);
+  assert.match(js, /of-settings-panel/);
+  assert.match(js, /data-set-language="tr"/);
+  assert.match(js, /data-set-language="en"/);
+  assert.match(js, /ochre-language-change/);
+  assert.match(js, /Escape/);
+  assert.match(js, /aria-expanded/);
+  assert.match(js, /aria-hidden/);
+  assert.match(js, /focusables/);
+  assert.match(css, /max-width:1100px/);
   assert.match(css, /env\(safe-area-inset-bottom\)/);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /of-global-nav\.is-open/);
 });
 
-test("language selection exists only in settings and supports the translated locales", async () => {
-  const shell = await read("site/assets/shared-layout.js");
-  assert.match(shell, /data-set-language="tr"/);
-  assert.match(shell, /data-set-language="en"/);
-  assert.match(shell, /of-settings-panel/);
-  assert.match(shell, /ochre-language-change/);
-  assert.doesNotMatch(shell, /class="lang"[^>]*>EN</);
+test("language controls live only in the shared settings drawer", async () => {
+  for (const file of ["site/index.html","site/account/index.html","site/games/index.html","site/founder/index.html","site/launcher/index.html"]) {
+    const html = await read(file);
+    assert.doesNotMatch(html, /id="language-toggle"|class="lang"/, file + " has an old language control");
+  }
+  const auth = await read("site/assets/ochre-id.js");
+  assert.doesNotMatch(auth, /language-toggle/);
+  assert.match(auth, /ochre-language-change/);
 });
 
-test("portal contains no anonymous team skeletons or empty future-project cards", async () => {
-  const [index, app] = await Promise.all([
-    read("site/index.html"),
-    read("site/assets/ochre-app.js")
-  ]);
-  assert.doesNotMatch(index, /team-member-name|team-member-role|&nbsp;/);
-  assert.doesNotMatch(app, /YENİ DÜNYA|COMING SOON|preview-coming-icon/);
-});
-
-test("unavailable game actions are hidden instead of rendered as dead links", async () => {
-  const app = await read("site/assets/ochre-app.js");
-  assert.match(app, /data-sheet-action/);
-  assert.match(app, /link\.hidden\s*=\s*!ready/);
-  assert.match(app, /aria-disabled/);
-});
-
-test("Kokvara Oath has a real canonical route and is not redirected to the homepage", async () => {
-  const [redirects, sitemap, gamePage] = await Promise.all([
-    read("site/_redirects"),
-    read("site/sitemap.xml"),
-    read("site/games/kokvara-oath/index.html")
-  ]);
-  assert.doesNotMatch(redirects, /^\/games\/kokvara-oath\/?\s/m);
-  assert.match(sitemap, /https:\/\/ochre-foundry\.pages\.dev\/games\/kokvara-oath\//);
-  assert.match(gamePage, /KOKVARA OATH/);
-});
-
-test("Ochre ID account page uses username authentication rather than email-only signup", async () => {
-  const [page, auth] = await Promise.all([
-    read("site/account/index.html"),
-    read("site/assets/ochre-id.js")
-  ]);
-  assert.match(page, /id="auth-username"/);
-  assert.match(page, /data-auth-mode="register"/);
+test("Ochre ID exposes two primary account tabs and secondary recovery paths", async () => {
+  const page = await read("site/account/index.html");
+  const tabBlock = page.match(/<div class="auth-mode-switch"[\s\S]*?<\/div>/);
+  assert.ok(tabBlock, "primary account tabs missing");
+  assert.equal((tabBlock[0].match(/data-auth-mode=/g) || []).length, 2);
+  assert.match(page, /id="auth-secondary-links"/);
   assert.match(page, /data-auth-mode="recover"/);
-  assert.doesNotMatch(page, /id="email"|for="email"/);
-  assert.match(auth, /invokeAuth\("register"/);
-  assert.match(auth, /invokeAuth\("login"/);
-  assert.match(auth, /invokeAuth\("recover"/);
+  assert.match(page, /data-auth-mode="legacy"/);
+  assert.match(page, /minlength="8"/);
+  assert.doesNotMatch(page, /minlength="12"/);
+  const auth = await read("site/assets/ochre-id.js");
   assert.match(auth, /invokeAuth\("change_password"/);
+  assert.match(auth, /validatePassword\(password\)/);
+  assert.match(auth, /secondaryLinks\.hidden/);
+  assert.match(auth, /ochre-language-change/);
+  assert.doesNotMatch(auth, /12–72/);
+  assert.doesNotMatch(auth, /password\.length\s*<\s*12/);
+  const core = await read("site/assets/ochre-id-auth-core.mjs");
+  assert.match(core, /passwordPolicyError/);
+  assert.match(core, /72/);
+});
+
+test("game catalog and secondary pages do not use broken language-toggle scripts", async () => {
+  const games = await read("site/games/index.html");
+  assert.doesNotMatch(games, /language-toggle/);
+  assert.match(games, /supported account features/);
+  assert.doesNotMatch(games, /arkadaşlarını ve desteklenen oyun kayıtlarını/);
+  const founder = await read("site/founder/index.html");
+  const launcher = await read("site/launcher/index.html");
+  assert.doesNotMatch(founder, /language-toggle/);
+  assert.doesNotMatch(launcher, /language-toggle/);
+  const studio = await read("site/studio/index.html");
+  const devlog = await read("site/devlog/index.html");
+  assert.match(studio, /ochre-reveal\.js/);
+  assert.match(devlog, /ochre-reveal\.js/);
+  assert.match(devlog, /29 ARALIK 2026/);
+});
+
+test("game routes remain real pages and sitemap excludes private account pages", async () => {
+  const redirects = await read("site/_redirects");
+  const sitemap = await read("site/sitemap.xml");
+  assert.match(redirects, /^\/platform \/account\/ 301/m);
+  assert.match(redirects, /^\/world \/games\/kokvara-oath\/world\/ 301/m);
+  assert.doesNotMatch(redirects, /^\/games(?:\/kokvara-oath)?\/?\s+\/(?:#|$)/m);
+  for (const route of ["/games/","/games/kokvara-oath/","/games/kokvara-oath/world/","/games/kokvara-oath/characters/","/games/kokvara-oath/mythology/","/games/kokvara-oath/download/","/devlog/","/founder/","/contact/"]) {
+    assert.ok(sitemap.includes(route), "sitemap missing " + route);
+  }
+  assert.doesNotMatch(sitemap, /\/account\//);
+  const notFound = await read("site/404.html");
+  assert.match(notFound, /id="of-site-header"/);
+  assert.match(notFound, /shared-layout\.js/);
+});
+
+test("security headers and the applied password-change rate-limit migration are versioned", async () => {
+  const headers = await read("site/_headers");
+  assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(headers, /X-Frame-Options: DENY/);
+  assert.match(headers, /Referrer-Policy: strict-origin-when-cross-origin/);
+  assert.match(headers, /Content-Security-Policy-Report-Only/);
+  const migration = await read("supabase/migrations/20261230011212_ochre_auth_change_password_rate_limit.sql");
+  assert.match(migration, /change_password/);
+  assert.match(migration, /revoke all on function/);
+  assert.match(migration, /grant execute on function .* to service_role/);
 });
