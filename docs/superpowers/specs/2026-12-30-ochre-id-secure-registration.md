@@ -52,4 +52,4 @@ Restore working Ochre ID account creation without reopening Supabase's public si
 - MFA/TOTP controls and the signed-in Passport remain functional.
 - Automated tests pass; source parsing and CSS balance checks pass.
 - Edge Function v3 is deployed only after explicit approval; public Supabase signup remains disabled.
-- Production website merge/publish requires explicit approval; approval was given for this run, but live Cloudflare and real account E2E checks remain pending.
+- Production website was merged with commit `864436a64cdc0a0d85b52cecb3bfcfa7e01ece6e` after explicit approval. Live Cloudflare deployment and real account E2E checks remain pending verification.
