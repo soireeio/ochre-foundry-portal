@@ -102,17 +102,18 @@ if(identityCopy){
  const bioKey="ochre-id-bio:"+profileUserId;
  let savedBio="";
  try{savedBio=localStorage.getItem(bioKey)||"";}catch{}
- bioPreview.textContent=savedBio;
+ bioPreview.textContent=savedBio;bioPreview.hidden=!savedBio;
  identityCopy.append(username,bioPreview);
 }
 const bioEditor=make("div","id-profile-bio-editor");
 const bioLabel=make("label","","Hakkımda");bioLabel.htmlFor="id-profile-bio-input";
 const bioInput=make("textarea","id-profile-bio-input");bioInput.id="id-profile-bio-input";bioInput.maxLength=160;bioInput.rows=2;bioInput.placeholder="Kendini kısaca tanıt…";bioInput.setAttribute("aria-describedby","id-profile-bio-meta");
+const bioHint=make("small","id-profile-bio-hint","Biyografi yalnızca bu cihazda saklanır.");
 const bioMeta=make("div","id-profile-bio-meta");bioMeta.id="id-profile-bio-meta";bioMeta.setAttribute("aria-live","polite");
 const bioCount=make("span","id-profile-bio-count","0 / 160");
 const bioSave=make("button","id-profile-bio-save","Biyografiyi kaydet");bioSave.type="button";
 const bioStatus=make("span","id-profile-bio-status","");bioStatus.setAttribute("role","status");bioStatus.setAttribute("aria-live","polite");
-bioMeta.append(bioCount,bioStatus);bioEditor.append(bioLabel,bioInput,bioMeta,bioSave);
+bioMeta.append(bioCount,bioStatus);bioEditor.append(bioLabel,bioInput,bioHint,bioMeta,bioSave);
 profileSettings.append(bioEditor);
 let bioKey="ochre-id-bio:"+profileUserId;
 let profileBio="";
