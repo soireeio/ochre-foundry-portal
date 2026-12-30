@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_request" }, 400, origin);
   const action = String(body.action ?? "");
   const username = normalizeUsername(body.username);
-  if (!username && !["generate_recovery_codes","change_password","list_sessions","revoke_session","record_mfa_event"].includes(action)) return json({ error: "invalid_input" }, 400, origin);
+  if (!username && !["generate_recovery_codes","change_password","list_sessions","revoke_session","record_mfa_event","delete_account"].includes(action)) return json({ error: "invalid_input" }, 400, origin);
 
   try {
     if (action === "register") {
@@ -231,6 +231,27 @@ Deno.serve(async (req) => {
       }
       await recordSecurityEvent(user.id, "recovery_codes_generated", "Kurtarma kodları yenilendi.");
       return json({ ok: true, codes }, 200, origin);
+    }
+    if (action === "delete_account") {
+      const auth = await currentUserFromRequest(req);
+      if (!auth) return json({ error: "session_required" }, 401, origin);
+      if (!await requireMfaAssurance(auth)) return json({ error: "mfa_required" }, 403, origin);
+      if (!await consumeRateLimit(req, "change_password", auth.user.id, 5, 3600)) return json({ error: "rate_limited" }, 429, origin);
+      const { data: factors, error: factorError } = await admin.auth.admin.mfa.listFactors({ userId: auth.user.id });
+      if (factorError || !Array.isArray(factors?.factors)) return json({ error: "mfa_status_unavailable" }, 503, origin);
+      const hasVerifiedFactor = factors.factors.some(factor => factor.status === "verified");
+      const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("login_email").eq("user_id", auth.user.id).maybeSingle();
+      if (handleError) return json({ error: "service_unavailable" }, 503, origin);
+      if (handle) {
+        if (!validPassword(body.password)) return json({ error: "reauthentication_required" }, 403, origin);
+        const verification = await publicClient().auth.signInWithPassword({ email: handle.login_email, password: String(body.password) });
+        if (verification.error || verification.data.user?.id !== auth.user.id) return json({ error: "reauthentication_failed" }, 403, origin);
+      } else if (!hasVerifiedFactor || auth.aal !== "aal2") {
+        return json({ error: "reauthentication_required" }, 403, origin);
+      }
+      const { error: deleteError } = await admin.auth.admin.deleteUser(auth.user.id);
+      if (deleteError) return json({ error: "account_delete_failed" }, 503, origin);
+      return json({ ok: true, account_deleted: true }, 200, origin);
     }
     if (action === "record_mfa_event") {
       const auth = await currentUserFromRequest(req);
