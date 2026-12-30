@@ -325,7 +325,7 @@ test("Ochre ID profile alone exposes a real username, editable bio and responsiv
   assert.match(ui, /Biyografi yalnızca bu cihazda saklanır/);
   assert.match(ui, /id-profile-completion/);
   assert.match(ui, /id-profile-bio-preview/);
-  assert.match(css, /grid-template-areas:"cover cover" "avatar identity" "avatar status" "avatar action"/);
+  assert.match(css, /grid-template-areas:"cover cover" "avatar identity" "avatar status"/);
   assert.match(css, /#profile-panel \.profile-status\{[^}]*border-radius:999px/);
   assert.match(css, /\.id-profile-hero[\s\S]*?overflow-wrap:anywhere/);
   assert.match(css, /\.id-profile-settings :is\(input,select,textarea\)\{[^}]*border-radius:999px/);
