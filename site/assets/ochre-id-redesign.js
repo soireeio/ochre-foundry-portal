@@ -45,7 +45,7 @@ const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading"
 });
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
-const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),purchases=$("#purchases-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport);
+const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),purchases=$("#purchases-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport);
 if(identity)profile.append(identity);if(stats)profile.append(stats);if(profileForm)profile.append(profileForm);
 if(sec)security.append(sec);if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
