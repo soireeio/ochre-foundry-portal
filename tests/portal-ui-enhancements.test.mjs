@@ -254,6 +254,7 @@ test("Ochre ID profile is rebuilt as one ordered form with one save action", asy
   assert.match(ui, /identityCopy\.replaceChildren\(playerName,usernameNode\)/);
   assert.match(ui, /countrySelect=make\("select","id-country-select"\)/);
   assert.match(ui, /profileForm\.replaceChildren\(nameField,countryField,bioField,saveButton,formHint,profileStatus\)/);
+  assert.match(ui, /profile\.insertBefore\(idRow,profileForm\);profile\.insertBefore\(warningRow,profileForm\);profile\.insertBefore\(statsShell,profileForm\)/);
   assert.match(ui, /ochre-profile-saved/);
   assert.match(ui, /mobile\.id="id-mobile-nav"/);
   assert.match(css, /id-profile-edit-form\{[^}]*display:grid/);
