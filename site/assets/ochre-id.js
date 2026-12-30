@@ -63,6 +63,12 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
     const node = $(selector);
     if (node) node.textContent = copy(tr, en);
   };
+  async function invokeAuth(action, payload = {}, requireSession = false) {
+    const { data, error } = await client.auth.getSession();
+    if (error) return { data: null, error };
+    if (requireSession && !data.session) return { data: null, error: new Error("session_required") };
+    return client.functions.invoke("ochre-id-auth", { body: { action, ...payload } });
+  }
   const formatDate = (value) => {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "—" : new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
@@ -797,6 +803,10 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
       setStatus("#password-status", "Ochre ID parolası 12–72 karakter olmalı.", "Ochre ID password must be 12–72 characters.");
       return;
     }
+    if (getPasswordStrength(password).score < 4) {
+      setStatus("#password-status", "Güçlü parola için tüm gereksinimleri karşıla.", "Meet all password requirements to continue.");
+      return;
+    }
     if (password !== confirmation) {
       setStatus("#password-status", "Parolalar eşleşmiyor.", "The passwords do not match.");
       return;
@@ -806,9 +816,21 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
       setStatus("#password-status", "Önce Ochre ID hesabına giriş yap.", "Sign in to your Ochre ID account first.");
       return;
     }
-    const { error } = await client.auth.updateUser({ password });
+    const { error } = await invokeAuth("change_password", { new_password: password }, true);
     if (error) {
-      setStatus("#password-status", "Ochre ID parolası ayarlanamadı. Lütfen daha sonra tekrar dene.", "The Ochre ID password could not be set. Please try again later.");
+      let reason = error.message || "";
+      if (error.context && typeof error.context.clone === "function") {
+        try { reason = (await error.context.clone().json()).error || reason; } catch (_) {}
+      }
+      if (reason === "password_compromised") {
+        setStatus("#password-status", "Bu parola bilinen veri sızıntılarında bulundu. Farklı bir parola seç.", "This password appears in known data breaches. Choose a different password.");
+      } else if (reason === "password_check_unavailable") {
+        setStatus("#password-status", "Parola güvenlik denetimi şu anda yapılamıyor. Daha sonra tekrar dene.", "The password safety check is temporarily unavailable. Try again later.");
+      } else if (reason === "session_required") {
+        setStatus("#password-status", "Oturumun sona ermiş. Yeniden giriş yap.", "Your session has expired. Sign in again.");
+      } else {
+        setStatus("#password-status", "Ochre ID parolası ayarlanamadı. Lütfen daha sonra tekrar dene.", "The Ochre ID password could not be set. Please try again later.");
+      }
       return;
     }
     $("#game-password-form").reset();
