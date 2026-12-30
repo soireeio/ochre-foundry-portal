@@ -7,7 +7,7 @@ Restore working Ochre ID account creation without reopening Supabase's public si
 - Supabase Auth is intentionally configured with `Allow new users to sign up` disabled.
 - Production `site/assets/ochre-id.js` still calls `client.auth.signUp()` for registration and `signInWithOtp()` for the email flow. Those direct calls are rejected while signup is disabled.
 - The deployed `ochre-id-auth` Edge Function already implements the intended username/password path: server-side `admin.createUser`, HIBP Pwned Passwords screening, rate limiting, one-time recovery codes and legacy-account claim.
-- The deployed function is active (version 1). The database migration for `change_password` rate limiting is applied.
+- The function was active at version 1 during initial discovery; after explicit approval it is deployed as ACTIVE v3. The database migration for `change_password` rate limiting is applied.
 - Two existing Auth users have passwords and confirmed email addresses, but neither has an Ochre username handle. They must remain intact and retain an email/password legacy sign-in and account-claim path.
 - The email password-reset form currently calls `client.auth.updateUser({ password })` directly, bypassing HIBP screening. This route must be removed from the production account UI.
 
@@ -34,11 +34,13 @@ Restore working Ochre ID account creation without reopening Supabase's public si
 
 ## Security invariants
 - `verify_jwt = false` remains intentional only because the Edge Function validates bearer sessions itself for authenticated actions.
-- Public actions are limited to register, username login, legacy email/password login and recovery-code recovery; all privileged account actions require a verified user session.
+- Public actions are limited to register, username login, legacy email/password login and recovery-code recovery; privileged account actions require a verified user session and AAL2 whenever that user has a verified MFA factor.
 - The full password and full SHA-1 hash are never sent to HIBP; only the first five SHA-1 characters are sent. HIBP errors fail closed.
 - Trusted IP comes only from `cf-connecting-ip`; do not trust `x-forwarded-for`. Missing trusted IP fails closed.
 - `ochre_auth_handles`, `ochre_recovery_codes` and `ochre_auth_rate_limits` remain RLS-enabled, with no anon/authenticated table privileges and service_role-only access.
 - Preserve the two existing Auth user IDs. Legacy sign-in followed by `claim` must not create a replacement Auth user.
+- Verify the exact bearer token with Auth before trusting its signed `aal` claim. Check verified MFA factors server-side for `claim`, `change_password` and `generate_recovery_codes`; fail closed if factor status cannot be read.
+- Preserve restrictive AAL2 RLS policies on all player-data tables for users with verified MFA factors.
 
 ## Acceptance criteria
 - New registration succeeds through Edge Function `register` while Supabase public signup remains disabled.
@@ -49,4 +51,5 @@ Restore working Ochre ID account creation without reopening Supabase's public si
 - New accounts receive 10 one-time recovery codes; only hashes are stored.
 - MFA/TOTP controls and the signed-in Passport remain functional.
 - Automated tests pass; source parsing and CSS balance checks pass.
-- No Supabase function deployment, production site merge or signup-setting change occurs without explicit approval.
+- Edge Function v3 is deployed only after explicit approval; public Supabase signup remains disabled.
+- Production website merge/publish requires explicit approval; approval was given for this run, but live Cloudflare and real account E2E checks remain pending.
