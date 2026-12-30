@@ -591,7 +591,7 @@ Updated: 2026-12-29
 ## 2026-12-30 — Türk mitolojisi esintili arayüz etkileşimleri
 - Ortak tema düğmesine güneş/ay dönüşümünü tamamlayan küçük Ulukayın dal motifi eklendi; mevcut `ochre-theme` kalıcılığı korundu. Sağ kenara, kaydırma oranını takip eden, etkileşimsiz ve mobil ölçüye uyarlanan kök/ağaç motifli ilerleme göstergesi eklendi.
 - Duyurular araması kompakt Search Expand kontrolüne dönüştürüldü. Açma/kapatma, Escape, odak yönetimi ve mevcut filtreleme mantığı korunuyor.
-- Ochre ID parola alanlarına bağımsız göster/gizle kontrolleri, canlı güç göstergesi ve 12+ karakter/büyük-küçük harf/rakam/sembol gereksinimleri eklendi. Bu gösterge yalnızca kullanıcı rehberidir; Supabase Auth doğrulamasını değiştirmez.
+- Ochre ID parola alanlarına bağımsız göster/gizle kontrolleri, canlı güç göstergesi ve 12+ karakter/büyük-küçük harf/rakam/sembol gereksinimleri eklendi. Güç göstergesi formda tüm gereksinimler tamamlanmadan gönderimi engeller; parola değişikliği mevcut `ochre-id-auth` Edge Function üzerinden yapılır ve sunucu tarafındaki ele geçirilmiş parola kontrolü korunur.
 - Hesap ilerleme göstergesi numaralı daireler, dolan bağlantı çizgisi ve tamamlanan adımlarda onay işareti kullanıyor. Üçüncü adım, oyuncu profili başarıyla yüklendiğinde tamamlanır; Passport görünümünde de durum gösterilir.
 - Portal ve hesap ilk yükleme sırasında yerleşime uygun skeleton yüzeyleri gösterir; veri/oturum akışı sonuçlandığında skeleton kaldırılır. Animasyonlar `prefers-reduced-motion` ile devre dışı bırakılır.
 - Kaynak/test sözleşmeleri güncellendi. Tarayıcı ekran görüntüsü ve canlı dağıtım doğrulaması bu değişiklikte yapılmış sayılmaz; production branch'e merge veya Cloudflare deploy yapılmadı.
