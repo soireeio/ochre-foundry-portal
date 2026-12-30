@@ -159,6 +159,22 @@ $("#id-refresh-sessions")?.addEventListener("click",loadSecuritySessions);loadSe
 const timeline=make("div","id-security-group");timeline.innerHTML='<h4>Son güvenlik etkinliği</h4><div id="id-security-events"><p class="id-data-note">Güvenlik geçmişi yükleniyor…</p></div>';sec.append(timeline);
 function renderSecurityEvents(events){const list=$("#id-security-events");if(!list)return;list.replaceChildren();if(events===null){list.append(make("p","id-data-note","Güvenlik geçmişi servisi henüz etkin değil."));return;}if(!events.length){list.append(make("p","id-data-note","Henüz kaydedilmiş güvenlik etkinliği yok."));return;}events.forEach(item=>{const row=make("div","id-event-row"),label=make("strong","",item.summary),date=make("small","",new Date(item.created_at).toLocaleString(document.documentElement.lang==="en"?"en":"tr-TR"));row.append(label,date);list.append(row);});}
 renderSecurityEvents(window.ochreIDSecurityEvents??null);window.addEventListener("ochre-profile-ready",()=>renderSecurityEvents(window.ochreIDSecurityEvents??null));
+const deletePanel=make("div","id-security-group id-delete-account");
+deletePanel.append(make("h4","","Hesabı kalıcı olarak sil"));
+deletePanel.append(make("p","id-data-note","Bu işlem Ochre ID profilini, arkadaşlıklarını, bulut kayıtlarını ve hesaba bağlı oyun verilerini siler. Geri alınamaz."));
+const deletePassword=make("input");deletePassword.type="password";deletePassword.id="id-delete-password";deletePassword.autocomplete="current-password";deletePassword.placeholder="Mevcut parola (hesap parolası kullananlar)";
+const deletePhrase=make("input");deletePhrase.type="text";deletePhrase.id="id-delete-phrase";deletePhrase.autocomplete="off";deletePhrase.placeholder="Onaylamak için SİL yaz";
+const deleteButton=make("button","id-delete-button","Hesabı kalıcı sil");deleteButton.type="button";
+const deleteStatus=make("p","id-delete-status","");
+deletePanel.append(deletePassword,deletePhrase,deleteButton,deleteStatus);sec.append(deletePanel);
+deleteButton.addEventListener("click",async()=>{
+if(deletePhrase.value.trim().toLocaleUpperCase("tr-TR")!=="SİL"){deleteStatus.textContent="Onay alanına SİL yazmalısın.";return;}
+if(!window.confirm("Ochre ID hesabı ve bağlı kişisel veriler kalıcı olarak silinecek. Devam edilsin mi?"))return;
+deleteButton.disabled=true;deleteStatus.textContent="Kimlik doğrulanıyor ve hesap siliniyor…";
+const result=await window.ochreIDCall("delete_account",{password:deletePassword.value},true);
+if(result.error||!result.data?.account_deleted){deleteButton.disabled=false;const code=await (async()=>{try{return await result.error.context.clone().json().then(x=>x.error)}catch{return result.error?.message||"service_unavailable"}})();deleteStatus.textContent=code==="reauthentication_failed"?"Parola doğrulanamadı.":code==="reauthentication_required"?"Bu işlem için mevcut parolanı veya etkin MFA doğrulamasını tamamlamalısın.":"Hesap silinemedi. Güvenlik doğrulamasını kontrol edip tekrar dene.";return;}
+await window.ochreIDClient.auth.signOut({scope:"global"});window.location.reload();
+});
 const tipSync=()=>{const state=$("#mfa-state")?.textContent?.trim().toLocaleUpperCase("tr-TR")||"",tip=$("#id-security-tip");if(tip)tip.textContent=state.includes("ETKİN")||state.includes("ENABLED")?"İki adımlı doğrulama etkin. Kurtarma kodlarını güvenli yerde sakla.":"İki adımlı doğrulamayı etkinleştirerek hesabına ek koruma ekleyebilirsin.";};
 if($("#mfa-state"))new MutationObserver(tipSync).observe($("#mfa-state"),{childList:true,characterData:true,subtree:true});tipSync();
 }

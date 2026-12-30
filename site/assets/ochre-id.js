@@ -835,7 +835,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const button = $("#export-data");
     button.disabled = true;
     setStatus("#export-status", "Hesap verilerin hazırlanıyor…", "Preparing your account data…");
-    const [profile, saves, friends, entitlements, sessions, achievements, platformAccounts, stats] = await Promise.all([
+    const [profile, saves, friends, entitlements, sessions, achievements, platformAccounts, stats, blocks, securityEvents, cloudUsage] = await Promise.all([
       client.from("ochre_profiles").select("*").eq("user_id", currentUser.id).maybeSingle(),
       client.from("ochre_cloud_saves").select("*").eq("user_id", currentUser.id),
       client.from("ochre_friends").select("*").or("requester_id.eq." + currentUser.id + ",addressee_id.eq." + currentUser.id),
@@ -843,7 +843,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       client.from("ochre_game_sessions").select("*").eq("user_id", currentUser.id),
       client.from("ochre_user_achievements").select("*").eq("user_id", currentUser.id),
       client.from("ochre_platform_accounts").select("platform,platform_account_id,linked_at,last_verified_at").eq("user_id", currentUser.id),
-      client.from("ochre_player_stats").select("*").eq("user_id", currentUser.id).maybeSingle()
+      client.from("ochre_player_stats").select("*").eq("user_id", currentUser.id).maybeSingle(),
+      client.from("ochre_player_blocks").select("blocked_id,created_at").eq("blocker_id", currentUser.id),
+      client.from("ochre_security_events").select("event_type,summary,created_at").eq("user_id", currentUser.id).order("created_at", { ascending: false }),
+      client.from("ochre_cloud_usage").select("save_count,used_bytes,quota_bytes").maybeSingle()
     ]);
     const results = [profile,saves,friends,entitlements,sessions,achievements,platformAccounts,stats];
     if (results.some((result) => result.error)) {
