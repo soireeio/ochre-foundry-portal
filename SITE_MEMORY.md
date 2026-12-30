@@ -572,3 +572,11 @@ Updated: 2026-12-29
 - Added restrained newsroom, preview, theme-switch, toast and FAQ micro-interactions. Reduced-motion handling is preserved across the new animations.
 - Contract tests were extended for theme persistence, settings/toast behavior, searchable announcements, truthful preview metrics and AI/search discovery. Fresh source checks confirmed both JavaScript files parse, all three CSS files have balanced braces, game/news JSON parses, JSON-LD parses, and the theme/news/metrics/discovery hooks are present.
 - Full Node test-suite execution and rendered browser QA are still pending. No production merge or Cloudflare deployment has been performed yet.
+
+
+## 2026-12-30 — Live navigation regression and header overflow correction
+- First post-merge browser QA confirmed theme switching, persistence, the four settings categories, single language selector, 60/30/10 palette description and save toast. It also exposed a blocking application initialization error: both announcement filter paths queried one element with `$` and then called `.forEach()`. `renderAnnouncements()` runs during initial `setLanguage()`, so the exception aborted `init()` before `bindNavigation()`; this explains why the five app tabs did not respond.
+- Corrected both announcement-filter selectors to use the array helper `$$`. Added regression tests asserting both array queries and tab event binding.
+- Added responsive shared-header breakpoints: compact navigation before tablet widths become crowded, a fixed menu panel aligned below the 82px header, smaller controls at narrow widths, and hiding the top account action while its duplicate menu account card is open.
+- Static verification after the correction: both JavaScript files parse; shared-layout CSS braces balance; both filter selectors use `$$`; no single-element selector misuse remains; tablet/mobile breakpoint rules and regression tests are present.
+- The previous live QA showed the top-level theme/settings behavior working, but application tabs and the header layout failing. A fresh live browser rerun after this correction is still required; mobile viewport coverage was unavailable in the browser tool.
