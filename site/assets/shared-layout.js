@@ -117,7 +117,6 @@ document.body.append(scrollProgress);
 let scrollProgressFrame = 0;
 let scrollProgressRange = 0;
 let scrollProgressVisible = false;
-const scrollProgressFill = scrollProgress.querySelector(".of-scroll-progress-fill");
 const measureScrollProgress = () => {
   const root = document.documentElement;
   scrollProgressRange = Math.max(root.scrollHeight, document.body.scrollHeight) - window.innerHeight;
@@ -127,7 +126,6 @@ const updateScrollProgress = () => {
   scrollProgressFrame = 0;
   const progress = scrollProgressRange > 8 ? Math.min(1, Math.max(0, window.scrollY / scrollProgressRange)) : 0;
   scrollProgress.style.setProperty("--of-scroll-progress", String(progress));
-  if (scrollProgressFill) scrollProgressFill.style.transform = "scaleY(" + progress + ")";
   const visible = scrollProgressRange > 8 && window.scrollY > 72;
   if (visible !== scrollProgressVisible) {
     scrollProgressVisible = visible;
