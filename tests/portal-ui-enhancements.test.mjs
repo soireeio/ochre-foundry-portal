@@ -282,3 +282,51 @@ test("Ochre ID country selector includes a full ISO country list with localized 
   assert.match(ui, /flagFor/);
   assert.match(ui, /countrySelect\.innerHTML/);
 });
+
+test("Ochre ID profile privacy, public directory and player blocks are enforced in the migration", async () => {
+  const migration = await read("../supabase/migrations/20261230190000_ochre_id_platform_suite.sql");
+  assert.match(migration, /ochre_player_directory/);
+  assert.match(migration, /ochre_profiles_select_visible/);
+  assert.match(migration, /profile_visibility in \('public','friends','private'\)/);
+  assert.match(migration, /ochre_player_blocks/);
+  assert.match(migration, /allow_friend_requests/);
+  assert.match(migration, /private\.sync_ochre_player_directory/);
+  assert.match(migration, /not exists \(\s*select 1 from public\.ochre_player_blocks/s);
+});
+
+test("Ochre ID presence is opt-in and cloud quota is enforced by Postgres", async () => {
+  const migration = await read("../supabase/migrations/20261230190000_ochre_id_platform_suite.sql");
+  assert.match(migration, /show_presence = true/);
+  assert.match(migration, /ochre_player_presence/);
+  assert.match(migration, /120 seconds/);
+  assert.match(migration, /ochre_enforce_cloud_quota/);
+  assert.match(migration, /10485760/);
+  assert.match(migration, /ochre_cloud_usage/);
+});
+
+test("Ochre ID device session controls are server-verified and protect the current session", async () => {
+  const edge = await read("../supabase/functions/ochre-id-auth/index.ts");
+  const migration = await read("../supabase/migrations/20261230190000_ochre_id_platform_suite.sql");
+  assert.match(edge, /currentUserFromRequest\(req\)/);
+  assert.match(edge, /requireMfaAssurance\(auth\)/);
+  assert.match(edge, /ochre_list_auth_sessions/);
+  assert.match(edge, /ochre_revoke_auth_session/);
+  assert.match(edge, /sessionId === auth\.sessionId/);
+  assert.match(migration, /request\.jwt\.claim\.role/);
+  assert.match(migration, /grant execute on function public\.ochre_list_auth_sessions\(uuid\) to service_role/);
+});
+
+test("Ochre ID profile controls persist server-side and security/cloud panels use real services", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const auth = await read("../site/assets/ochre-id.js");
+  assert.match(ui, /update\(\{avatar_key:selectedAvatar\}\)/);
+  assert.match(ui, /country_code:code\|\|null/);
+  assert.match(ui, /profile_visibility/);
+  assert.match(ui, /show_game_activity/);
+  assert.match(ui, /allow_friend_requests/);
+  assert.match(ui, /ochreIDCall\("list_sessions"/);
+  assert.match(ui, /ochreIDCloudUsage/);
+  assert.match(auth, /ochre_player_directory/);
+  assert.match(auth, /ochre_player_blocks/);
+  assert.match(auth, /ochre_player_presence/);
+});
