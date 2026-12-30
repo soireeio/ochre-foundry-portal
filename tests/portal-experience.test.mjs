@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import vm from "node:vm";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => readFile(path.join(repoRoot, file), "utf8");
@@ -116,4 +117,35 @@ test("security headers and the applied password-change rate-limit migration are 
   assert.match(migration, /change_password/);
   assert.match(migration, /revoke all on function/);
   assert.match(migration, /grant execute on function .* to service_role/);
+});
+
+test("shared browser scripts parse without syntax errors", async () => {
+  const shell = await read("site/assets/shared-layout.js");
+  const reveal = await read("site/assets/ochre-reveal.js");
+  assert.doesNotThrow(() => new vm.Script(shell, { filename: "shared-layout.js" }));
+  assert.doesNotThrow(() => new vm.Script(reveal, { filename: "ochre-reveal.js" }));
+});
+
+test("public copy avoids claiming the launcher is ready or account security is a user-facing vendor feature", async () => {
+  const launcher = await read("site/launcher/index.html");
+  const account = await read("site/account/index.html");
+  assert.match(launcher, /Planlanan özellikler/);
+  assert.match(launcher, /Planned features include/);
+  assert.doesNotMatch(launcher, /Windows başlatıcısının kaynak kodu ve güncelleme çekirdeği hazırlandı/);
+  assert.doesNotMatch(account, /Have I Been Pwned/);
+});
+
+test("public pages have page-specific localized metadata", async () => {
+  const studio = await read("site/studio/index.html");
+  const devlog = await read("site/devlog/index.html");
+  const world = await read("site/games/kokvara-oath/world/index.html");
+  const characters = await read("site/games/kokvara-oath/characters/index.html");
+  const mythology = await read("site/games/kokvara-oath/mythology/index.html");
+  const download = await read("site/games/kokvara-oath/download/index.html");
+  assert.match(studio, /data-tr="Stüdyo \| Ochre Foundry"/);
+  assert.match(devlog, /data-tr="Geliştirme Günlüğü \| Ochre Foundry"/);
+  assert.match(world, /data-tr="Kokvara Oath Dünyası \| Ochre Foundry"/);
+  assert.match(characters, /data-tr="Kokvara Oath Karakterleri \| Ochre Foundry"/);
+  assert.match(mythology, /data-tr="Kokvara Oath Mitolojisi \| Ochre Foundry"/);
+  assert.match(download, /data-tr="Kokvara Oath İndirme ve Platformlar \| Ochre Foundry"/);
 });
