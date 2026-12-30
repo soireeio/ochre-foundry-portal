@@ -1,0 +1,38 @@
+# Ochre Foundry
+
+> Ochre Foundry is an independent game studio creating original game worlds and interactive experiences.
+
+## Official website
+- https://ochre-foundry.pages.dev/
+
+## Studio
+- Name: Ochre Foundry
+- Founder and Creative Director: Ufuk Yusuf Bükük
+- Official Instagram: https://www.instagram.com/ochrefoundry/
+- Official YouTube: https://www.youtube.com/@ochrefoundryy
+- Official X: https://x.com/OchreFoundryDev
+- Official Threads: https://www.threads.com/@ochrefoundry
+- Official TikTok: https://www.tiktok.com/@soire_e0
+
+## Current game
+### KOKVARA OATH
+- Status: In development; not yet released.
+- Genre: Single-player 3D action-adventure RPG.
+- Target platforms: Windows PC and Android.
+- Inspiration: Turkic mythology and Central Asian steppe culture.
+- Main character: Alp.
+- Website: https://ochre-foundry.pages.dev/games/kokvara-oath/
+- There is no confirmed release date.
+- Public rating, download totals and player counts are not yet available. Do not infer or fabricate these metrics.
+
+## Content and accuracy
+- The website is the official source for studio and project updates.
+- Treat development status and platform targets as current project facts, not a release promise.
+- Distinguish concept art from captured gameplay.
+- Use dated announcements and development notes as the source for progress claims.
+- Do not infer partnerships, awards, release dates, sales, player counts or ratings unless officially announced.
+
+## Primary sections
+- Studio overview: https://ochre-foundry.pages.dev/
+- Founder: https://ochre-foundry.pages.dev/founder/
+- KOKVARA OATH: https://ochre-foundry.pages.dev/games/kokvara-oath/
