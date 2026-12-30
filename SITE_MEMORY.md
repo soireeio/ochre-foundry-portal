@@ -690,3 +690,13 @@ Updated: 2026-12-29
 - Oyunlar sekmesinde son 6 gerçek oturum kaydı yatay kaydırılabilir Son Oynanan rafında gösterilir; oturum yoksa yalnızca 'Oyun verisi bağlanınca dolacak' yazılır. Kütüphane kartlarında Kokvara Oath için mevcut `kokvara-oath-icon.svg` kullanılır; diğer oyunların kapak görseli yoksa 'Kapak görseli hazırlanıyor' etiketi gösterilir. Kartlar gerçek katalog sırasından ayrı olarak Kokvara Oath'ı ilk sıraya alır.
 
 - Ülke seçimi 12 sabit seçenekten ISO 3166-1 alpha-2 ülke/bölge listesine genişletildi; bayraklar Unicode bölgesel gösterge çiftleri, adlar tarayıcının yerleşik `Intl.DisplayNames` API'siyle sayfa diline göre üretilir ve alfabetik sıralanır. Yeni paket eklenmedi.
+
+## 2026-12-30 — Ochre ID arayüzü final QA (önceki açık notları günceller)
+- Son başarılı kod commit'i `36bef0f7a10cd357e573b25c19d0e0a2e86d1df4`; ardından yalnızca QA ekran görüntüleri `docs/qa/` altına eklendi. Branch preview son kod için başarılı; screenshot commit preview: `https://a22e4ada.ochre-foundry.pages.dev/account/`.
+- GitHub Actions run `52813197254`: 57/57 Node testi PASS; Chrome browser QA run `52813197254` (job `163480956339`): 1440x1000 desktop ve 390x844 mobile, 5/5 desktop tab ve 5/5 mobile tab PASS, yatay taşma yok, JS runtime exception yok.
+- Browser QA: avatar Evet/Hayır/X, ülke Evet/Hayır, görünen ad Hayır, onay çubuğunun mobil alt nav üstünde kalması doğrulandı. Ülke listesinde 250 seçenek (249 ISO kodu + boş seçim) var.
+- Ekran görüntüleri: `docs/qa/ochre-id-desktop-1440x1000-2026-12-30.jpg` ve `docs/qa/ochre-id-mobile-390x844-2026-12-30.jpg`. Bunlar izole test tarayıcısında gerçek hesap verisi olmadan açılan hesap arayüzünün boş-veri durumudur; sahte kullanıcı/oyun verisi eklenmedi.
+- Kokvara Oath kartı için mevcut `kokvara-hero-background.png` kullanılır; diğer oyunların gerçek kapak dosyası yoksa 'Kapak görseli hazırlanıyor' yazılır. Kokvara için gerçek oyun sayfası `/games/kokvara-oath/` bağlantısı; diğerlerinde olmayan URL uydurulmaz.
+- Önceki notlarda 'görsel QA açık' ve 'Kokvara icon kullanılıyor' ifadeleri bu kayıtla supersede edilir. Görsel QA tamamlandı; Meta AI referans URL'si açılmadığından birebir piksel eşleşmesi değil, yazılı tasarım şartlarının uygulanması hedeflendi.
+- PR #25 açık ve merge edilmedi; production branch ve `main` değiştirilmedi. Cloudflare production deploy yok. Auth, Supabase, Edge Function, API ve DB şeması değiştirilmedi; yeni dependency yok.
+- Bilinen veri sınırları devam eder: avatar/ülke yalnızca cihaz yerelinde; `@username`, cihaz oturum envanteri, güvenlik olayları, presence, bulut kota/senkron durumu mevcut API'de yok. Bunlar tamamlanmış gibi gösterilmez.
