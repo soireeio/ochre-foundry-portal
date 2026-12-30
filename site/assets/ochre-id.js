@@ -173,6 +173,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   function showSignedOut() {
     activeUserId = null;
     currentUser = null;
+    delete document.documentElement.dataset.ochreUserId;
+    delete document.documentElement.dataset.ochreUsername;
     $("#auth-panel").hidden = false;
     $("#passport-panel").hidden = true;
     $("#auth-form").reset();
@@ -493,6 +495,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (activeUserId === user.id && !force) return;
     activeUserId = user.id;
     currentUser = user;
+    document.documentElement.dataset.ochreUserId = user.id;
+    document.documentElement.dataset.ochreUsername = user.user_metadata?.username || "";
     $("#auth-panel").hidden = true;
     $("#passport-panel").hidden = false;
     const usernameAuth = user.app_metadata?.auth_mode === "ochre_username_password";
