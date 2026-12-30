@@ -516,3 +516,59 @@ Updated: 2026-12-29
 - Live Cloudflare Pages browser verification completed at `https://ochre-foundry.pages.dev/` (TinyFish run `178e425d-eb3a-4d53-a205-dc41595747bb`): deployment status SUCCESS. Passed: shared header, brand mark visible, Lorc wolf illustration and attribution, multi-genre copy, enlarged tree artwork, stable preview heading while scrolling, founder name shown once, settings categories/icons, TR→EN→TR language switching, all checked assets loaded, no visible console/runtime errors. Screenshot evidence: `https://i.imgur.com/vHqgC8M.png`. Mobile viewport was not tested.
 - Founder-route QA reports a text-focused layout with no portrait photograph; the requested single-name treatment and clean layout pass. A founder portrait image remains a possible follow-up, not part of this production promotion.
 - GitHub Actions run `52632198385` (run #49, Ochre ID and Portal Tests) executed 22 tests: 21 passed, 1 failed. The failing assertion is in `tests/ochre-id-auth-core.test.mjs` and checks that `site/assets/ochre-id.js` uses the server-side `invokeAuth("change_password", ...)` path rather than `client.auth.updateUser({ password })`. This is an account-security/auth implementation mismatch outside the visual site promotion; do not mark the full suite green. Live visual QA showed no browser/runtime errors. Investigate this security-path test separately before claiming CI fully green.
+
+
+## 2026-12-30 — Preview tree mark and modal interaction correction
+- Based only on the production branch `ochre-foundry-portal`; no broad visual redesign or unrelated application/backend changes.
+- Corrected the Kokvara Oath preview artwork to use the exact original `assets/branding/kokvara-oath-icon.jpg` from the private Kokvara Oath repository (source blob SHA `e5edcdb4e7628a97767fb625dd8c408a5f17c32e`), copied byte-for-byte into the public portal at `site/assets/kokvara-oath-icon.jpg`. The custom Ulukayin SVG is not used for this preview. The original JPG is rendered with the same contained/drop-shadow treatment as the wolf mark and a 44×44 desktop / 38×38 mobile footprint matching the question-mark icon; `mix-blend-mode:screen` blends its dark JPG background into the existing tile without altering the source artwork.
+- Settings drawer now locks the document at its current scroll position while open, restores the exact scroll position on close, closes when the settings trigger is pressed a second time, and keeps the background dimmed/blurred and non-scrollable. The panel itself remains independently scrollable.
+- On the Ochre ID account route, the header account control now acts as a return-to-studio control rather than reloading the same account page, making the account destination reversible from its own header.
+- Validation: 13/13 targeted source assertions passed, covering the original JPG asset path, image dimensions, 44px/38px icon sizing, desktop/mobile account return behavior, settings second-press close, fixed-body scroll lock/restoration, dimmed backdrop and panel scroll containment. JavaScript runtime/parser and Obscura visual verification remain unverified. No production merge or Cloudflare deployment has been performed.
+
+- Follow-up correction after user clarification: the previous custom tree SVG was not the requested artwork. The exact JPG was fetched from the user-provided Kokvara Oath repository path, copied byte-for-byte into the portal repository, and substituted into the preview. It is styled like the existing wolf icon rather than redrawn or replaced with another tree asset.
+
+
+## 2026-12-30 — Ulukayın mark transparency and portal interaction stability
+- Preview tree now uses a same-origin SVG treatment around the exact original Kokvara Oath JPG. The filter suppresses the near-black photographic backdrop while preserving the tree artwork; the original source JPG remains unchanged.
+- Shared Ochre Foundry header mark is constrained with centered contain sizing and visible overflow (44px desktop / 38px mobile) so the emblem is not cropped by the image box.
+- Removed the full-page scale/filter effect when the game detail sheet opens. Transformed ancestors can establish containing blocks for fixed descendants and cause viewport/zoom interaction problems; the page now remains at its native scale.
+- Reduced section switching to a short opacity state change and shortened the tab indicator movement to reduce repeated full-panel compositing during navigation.
+- Runtime browser/Obscura screenshot QA is still pending; no production merge or Cloudflare deployment performed.
+
+
+## 2026-12-30 — Fix Ulukayin transparency filter
+- Corrected the preview SVG alpha matrix: the prior coefficients produced near-zero alpha for the entire image, making the tree disappear. The new matrix preserves RGB and computes alpha from image brightness, removing near-black background pixels while retaining the brighter tree artwork.
+- Previous source-level validation did not test rendered alpha output; do not treat the icon as visually verified until browser screenshot QA confirms the result.
+
+
+- 2026-12-30 — Kokvara Oath ağacı görünürlük kök nedeni düzeltmesi: Önizleme kartı ağacı, dışarıdaki JPG dosyasını `<image href>` ile çağıran SVG wrapper üzerinden yüklemeye çalışıyordu. SVG bir HTML `<img>` olarak açıldığında tarayıcılar güvenlik nedeniyle iç içe dış kaynak görselini göstermeyebilir; bu, ağacın tamamen kaybolmasına yol açıyordu. Önizleme artık orijinal JPG'yi doğrudan yüklüyor; karanlık zemin `mix-blend-mode: screen` ile kart zeminine karıştırılıyor ve ağaç görseli 44px yerine ikon alanının tamamını kullanıyor. Kaynak kod değişti; gerçek tarayıcı görüntüsü ve dağıtım doğrulaması hâlâ yapılmadı.
+
+
+## 2026-12-30 — Founder, settings and Ochre ID visual/structure refinement
+- Kokvara Oath preview icon retains the original JPG asset and direct image loading. Increased contrast before screen blending to suppress the near-black JPEG compression halo at the icon edges; image padding removed so the artwork uses the full 108px/78px icon surface. This is a source-level treatment; screenshot verification is still pending.
+- Founder page now includes a compact studio/role/active-project identity strip and a dedicated Kokvara Oath project feature with only verified facts (in development, PC/Android, Turkish mythology). The founder emblem receives a restrained circular seal treatment; existing official social links and structured Person data are retained.
+- Settings drawer styling is refined to the studio charcoal/parchment/copper palette. Existing functional language selection, reduced-motion, larger-text and high-contrast controls remain intact and persistent.
+- Ochre ID account page: repaired the missing opening `<form id="auth-form">` tag and removed the duplicated email label. The missing form boundary could prevent the account JavaScript from attaching its auth submit handler. Account/Passport surfaces are visually unified under the studio palette; authentication, MFA, profile and data flows are not otherwise changed.
+- No production merge, Actions workflow or Cloudflare deployment was started. Runtime/browser screenshot QA remains pending.
+
+
+## 2026-12-30 — Ochre ID registration and settings workspace redesign
+- Account creation UI now communicates the actual passwordless email flow with a three-step guide (email, verification, player profile), a clear signup/login segmented control, an email field with contextual helper text, a prominent primary action with loading state, security explanation and three concise ecosystem benefits. No inactive Google/Apple/Steam login buttons were fabricated; current authentication continues through the configured Supabase email flow.
+- Registration CTA wording now says "free account" and reflects the passwordless verification flow. The submit button exposes aria-busy while the existing Supabase request is pending.
+- Settings now has four real categories: General, Appearance, Accessibility and Account. Appearance adds persistent Ochre/Forest/Ice accent presets and compact-interface preference; Accessibility adds a stronger keyboard focus outline; existing language, reduced-motion, large-text and high-contrast settings remain available. Account category links to the existing Ochre ID account center and explains the existing authenticator-based 2FA path.
+- Added portal contract tests for the registration flow, the four settings categories, accent persistence and preference controls. Static source assertions are run before commit; browser screenshot/runtime validation remains pending.
+- No production merge or Cloudflare deployment was started.
+
+- Follow-up: the signup progress indicator now advances to the email-verification step after Supabase accepts the request and resets to step one when switching between signup and login. The third step marker is explicitly numbered for consistent alignment.
+
+
+## 2026-12-30 — Monochrome studio theme, newsroom and discovery improvements
+- Reworked the shared settings drawer into four focused categories: General, Appearance, Accessibility and Account. Language remains available in one place only; the separate news-preference panel and multiple accent presets were removed to reduce duplication. The visual system now uses a fixed 60/30/10 balance: 60% black/charcoal, 30% white/ivory and 10% Ochre accent.
+- Added a persistent dark/light control to the shared top bar. The animated moon/sun state is stored as `ochre-theme`, its accessible label follows the selected language, and it respects reduced-motion preferences.
+- Added a bottom save toast for language, theme and accessibility/interface preference changes. The toast uses a live status region and an entrance/exit animation.
+- Rebuilt the announcements feed as an editorial newsroom: featured story treatment, art, category metadata, tags, category filters, search, result count and an empty state. The feed currently contains one verified development update; no additional announcements were fabricated.
+- Added a compact preview metrics strip for rating, downloads and players. The catalogue explicitly stores these values as `null` because Kokvara Oath is unreleased and no verified public counters are connected. The UI displays “Yakında / Coming soon”; numeric count-up animation runs only when a future verified number is supplied.
+- Added answer-first studio FAQ content and matching FAQPage structured data, WebSite/WebPage schema, retained Organization/Person/VideoGame schema, a factual `llms.txt`, and a canonical public-page sitemap. Existing robots.txt already references the sitemap. These are discoverability and semantic-clarity improvements, not a guarantee of search ranking or AI citations.
+- Added restrained newsroom, preview, theme-switch, toast and FAQ micro-interactions. Reduced-motion handling is preserved across the new animations.
+- Contract tests were extended for theme persistence, settings/toast behavior, searchable announcements, truthful preview metrics and AI/search discovery. Fresh source checks confirmed both JavaScript files parse, all three CSS files have balanced braces, game/news JSON parses, JSON-LD parses, and the theme/news/metrics/discovery hooks are present.
+- Full Node test-suite execution and rendered browser QA are still pending. No production merge or Cloudflare deployment has been performed yet.

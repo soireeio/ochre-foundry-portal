@@ -16,8 +16,18 @@
   let loginChallengeId = null;
 
   const copy = (tr, en) => locale === "en" ? en : tr;
+  function setAuthStep(step) {
+    document.querySelectorAll("[data-auth-step]").forEach((item, index) => {
+      const current = index + 1 === step;
+      item.classList.toggle("is-current", current);
+      item.classList.toggle("is-complete", index + 1 < step);
+      if (current) item.setAttribute("aria-current", "step");
+      else item.removeAttribute("aria-current");
+    });
+  }
   function setAuthMode(mode) {
     authMode = mode === "login" ? "login" : "signup";
+    setAuthStep(1);
     document.querySelectorAll("[data-auth-mode]").forEach((button) => {
       const active = button.dataset.authMode === authMode;
       button.classList.toggle("is-active", active);
@@ -25,7 +35,7 @@
     });
     $("#auth-title").textContent = copy(authMode === "signup" ? "Yeni Ochre ID oluştur." : "Ochre ID hesabına giriş yap.", authMode === "signup" ? "Create your Ochre ID." : "Sign in to your Ochre ID.");
     $("#auth-copy").textContent = copy(authMode === "signup" ? "E-posta adresini doğrulayarak yeni oyuncu hesabını oluştur." : "Mevcut hesabının e-posta adresini gir. Sana tek kullanımlık güvenli giriş bağlantısı gönderelim.", authMode === "signup" ? "Verify your email address to create your new player account." : "Enter the email address for your existing account. We will send a secure, one-time sign-in link.");
-    $("#auth-submit-label").textContent = copy(authMode === "signup" ? "Hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create account" : "Send sign-in link");
+    $("#auth-submit-label").textContent = copy(authMode === "signup" ? "Ücretsiz hesap oluştur" : "Giriş bağlantısı gönder", authMode === "signup" ? "Create free account" : "Send sign-in link");
     $("#reset-password").hidden = authMode !== "login";
   }
   setAuthMode(authMode);
@@ -455,12 +465,14 @@
       return;
     }
     $("#auth-submit").disabled = true;
+    $("#auth-submit").setAttribute("aria-busy", "true");
     setStatus("#auth-status", authMode === "signup" ? "Yeni Ochre ID oluşturuluyor…" : "Giriş bağlantısı gönderiliyor…", authMode === "signup" ? "Creating your new Ochre ID…" : "Sending your sign-in link…");
     const redirectTo = new URL("/account/", window.location.origin).toString();
     const result = authMode === "signup"
       ? await client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })
       : await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
     $("#auth-submit").disabled = false;
+    $("#auth-submit").setAttribute("aria-busy", "false");
     if (result.error) {
       const detail = String(result.error.message || "");
       if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
@@ -472,6 +484,7 @@
       }
       return;
     }
+    setAuthStep(2);
     setStatus("#auth-status", authMode === "signup" ? "Doğrulama bağlantısı e-posta adresine gönderildi. Adresini doğruladığında Ochre ID hesabın oluşturulacak." : "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", authMode === "signup" ? "A verification link has been sent. Your Ochre ID will be created when you confirm your email." : "A sign-in link has been sent to your email. Check your inbox and spam folder.");
     $("#auth-form").reset();
   });

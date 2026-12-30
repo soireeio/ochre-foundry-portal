@@ -27,6 +27,31 @@ test("announcements are a bilingual text-first feed",()=>{
  assert.ok(announcements.every(x=>x.date?.tr&&x.date?.en&&x.title?.tr&&x.title?.en&&x.body?.tr&&x.body?.en));
 });
 
+
+test("announcements render as a searchable, categorized editorial feed",()=>{
+ const html=read("site/index.html"),js=read("site/assets/ochre-app.js"),css=read("site/assets/ochre-app.css");
+ const announcements=JSON.parse(read("site/data/announcements.json"));
+ assert.ok(html.includes('id="announcement-search"'));
+ assert.ok(html.includes('data-announcement-filter="development"'));
+ assert.ok(html.includes('id="announcement-count"'));
+ assert.ok(js.includes("function renderAnnouncements()"));
+ assert.ok(js.includes("ochre-news-default-change"));
+ assert.ok(js.includes("announcement-card"));
+ assert.ok(css.includes(".announcement-card.is-featured"));
+ assert.ok(announcements.every(x=>x.publishedAt&&x.category&&x.title?.tr&&x.title?.en));
+});
+test("settings provide a compact single language selector and persistent news preferences",()=>{
+ const layout=read("site/assets/shared-layout.js"),layoutCss=read("site/assets/shared-layout.css"),js=read("site/assets/ochre-app.js");
+ for(const tab of ["general","appearance","accessibility","news","account"])assert.ok(layout.includes('data-settings-tab=\\\"'+tab+'\\\"'),tab+" settings tab missing");
+ for(const page of ["general","appearance","accessibility","news","account"])assert.ok(layout.includes('data-settings-page=\\\"'+page+'\\\"'),page+" settings page missing");
+ assert.ok(layout.includes("data-news-default"));
+ assert.ok(layout.includes('localStorage.setItem("ochre-news-default"'));
+ assert.ok(layout.includes("ochre-news-default-change"));
+ assert.ok(layoutCss.includes(".of-news-preference-options"));
+ assert.ok(layoutCss.includes("grid-template-columns:repeat(2,minmax(0,1fr))"));
+ assert.ok(js.includes('const languageToggle=$("#language-toggle");if(languageToggle)'));
+});
+
 test("the app has exactly five requested sections and no games tab",()=>{
  const html=read("site/index.html");
  for(const id of ["ana-sayfa","on-izlemeler","duyurular","indir","profil"])assert.ok(html.includes('data-section="'+id+'"'));
@@ -293,4 +318,96 @@ test("founder identity appears once in the visible founder layout and studio cop
  assert.ok(!profile.includes("<strong>UFUK YUSUF BÜKÜK</strong>"));
  assert.ok(html.includes("farklı türlerde ve ölçeklerde özgün oyunlar"));
  assert.ok(html.includes("across genres and scales"));
+});
+
+
+test("account registration uses a guided passwordless email verification flow",()=>{
+ const html=read("site/account/index.html"),js=read("site/assets/ochre-id.js"),css=read("site/assets/ochre-account.css");
+ assert.equal((html.match(/data-auth-step=/g)||[]).length,3);
+ assert.ok(html.includes('id="auth-steps"'));
+ assert.ok(html.includes('class="auth-benefits"'));
+ assert.ok(html.includes('class="auth-submit-arrow"'));
+ assert.ok(html.includes('autocomplete="email"'));
+ assert.ok(html.includes('aria-describedby="email-help"'));
+ assert.ok(html.includes('data-auth-mode="signup"')&&html.includes('data-auth-mode="login"'));
+ assert.ok(js.includes('client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })'));
+ assert.ok(js.includes('client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } })'));
+ assert.ok(js.includes('setAttribute("aria-busy", "true")')&&js.includes('setAttribute("aria-busy", "false")'));
+ assert.ok(js.includes("function setAuthStep(step)")&&js.includes("setAuthStep(2)"));
+ assert.ok(css.includes(".auth-steps")&&css.includes(".auth-submit-button")&&css.includes("@media(max-width:560px)"));
+});
+test("settings use one language selector, a fixed monochrome palette and persistent accessibility controls",()=>{
+ const js=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css"),theme=read("site/assets/ochre-global-theme.css");
+ const q=String.fromCharCode(92)+String.fromCharCode(34);
+ for(const tab of ["general","appearance","accessibility","account"])assert.ok(js.includes("data-settings-tab="+q+tab+q),tab+" settings tab missing");
+ for(const page of ["general","appearance","accessibility","account"])assert.ok(js.includes("data-settings-page="+q+page+q),page+" settings page missing");
+ assert.ok(!js.includes("data-accent="));
+ for(const setting of ["reduce-motion","compact-interface","large-text","high-contrast","strong-focus"])assert.ok(js.includes("data-setting="+q+setting+q),setting+" preference missing");
+ assert.ok(js.includes('localStorage.setItem("ochre-theme",selected)'));
+ assert.ok(js.includes('localStorage.getItem("ochre-theme")'));
+ assert.ok(css.includes(".of-palette-summary")&&css.includes(".of-settings-account-link")&&css.includes("body.of-strong-focus"));
+ assert.ok(theme.includes("--of-theme-accent:#c58b4a"));
+});
+
+
+test("shared theme switch persists a dark or light 60/30/10 palette",()=>{
+ const layout=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css"),theme=read("site/assets/ochre-global-theme.css");
+ assert.ok(layout.includes("data-theme-toggle"));
+ assert.ok(layout.includes('localStorage.setItem("ochre-theme",selected)'));
+ assert.ok(layout.includes("showSettingsToast"));
+ assert.ok(css.includes(".of-theme-toggle"));
+ assert.ok(theme.includes("--of-theme-bg"));
+ assert.ok(theme.includes("body.of-theme-light"));
+ assert.ok(theme.includes("@media(prefers-reduced-motion:reduce)"));
+});
+
+test("settings are concise, language is selected once, and every preference confirms saving",()=>{
+ const layout=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
+ const q=String.fromCharCode(92)+String.fromCharCode(34);
+ for(const tab of ["general","appearance","accessibility","account"])assert.ok(layout.includes("data-settings-tab="+q+tab+q),tab+" settings tab missing");
+ assert.ok(!layout.includes("data-settings-tab="+q+"news"+q));
+ assert.ok(layout.includes("data-set-language"));
+ assert.ok(!layout.includes("of-mobile-language"));
+ assert.ok(layout.includes("of-settings-toast"));
+ assert.ok(layout.includes("showSettingsToast"));
+ assert.ok(css.includes(".of-settings-toast"));
+ assert.ok(css.includes("@keyframes settingsToastIn"));
+});
+
+test("announcements render as a searchable, category-filtered editorial newsroom",()=>{
+ const html=read("site/index.html"),js=read("site/assets/ochre-app.js"),css=read("site/assets/ochre-app.css"),news=JSON.parse(read("site/data/announcements.json"));
+ assert.ok(html.includes('id="announcement-search"'));
+ assert.ok(html.includes('id="announcement-count"'));
+ assert.ok(js.includes("function bindAnnouncements()"));
+ assert.ok(js.includes("function renderAnnouncements()"));
+ assert.ok(js.includes("announcement-featured"));
+ assert.ok(js.includes("data-announcement-filter"));
+ assert.ok(js.includes("announcement-search"));
+ assert.ok(css.includes(".announcement-featured"));
+ assert.ok(news.every(item=>["studio","development","game"].includes(item.category)));
+ assert.ok(news.every(item=>item.image&&item.tags?.length));
+});
+
+test("preview metrics are animated only when verified data exists",()=>{
+ const games=JSON.parse(read("site/data/games.json")),js=read("site/assets/ochre-app.js"),css=read("site/assets/ochre-app.css");
+ const metrics=games[0].metrics;
+ assert.ok(metrics);
+ for(const key of ["rating","downloads","players"])assert.ok(Object.hasOwn(metrics,key));
+ assert.equal(metrics.rating,null);
+ assert.equal(metrics.downloads,null);
+ assert.equal(metrics.players,null);
+ assert.ok(js.includes("data-preview-metrics"));
+ assert.ok(js.includes("metricValue"));
+ assert.ok(js.includes("data-count-up"));
+ assert.ok(css.includes(".preview-metrics"));
+});
+
+test("AI discovery and search metadata remain factual and crawlable",()=>{
+ const llms=read("site/llms.txt"),html=read("site/index.html"),robots=read("site/robots.txt"),sitemap=read("site/sitemap.xml");
+ assert.ok(llms.includes("Ochre Foundry"));
+ assert.ok(llms.includes("KOKVARA OATH"));
+ assert.ok(html.includes('rel="canonical"'));
+ assert.ok(html.includes('application/ld+json'));
+ assert.ok(robots.includes("Sitemap:"));
+ assert.ok(sitemap.includes("https://ochre-foundry.pages.dev/"));
 });

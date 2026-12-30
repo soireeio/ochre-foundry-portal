@@ -1,0 +1,202 @@
+/* Ochre Foundry global monochrome system: 60% black, 30% white, 10% Ochre accent. */
+:root{
+ --of-theme-bg:#090a0c;
+ --of-theme-surface:#17181b;
+ --of-theme-raised:#232428;
+ --of-theme-paper:#f3f3f0;
+ --of-theme-muted:#b6b6b1;
+ --of-theme-accent:#c58b4a;
+ --of-theme-line:rgba(255,255,255,.15);
+ color-scheme:dark;
+}
+body:not(.theme-kokvara){
+ background:var(--of-theme-bg)!important;
+ color:var(--of-theme-paper);
+ transition:background-color .32s ease,color .32s ease;
+}
+body.ochre-app{
+ --app-bg:var(--of-theme-bg);
+ --app-surface:var(--of-theme-surface);
+ --app-panel:var(--of-theme-raised);
+ --app-paper:var(--of-theme-paper);
+ --app-muted:var(--of-theme-muted);
+ --app-copper:var(--of-theme-accent);
+ --app-amber:var(--of-theme-accent);
+ --app-line:var(--of-theme-line);
+ background:var(--of-theme-bg)!important;
+ color:var(--of-theme-paper)!important;
+}
+body.ochre-app .app-frame{background:transparent}
+body.ochre-app .of-global-header{background:rgba(9,10,12,.94);border-bottom-color:var(--of-theme-line)}
+body.ochre-app .primary-tabs{background:rgba(9,10,12,.96);border-right-color:var(--of-theme-line)}
+body.ochre-app .studio-manifesto,
+body.ochre-app .studio-process-step,
+body.ochre-app .preview-card,
+body.ochre-app .announcement-featured,
+body.ochre-app .download-card,
+body.ochre-app .founder-layout,
+body.ochre-app .team-member{
+ background:var(--of-theme-surface);
+ border-color:var(--of-theme-line);
+}
+body.ochre-app .studio-manifesto h2,
+body.ochre-app .studio-process-step h3,
+body.ochre-app .announcement-featured h2,
+body.ochre-app .announcement-item h2,
+body.ochre-app .preview-copy strong,
+body.ochre-app .section-heading h1,
+body.ochre-app .home-intro h1,
+body.ochre-app .founder-info h1,
+body.ochre-app .team-section h2{color:var(--of-theme-paper)}
+body.ochre-app .studio-manifesto>p:last-child,
+body.ochre-app .studio-process-step p,
+body.ochre-app .section-heading>p,
+body.ochre-app .home-intro>p,
+body.ochre-app .announcement-featured-copy>p,
+body.ochre-app .announcement-item p,
+body.ochre-app .preview-game-meta,
+body.ochre-app .founder-description,
+body.ochre-app .team-intro{color:var(--of-theme-muted)}
+body.ochre-app .studio-kicker,
+body.ochre-app .studio-step-label,
+body.ochre-app .eyebrow,
+body.ochre-app .announcement-featured-meta,
+body.ochre-app .announcement-item-meta{color:var(--of-theme-accent)}
+body.of-theme-light:not(.theme-kokvara){
+ --of-theme-bg:#f2f2ef;
+ --of-theme-surface:#ffffff;
+ --of-theme-raised:#e7e7e4;
+ --of-theme-paper:#111214;
+ --of-theme-muted:#55575b;
+ --of-theme-accent:#8c572b;
+ --of-theme-line:rgba(10,11,13,.16);
+ color-scheme:light;
+ background:var(--of-theme-bg)!important;
+ color:var(--of-theme-paper)!important;
+}
+body.of-theme-light.ochre-app{
+ --app-bg:var(--of-theme-bg);
+ --app-surface:var(--of-theme-surface);
+ --app-panel:var(--of-theme-raised);
+ --app-paper:var(--of-theme-paper);
+ --app-muted:var(--of-theme-muted);
+ --app-copper:var(--of-theme-accent);
+ --app-amber:var(--of-theme-accent);
+ --app-line:var(--of-theme-line);
+ background:var(--of-theme-bg)!important;
+ color:var(--of-theme-paper)!important;
+}
+body.of-theme-light .of-global-header{
+ background:rgba(249,249,247,.94)!important;
+ border-bottom-color:rgba(0,0,0,.14)!important;
+ color:#111214!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.06);
+}
+body.of-theme-light .of-brand,
+body.of-theme-light .of-brand-name,
+body.of-theme-light .of-global-nav a{color:#111214}
+body.of-theme-light .of-brand-sub{color:#68696b}
+body.of-theme-light .of-global-nav a:hover,
+body.of-theme-light .of-global-nav a[aria-current=page]{color:#8c572b}
+body.of-theme-light .of-account-link,
+body.of-theme-light .of-settings-trigger,
+body.of-theme-light .of-theme-toggle{
+ background:#fff!important;
+ color:#111214!important;
+ border-color:rgba(0,0,0,.18)!important;
+}
+body.of-theme-light .of-settings-panel{
+ background:linear-gradient(145deg,#fff,#f0f0ed 70%,#e8e8e4)!important;
+ color:#111214;
+ border-left-color:rgba(0,0,0,.15);
+}
+body.of-theme-light .of-settings-head h2,
+body.of-theme-light .of-settings-page h3,
+body.of-theme-light .of-settings-category.is-active,
+body.of-theme-light .of-language-options strong,
+body.of-theme-light .of-setting-toggle strong,
+body.of-theme-light .of-settings-info-card strong{color:#111214}
+body.of-theme-light .of-settings-kicker,
+body.of-theme-light .of-settings-overline,
+body.of-theme-light .of-settings-label,
+body.of-theme-light .of-settings-category-icon{color:#8c572b}
+body.of-theme-light .of-settings-page>p:not(.of-settings-overline),
+body.of-theme-light .of-language-options small,
+body.of-theme-light .of-setting-toggle small,
+body.of-theme-light .of-settings-info-card p,
+body.of-theme-light .of-settings-theme-note p{color:#5d5e60}
+body.of-theme-light .of-settings-category,
+body.of-theme-light .of-language-options button,
+body.of-theme-light .of-setting-toggle,
+body.of-theme-light .of-news-preference-options button,
+body.of-theme-light .of-settings-info-card,
+body.of-theme-light .of-settings-theme-note{
+ background:#fff;
+ color:#202124;
+ border-color:rgba(0,0,0,.14);
+}
+body.of-theme-light .of-settings-category.is-active,
+body.of-theme-light .of-language-options button[aria-pressed=true],
+body.of-theme-light .of-news-preference-options button[aria-pressed=true]{
+ background:rgba(197,139,74,.13);
+ border-color:#a96d37;
+}
+body.of-theme-light .of-settings-toast{
+ background:#fff;
+ color:#111214;
+ border-color:rgba(140,87,43,.35);
+ box-shadow:0 16px 42px rgba(0,0,0,.14);
+}
+body.of-theme-light.ochre-app .primary-tabs{
+ background:rgba(249,249,247,.97);
+ border-right-color:var(--of-theme-line);
+}
+body.of-theme-light.ochre-app .tab-button{color:#68696b}
+body.of-theme-light.ochre-app .tab-button:hover,
+body.of-theme-light.ochre-app .tab-button.is-active{color:#111214}
+body.of-theme-light.ochre-app .tab-indicator{background:rgba(140,87,43,.13)}
+body.of-theme-light.ochre-app .studio-manifesto,
+body.of-theme-light.ochre-app .studio-process-step,
+body.of-theme-light.ochre-app .preview-card,
+body.of-theme-light.ochre-app .announcement-featured,
+body.of-theme-light.ochre-app .download-card,
+body.of-theme-light.ochre-app .founder-layout,
+body.of-theme-light.ochre-app .team-member{
+ background:#fff!important;
+ border-color:rgba(0,0,0,.13)!important;
+ box-shadow:0 14px 40px rgba(0,0,0,.055);
+}
+body.of-theme-light.ochre-app .studio-manifesto h2,
+body.of-theme-light.ochre-app .studio-process-step h3,
+body.of-theme-light.ochre-app .announcement-featured h2,
+body.of-theme-light.ochre-app .announcement-item h2,
+body.of-theme-light.ochre-app .preview-copy strong,
+body.of-theme-light.ochre-app .section-heading h1,
+body.of-theme-light.ochre-app .home-intro h1,
+body.of-theme-light.ochre-app .founder-info h1,
+body.of-theme-light.ochre-app .team-section h2{color:#111214}
+body.of-theme-light.ochre-app .studio-manifesto>p:last-child,
+body.of-theme-light.ochre-app .studio-process-step p,
+body.of-theme-light.ochre-app .section-heading>p,
+body.of-theme-light.ochre-app .home-intro>p,
+body.of-theme-light.ochre-app .announcement-featured-copy>p,
+body.of-theme-light.ochre-app .announcement-item p,
+body.of-theme-light.ochre-app .preview-game-meta,
+body.of-theme-light.ochre-app .founder-description,
+body.of-theme-light.ochre-app .team-intro,
+body.of-theme-light.ochre-app .preview-metric-note{color:#55575b}
+body.of-theme-light.ochre-app .studio-kicker,
+body.of-theme-light.ochre-app .studio-step-label,
+body.of-theme-light.ochre-app .eyebrow,
+body.of-theme-light.ochre-app .announcement-featured-meta,
+body.of-theme-light.ochre-app .announcement-item-meta{color:#8c572b}
+body.of-theme-light.ochre-app .preview-game-icon{background:#e8e8e5}
+body.of-theme-light.ochre-app .preview-game-icon img.preview-tree-mark{background:transparent}
+body.of-theme-light:not(.theme-kokvara) a:focus-visible,
+body.of-theme-light:not(.theme-kokvara) button:focus-visible{outline-color:#8c572b}
+@media(prefers-reduced-motion:reduce){
+ body:not(.theme-kokvara),
+ body:not(.theme-kokvara) *,
+ body:not(.theme-kokvara) *::before,
+ body:not(.theme-kokvara) *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}

@@ -47,3 +47,29 @@ body{margin:0;min-width:320px;color:#eeeae2;background:#090a09;font:16px/1.65 In
 @media(max-width:850px){.founder-hero{grid-template-columns:1fr;gap:10px;padding-top:55px}.founder-orbit{grid-row:1;width:min(46vw,250px);margin-bottom:10px}.founder-values{grid-template-columns:1fr;padding-bottom:55px}.founder-values article,.founder-values article+article{min-height:0;padding:22px 0;border-left:0}.founder-social{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.founder-header,.founder-footer,.founder-main{width:calc(100% - 32px)}.founder-header{height:70px}.founder-brand{font-size:.66rem}.founder-brand img{width:36px;height:36px}.founder-hero{min-height:0;padding:42px 0 50px}.founder-orbit{width:min(54vw,190px)}.founder-copy h1{font-size:clamp(3.2rem,13vw,4.8rem)}.founder-description{font-size:1rem}.founder-actions{flex-direction:column}.founder-button{justify-content:space-between}.founder-social-links{gap:12px}.founder-footer{flex-wrap:wrap;padding:18px 0}.founder-footer span{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){.founder-orbit{animation:none}.founder-values article,.founder-social{opacity:1;transform:none}}
+
+
+/* Founder profile — editorial identity and project context */
+.founder-hero{grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(34px,6vw,88px);min-height:610px}
+.founder-orbit{width:min(34vw,390px);background:radial-gradient(circle at 50% 44%,#3b2b1d 0%,#17130f 52%,#0b0c0b 72%);border:1px solid #c58a554d;border-radius:50%;box-shadow:0 0 0 12px #c58a5508,0 0 0 30px #c58a5505,0 30px 90px #0009,inset 0 0 45px #c58a5510}
+.founder-orbit:before{inset:9%;border:1px solid #d5b18a38;box-shadow:0 0 0 13px #d5b18a08,0 0 0 27px #d5b18a05}
+.founder-orbit img{width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 8px 25px #000b)}
+.founder-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid #e9dfcf28;border-bottom:1px solid #e9dfcf28}
+.founder-facts div{min-width:0;padding:14px 14px 14px 0}
+.founder-facts div+div{padding-left:14px;border-left:1px solid #e9dfcf28}
+.founder-facts span,.founder-focus-meta span{display:block;margin-bottom:6px;color:#c58a55;font-size:.52rem;letter-spacing:.15em}
+.founder-facts strong{display:block;color:#e8dfd3;font:500 .9rem Georgia,serif}
+.founder-focus{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:55px;align-items:center;padding:58px 0 64px;border-bottom:1px solid #e9dfcf28}
+.founder-focus-copy h2{margin:8px 0 14px;color:#eeeae2;font:500 clamp(2.7rem,5vw,4.6rem)/1 Georgia,serif;letter-spacing:-.04em}
+.founder-focus-copy h2 em{color:#d0a06e;font-weight:400}
+.founder-focus-copy>p:not(.founder-kicker){max-width:650px;color:#aaa69d;font:1rem/1.85 Georgia,serif}
+.founder-focus-link{display:inline-flex;align-items:center;gap:14px;margin-top:14px;color:#d0a06e;text-decoration:none;font-size:.62rem;font-weight:700;letter-spacing:.15em}
+.founder-focus-link span{font-size:1.1rem;transition:transform .2s}
+.founder-focus-link:hover span{transform:translate(3px,-3px)}
+.founder-focus-meta{border-top:1px solid #e9dfcf28}
+.founder-focus-meta div{padding:17px 0;border-bottom:1px solid #e9dfcf28}
+.founder-focus-meta strong{display:block;color:#eeeae2;font:500 1.05rem Georgia,serif}
+.founder-focus-meta i{color:#c58a55;font-style:normal;padding:0 5px}
+@media(max-width:850px){.founder-hero{grid-template-columns:1fr;gap:12px}.founder-orbit{grid-row:1;width:min(52vw,280px)}.founder-facts{max-width:650px}.founder-focus{grid-template-columns:1fr;gap:26px}}
+@media(max-width:560px){.founder-facts{grid-template-columns:1fr}.founder-facts div,.founder-facts div+div{padding:11px 0;border-left:0;border-bottom:1px solid #e9dfcf18}.founder-facts div:last-child{border-bottom:0}.founder-focus{padding:42px 0 48px;gap:20px}.founder-focus-copy h2{font-size:3rem}.founder-focus-meta div{padding:14px 0}}
+@media(prefers-reduced-motion:reduce){.founder-orbit{animation:none}.founder-focus-link span{transition:none}}
