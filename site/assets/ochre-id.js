@@ -589,7 +589,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     let friendProfiles = [];
     if (friendIds.length) {
-      const profilesResult = await client.from("ochre_profiles").select("user_id,player_id,display_name").in("user_id", friendIds);
+      const profilesResult = await client.from("ochre_player_directory").select("user_id,player_id,display_name,username,avatar_key,country_code").in("user_id", friendIds);
       if (!profilesResult.error) friendProfiles = profilesResult.data || [];
     }
 
@@ -1122,8 +1122,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       return;
     }
     setStatus("#friend-status", "Oyuncu aranıyor…", "Searching for player…");
-    const { data: target, error: searchError } = await client.from("ochre_profiles")
-      .select("user_id,player_id,display_name").eq("player_id", playerId).maybeSingle();
+    const { data: target, error: searchError } = await client.from("ochre_player_directory")
+      .select("user_id,player_id,display_name,username,avatar_key,country_code").eq("player_id", playerId).maybeSingle();
     if (searchError || !target) {
       setStatus("#friend-status", "Bu oyuncu kimliği bulunamadı.", "This player ID was not found.");
       return;

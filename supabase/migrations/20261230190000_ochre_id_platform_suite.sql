@@ -22,6 +22,69 @@ create unique index if not exists ochre_profiles_username_uidx
 create index if not exists ochre_profiles_visibility_idx
   on public.ochre_profiles (profile_visibility, player_id);
 
+create table if not exists public.ochre_player_directory (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  player_id text not null unique,
+  username text unique,
+  display_name text,
+  avatar_key text not null default 'star',
+  country_code text,
+  allow_friend_requests boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+create index if not exists ochre_player_directory_player_id_idx
+  on public.ochre_player_directory (player_id);
+alter table public.ochre_player_directory enable row level security;
+revoke all on public.ochre_player_directory from anon, authenticated;
+grant select on public.ochre_player_directory to authenticated;
+create policy ochre_player_directory_select_unblocked
+  on public.ochre_player_directory for select to authenticated
+  using (
+    not exists (
+      select 1 from public.ochre_player_blocks b
+      where (b.blocker_id = (select auth.uid()) and b.blocked_id = ochre_player_directory.user_id)
+         or (b.blocker_id = ochre_player_directory.user_id and b.blocked_id = (select auth.uid()))
+    )
+  );
+
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+create or replace function private.sync_ochre_player_directory()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  insert into public.ochre_player_directory
+    (user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests, updated_at)
+  values
+    (new.user_id, new.player_id, new.username, new.display_name, new.avatar_key, new.country_code, new.allow_friend_requests, pg_catalog.now())
+  on conflict (user_id) do update set
+    player_id = excluded.player_id,
+    username = excluded.username,
+    display_name = excluded.display_name,
+    avatar_key = excluded.avatar_key,
+    country_code = excluded.country_code,
+    allow_friend_requests = excluded.allow_friend_requests,
+    updated_at = pg_catalog.now();
+  return new;
+end;
+$;
+revoke all on function private.sync_ochre_player_directory() from public, anon, authenticated;
+create trigger ochre_profiles_sync_player_directory
+  after insert or update of player_id, username, display_name, avatar_key, country_code, allow_friend_requests
+  on public.ochre_profiles
+  for each row execute function private.sync_ochre_player_directory();
+insert into public.ochre_player_directory
+  (user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests)
+select user_id, player_id, username, display_name, avatar_key, country_code, allow_friend_requests
+from public.ochre_profiles
+on conflict (user_id) do update set
+  player_id=excluded.player_id, username=excluded.username, display_name=excluded.display_name,
+  avatar_key=excluded.avatar_key, country_code=excluded.country_code,
+  allow_friend_requests=excluded.allow_friend_requests, updated_at=now();
+
 alter table public.ochre_profiles
   drop constraint if exists ochre_profiles_avatar_key_check,
   add constraint ochre_profiles_avatar_key_check
@@ -98,8 +161,8 @@ create policy ochre_friends_insert_requester
          or (b.blocker_id = addressee_id and b.blocked_id = requester_id)
     )
     and exists (
-      select 1 from public.ochre_profiles p
-      where p.user_id = addressee_id and p.allow_friend_requests = true
+      select 1 from public.ochre_player_directory d
+      where d.user_id = addressee_id and d.allow_friend_requests = true
     )
   );
 
