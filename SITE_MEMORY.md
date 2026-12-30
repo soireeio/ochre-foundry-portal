@@ -534,3 +534,8 @@ Updated: 2026-12-29
 - Removed the full-page scale/filter effect when the game detail sheet opens. Transformed ancestors can establish containing blocks for fixed descendants and cause viewport/zoom interaction problems; the page now remains at its native scale.
 - Reduced section switching to a short opacity state change and shortened the tab indicator movement to reduce repeated full-panel compositing during navigation.
 - Runtime browser/Obscura screenshot QA is still pending; no production merge or Cloudflare deployment performed.
+
+
+## 2026-12-30 — Fix Ulukayin transparency filter
+- Corrected the preview SVG alpha matrix: the prior coefficients produced near-zero alpha for the entire image, making the tree disappear. The new matrix preserves RGB and computes alpha from image brightness, removing near-black background pixels while retaining the brighter tree artwork.
+- Previous source-level validation did not test rendered alpha output; do not treat the icon as visually verified until browser screenshot QA confirms the result.
