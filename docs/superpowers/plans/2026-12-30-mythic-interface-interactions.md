@@ -37,8 +37,8 @@
 - Add `getPasswordStrength(value)` to the auth-core module. It returns `{ score, label }`, where score is 0–4 and label is one of `weak`, `fair`, `good`, `strong`.
 - Tests cover 12-character minimum and four character classes; UI source contracts cover all new behavior hooks.
 
-- [ ] Write tests for password-strength boundaries and markup/interaction contracts.
-- [ ] Run `node --test tests/ochre-id-auth-core.test.mjs tests/portal-ui-enhancements.test.mjs`; confirm expected failures before implementation.
+- [x] Write tests for password-strength boundaries and markup/interaction contracts.
+- [ ] Run `node --test tests/ochre-id-auth-core.test.mjs tests/portal-ui-enhancements.test.mjs`; execution remains pending because the available runtime cannot clone/fetch the repository and no Actions workflow was started.
 
 ### Task 2: Implement shared mythic theme, search expansion and scroll progress
 
@@ -55,11 +55,11 @@
 - Newsroom search uses `#announcement-search-toggle`, `#announcement-search-panel` and `aria-expanded`; the existing `#announcement-search` remains the filtering input.
 - App loading state uses `#of-app-skeleton` and the `is-ready`/ `is-error` body state.
 
-- [ ] Implement sun/moon SVG state transition and reduced-motion-safe CSS.
-- [ ] Add search expand/collapse, Escape, focus and close behavior without changing filter semantics.
-- [ ] Add a passive, requestAnimationFrame-throttled scroll-progress update with a no-scroll-range guard and mythic tree/root visual treatment.
-- [ ] Add layout-matched portal skeleton and clear it after async initialization on both success and failure.
-- [ ] Run the targeted test file and full `node --test` suite.
+- [x] Implement sun/moon SVG state transition and reduced-motion-safe CSS.
+- [x] Add search expand/collapse, Escape, focus and close behavior without changing filter semantics.
+- [x] Add a passive, requestAnimationFrame-throttled scroll-progress update with a no-scroll-range guard and mythic tree/root visual treatment.
+- [x] Add layout-matched portal skeleton and clear it after async initialization on both success and failure.
+- [ ] Run the targeted test file and full `node --test` suite; not executed in this environment.
 
 ### Task 3: Implement Ochre ID password guidance and numbered progress
 
@@ -75,11 +75,11 @@
 - Existing `setAuthStep(step)` remains the single progress-state entry point; the visual circle/connector reflects its `is-current` and `is-complete` classes.
 - Account loading state uses `#of-account-skeleton`; remove it after session/profile initialization resolves, including error paths.
 
-- [ ] Implement password-strength helper and verify its tests.
-- [ ] Add accessible show/hide controls, animated state, live strength meter and bilingual requirement notes.
-- [ ] Convert step markers to numbered circles with a filling connector and completed check marks.
-- [ ] Add account skeleton state and ensure every init outcome clears it.
-- [ ] Run targeted tests and full `node --test` suite.
+- [x] Implement password-strength helper; strength boundaries were evaluated directly in the available JavaScript runtime.
+- [x] Add accessible show/hide controls, animated state, live strength meter and bilingual requirement notes.
+- [x] Convert step markers to numbered circles with a filling connector and completed check marks.
+- [x] Add account skeleton state and clear it on sign-out, MFA, profile error, success and rejected initialization paths.
+- [ ] Run targeted tests and full `node --test` suite; not executed in this environment.
 
 ### Task 4: Update project memory and verify source
 
@@ -87,6 +87,6 @@
 - Modify: `SITE_MEMORY.md`
 - Verify: all changed JavaScript/CSS/HTML and tests.
 
-- [ ] Add a dated change-log entry that distinguishes source verification from browser QA.
-- [ ] Run all Node tests, JavaScript parser checks and CSS brace checks.
-- [ ] Review the final diff and open a PR against `ochre-foundry-portal`; do not merge or deploy.
+- [x] Add a dated change-log entry that distinguishes source verification from browser QA.
+- [x] JavaScript parser checks, CSS brace checks, duplicate-ID checks and direct password-strength boundary checks passed; the Node test runner remains pending.
+- [ ] Review the final diff and open a PR against `ochre-foundry-portal`; do not merge or deploy. Browser screenshot QA is also pending.
