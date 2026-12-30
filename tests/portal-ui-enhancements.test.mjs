@@ -328,7 +328,9 @@ test("Ochre ID profile controls persist server-side and security/cloud panels us
   assert.match(ui, /ochreIDCloudUsage/);
   assert.match(auth, /ochre_player_directory/);
   assert.match(auth, /ochre_player_blocks/);
-  assert.match(auth, /ochre_player_presence/);\n  assert.match(auth, /ochreIDPresencePoller/);\n  assert.match(auth, /clearInterval\(window\.ochreIDPresencePoller\)/);
+  assert.match(auth, /ochre_player_presence/);
+  assert.match(auth, /ochreIDPresencePoller/);
+  assert.match(auth, /clearInterval\(window\.ochreIDPresencePoller\)/);
 });
 
 test("Ochre ID presence stops on sign-out and MFA audit events are state-verified", async () => {
