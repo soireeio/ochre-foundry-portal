@@ -61,6 +61,8 @@ test("portal skeleton clears after data initialization and scroll progress is mo
   assert.match(script, /of-app-skeleton/);
   assert.match(script, /finally/);
   assert.match(sharedCss, /of-scroll-progress/);
+  assert.match(sharedCss, /of-global-skeleton/);
   assert.match(sharedCss, /prefers-reduced-motion/);
+  assert.match(await read("../site/assets/shared-layout.js"), /of-global-skeleton/);
   assert.match(appCss, /ofSkeletonShimmer/);
 });
