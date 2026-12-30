@@ -94,8 +94,9 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   }
   function authErrorText(code) {
     const messages = {
-      invalid_username: ["Kullanıcı adı 3–20 karakter olmalı ve yalnızca İngilizce harf, rakam veya alt çizgi içermeli.", "Username must be 3–20 characters and use only English letters, numbers or underscores."],
-      invalid_input: ["Girilen bilgileri kontrol et.", "Check the information you entered."],
+      invalid_username: ["Bu kullanıcı adı geçersiz veya kullanıma ayrılmış. 3–20 karakterli, İngilizce harf/rakam/alt çizgi içeren başka bir ad dene.", "This username is invalid or reserved. Choose another name using 3–20 English letters, numbers or underscores."],
+      invalid_input: ["Bilgiler geçersiz. Kullanıcı adını ve görünen adı kontrol et.", "The information is invalid. Check the username and display name."],
+      invalid_display_name: ["Görünen ad 2–24 karakter olmalı.", "Display name must be 2–24 characters."],
       invalid_credentials: ["Kullanıcı adı veya parola hatalı.", "Username or password is incorrect."],
       username_unavailable: ["Bu kullanıcı adı kullanılamıyor. Başka bir ad seç.", "That username is unavailable. Choose another."],
       password_policy: ["Parola en az 12 karakter olmalı ve küçük/büyük harf, rakam ve sembol içermeli.", "Password must be at least 12 characters and include lowercase, uppercase, a number and a symbol."],
@@ -579,13 +580,22 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   $("#auth-form").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const username = normalizeUsername($("#auth-username").value);
+    const usernameInput = $("#auth-username");
+    const passwordInput = $("#auth-password");
+    const confirmInput = $("#auth-password-confirm");
+    const displayInput = $("#auth-display-name");
+    [usernameInput, passwordInput, confirmInput, displayInput].forEach((input) => input.removeAttribute("aria-invalid"));
+    const username = normalizeUsername(usernameInput.value);
     const password = $("#auth-password").value;
     if (!username) {
+      usernameInput.setAttribute("aria-invalid", "true");
+      usernameInput.focus();
       setStatus("#auth-status", authErrorText("invalid_username"), authErrorText("invalid_username"));
       return;
     }
     if (authMode === "signup" && !validateNewPassword(password)) {
+      passwordInput.setAttribute("aria-invalid", "true");
+      passwordInput.focus();
       setStatus("#auth-status", authErrorText("password_policy"), authErrorText("password_policy"));
       return;
     }
@@ -594,11 +604,15 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       return;
     }
     if (authMode === "signup" && password !== $("#auth-password-confirm").value) {
+      confirmInput.setAttribute("aria-invalid", "true");
+      confirmInput.focus();
       setStatus("#auth-status", "Parolalar eşleşmiyor.", "Passwords do not match.");
       return;
     }
     const displayName = $("#auth-display-name").value.trim();
     if (authMode === "signup" && displayName && (displayName.length < 2 || displayName.length > 24)) {
+      displayInput.setAttribute("aria-invalid", "true");
+      displayInput.focus();
       setStatus("#auth-status", "Görünen ad 2–24 karakter olmalı.", "Display name must be 2–24 characters.");
       return;
     }
@@ -627,6 +641,9 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     } catch (error) {
       const code = error?.message || "service_unavailable";
       const message = authErrorText(code);
+      if (code === "invalid_username") { usernameInput.setAttribute("aria-invalid", "true"); usernameInput.focus(); }
+      if (code === "invalid_display_name") { displayInput.setAttribute("aria-invalid", "true"); displayInput.focus(); }
+      if (code === "password_policy" || code === "password_compromised") { passwordInput.setAttribute("aria-invalid", "true"); passwordInput.focus(); }
       if (currentUser) setStatus("#recovery-codes-status", message, message);
       else setStatus("#auth-status", message, message);
     } finally {
