@@ -636,7 +636,7 @@ Updated: 2026-12-29
 - Uygulanmış migration'lar: `20261228221740_ochre_id_username_auth`, `20261230011212_ochre_auth_change_password_rate_limit`. Security Advisor'daki RLS-without-policy INFO bulguları kasıtlı server-only tablolara ait; yerleşik `auth_leaked_password_protection` WARN devam ediyor çünkü plan/uygulama Free katmanda bu ayarı açmıyor; uygulama seviyesinde HIBP denetimi kullanılıyor.
 - İlk dal incelemesinde `ochre-id-auth` ACTIVE v1 idi. Kullanıcının 2026-12-30 tarihli açık devam/yayın onayından sonra güncel kaynak ACTIVE v3 olarak dağıtıldı (`verify_jwt=false` korunuyor). Public signup ayarı değiştirilmedi.
 - Kaynak doğrulama: browser JS / Edge Function / auth-core parse PASS; CSS brace balance 0; HTML duplicate ID yok; JS'den doğrudan signup/OTP/email-reset/password-update çağrıları kaldırıldı. GitHub Actions tam Node regresyon paketi 46/46 PASS (run `52782017435`, commit `7d81b2cf4b986dbc3cc4afc7444622ec105e6e24`). Gerçek tarayıcı/FPS ve gerçek hesap E2E testi bu ortamda çalıştırılmadı.
-- Çalışma PR #23: `https://github.com/ufukyusufbukuk/ochre-foundry-portal/pull/23`. Edge Function v3 dağıtıldı; site henüz production branch'e merge edilmedi. Gerçek hesap E2E ve tarayıcı görsel QA doğrulanmadı. Supabase public signup kapalı kalır.
+- PR #23 `864436a64cdc0a0d85b52cecb3bfcfa7e01ece6e` commit'iyle `ochre-foundry-portal` production branch'ine merge edildi. Production push CI 46/46 PASS (run `52782473917`). Edge Function v3 ACTIVE. Cloudflare Pages otomatik deploy tetiklenmiş olmalı; canlı URL bu ortamın ücretsiz erişim araçlarıyla açılamadığı için deploy sonucu doğrulanmadı. Gerçek hesap E2E ve tarayıcı görsel QA hâlâ bekliyor. Supabase public signup kapalı kalır.
 
 
 ## 2026-12-30 — Ochre ID v3 dağıtımı ve MFA API sertleştirmesi
@@ -648,3 +648,12 @@ Updated: 2026-12-29
 - GitHub Actions regresyon paketi 46/46 PASS: run `52782017435`, head commit `7d81b2cf4b986dbc3cc4afc7444622ec105e6e24`. PR #23 hâlâ production'a merge edilmedi.
 - Gerçek HTTP fonksiyon çağrısı ve gerçek kullanıcı kayıt/login/kurtarma akışı test edilemedi: bu ortamın dış ağ DNS erişimi yok; ücretli tarayıcı aracı kullanılmadı ve üretim verisine geçici test hesabı eklenmedi. Cloudflare Pages site yayını, PR merge edilince tetiklenecek; henüz canlı sayfada doğrulanmadı.
 - Supabase `Allow new users to sign up` kapalı bırakıldı; Auth ayarı, mevcut iki Auth kullanıcısı ve DB verileri değiştirilmedi.
+
+
+## 2026-12-30 — PR #23 production merge
+- PR #23 merged into `ochre-foundry-portal`: `864436a64cdc0a0d85b52cecb3bfcfa7e01ece6e`.
+- Production push workflow run `52782473917`: 46 tests, 46 passed, 0 failed.
+- Supabase `ochre-id-auth` remains ACTIVE v3; `verify_jwt=false` intentional; public signup remains disabled.
+- Cloudflare Pages production auto-deploy should trigger from the production-branch merge. The live `https://ochre-foundry.pages.dev/account/` URL could not be opened with available free tools in this environment, and no Cloudflare deployment-status connector is available. Do not claim the Pages deployment is confirmed.
+- No real registration/login/recovery/TOTP HTTP E2E or browser screenshot/FPS QA was performed. Outbound DNS/network was unavailable; no paid browser tool was used; no temporary production user was created.
+- Next verification gate: once the live site is reachable, check the account page asset version, then run controlled registration, legacy same-UID claim, password change, recovery-code reset and MFA tests. Keep Supabase public signup disabled.
