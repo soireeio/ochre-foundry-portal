@@ -146,3 +146,10 @@ test("account progress labels sit below centered markers and scroll fill reaches
   assert.match(sharedJs, /scrollProgress\.style\.setProperty\("--of-scroll-progress", String\(progress\)\)/);
   assert.match(sharedCss, /\.of-scroll-progress-root\{[^}]*bottom:3px/);
 });
+
+
+test("signed-out account shortcuts focus the current username field", async () => {
+  const html = await read("../site/account/index.html");
+  assert.match(html, /document\.querySelector\('#auth-username'\)\?\.focus/);
+  assert.doesNotMatch(html, /document\.querySelector\('#email'\)\?\.focus/);
+});
