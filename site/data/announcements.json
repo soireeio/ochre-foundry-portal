@@ -12,6 +12,15 @@
     "body": {
       "tr": "Kokvara Oath'ın dünyası, anlatısı ve oynanış sistemleri üzerinde çalışmalar sürüyor. Ochre Foundry olarak geliştirme sürecinden yeni görsel notları ve ilerleme paylaşımlarını Ön İzlemeler bölümünde yayımlayacağız.",
       "en": "Work continues on Kokvara Oath's world, narrative and gameplay systems. Ochre Foundry will share new visual notes and development updates in the Previews section as work progresses."
-    }
+    },
+    "category": "development",
+    "game": "kokvara-oath",
+    "image": "/assets/kokvara-hero-background.png",
+    "featured": true,
+    "tags": [
+      "KOKVARA OATH",
+      "Geliştirme Günlüğü",
+      "Development"
+    ]
   }
 ]
