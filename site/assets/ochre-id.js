@@ -616,8 +616,8 @@ import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryC
     event.preventDefault();
     const password = $("#game-password").value;
     const confirmation = $("#game-password-confirm").value;
-    if (password.length < 8 || password.length > 72) {
-      setStatus("#password-status", "Ochre ID parolası 12–72 karakter olmalı.", "Ochre ID password must be 12–72 characters.");
+    if (!validatePassword(password)) {
+      setStatus("#password-status", "Ochre ID parolası 8–72 UTF-8 bayt aralığında olmalı.", "Ochre ID password must be 8–72 UTF-8 bytes.");
       return;
     }
     if (password !== confirmation) {
