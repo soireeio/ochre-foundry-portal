@@ -294,6 +294,8 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 
 /* Ochre ID — rebuilt Profile tab */
+.of-account-page{--profile-nav-clearance:0px}
+@media(max-width:767px){.of-account-page{--profile-nav-clearance:68px}}
 .of-account-page .account-layout:has(#profile-panel.is-active){
   display:block;width:min(860px,calc(100% - 32px));max-width:860px;
   margin-inline:auto;padding:18px 0 24px;gap:0;
@@ -320,7 +322,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
   width:100%;max-width:100%;min-height:0;margin:0;padding:0;
 }
 .of-account-page #profile-panel{
-  display:block;width:100%;min-width:0;min-height:0;padding:0 0 calc(92px + env(safe-area-inset-bottom));
+  display:block;width:100%;min-width:0;min-height:0;padding:0 0 calc(24px + var(--profile-nav-clearance) + env(safe-area-inset-bottom));
 }
 .of-account-page #profile-panel>.id-panel-heading{display:none}
 .of-account-page #profile-panel .id-profile-hero{
