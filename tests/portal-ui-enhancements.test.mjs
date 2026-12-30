@@ -349,6 +349,7 @@ test("Ochre ID profile uses one avatar action, capsule-only hero, and accessible
   assert.match(css, /#profile-panel\s+\.id-profile-bio-save\{[^}]*min-height:\s*44px/);
   assert.match(css, /#profile-panel\s+\.id-avatar-button\{[^}]*min-width:\s*44px[^}]*min-height:\s*44px/);
   assert.doesNotMatch(ui, /id-avatar-edit|Avatarı Değiştir/);
+  assert.doesNotMatch(css, /id-avatar-edit/);
   assert.doesNotMatch(ui, /avatarRow|profileSettings\.append\(avatarRow/);
   assert.match(ui, /avatarButton\)avatarButton\.addEventListener\("click",openAvatar\)/);
   assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-4/);
