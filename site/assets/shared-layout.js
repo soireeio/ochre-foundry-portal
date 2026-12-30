@@ -90,6 +90,24 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&settingsPan
 try{applyLanguage(localStorage.getItem("ochre-lang")==="en"?"en":"tr",false)}catch(_){applyLanguage("tr",false)}
 })();
 
+const mountGlobalSkeleton = () => {
+  if (document.querySelector("#of-app-skeleton, #of-account-skeleton")) return;
+  const skeleton = document.createElement("div");
+  skeleton.id = "of-global-skeleton";
+  skeleton.className = "of-global-skeleton";
+  skeleton.setAttribute("aria-hidden", "true");
+  skeleton.innerHTML = '<div class="of-global-skeleton-head"><i></i><span></span><b></b></div><div class="of-global-skeleton-main"><i></i><strong></strong><span></span><span></span><div></div></div>';
+  document.body.append(skeleton);
+  const finish = () => {
+    skeleton.classList.add("is-done");
+    window.setTimeout(() => skeleton.remove(), 260);
+  };
+  if (document.readyState === "complete") finish();
+  else window.addEventListener("load", finish, { once: true });
+};
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGlobalSkeleton, { once: true });
+else mountGlobalSkeleton();
+
 const scrollProgress = document.createElement("div");
 scrollProgress.id = "of-scroll-progress";
 scrollProgress.className = "of-scroll-progress";
