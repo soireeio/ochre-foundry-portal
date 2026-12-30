@@ -608,3 +608,11 @@ Updated: 2026-12-29
 - Ayarlar düğmesindeki dişli SVG'si simetrik, merkezlenmiş bir çark geometrisiyle değiştirildi. SVG kendi kutusunda ortalanıyor ve hover/açık durumunda düşük maliyetli dönüş uyguluyor.
 - Kaydırma göstergesi her scroll frame'inde belge yüksekliğini tekrar ölçmüyor. Kaydırma aralığı resize/load ve ResizeObserver güncellemelerinde ölçülüyor; scroll frame'i yalnızca önceden hesaplanan aralıkla oranı güncelleyip dolum katmanına transform uyguluyor. Böylece tekrarlı layout ölçümü ve height hesaplama azaltıldı.
 - Kaynak sözleşme testleri eklendi. Gerçek cihaz FPS ve tarayıcı ekran görüntüsü doğrulaması henüz yapılmadı; PR #21 taslak kalıyor, production merge/deploy yapılmadı.
+
+
+## 2026-12-30 — Tercih bildirimi ve hesap adımları hizalama düzeltmesi
+- “Tercih kaydedildi” bildirimi masaüstünde 112px, mobilde 98px alt boşluğa taşındı; menüden ayrık kalacak şekilde giriş/çıkış geçişleri sadeleştirildi.
+- Ayarlar düğmesinin SVG dişlisi simetrik 8 çıkıntılı geometriyle yenilendi; düğme ve SVG merkez hizası korunuyor.
+- Kaydırma göstergesinde küçük dekoratif drop-shadow ve dolum gölgesi kaldırıldı; gösterge paint/layout containment aldı. Scroll frame'inde yalnızca önceden ölçülmüş aralıkla transform güncelleniyor; belge yüksekliği scroll callback'inde okunmuyor.
+- Hesap ilerleme adımları eşit kolonlarda ortalandı. Sayı biçimi 1/2/3 oldu; tamamlanan adım yeşil onay işaretine dönüşüyor ve bağlantı çizgisi yeşil animasyonla sonraki daireye ilerliyor.
+- Kaynak sözleşme testleri eklendi. Gerçek tarayıcı/FPS doğrulaması henüz yapılmadı; PR #21 taslak, production merge/deploy yapılmadı.
