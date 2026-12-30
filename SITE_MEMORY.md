@@ -623,3 +623,11 @@ Updated: 2026-12-29
 - Ayar çarkı 8 eşit dişli, merkez deliği olan simetrik bir SVG geometrisiyle yeniden çizildi; 24×24 görünüm alanının dışına taşan koordinat bırakılmadı.
 - Hesap adımları tek sütunlu işaretçi/başlık/açıklama düzenine geçirildi; eski iki sütunlu grid yerleşimi kaldırıldı. Numaralar dairelerin ortasında, başlık ve açıklamalar altlarında merkezli. Tamamlanan adımlar yeşil ✓ olur; bağlantı çizgisi CSS değişkeniyle bir sonraki adıma ilerler.
 - Yeni kaynak sözleşme testi eklendi. Tarayıcı ekran görüntüsü ve gerçek cihaz FPS ölçümü hâlâ yapılmadı; üretim dalına merge/deploy yapılmadı.
+
+
+## 2026-12-30 — Mobil gezinme, kaydırma ve Ochre ID kayıt teşhisi
+- Mobil alt gezinme beş sekmeden oluşmasına rağmen CSS dört kolon ayırıyordu; beş sekmenin tamamı tek satırda ve eşit genişlikte erişilebilir olacak şekilde düzeltildi.
+- Düşük güçlü mobil ekranlarda sabit tam ekran SVG noise katmanı ve alt gezinmedeki backdrop blur kapatıldı. Kaydırma göstergesinin ağaç gölgesi kaldırıldı; scroll callback'indeki çift transform yazımı temizlendi ve dolum CSS değişkeniyle sürdürülüyor.
+- Auth submit akışı artık ağ hatalarında düğme durumunu finally ile geri alıyor ve Supabase'in signup_disabled / otp_disabled yanıtlarını genel hata yerine açıkça bildiriyor.
+- Supabase Auth günlüklerinde 2026-12-30 tarihinde /signup için 422 signup_disabled ve /otp için 422 otp_disabled görüldü. Proje aktif; sorun kayıt sağlayıcısının/instance kayıt ayarının kapalı olması. Mevcut Supabase bağlantı araçları Auth signup ayarını değiştiren bir işlem sunmadığından ayar değişikliği ve başarılı gerçek kayıt doğrulaması henüz yapılamadı.
+- Kaynak testleri eklendi; canlı tarayıcı/FPS doğrulaması bu aşamada mevcut değil.
