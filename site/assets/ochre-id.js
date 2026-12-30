@@ -1,3 +1,5 @@
+import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
+
 (() => {
   "use strict";
 
@@ -14,15 +16,33 @@
   let mfaEnrollFactorId = null;
   let loginChallengeFactorId = null;
   let loginChallengeId = null;
+  let accountLoadingFinished = false;
+
+  function finishAccountLoading() {
+    if (accountLoadingFinished) return;
+    accountLoadingFinished = true;
+    const skeleton = $("#of-account-skeleton");
+    if (skeleton) skeleton.hidden = true;
+    document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
+    document.body.classList.add("of-account-ready");
+  }
 
   const copy = (tr, en) => locale === "en" ? en : tr;
   function setAuthStep(step) {
-    document.querySelectorAll("[data-auth-step]").forEach((item, index) => {
-      const current = index + 1 === step;
-      item.classList.toggle("is-current", current);
-      item.classList.toggle("is-complete", index + 1 < step);
-      if (current) item.setAttribute("aria-current", "step");
-      else item.removeAttribute("aria-current");
+    const activeStep = Math.max(1, Math.min(3, Number(step) || 1));
+    document.querySelectorAll(".auth-steps").forEach((list) => {
+      const items = [...list.querySelectorAll("[data-auth-step]")];
+      list.style.setProperty("--auth-step-progress", String(items.length > 1 ? (activeStep - 1) / (items.length - 1) : 0));
+      items.forEach((item, index) => {
+        const current = index + 1 === activeStep;
+        const complete = index + 1 < activeStep;
+        const marker = item.querySelector(".auth-step-marker");
+        item.classList.toggle("is-current", current);
+        item.classList.toggle("is-complete", complete);
+        if (marker) marker.textContent = complete ? "✓" : String(index + 1).padStart(2, "0");
+        if (current) item.setAttribute("aria-current", "step");
+        else item.removeAttribute("aria-current");
+      });
     });
   }
   function setAuthMode(mode) {
@@ -87,6 +107,7 @@
     loginChallengeFactorId = null;
     loginChallengeId = null;
     $("#reset-password").hidden = false;
+    finishAccountLoading();
   }
 
 
@@ -377,10 +398,10 @@
   }
 
   async function loadPassport(user, force = false) {
-    if (passwordRecoveryActive || !user) return;
+    if (passwordRecoveryActive || !user) { finishAccountLoading(); return; }
     const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assurance.error) { setStatus("#auth-status", "Hesap güvenlik seviyesi doğrulanamadı. Giriş durduruldu.", "Could not verify account security level. Sign-in paused."); return; }
-    if (assurance.data.nextLevel === "aal2" && assurance.data.currentLevel !== "aal2") { await beginLoginMfa(user); return; }
+    if (assurance.error) { setStatus("#auth-status", "Hesap güvenlik seviyesi doğrulanamadı. Giriş durduruldu.", "Could not verify account security level. Sign-in paused."); finishAccountLoading(); return; }
+    if (assurance.data.nextLevel === "aal2" && assurance.data.currentLevel !== "aal2") { await beginLoginMfa(user); finishAccountLoading(); return; }
     if (activeUserId === user.id && !force) return;
     activeUserId = user.id;
     currentUser = user;
@@ -399,6 +420,7 @@
     }
     if (profileResult.error || !profileResult.data) {
       setStatus("#dashboard-status", "Oyuncu profili alınamadı. Veritabanı erişim ilkelerini kontrol etmek gerekiyor.", "Could not load the player profile. Database access policies need to be checked.");
+      finishAccountLoading();
       return;
     }
 
@@ -422,6 +444,7 @@
     ]);
     if ([gamesResult,savesResult,entitlementsResult,friendsResult,sessionsResult,catalogueResult,unlocksResult,statsResult,platformAccountsResult].some((result) => result.error)) {
       setStatus("#dashboard-status", "Oyuncu ağı verileri alınamadı. Veritabanı izinlerini kontrol etmek gerekiyor.", "Could not load player-network data. Database permissions need to be checked.");
+      finishAccountLoading();
       return;
     }
 
@@ -443,7 +466,9 @@
     renderFriends(friends, friendProfiles, user.id);
     renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
     renderActivity(sessionsResult.data || [], games, statsResult.data || null);
+    setAuthStep(3);
     setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
+    finishAccountLoading();
   }
 
   async function refreshPassport() {
@@ -723,6 +748,47 @@
     setStatus("#profile-status", "Profilin güncellendi.", "Your profile has been updated.");
   });
 
+  const passwordInput = $("#game-password");
+  const passwordStrength = $("#password-strength");
+  const passwordRuleChecks = [
+    ["length", value => Array.from(value).length >= 12],
+    ["lowercase", value => /\p{Ll}/u.test(value)],
+    ["uppercase", value => /\p{Lu}/u.test(value)],
+    ["number", value => /\p{N}/u.test(value)],
+    ["symbol", value => /[^\p{L}\p{N}\s]/u.test(value)]
+  ];
+  function updatePasswordStrength() {
+    if (!passwordInput || !passwordStrength) return;
+    const value = passwordInput.value;
+    const result = getPasswordStrength(value);
+    const labels = { weak: copy("Zayıf", "Weak"), fair: copy("Orta", "Fair"), good: copy("İyi", "Good"), strong: copy("Güçlü", "Strong") };
+    $("#password-strength-label").textContent = copy("Parola gücü: ", "Password strength: ") + labels[result.label];
+    $("#password-strength-value").textContent = result.score + "/4";
+    passwordStrength.dataset.strength = result.label;
+    passwordStrength.setAttribute("aria-valuenow", String(result.score));
+    passwordStrength.querySelector(".password-strength-fill").style.transform = "scaleX(" + (result.score / 4) + ")";
+    passwordRuleChecks.forEach(([key, check]) => {
+      const item = document.querySelector('[data-password-rule="' + key + '"]');
+      const passed = check(value);
+      item?.classList.toggle("is-met", passed);
+      const mark = item?.querySelector("span");
+      if (mark) mark.textContent = passed ? "✓" : "○";
+    });
+  }
+  document.querySelectorAll("[data-password-toggle]").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.passwordTarget);
+      if (!input) return;
+      const visible = input.type === "password";
+      input.type = visible ? "text" : "password";
+      button.setAttribute("aria-pressed", String(visible));
+      button.setAttribute("aria-label", visible ? copy("Parolayı gizle", "Hide password") : copy("Parolayı göster", "Show password"));
+      button.classList.toggle("is-visible", visible);
+    });
+  });
+  passwordInput?.addEventListener("input", updatePasswordStrength);
+  updatePasswordStrength();
+
   $("#game-password-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const password = $("#game-password").value;
@@ -746,6 +812,7 @@
       return;
     }
     $("#game-password-form").reset();
+    updatePasswordStrength();
     setStatus("#password-status", "Ochre ID parolan ayarlandı. Aynı giriş bilgileri ortak hesap sistemini kullanan oyunlarda geçerli olacak.", "Your Ochre ID password is set. The same credentials will work in games connected to the shared account system.");
   });
 
@@ -821,18 +888,24 @@
       $("#reset-password").hidden = true;
       $("#recovery-form").hidden = false;
       $("#recovery-password").focus();
+      finishAccountLoading();
       setStatus("#auth-status", "Yeni parolanı belirle.", "Set your new password.");
       return;
     }
-    if (session?.user) window.setTimeout(() => loadPassport(session.user), 0);
+    if (session?.user) window.setTimeout(() => loadPassport(session.user).catch(() => finishAccountLoading()), 0);
     else showSignedOut();
   });
-  client.auth.getSession().then(({ data, error }) => {
+  client.auth.getSession().then(async ({ data, error }) => {
     if (error) {
       setStatus("#auth-status", "Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
+      finishAccountLoading();
       return;
     }
-    if (data.session?.user) loadPassport(data.session.user);
+    if (data.session?.user) await loadPassport(data.session.user);
+    else showSignedOut();
+  }).catch(() => {
+    setStatus("#auth-status", "Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
+    finishAccountLoading();
   });
 
   $("#year").textContent = String(new Date().getFullYear());
