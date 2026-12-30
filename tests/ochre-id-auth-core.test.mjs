@@ -267,4 +267,4 @@ test("registration returns field-specific errors instead of a generic invalid-in
   const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
   assert.ok(source.includes('error: "invalid_username"'));
   assert.ok(source.includes('error: "invalid_display_name"'));
-});\n
+});
