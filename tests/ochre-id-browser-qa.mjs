@@ -111,6 +111,12 @@ try {
   const initState = await evaluate('(() => { const avatar=document.querySelector("#passport-player-avatar"); const save=document.querySelector(".id-hidden-save"); return {active:document.querySelector("#passport-panel").dataset.activeTab,avatarHasSvg:!!avatar?.querySelector("svg"),playerId:document.querySelector("#player-id")?.textContent,playtime:document.querySelector("#id-value-stat-playtime")?.textContent,achievements:document.querySelector("#id-value-stat-achievements")?.textContent,legacySaveDisplay:save?getComputedStyle(save).display:"missing"}; })()');
   console.log("BROWSER_INIT_STATE=" + JSON.stringify(initState));
   console.log("BROWSER_ERRORS=" + JSON.stringify(browserErrors));
+  assert.equal(initState.active, "profile", "The Profile tab must initialize as active.");
+  assert.equal(initState.avatarHasSvg, true, "The default avatar icon must render.");
+  assert.equal(initState.legacySaveDisplay, "none", "The old direct-save button must be hidden behind confirmation.");
+  assert.equal(initState.playtime, "-", "Missing playtime must display a dash.");
+  assert.equal(initState.achievements, "-", "Missing achievement data must display a dash.");
+  assert.equal(browserErrors.filter(message => message.includes("ochre-id-redesign.js")).length, 0, "The redesign script must not throw runtime errors.");
 
   const desktop = await evaluate('(() => { const panel=document.querySelector("#passport-panel"); const identity=document.querySelector("#identity-section"); const stats=document.querySelector(".id-stat-grid"); return {width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth,panelVisible:!!panel&&!panel.hidden,profileOwnsIdentity:identity?.closest("[data-panel]")?.dataset.panel==="profile",profileOwnsStats:stats?.closest("[data-panel]")?.dataset.panel==="profile",headerPosition:getComputedStyle(document.querySelector("#of-site-header")).position}; })()');
   assert.equal(desktop.panelVisible, true, "Account workspace must be visible in the test fixture.");

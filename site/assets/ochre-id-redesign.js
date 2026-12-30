@@ -80,7 +80,7 @@ const level=make("div","id-level-row"),levelValue=make("strong","id-level-value"
 const sync=()=>{const gamesValue=$("#stat-games")?.textContent?.trim()||"",play=$("#stat-playtime")?.textContent?.trim()||"",ach=$("#stat-achievements")?.textContent?.trim()||"",empty=(!gamesValue||gamesValue==="0")&&(!play||play==="0 dk");
 const p=$("#id-value-stat-playtime"),a=$("#id-value-stat-achievements");if(p)p.textContent=empty?"-":play;if(a)a.textContent=ach==="0"&&!document.querySelector("#achievements-list .achievement-row")?"-":ach;
 levelValue.textContent=empty?"Seviye —":($("#stat-level")?.textContent||"Seviye —");xpValue.textContent=empty?"— XP":($("#stat-xp")?.textContent||"— XP");track.querySelector("span").style.width="0%";};
-const obs=new MutationObserver(sync);["#stat-games","#stat-playtime","#stat-achievements","#stat-level","#stat-xp"].map($).filter(Boolean).forEach(n=>obs.observe(n,{childList:true,characterData:true,subtree:true}));sync();
+const obs=new MutationObserver(sync);["#stat-games","#stat-playtime","#stat-achievements","#stat-level","#stat-xp"].map(selector=>$(selector)).filter(Boolean).forEach(n=>obs.observe(n,{childList:true,characterData:true,subtree:true}));sync();
 profile.append(make("p","id-data-note","Oyun verisi bağlanınca dolacak."));
 }
 const profileSettings=make("div","id-profile-settings"),avatarRow=make("button","id-setting-row","Avatarı Değiştir");avatarRow.type="button";avatarRow.append(make("span","id-row-chevron","›"));avatarRow.addEventListener("click",openAvatar);
