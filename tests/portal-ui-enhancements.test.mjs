@@ -34,7 +34,7 @@ test("newsroom search is expandable and retains its filter input", async () => {
 test("account password fields have independent visibility and strength guidance", async () => {
   const html = await read("../site/account/index.html");
   const script = await read("../site/assets/ochre-id.js");
-  assert.equal((html.match(/data-password-toggle/g) || []).length, 2);
+  assert.equal((html.match(/data-password-toggle/g) || []).length, 5);
   assert.match(html, /id="password-strength"/);
   assert.equal((html.match(/data-password-rule=/g) || []).length, 5);
   assert.match(script, /getPasswordStrength/);
