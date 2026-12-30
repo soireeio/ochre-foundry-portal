@@ -340,3 +340,31 @@ test("Ochre ID presence stops on sign-out and MFA audit events are state-verifie
   assert.match(edge, /mfa_state_mismatch/);
   assert.match(edge, /recordSecurityEvent\(auth\.user\.id, eventType/);
 });
+
+test("Ochre ID directory exposes only minimal player identity and respects presence privacy", async () => {
+  const migration = await read("../supabase/migrations/20261230190000_ochre_id_platform_suite.sql");
+  const auth = await read("../site/assets/ochre-id.js");
+  assert.match(migration, /show_presence boolean not null default false/);
+  assert.match(migration, /new\.show_presence and new\.profile_visibility <> 'private'/);
+  assert.match(migration, /ochre_player_directory_select_unblocked/);
+  assert.match(auth, /ochre_player_directory/);
+  assert.match(auth, /profile\?\.show_presence === true/);
+});
+
+test("Ochre ID data export includes privacy, security history and cloud usage", async () => {
+  const auth = await read("../site/assets/ochre-id.js");
+  assert.match(auth, /blocked_players: blocks\.error/);
+  assert.match(auth, /security_events: securityEvents\.error/);
+  assert.match(auth, /cloud_usage: cloudUsage\.error/);
+});
+
+test("Ochre ID account deletion requires reauthentication and removes the Auth user", async () => {
+  const edge = await read("../supabase/functions/ochre-id-auth/index.ts");
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  assert.match(edge, /action === "delete_account"/);
+  assert.match(edge, /requireMfaAssurance\(auth\)/);
+  assert.match(edge, /signInWithPassword\(\{ email: handle\.login_email, password: String\(body\.password\) \}\)/);
+  assert.match(edge, /admin\.auth\.admin\.deleteUser\(auth\.user\.id\)/);
+  assert.match(ui, /id-delete-phrase/);
+  assert.match(ui, /delete_account/);
+});
