@@ -317,8 +317,9 @@ test("Ochre ID handoff hides the global account title and uses rounded horizonta
 
 test("Ochre ID profile alone exposes a real username, editable bio and responsive capsule controls", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
+  const auth = await read("../site/assets/ochre-id.js");
   const css = await read("../site/assets/ochre-id-redesign.css");
-  assert.match(ui, /user_metadata\?\.username/);
+  assert.match(auth, /user_metadata\?\.username/);
   assert.match(ui, /id-profile-bio-input/);
   assert.match(ui, /ochre-id-bio:/);
   assert.match(ui, /id-profile-completion/);
