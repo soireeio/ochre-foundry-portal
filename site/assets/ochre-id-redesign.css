@@ -40,7 +40,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .id-profile-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
 .of-account-page .id-profile-name-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .of-account-page .id-profile-handle{color:var(--id-muted);font-size:.7rem}
-.of-account-page .id-country-line{display:flex;align-items:center;gap:10px;color:var(--id-muted);font-size:.72rem}
+.of-account-page .id-country-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;color:var(--id-muted);font-size:.72rem}
 .of-account-page .id-inline-action,.of-account-page .id-avatar-edit{padding:0;border:0;background:none;color:var(--id-ochre);font-size:.68rem;cursor:pointer}
 .of-account-page .id-avatar-edit{position:absolute;right:18px;bottom:20px;z-index:2}
 .of-account-page .id-player-id-row{display:flex;align-items:center;gap:10px;min-width:0;margin-top:8px}
@@ -71,7 +71,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .id-profile-edit-form label{margin-bottom:8px;color:var(--id-muted);font-size:.67rem;letter-spacing:0;text-transform:none}
 .of-account-page .id-profile-edit-form .profile-edit{grid-template-columns:minmax(0,1fr) auto}
 .of-account-page .id-profile-edit-form input{min-width:0;min-height:44px;height:44px;border:1px solid var(--id-line);border-radius:7px;background:var(--id-surface);color:var(--id-text);font-size:.8rem}
-.of-account-page .id-profile-edit-form .id-hidden-save{display:none}
+.of-account-page .id-profile-edit-form .id-hidden-save{display:none!important}
 .of-account-page .id-profile-edit-form .form-hint{color:var(--id-muted);font-size:.65rem}
 .of-account-page .passport-section{margin:0;padding:20px 0 24px;border:0;border-top:1px solid var(--id-line);scroll-margin-top:20px}
 .of-account-page .section-heading{margin-bottom:14px}
@@ -204,3 +204,5 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .id-game-session-meta{display:grid;gap:5px;margin:16px 0;padding:12px 0;border-top:1px solid var(--id-line);border-bottom:1px solid var(--id-line)}
 .of-account-page .id-game-session-meta p{margin:0;color:var(--id-muted);font-size:.68rem}
 .of-account-page .id-game-return{width:100%;min-height:42px;border:1px solid var(--id-ochre);border-radius:8px;background:var(--id-ochre);color:#17130a;font-size:.72rem;font-weight:650;cursor:pointer}
+
+.of-account-page .id-profile-meta{width:100%;min-width:0}.of-account-page .id-profile-name-line{min-width:0}.of-account-page .id-country-line>span{min-width:0;overflow-wrap:anywhere}.of-account-page .id-inline-action{white-space:nowrap}

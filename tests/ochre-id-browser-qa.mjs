@@ -48,9 +48,12 @@ try {
 
   let nextId = 0;
   const pending = new Map();
+  const browserErrors = [];
   const events = new Map();
   socket.addEventListener("message", ({ data }) => {
     const message = JSON.parse(data);
+    if (message.method === "Runtime.exceptionThrown") browserErrors.push(message.params?.exceptionDetails?.exception?.description || message.params?.exceptionDetails?.text || "Runtime exception");
+    if (message.method === "Runtime.consoleAPICalled" && message.params?.type === "error") browserErrors.push(message.params.args?.map(arg => arg.value || arg.description).join(" "));
     if (message.id && pending.has(message.id)) {
       const entry = pending.get(message.id);
       pending.delete(message.id);
@@ -105,6 +108,9 @@ try {
   await waitFor('document.documentElement.dataset.ochreIdRedesign === "ready"', "Ochre ID redesign initialization");
   await evaluate('document.querySelector("#auth-panel").hidden = true; document.querySelector("#passport-panel").hidden = false; document.querySelector("#of-account-skeleton")?.remove();');
   await delay(350);
+  const initState = await evaluate('(() => { const avatar=document.querySelector("#passport-player-avatar"); const save=document.querySelector(".id-hidden-save"); return {active:document.querySelector("#passport-panel").dataset.activeTab,avatarHasSvg:!!avatar?.querySelector("svg"),playerId:document.querySelector("#player-id")?.textContent,playtime:document.querySelector("#id-value-stat-playtime")?.textContent,achievements:document.querySelector("#id-value-stat-achievements")?.textContent,legacySaveDisplay:save?getComputedStyle(save).display:"missing"}; })()');
+  console.log("BROWSER_INIT_STATE=" + JSON.stringify(initState));
+  console.log("BROWSER_ERRORS=" + JSON.stringify(browserErrors));
 
   const desktop = await evaluate('(() => { const panel=document.querySelector("#passport-panel"); const identity=document.querySelector("#identity-section"); const stats=document.querySelector(".id-stat-grid"); return {width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth,panelVisible:!!panel&&!panel.hidden,profileOwnsIdentity:identity?.closest("[data-panel]")?.dataset.panel==="profile",profileOwnsStats:stats?.closest("[data-panel]")?.dataset.panel==="profile",headerPosition:getComputedStyle(document.querySelector("#of-site-header")).position}; })()');
   assert.equal(desktop.panelVisible, true, "Account workspace must be visible in the test fixture.");

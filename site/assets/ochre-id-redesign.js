@@ -65,7 +65,7 @@ const meta=make("div","id-profile-meta"),nameLine=make("div","id-profile-name-li
 if(playerName)nameLine.append(playerName);nameLine.append(handle);meta.append(nameLine);
 const countryLine=make("div","id-country-line"),countryValue=make("span","","Ülke seçilmedi");countryValue.id="id-country-value";
 const countryEdit=make("button","id-inline-action","Ülkeyi düzenle");countryEdit.type="button";countryEdit.addEventListener("click",()=>countrySelect.focus());
-countryLine.append(countryValue,countryEdit);meta.append(countryLine);identity.append(meta);
+countryLine.append(countryValue,countryEdit);meta.append(countryLine);if(identityCopy)identityCopy.prepend(meta);else identity.append(meta);
 const edit=make("button","id-avatar-edit","Avatarı Değiştir");edit.type="button";edit.addEventListener("click",openAvatar);identity.append(edit);
 const badges=make("div","id-account-badges");badges.innerHTML='<span class="id-status-badge is-active"><i></i>Aktif</span><span class="id-status-badge">Ochre ID · Aktif</span><span class="id-status-badge is-ready">Ochre Play · Altyapı hazır</span><span class="id-status-badge is-ready">Ochre Cloud · Altyapı hazır</span>';profile.append(badges);
 }
