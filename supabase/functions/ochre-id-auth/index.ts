@@ -35,10 +35,10 @@ function validPassword(value) {
 }
 function validNewPassword(value) {
   if (!validPassword(value) || Array.from(value).length < 12) return false;
-  return /\\p{Ll}/u.test(value)
-    && /\\p{Lu}/u.test(value)
-    && /\\p{N}/u.test(value)
-    && /[^\\p{L}\\p{N}\\s]/u.test(value);
+  return /\p{Ll}/u.test(value)
+    && /\p{Lu}/u.test(value)
+    && /\p{N}/u.test(value)
+    && /[^\p{L}\p{N}\s]/u.test(value);
 }
 function loginEmail(username) { return username + "@" + INTERNAL_DOMAIN; }
 async function sha256(value) {
