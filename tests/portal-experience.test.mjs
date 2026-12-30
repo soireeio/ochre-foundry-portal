@@ -164,4 +164,5 @@ test("contact, founder and main game page expose localized metadata", async () =
   assert.match(founder, /data-content-en="Ufuk Yusuf Bükük is the founder of Ochre Foundry/);
   assert.match(game, /data-tr="KOKVARA OATH — Bozkırın Yeminleri \| Ochre Foundry"/);
   assert.match(game, /data-content-en="KOKVARA OATH is a single-player/);
+  assert.match(game, /"url":"https:\/\/ochre-foundry\.pages\.dev\/games\/kokvara-oath\//);
 });
