@@ -79,7 +79,7 @@ async function currentUserFromRequest(req) {
   const token = authorization.slice(7);
   const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { headers: { Authorization: authorization } }, auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
   // getUser verifies this exact bearer token with Auth before its signed AAL claim is trusted.
-  const { data, error } = await userClient.auth.getUser();
+  const { data, error } = await userClient.auth.getUser(token);
   if (error || !data.user) return null;
   try {
     const claims = decodeAccessTokenClaims(token);
