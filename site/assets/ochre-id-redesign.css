@@ -248,3 +248,4 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page #id-delete-account input{width:100%;margin:7px 0;padding:11px 12px;border:1px solid var(--id-line);border-radius:8px;background:var(--id-surface);color:var(--id-text);font:inherit;font-size:.78rem}
 .of-account-page #id-delete-button{padding:10px 14px;border:1px solid #f85149;border-radius:8px;background:transparent;color:#f85149;font:inherit;font-size:.72rem}
 .of-account-page #id-delete-status{min-height:1em;color:var(--id-muted);font-size:.68rem}
+.of-account-page .id-presence-dot.is-offline{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777b83}

@@ -395,7 +395,12 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       if (profile?.username) { const handle = document.createElement("small"); handle.className = "friend-handle"; handle.textContent = "@" + profile.username; identity.append(handle); }
       if (profile?.country_code) { const country = document.createElement("small"); country.className = "friend-country"; country.textContent = profile.country_code; identity.append(country); }
       const presence = presenceRows.find(item => item.user_id === otherId && Date.now() - new Date(item.last_seen_at).getTime() < 120000);
-      if (presence) { const dot = document.createElement("span"); dot.className = "id-presence-dot is-online"; dot.setAttribute("aria-label", copy("Çevrimiçi", "Online")); identity.append(dot); }
+      if (profile?.show_presence === true) {
+        const online = Boolean(presence), dot = document.createElement("span");
+        dot.className = "id-presence-dot " + (online ? "is-online" : "is-offline");
+        dot.setAttribute("aria-label", online ? copy("Çevrimiçi", "Online") : copy("Çevrimdışı", "Offline"));
+        identity.append(dot);
+      }
       const state = document.createElement("span");
       state.className = "friend-state";
       state.textContent = relation.status === "accepted"
