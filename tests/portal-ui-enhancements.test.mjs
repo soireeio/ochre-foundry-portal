@@ -266,7 +266,9 @@ test("Ochre ID game library renders a horizontal recent-played shelf and honest 
   const css = await read("../site/assets/ochre-id-redesign.css");
   assert.match(ui, /id-recent-track/);
   assert.match(ui, /id-game-cover/);
-  assert.match(ui, /kokvara-oath-icon\.svg/);
+  assert.match(ui, /kokvara-hero-background\.png/);
+  assert.match(ui, /id-game-action/);
+  assert.match(ui, /\/games\/kokvara-oath\//);
   assert.match(ui, /Kapak görseli hazırlanıyor/);
   assert.match(css, /\.id-recent-track\{display:flex/);
   assert.match(css, /\.id-game-cover\{/);
