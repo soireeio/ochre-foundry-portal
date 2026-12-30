@@ -726,3 +726,12 @@ Updated: 2026-12-29
 - All five panels retain their existing data/behavior; section headings and card rows now use consistent spacing and stretch alignment. Mobile tab rail uses five equal columns with matching 52px hit areas and centered icons; friend search and data export stack cleanly on narrow screens.
 - Cache-busted ochre-id-redesign.css to 20261230-2. No Supabase schema, Edge Function, auth setting, paid service, production deployment or merge was performed.
 - Added regression test: Ochre ID workspace starts higher and keeps tab and action controls geometrically aligned. Browser screenshot QA is not claimed in this pass because the metered remote browser wallet was not used; automated Node test result must be checked before claiming test success.
+
+
+## 2026-12-30 — Ochre ID AAA görsel tasarım geçişi
+- Oyuncu hesabının mevcut beş sekmeli yapısı ve tüm gerçek veri/işlem bağlantıları korunarak yalnızca sunum katmanı yenilendi.
+- Profil üst alanı, avatar halkası, oyuncu kimliği, istatistik şeridi ve XP alanı Ochre Foundry'nin kömür/ivory/eskitilmiş bakır kimliğiyle yeniden dengelendi.
+- Güvenlik, oyun kütüphanesi, arkadaşlar, bulut kayıtları, satın alımlar ve bağlantılı platformlar için ortak tipografi, satır ritmi, yüzey/kenarlık, form alanı ve aksiyon ölçüleri uygulandı.
+- Masaüstü yan sekme menüsü, mobil beşli alt navigasyon, dokunma hedefleri, dar ekran kırılımları, klavye odak görünümü ve reduced-motion desteği korundu/güçlendirildi.
+- Yalnızca CSS, hesap sayfası CSS cache anahtarı, regresyon testi ve bu bellek kaydı değiştirildi. Auth, Supabase, veritabanı, Edge Function, hesap verisi ve yayın ayarları değiştirilmedi.
+- Bu commit için CI ve gerçek tarayıcı ekran görüntüsü QA çalıştırılmadı; canlı yayın veya cihaz doğrulaması iddia edilmez. Ücretsiz kalmak için metered browser automation kullanılmadı.
