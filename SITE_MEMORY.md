@@ -728,3 +728,13 @@ Updated: 2026-12-29
 - Implementation commits: JS `2ac83992b56509f490d2f575db7b5a9f69025df6`, CSS `63389d3c2663b14ff1cb6f5f618c1c45e5b6fb6a`, account HTML `0bac1b07ac903c66dc35e1f0da75963669740f21`.
 - Auth, Supabase, Edge Functions, API, database, RLS, registration/login/password/MFA and account migration remain untouched. No new dependency. PR #25 remains open and unmerged; production was not deployed.
 - GREEN workflow result and fresh Cloudflare preview / screenshot comparison are still pending; do not mark the PDF acceptance checklist complete until desktop and mobile screenshots are reviewed against the supplied reference.
+
+
+## 2026-12-31 — PDF category-screen and pill-navigation refinement
+- User clarified the visual target: no visible global “Ochre ID” title at the top; reproduce the PDF category-by-category screen hierarchy; avoid rectangular cards where possible and use horizontal rounded controls.
+- Re-inspected the PDF reference images (pages 2–3). The reference shows five independent category screens with each screen's own heading, restrained flat content, thin separators, a bottom five-item navigation and a separate full-screen avatar picker. The earlier horizontal desktop top rail / persistent workspace treatment was not a faithful interpretation.
+- Removed the global passport heading text and hid the passport kicker/title; kept the sign-out action. Each of the five tab panels retains its own category heading. Desktop category controls are now compact horizontal rounded pills; mobile navigation is a centered floating rounded capsule with five equal items. Flattened profile/security/game/friend/cloud section surfaces where existing selectors permit, replaced card-like dividers with thin horizontal separators, and rounded interactive controls.
+- Added regression test in commit `6ed20b33927ff55dd69a43bc7b17035a7462f95f` to enforce title-free header, rounded category controls and independent category heading. CI run `52846146723` started while the test-only commit was at HEAD; final implementation commits followed and a fresh CI run is required for GREEN verification.
+- Implementation commits: CSS `b1236e5152f5fa241639d9b9460660956c2c3ba6`; JS `ff2d5f1344ae5795293b7e1aa6f80ca0be71e7f9`; account HTML cache key `20261231-3`, commit `147579c878b5582a805e7d68c941da702ddadc7f`.
+- No Auth, Supabase, Edge Functions, API, database, RLS, signup/login/password/MFA, or account data behavior changed. No dependency added. PR #25 remains open and unmerged; production was not deployed.
+- Desktop/mobile visual QA and a fresh Cloudflare preview are still required before calling the PDF acceptance criteria complete.
