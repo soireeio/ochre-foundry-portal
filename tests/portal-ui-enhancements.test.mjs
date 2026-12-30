@@ -62,5 +62,5 @@ test("portal skeleton clears after data initialization and scroll progress is mo
   assert.match(script, /finally/);
   assert.match(sharedCss, /of-scroll-progress/);
   assert.match(sharedCss, /prefers-reduced-motion/);
-  assert.match(appCss, /of-skeleton-shimmer/);
+  assert.match(appCss, /ofSkeletonShimmer/);
 });
