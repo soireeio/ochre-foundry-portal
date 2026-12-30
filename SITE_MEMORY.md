@@ -669,3 +669,9 @@ Updated: 2026-12-29
 - UI denetiminde profil tablosunda yalnızca user_id, player_id, display_name, created_at alanları bulundu; avatar/ülke için sunucu alanı yok. Oturum cihaz envanteri, güvenlik olay günlüğü, presence, bulut kota/boyut alanları da mevcut istemci sorgularında bulunmuyor. Bu nedenle arayüz bu verileri uydurmaz; avatar/ülke yalnızca cihaz yerel tercihi olarak kalır.
 
 - Mobilde alt gezinme yalnızca oturum açılmış Passport görünürken açılır. Avatar seçim penceresinin X ile kapatılması bekleyen onayı da iptal eder. Arkadaş istekleri ve mevcut arkadaşlar ayrı gruplandırılır; çevrimiçi presence uydurulmaz. Oyun kütüphanesinde Kokvara Oath ilk sıraya alınır; son oturum bilgisi varsa son oynanan rafına taşınır.
+
+## 2026-12-30 — Ochre ID arayüz denetimi ve preview sonucu
+- PR #25 açık ve birleştirilmedi. Son kod commit'i `f8c3a06568d451d2c4256fd3cd09f1111563f3a8`; üretim dalı `ochre-foundry-portal` ve `main` değişmedi.
+- GitHub Actions Node regresyon paketi 48/48 PASS, 0 başarısız (run `52807484270`). Cloudflare Pages branch preview son kod commit'inde başarılı: `https://9f2b11e3.ochre-foundry.pages.dev/account/`; üretim dağıtımı yapılmadı.
+- JavaScript parse PASS, CSS blok dengesi 235/235, HTML duplicate ID 0. Yeni dependency yok. Değişen dosyalar: `site/account/index.html`, `site/assets/ochre-id-redesign.js`, `site/assets/ochre-id-redesign.css`, `tests/portal-ui-enhancements.test.mjs`, `SITE_MEMORY.md`.
+- Tarayıcıda masaüstü/390px mobil ekran görüntüsü ve gerçek etkileşim QA'sı yapılamadı: preview URL mevcut web açma aracında erişilemedi; yerel çalışma ortamında dış DNS erişimi yok; ücretli screenshot/browsing servisi kullanılmadı. Bu kabul maddeleri tamamlanmış sayılmaz.
