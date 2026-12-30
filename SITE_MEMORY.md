@@ -580,3 +580,10 @@ Updated: 2026-12-29
 - Added responsive shared-header breakpoints: compact navigation before tablet widths become crowded, a fixed menu panel aligned below the 82px header, smaller controls at narrow widths, and hiding the top account action while its duplicate menu account card is open.
 - Static verification after the correction: both JavaScript files parse; shared-layout CSS braces balance; both filter selectors use `$$`; no single-element selector misuse remains; tablet/mobile breakpoint rules and regression tests are present.
 - The previous live QA showed the top-level theme/settings behavior working, but application tabs and the header layout failing. A fresh live browser rerun after this correction is still required; mobile viewport coverage was unavailable in the browser tool.
+
+
+## 2026-12-30 — Cache invalidation and compact-desktop header follow-up
+- The second live browser pass still served the old application script and header layout after the navigation fix had reached the production branch. Theme/settings behavior was current, but the app tabs remained unwired in the browser. The evidence is consistent with stale browser/CDN assets because the repository production source now contains the corrected array selectors.
+- Added a dated query version (`v=20261230-3`) to the changed homepage scripts/styles and shared assets on secondary routes, so the browser requests fresh asset URLs after deployment.
+- Tightened the responsive header policy: horizontal nav collapses into the menu through 1320px, compact typography applies between 1321–1440px, the mobile account shortcut is hidden outside an open menu, and the top account action hides while the menu account shortcut is visible. The menu overlay aligns to the 82px header.
+- Added contract tests for asset versioning and single-account visibility. Source verification and live post-cache-bust verification are pending.
