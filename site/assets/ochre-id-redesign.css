@@ -536,7 +536,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 
 
 /* Profile-only premium capsule system. Other account tabs intentionally remain untouched. */
-.of-account-page #profile-panel .id-profile-hero{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-areas:"cover cover" "avatar identity" "avatar action";align-items:center;column-gap:18px;row-gap:10px;padding:0 0 18px;overflow:visible}
+.of-account-page #profile-panel .id-profile-hero{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-areas:"cover cover" "avatar identity" "avatar status" "avatar action";align-items:center;column-gap:18px;row-gap:10px;padding:0 0 18px;overflow:visible}
 .of-account-page #profile-panel .id-profile-cover{grid-area:cover;height:126px;border:0;border-radius:999px;background:radial-gradient(ellipse at 78% 40%,rgba(213,162,75,.22),transparent 36%),linear-gradient(110deg,#17181d,#24252b 58%,#17181d);overflow:hidden}
 .of-account-page #profile-panel .id-avatar-button{grid-area:avatar;align-self:start;margin:-42px 0 0 12px;width:82px;height:82px;flex-basis:82px;border:3px solid #101014;border-radius:50%;background:linear-gradient(145deg,#302b23,#17181d);box-shadow:0 0 0 2px var(--id-ochre),0 8px 28px #0008}
 .of-account-page #profile-panel .identity-copy{grid-area:identity;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
@@ -552,6 +552,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page #profile-panel #player-id{min-width:0;overflow-wrap:anywhere}
 .of-account-page #profile-panel .id-profile-bio-preview{display:block;width:100%;max-width:100%;margin:2px 0 0;padding:9px 14px;border:1px solid rgba(255,255,255,.075);border-radius:999px;background:rgba(255,255,255,.025);font-size:.76rem;line-height:1.45;overflow-wrap:anywhere}
 .of-account-page #profile-panel .id-profile-bio-preview[hidden]{display:none!important}
+.of-account-page #profile-panel .profile-status{grid-area:status;justify-self:start;align-self:start;display:inline-flex;align-items:center;min-height:28px;padding:4px 12px;border:1px solid rgba(63,143,98,.28);border-radius:999px;background:rgba(63,143,98,.08);color:#a9d9b7;font-size:.64rem;letter-spacing:.06em}
 .of-account-page #profile-panel .id-avatar-edit{grid-area:action;position:static;justify-self:start;min-height:32px;padding:0 14px;border:1px solid rgba(213,162,75,.34);border-radius:999px;background:rgba(213,162,75,.08);color:#e6c28b;font-size:.68rem}
 .of-account-page #profile-panel .id-account-badges{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 14px}
 .of-account-page #profile-panel .id-status-badge{min-height:27px;padding:4px 11px}
