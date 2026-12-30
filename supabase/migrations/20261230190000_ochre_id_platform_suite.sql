@@ -200,11 +200,17 @@ create policy ochre_player_presence_select_friends
   );
 create policy ochre_player_presence_insert_own
   on public.ochre_player_presence for insert to authenticated
-  with check (user_id = (select auth.uid()));
+  with check (
+    user_id = (select auth.uid())
+    and exists (select 1 from public.ochre_profiles p where p.user_id = (select auth.uid()) and p.show_presence = true)
+  );
 create policy ochre_player_presence_update_own
   on public.ochre_player_presence for update to authenticated
   using (user_id = (select auth.uid()))
-  with check (user_id = (select auth.uid()));
+  with check (
+    user_id = (select auth.uid())
+    and exists (select 1 from public.ochre_profiles p where p.user_id = (select auth.uid()) and p.show_presence = true)
+  );
 create policy ochre_player_presence_delete_own
   on public.ochre_player_presence for delete to authenticated
   using (user_id = (select auth.uid()));
@@ -228,6 +234,50 @@ grant insert on public.ochre_security_events to service_role;
 create policy ochre_security_events_select_own
   on public.ochre_security_events for select to authenticated
   using (user_id = (select auth.uid()));
+
+create or replace function public.ochre_enforce_cloud_quota()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $
+declare current_bytes bigint;
+begin
+  select coalesce(sum(pg_catalog.octet_length(s.save_data::text)), 0)
+    into current_bytes
+  from public.ochre_cloud_saves s
+  where s.user_id = new.user_id and s.id is distinct from new.id;
+  if current_bytes + pg_catalog.octet_length(new.save_data::text) > 10485760 then
+    raise exception 'cloud_quota_exceeded' using errcode = '23514';
+  end if;
+  return new;
+end;
+$;
+revoke all on function public.ochre_enforce_cloud_quota() from public, anon, authenticated;
+drop trigger if exists ochre_cloud_saves_enforce_quota on public.ochre_cloud_saves;
+create trigger ochre_cloud_saves_enforce_quota
+  before insert or update of save_data, user_id on public.ochre_cloud_saves
+  for each row execute function public.ochre_enforce_cloud_quota();
+
+create or replace function private.record_ochre_profile_security_event()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  insert into public.ochre_security_events (user_id, event_type, summary)
+  values (new.user_id, 'profile_updated', 'Oyuncu profili veya gizlilik ayarları güncellendi.');
+  return new;
+end;
+$;
+revoke all on function private.record_ochre_profile_security_event() from public, anon, authenticated;
+drop trigger if exists ochre_profiles_security_event on public.ochre_profiles;
+create trigger ochre_profiles_security_event
+  after update of display_name, username, avatar_key, country_code, bio, profile_visibility,
+    show_presence, show_game_activity, show_achievements, allow_friend_requests
+  on public.ochre_profiles
+  for each row execute function private.record_ochre_profile_security_event();
 
 create or replace view public.ochre_cloud_usage
 with (security_invoker = true) as
