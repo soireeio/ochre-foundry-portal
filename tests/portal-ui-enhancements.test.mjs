@@ -28,7 +28,7 @@ test("newsroom search is expandable and retains its filter input", async () => {
   assert.match(html, /id="announcement-search-panel"/);
   assert.match(html, /id="announcement-search"/);
   assert.match(script, /announcement-search-toggle/);
-  assert.match(script, /event.key === "Escape"/);
+  assert.match(script, /event\.key\s*===\s*"Escape"/);
 });
 
 test("account password fields have independent visibility and strength guidance", async () => {
@@ -48,7 +48,7 @@ test("account progress uses numbered completion states and skeletons clear on re
   assert.match(html, /id="of-account-skeleton"/);
   assert.match(script, /setAuthStep\(3\)/);
   assert.match(script, /finishAccountLoading/);
-  assert.match(css, /auth-steps.*::before/);
+  assert.match(css, /\.auth-steps::before/);
   assert.match(script, /marker\.textContent = complete \? "✓"/);
 });
 
