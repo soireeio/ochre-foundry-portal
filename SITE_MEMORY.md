@@ -657,3 +657,84 @@ Updated: 2026-12-29
 - Cloudflare Pages production auto-deploy should trigger from the production-branch merge. The live `https://ochre-foundry.pages.dev/account/` URL could not be opened with available free tools in this environment, and no Cloudflare deployment-status connector is available. Do not claim the Pages deployment is confirmed.
 - No real registration/login/recovery/TOTP HTTP E2E or browser screenshot/FPS QA was performed. Outbound DNS/network was unavailable; no paid browser tool was used; no temporary production user was created.
 - Next verification gate: once the live site is reachable, check the account page asset version, then run controlled registration, legacy same-UID claim, password change, recovery-code reset and MFA tests. Keep Supabase public signup disabled.
+
+
+## 2026-12-30 — Ochre ID hesap arayüzü yeniden tasarımı (feat/ochre-id-redesign)
+- Çalışma dalı feat/ochre-id-redesign, taban ochre-foundry-portal commit aa9e76626872195b0f8ef9e445e3e04fde281ae5. Üretim dalı ve main değiştirilmedi.
+- Yalnızca hesap sayfasının görünümü ve istemci tarafı etkileşim katmanı hedeflenir. Supabase Auth, Edge Function, API çağrıları, veritabanı şeması, RLS, kayıt/giriş/parola/MFA ve hesap taşıma akışlarına müdahale edilmez.
+- Yeni görünüm dosyaları site/assets/ochre-id-redesign.css ve site/assets/ochre-id-redesign.js; mevcut site/account/index.html bunları yükler. Var olan ochre-id.js event handler'ları ve mevcut form/DOM kimlikleri korunur.
+- Gerçek verisi olmayan oyun istatistikleri - olarak sunulur. Ülke ve avatar alanları mevcut ochre_profiles şemasında bulunmadığından yalnızca bu cihazın yerel arayüz tercihi olarak saklanır; hesaplar arası eşitleme veya sunucuya kaydetme iddiası yoktur. Kullanıcı adı, cihaz listesi, güvenlik olay zaman çizelgesi, depolama kotası ve çevrimiçi presence verileri mevcut API'de bulunmadığından sahte veri üretilmez.
+- Steam/Google Play platform bağlantısı ve tamamlanmamış platform özellikleri tamamlanmış gibi gösterilmez. CI, Cloudflare preview, 390px/masaüstü tarayıcı ekran görüntüsü ve görsel QA bu aşamada bekleniyor.
+
+- UI denetiminde profil tablosunda yalnızca user_id, player_id, display_name, created_at alanları bulundu; avatar/ülke için sunucu alanı yok. Oturum cihaz envanteri, güvenlik olay günlüğü, presence, bulut kota/boyut alanları da mevcut istemci sorgularında bulunmuyor. Bu nedenle arayüz bu verileri uydurmaz; avatar/ülke yalnızca cihaz yerel tercihi olarak kalır.
+
+- Mobilde alt gezinme yalnızca oturum açılmış Passport görünürken açılır. Avatar seçim penceresinin X ile kapatılması bekleyen onayı da iptal eder. Arkadaş istekleri ve mevcut arkadaşlar ayrı gruplandırılır; çevrimiçi presence uydurulmaz. Oyun kütüphanesinde Kokvara Oath ilk sıraya alınır; son oturum bilgisi varsa son oynanan rafına taşınır.
+
+## 2026-12-30 — Ochre ID arayüz denetimi ve preview sonucu
+- PR #25 açık ve birleştirilmedi. Son kod commit'i `f8c3a06568d451d2c4256fd3cd09f1111563f3a8`; üretim dalı `ochre-foundry-portal` ve `main` değişmedi.
+- GitHub Actions Node regresyon paketi 48/48 PASS, 0 başarısız (run `52807484270`). Cloudflare Pages branch preview son kod commit'inde başarılı: `https://9f2b11e3.ochre-foundry.pages.dev/account/`; üretim dağıtımı yapılmadı.
+- JavaScript parse PASS, CSS blok dengesi 235/235, HTML duplicate ID 0. Yeni dependency yok. Değişen dosyalar: `site/account/index.html`, `site/assets/ochre-id-redesign.js`, `site/assets/ochre-id-redesign.css`, `tests/portal-ui-enhancements.test.mjs`, `SITE_MEMORY.md`.
+- Tarayıcıda masaüstü/390px mobil ekran görüntüsü ve gerçek etkileşim QA'sı yapılamadı: preview URL mevcut web açma aracında erişilemedi; yerel çalışma ortamında dış DNS erişimi yok; ücretli screenshot/browsing servisi kullanılmadı. Bu kabul maddeleri tamamlanmış sayılmaz.
+
+- Hesap rotasında ortak portal üst başlığı `position:static` olarak zorlandı ve ortak sabit kaydırma göstergesi gizlendi; böylece scroll sırasında içerik üzerine çubuk binmez.
+
+## 2026-12-30 — Ochre ID son kabul kontrolü
+- Son kod commit'i `5d2bdd4f2d75b0eb16fd202d091388ffd4e5c1d2`; Cloudflare Pages branch preview başarıyla dağıtıldı: `https://6e68efda.ochre-foundry.pages.dev/account/` (branch alias: `https://feat-ochre-id-redesign.ochre-foundry.pages.dev/account/`).
+- GitHub Actions run `52807690517`: 49 test geçti, 0 başarısız. Cloudflare Pages check: success. JS parse PASS; CSS braces 235/235; HTML duplicate IDs 0.
+- PR #25 açık, merge edilmedi. `main` ve `ochre-foundry-portal` üretim dalı değiştirilmedi; production deployment yok.
+- Masaüstü ve 390px gerçek tarayıcı ekran görüntüsü alınamadı. Web inspection preview adresini açamadı ve çalışma ortamının dış DNS erişimi yok; ücretli screenshot aracı kullanılmadı. Bu görsel QA kabul maddesi açık kalıyor.
+- Profil API'sinde kullanıcı adı handle alanı bulunmadığından arayüz `@username` uydurmaz; mevcut OCH- oyuncu kimliği gösterilir. Avatar/ülke cihaz yerel tercihi olarak kalır. Cihaz geçmişi, güvenlik olay günlüğü, presence ve bulut kota/senkron çatışma verileri mevcut API'de yoktur; UI bunları tamamlanmış gibi göstermez.
+
+- Son arayüz incelemesinde avatar seçim onay çubuğunun modal katmanının altında kaldığı saptandı; z-index sırası 70 (onay) > 60 (modal) > 45 (mobil sekme) olarak düzeltildi. Mobil avatar sheet 100dvh tam ekran yüksekliğine alındı. Sekmeler tablist/tabpanel semantiği, ok tuşları/Home/End gezinmesi ve görünür klavye odağı aldı. Arkadaş istek gruplaması TR/EN metinlerinde çalışır; presence bağlı değilken gri 'durum bilgisi yok' noktası kullanılır. Oyun detayında yalnızca kayıtlı son oturum süresi ve tarihi gösterilir; olmayan veriler '-' kalır.
+
+- Oyunlar sekmesinde son 6 gerçek oturum kaydı yatay kaydırılabilir Son Oynanan rafında gösterilir; oturum yoksa yalnızca 'Oyun verisi bağlanınca dolacak' yazılır. Kütüphane kartlarında Kokvara Oath için mevcut `kokvara-oath-icon.svg` kullanılır; diğer oyunların kapak görseli yoksa 'Kapak görseli hazırlanıyor' etiketi gösterilir. Kartlar gerçek katalog sırasından ayrı olarak Kokvara Oath'ı ilk sıraya alır.
+
+- Ülke seçimi 12 sabit seçenekten ISO 3166-1 alpha-2 ülke/bölge listesine genişletildi; bayraklar Unicode bölgesel gösterge çiftleri, adlar tarayıcının yerleşik `Intl.DisplayNames` API'siyle sayfa diline göre üretilir ve alfabetik sıralanır. Yeni paket eklenmedi.
+
+## 2026-12-30 — Ochre ID arayüzü final QA (önceki açık notları günceller)
+- Son başarılı kod commit'i `36bef0f7a10cd357e573b25c19d0e0a2e86d1df4`; ardından yalnızca QA ekran görüntüleri `docs/qa/` altına eklendi. Branch preview son kod için başarılı; screenshot commit preview: `https://a22e4ada.ochre-foundry.pages.dev/account/`.
+- GitHub Actions run `52813491922`: 57/57 Node testi PASS; Chrome browser QA job `163480956339`: 1440x1000 desktop ve 390x844 mobile, 5/5 desktop tab ve 5/5 mobile tab PASS, yatay taşma yok, JS runtime exception yok.
+- Browser QA: avatar Evet/Hayır/X, ülke Evet/Hayır, görünen ad Hayır, onay çubuğunun mobil alt nav üstünde kalması doğrulandı. Ülke listesinde 250 seçenek (249 ISO kodu + boş seçim) var.
+- Ekran görüntüleri: `docs/qa/ochre-id-desktop-1440x1000-2026-12-30.jpg` ve `docs/qa/ochre-id-mobile-390x844-2026-12-30.jpg`. Bunlar izole test tarayıcısında gerçek hesap verisi olmadan açılan hesap arayüzünün boş-veri durumudur; sahte kullanıcı/oyun verisi eklenmedi.
+- Kokvara Oath kartı için mevcut `kokvara-hero-background.png` kullanılır; diğer oyunların gerçek kapak dosyası yoksa 'Kapak görseli hazırlanıyor' yazılır. Kokvara için gerçek oyun sayfası `/games/kokvara-oath/` bağlantısı; diğerlerinde olmayan URL uydurulmaz.
+- Önceki notlarda 'görsel QA açık' ve 'Kokvara icon kullanılıyor' ifadeleri bu kayıtla supersede edilir. Görsel QA tamamlandı; Meta AI referans URL'si açılmadığından birebir piksel eşleşmesi değil, yazılı tasarım şartlarının uygulanması hedeflendi.
+- PR #25 açık ve merge edilmedi; production branch ve `main` değiştirilmedi. Cloudflare production deploy yok. Auth, Supabase, Edge Function, API ve DB şeması değiştirilmedi; yeni dependency yok.
+- Bilinen veri sınırları devam eder: avatar/ülke yalnızca cihaz yerelinde; `@username`, cihaz oturum envanteri, güvenlik olayları, presence, bulut kota/senkron durumu mevcut API'de yok. Bunlar tamamlanmış gibi gösterilmez.
+
+
+## 2026-12-31 — Ochre ID PDF handoff visual alignment pass
+- Applied the presentation-only refinement layer from the newer platform-suite stylesheet to the existing `feat/ochre-id-redesign` branch. The account workspace now starts 10px below the shared header; desktop navigation uses a 176px rail with a 28px gutter and 48px tab rows; mobile navigation uses five equal 52px touch targets; shared action controls align to a consistent 40px minimum height.
+- Refined the profile cover, avatar ring, name hierarchy, stat grid, XP track, form controls and focus states. The existing five-tab DOM assembly and avatar/country/name confirmation behavior remain in the branch's existing presentation script.
+- Security device inventory and event history remain honest unavailable states; cloud quota/sync conflict metadata and online presence are not fabricated. Avatar and country remain device-local in this branch because its current profile API has no server fields for them.
+- Only `site/assets/ochre-id-redesign.css`, the stylesheet cache version in `site/account/index.html`, this memory file, and the layout regression assertion were changed. No Auth, Supabase, Edge Function, API, database schema, RLS, signup/login/password/MFA or account migration was changed. No dependency was added.
+- The new layout regression assertion was committed before the CSS refinement. Automated execution is pending; the GitHub workflow did not return a run for the test-only commit. Cloudflare branch preview and fresh desktop/mobile screenshots remain to be verified before acceptance.
+- PR #25 remains open and unmerged. No merge or production deployment was performed.
+
+
+## 2026-12-31 — Ochre ID PDF handoff visual pass verification
+- Latest branch head: `efe11fa228fe549102762eefcd62ed18bff765d8`. GitHub Actions run `52842184730`: Node regression suite **58/58 PASS**; Chrome browser QA job completed successfully.
+- Browser QA verified 1440×1000 desktop and 390×844 mobile; five desktop tabs and five mobile tabs passed; no horizontal overflow; no browser runtime exceptions. Avatar Evet/Hayır/X, country Evet/Hayır, visible-name cancellation, and mobile confirmation-bar clearance all passed.
+- Desktop and mobile screenshots were captured by the browser QA job and visually inspected. Empty-data values remain dashes; no synthetic account, game, friend, presence or cloud quota values were introduced.
+- Static verification: CSS braces 418/418; HTML duplicate IDs 0; stylesheet cache-buster points to `20261231-1`.
+- Cloudflare branch alias `https://feat-ochre-id-redesign.ochre-foundry.pages.dev/account/` is reachable, but the served stylesheet still contains the previous 34px workspace top padding and old 170px rail. The latest CSS is present in GitHub and in the CI screenshots, but the Cloudflare preview has not refreshed. Commit-specific preview hosts tested returned 404. Therefore the fresh Cloudflare preview is **not verified** and must not be represented as deployed.
+- PR #25 remains open and unmerged. No merge, production deployment, Auth/Supabase/Edge Function/API/database/RLS change, or new dependency.
+
+
+## 2026-12-31 — PDF handoff structural correction
+- User feedback confirmed the previous visual pass was not close enough to the supplied PDF. Re-opened `ochre-id-handoff.pdf` (pages 2–3 visual references; pages 4–13 detailed requirements) and compared the intended navigation/layout against the branch source.
+- Root cause: desktop workspace still used a vertical left sidebar despite the PDF requiring horizontal desktop tabs (mobile bottom tabs); a global "Ochre ID" title was also displayed above all tab pages rather than letting each tab own its heading.
+- Added a RED regression test in commit `0d51e5df82d10de81c03f46803278a535b8290be`; workflow run `52843703103` failed at the repository test step as expected before the implementation.
+- Changed desktop workspace to a compact centered column with a horizontal top tab rail; switched tab semantics to horizontal; retained mobile bottom navigation. Removed the persistent global title visually while retaining the existing sign-out action. Tightened profile banner/avatar/stat scale and reduced boxed surfaces to better match the handoff's restrained hierarchy. Updated stylesheet cache key to `20261231-2`.
+- Implementation commits: JS `2ac83992b56509f490d2f575db7b5a9f69025df6`, CSS `63389d3c2663b14ff1cb6f5f618c1c45e5b6fb6a`, account HTML `0bac1b07ac903c66dc35e1f0da75963669740f21`.
+- Auth, Supabase, Edge Functions, API, database, RLS, registration/login/password/MFA and account migration remain untouched. No new dependency. PR #25 remains open and unmerged; production was not deployed.
+- GREEN workflow result and fresh Cloudflare preview / screenshot comparison are still pending; do not mark the PDF acceptance checklist complete until desktop and mobile screenshots are reviewed against the supplied reference.
+
+
+## 2026-12-31 — PDF category-screen and pill-navigation refinement
+- User clarified the visual target: no visible global “Ochre ID” title at the top; reproduce the PDF category-by-category screen hierarchy; avoid rectangular cards where possible and use horizontal rounded controls.
+- Re-inspected the PDF reference images (pages 2–3). The reference shows five independent category screens with each screen's own heading, restrained flat content, thin separators, a bottom five-item navigation and a separate full-screen avatar picker. The earlier horizontal desktop top rail / persistent workspace treatment was not a faithful interpretation.
+- Removed the global passport heading text and hid the passport kicker/title; kept the sign-out action. Each of the five tab panels retains its own category heading. Desktop category controls are now compact horizontal rounded pills; mobile navigation is a centered floating rounded capsule with five equal items. Flattened profile/security/game/friend/cloud section surfaces where existing selectors permit, replaced card-like dividers with thin horizontal separators, and rounded interactive controls.
+- Added regression test in commit `6ed20b33927ff55dd69a43bc7b17035a7462f95f` to enforce title-free header, rounded category controls and independent category heading. CI run `52846146723` started while the test-only commit was at HEAD; final implementation commits followed and a fresh CI run is required for GREEN verification.
+- Implementation commits: CSS `b1236e5152f5fa241639d9b9460660956c2c3ba6`; JS `ff2d5f1344ae5795293b7e1aa6f80ca0be71e7f9`; account HTML cache key `20261231-3`, commit `147579c878b5582a805e7d68c941da702ddadc7f`.
+- No Auth, Supabase, Edge Functions, API, database, RLS, signup/login/password/MFA, or account data behavior changed. No dependency added. PR #25 remains open and unmerged; production was not deployed.
+- Desktop/mobile visual QA and a fresh Cloudflare preview are still required before calling the PDF acceptance criteria complete.
