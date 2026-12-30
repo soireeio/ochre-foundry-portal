@@ -222,3 +222,13 @@ test("synthetic account emails stay private and legacy account migration preserv
   assert.match(source, /client\.auth\.mfa\.challenge/);
   assert.doesNotMatch(source, /client\.auth\.updateUser\(\{\s*password/);
 });
+
+
+test("MFA challenge hides account mode switching until verification completes", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
+  const start = source.indexOf("async function beginLoginMfa");
+  const end = source.indexOf("function renderGames", start);
+  const challenge = source.slice(start, end);
+  assert.match(challenge, /\$\("#auth-mode-switch"\)\.hidden = true/);
+});
