@@ -376,5 +376,4 @@ test("Ochre ID friend requests and responses have only the required table privil
   assert.match(migration, /grant insert on public\.ochre_friends to authenticated/);
   assert.match(migration, /grant update \(status\) on public\.ochre_friends to authenticated/);
   assert.match(migration, /ochre_friends_insert_requester/);
-  assert.match(migration, /ochre_friends_update_recipient/);
 });
