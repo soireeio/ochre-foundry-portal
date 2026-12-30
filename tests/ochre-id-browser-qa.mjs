@@ -117,9 +117,11 @@ try {
   const tabResults = [];
   for (const key of ["security", "games", "friends", "cloud", "profile"]) {
     await evaluate('document.querySelector(\'.id-tab-nav [data-tab="' + key + '"]\').click()');
-    tabResults.push(await evaluate('document.querySelector("#passport-panel").dataset.activeTab === "' + key + '" && !document.querySelector(\'[data-panel="' + key + '"]\').hidden'));
+    const state = await evaluate('({active: document.querySelector("#passport-panel").dataset.activeTab, visible: !document.getElementById("' + key + '-panel").hidden})');
+    tabResults.push({ key, ...state });
   }
-  assert.ok(tabResults.every(Boolean), "All five desktop tabs must activate their own panel.");
+  console.log("TAB_QA_RESULT=" + JSON.stringify(tabResults));
+  assert.ok(tabResults.every(item => item.active === item.key && item.visible), "All five desktop tabs must activate their own panel.");
 
   await evaluate('document.querySelector(\'[data-tab="profile"]\').click()');
   const originalAvatar = await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey');
