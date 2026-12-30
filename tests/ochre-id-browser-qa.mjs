@@ -136,6 +136,7 @@ try {
   assert.ok(tabResults.every(item => item.active === item.key && item.visible), "All five desktop tabs must activate their own panel.");
 
   await evaluate('document.querySelector(\'[data-tab="profile"]\').click()');
+  await evaluate('window.ochreIDUserId="qa-user";window.ochreIDClient={from:()=>({update:()=>({eq:async()=>({error:null})})})};window.ochreIDProfile={};');
   const originalAvatar = await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey');
   await evaluate('document.querySelector("#passport-player-avatar").click()');
   await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="owl"]\').click()');
@@ -150,7 +151,7 @@ try {
   await evaluate('document.querySelector("#passport-player-avatar").click()');
   await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="cat"]\').click()');
   await evaluate('document.querySelector(".id-confirm-yes").click()');
-  assert.equal(await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey'), "cat", "Evet must save the selected local avatar.");
+  assert.equal(await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey'), "cat", "Evet must persist the selected avatar through the signed-in profile client.");
   assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true, "Evet must close the avatar picker.");
 
   const countryState = await evaluate('(() => { const select=document.querySelector("#id-country-select"); return {exists:!!select,value:select?.value,options:select?.options?.length}; })()');
