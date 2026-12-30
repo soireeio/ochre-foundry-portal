@@ -306,7 +306,7 @@ test("Ochre ID desktop tabs follow the PDF handoff with a horizontal top rail, n
 test("Ochre ID profile heading and sign-out stay aligned in the top row", async () => {
   const css = await read("../site/assets/ochre-id-redesign.css");
   const ui = await read("../site/assets/ochre-id-redesign.js");
-  assert.match(ui, /passportTitle\.textContent=key===\"profile\"\?\"Profil\"/);
+  assert.match(ui, /passportTitle\.textContent=document\.documentElement\.lang===\"en\"\?\"Profile\":\"Profil\"/);
   assert.match(css, /passport-top #sign-out\{[^}]*min-height:48px[^}]*border-radius:999px/);
   assert.match(css, /passport-top \.card-kicker\{display:none/);
   assert.match(css, /\.id-tab-button\s*\{[^}]*border-radius:\s*999px/);
