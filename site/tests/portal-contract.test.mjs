@@ -336,17 +336,17 @@ test("account registration uses a guided passwordless email verification flow",(
  assert.ok(js.includes("function setAuthStep(step)")&&js.includes("setAuthStep(2)"));
  assert.ok(css.includes(".auth-steps")&&css.includes(".auth-submit-button")&&css.includes("@media(max-width:560px)"));
 });
-test("settings expose persistent appearance, accessibility and account preferences",()=>{
- const js=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
- for(const tab of ["general","appearance","accessibility","account"])assert.ok(js.includes('data-settings-tab=\\"'+tab+'\\"'),tab+" settings tab missing");
- for(const page of ["general","appearance","accessibility","account"])assert.ok(js.includes('data-settings-page=\\"'+page+'\\"'),page+" settings page missing");
- for(const accent of ["ochre","forest","ice"])assert.ok(js.includes('data-accent=\\"'+accent+'\\"'),accent+" accent missing");
- for(const setting of ["reduce-motion","compact-interface","large-text","high-contrast","strong-focus"])assert.ok(js.includes('data-setting=\\"'+setting+'\\"'),setting+" preference missing");
- assert.ok(js.includes('localStorage.setItem("ochre-accent",selected)'));
- assert.ok(js.includes('localStorage.getItem("ochre-accent")'));
- assert.ok(js.includes('of-compact-interface')&&js.includes('of-strong-focus'));
- assert.ok(js.includes('href=\\"/account/\\"'));
- assert.ok(css.includes(".of-accent-options")&&css.includes(".of-settings-account-link")&&css.includes("body.of-strong-focus"));
+test("settings use one language selector, a fixed monochrome palette and persistent accessibility controls",()=>{
+ const js=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css"),theme=read("site/assets/ochre-global-theme.css");
+ const q=String.fromCharCode(92)+String.fromCharCode(34);
+ for(const tab of ["general","appearance","accessibility","account"])assert.ok(js.includes("data-settings-tab="+q+tab+q),tab+" settings tab missing");
+ for(const page of ["general","appearance","accessibility","account"])assert.ok(js.includes("data-settings-page="+q+page+q),page+" settings page missing");
+ assert.ok(!js.includes("data-accent="));
+ for(const setting of ["reduce-motion","compact-interface","large-text","high-contrast","strong-focus"])assert.ok(js.includes("data-setting="+q+setting+q),setting+" preference missing");
+ assert.ok(js.includes('localStorage.setItem("ochre-theme",selected)'));
+ assert.ok(js.includes('localStorage.getItem("ochre-theme")'));
+ assert.ok(css.includes(".of-palette-summary")&&css.includes(".of-settings-account-link")&&css.includes("body.of-strong-focus"));
+ assert.ok(theme.includes("--of-theme-accent:#c58b4a"));
 });
 
 
@@ -363,8 +363,9 @@ test("shared theme switch persists a dark or light 60/30/10 palette",()=>{
 
 test("settings are concise, language is selected once, and every preference confirms saving",()=>{
  const layout=read("site/assets/shared-layout.js"),css=read("site/assets/shared-layout.css");
- for(const tab of ["general","appearance","accessibility","account"])assert.ok(layout.includes('data-settings-tab=\\\\\\"'+tab+'\\\\\\"'),tab+" settings tab missing");
- assert.ok(!layout.includes('data-settings-tab=\\\\\\"news\\\\\\"'));
+ const q=String.fromCharCode(92)+String.fromCharCode(34);
+ for(const tab of ["general","appearance","accessibility","account"])assert.ok(layout.includes("data-settings-tab="+q+tab+q),tab+" settings tab missing");
+ assert.ok(!layout.includes("data-settings-tab="+q+"news"+q));
  assert.ok(layout.includes("data-set-language"));
  assert.ok(!layout.includes("of-mobile-language"));
  assert.ok(layout.includes("of-settings-toast"));
