@@ -377,3 +377,16 @@ test("Ochre ID friend requests and responses have only the required table privil
   assert.match(migration, /grant update \(status\) on public\.ochre_friends to authenticated/);
   assert.match(migration, /ochre_friends_insert_requester/);
 });
+
+test("Ochre ID workspace starts higher and keeps tab and action controls geometrically aligned", async () => {
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(css, /\.account-layout\{[^}]*padding:10px 0 110px/);
+  assert.match(css, /\.id-workspace-shell\{[^}]*grid-template-columns:176px minmax\(0,1fr\);[^}]*gap:28px/);
+  assert.match(css, /\.id-tab-button\{[^}]*min-height:48px;[^}]*justify-content:flex-start/);
+  assert.match(css, /\.id-tab-button svg\{[^}]*display:block/);
+  assert.match(css, /\.id-mobile-tab\{[^}]*min-height:52px/);
+  assert.match(css, /\.id-workspace-shell button:not\(\.id-tab-button\)/);
+  assert.match(css, /\.id-workspace-shell :is\(button,input,select,textarea\):focus-visible/);
+  assert.match(css, /\.id-profile-settings > \.id-save-privacy/);
+  assert.match(css, /\.friend-search-row\{[^}]*align-items:stretch/);
+});
