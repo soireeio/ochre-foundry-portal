@@ -225,3 +225,12 @@ test("Ochre ID friend grouping handles Turkish and English labels without invent
   assert.match(ui, /Çevrimiçi durumu bağlı değil/);
   assert.match(css, /\.id-presence-dot/);
 });
+
+
+test("Ochre ID game detail uses only recorded session data and has a close action", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  assert.match(ui, /id-game-playtime/);
+  assert.match(ui, /id-game-last-played/);
+  assert.match(ui, /id-game-return/);
+  assert.match(ui, /activity-row/);
+});

@@ -29,7 +29,7 @@ const title=$("#passport-title",passport);if(title)title.textContent="Ochre ID";
 const intro=$(".account-intro"),footnote=$(".account-footnote");if(intro)intro.hidden=true;if(footnote)footnote.hidden=true;
 passport.classList.add("id-workspace");
 const shell=make("div","id-workspace-shell"),nav=make("nav","id-tab-nav"),content=make("div","id-tab-content");
-nav.setAttribute("aria-label","Ochre ID bölümleri");
+nav.setAttribute("aria-label","Ochre ID bölümleri");nav.setAttribute("role","tablist");nav.setAttribute("aria-orientation","vertical");
 const defs=[
 ["profile","Profil","profile-panel","M4 4h16v16H4z M8 9h8M8 13h5"],
 ["security","Güvenlik","security-panel","M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"],
@@ -38,9 +38,9 @@ const defs=[
 ["cloud","Bulut","cloud-panel","M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Zm5-7v8m-3-3 3 3 3-3"]];
 const panels=new Map(),buttons=new Map();
 defs.forEach(([key,label,id,path],i)=>{
-const b=make("button","id-tab-button");b.type="button";b.dataset.tab=key;b.setAttribute("aria-controls",id);b.setAttribute("aria-selected",String(i===0));
+const b=make("button","id-tab-button");b.type="button";b.dataset.tab=key;b.setAttribute("role","tab");b.setAttribute("aria-label",label);b.setAttribute("aria-controls",id);b.setAttribute("aria-selected",String(i===0));b.tabIndex=i===0?0:-1;
 b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+label+'</span>';nav.append(b);buttons.set(key,b);
-const p=make("section","id-tab-panel");p.id=id;p.dataset.panel=key;p.hidden=i!==0;p.setAttribute("aria-labelledby",id+"-heading");
+const p=make("section","id-tab-panel");p.id=id;p.dataset.panel=key;p.hidden=i!==0;p.setAttribute("role","tabpanel");p.tabIndex=0;p.setAttribute("aria-labelledby",id+"-heading");
 const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading";hd.append(h);p.append(hd);content.append(p);panels.set(key,p);
 });
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
@@ -102,8 +102,8 @@ if($("#mfa-state"))new MutationObserver(tipSync).observe($("#mfa-state"),{childL
 }
 const search=make("label","id-search-wrap");search.innerHTML='<span class="id-search-icon" aria-hidden="true">⌕</span><input id="id-game-search" type="search" placeholder="Kütüphanende ara…" aria-label="Oyun ara">';
 if(gameSec){const list=$(".game-list",gameSec);if(list){gameSec.insertBefore(search,list);const recent=make("div","id-recent-shelf");recent.innerHTML="<div><strong>Son Oynanan</strong><span>Oyun verisi bağlanınca dolacak.</span></div>";gameSec.insertBefore(recent,list);}}
-const gameModal=make("div","id-game-detail");gameModal.hidden=true;gameModal.setAttribute("role","dialog");gameModal.setAttribute("aria-modal","true");gameModal.setAttribute("aria-label","Oyun ayrıntıları");gameModal.innerHTML='<div class="id-sheet-backdrop" data-close-game></div><div class="id-game-sheet"><button type="button" class="id-sheet-close" data-close-game aria-label="Kapat">×</button><span class="id-sheet-kicker">OYUN KÜTÜPHANESİ</span><h3 id="id-game-title"></h3><p id="id-game-meta"></p></div>';document.body.append(gameModal);
-if(gameSec)gameSec.addEventListener("click",e=>{const card=e.target.closest(".game-card");if(!card)return;$("#id-game-title",gameModal).textContent=$("h4",card)?.textContent||"Oyun";$("#id-game-meta",gameModal).textContent=[...card.querySelectorAll("p,.game-state")].map(n=>n.textContent.trim()).filter(Boolean).join(" · ")||"Oyun verisi bağlanınca dolacak.";gameModal.hidden=false;});
+const gameModal=make("div","id-game-detail");gameModal.hidden=true;gameModal.setAttribute("role","dialog");gameModal.setAttribute("aria-modal","true");gameModal.setAttribute("aria-label","Oyun ayrıntıları");gameModal.innerHTML='<div class="id-sheet-backdrop" data-close-game></div><div class="id-game-sheet"><button type="button" class="id-sheet-close" data-close-game aria-label="Kapat">×</button><span class="id-sheet-kicker">OYUN KÜTÜPHANESİ</span><h3 id="id-game-title"></h3><p id="id-game-meta"></p><div class="id-game-session-meta"><p id="id-game-playtime">Son oturum süresi: -</p><p id="id-game-last-played">Son oynama: -</p></div><button type="button" class="id-game-return" data-close-game>Kütüphaneye dön</button></div>';document.body.append(gameModal);
+if(gameSec)gameSec.addEventListener("click",e=>{const card=e.target.closest(".game-card");if(!card)return;$("#id-game-title",gameModal).textContent=$("h4",card)?.textContent||"Oyun";const title=$("#id-game-title",gameModal).textContent;$("#id-game-meta",gameModal).textContent=[...card.querySelectorAll("p,.game-state")].map(n=>n.textContent.trim()).filter(Boolean).join(" · ")||"Oyun verisi bağlanınca dolacak.";const session=[...document.querySelectorAll("#activity-list .activity-row")].find(row=>(row.querySelector("strong")?.textContent||"").trim()===title);$("#id-game-playtime",gameModal).textContent="Son oturum süresi: "+(session?.querySelector("small")?.textContent?.trim()||"-");$("#id-game-last-played",gameModal).textContent="Son oynama: "+(session?.querySelector("span")?.textContent?.trim()||"-");gameModal.hidden=false;});
 gameModal.addEventListener("click",e=>{if(e.target.closest("[data-close-game]"))gameModal.hidden=true;});
 $("#id-game-search").addEventListener("input",e=>{const q=e.target.value.trim().toLocaleLowerCase("tr-TR");document.querySelectorAll("#games-list .game-card").forEach(card=>card.hidden=!card.textContent.toLocaleLowerCase("tr-TR").includes(q));});
 if($("#friend-search-form")){const active=make("div","id-active-friends");active.innerHTML="<strong>Aktif Şimdi</strong><p>Çevrimiçi durum bilgisi bağlı değil.</p>";$("#friend-search-form").after(active);active.after(make("p","id-data-note","Arkadaş listesi gerçek hesap verisinden yüklenir. Çevrimiçi durumları için presence servisi bağlı değil."));}
@@ -111,8 +111,9 @@ const friendList=$("#friends-list");
 if(friendList)new MutationObserver(()=>{
  if(friendList.querySelector(".id-friend-group"))return;
  const rows=[...friendList.querySelectorAll(".friend-row")];if(!rows.length)return;
- const incoming=rows.filter(row=>(row.querySelector(".friend-state")?.textContent||"").includes("GELEN İSTEK"));
- const accepted=rows.filter(row=>(row.querySelector(".friend-state")?.textContent||"").includes("ARKADAŞ"));
+ rows.forEach(row=>{if(!row.querySelector(".id-presence-dot")){const dot=make("span","id-presence-dot");dot.setAttribute("role","img");dot.setAttribute("aria-label",document.documentElement.lang==="en"?"Presence unavailable":"Çevrimiçi durumu bağlı değil");row.querySelector(".friend-identity")?.append(dot);}});
+ const incoming=rows.filter(row=>/INCOMING REQUEST|GELEN İSTEK/i.test(row.querySelector(".friend-state")?.textContent||""));
+ const accepted=rows.filter(row=>/FRIEND|ARKADAŞ/i.test(row.querySelector(".friend-state")?.textContent||""));
  const other=rows.filter(row=>!incoming.includes(row)&&!accepted.includes(row));
  const groups=[["Gelen İstekler",incoming],["Arkadaşların",accepted],["Diğer",other]].filter(([,items])=>items.length);
  friendList.replaceChildren();
@@ -158,11 +159,14 @@ input?.addEventListener("input",()=>{if(input.value.trim()===savedName){hideConf
 if(status)new MutationObserver(()=>{const s=status.textContent||"";if(s.includes("güncellendi")||s.includes("updated")){savedName=input.value;if(playerName)playerName.textContent=savedName||"Oyuncu";hideConfirm();}}).observe(status,{childList:true,characterData:true,subtree:true});
 if(playerName)new MutationObserver(()=>{savedName=input?.value||savedName;}).observe(playerName,{childList:true,characterData:true,subtree:true});
 }
-function activate(key){panels.forEach((p,k)=>{const active=k===key;p.hidden=!active;p.classList.toggle("is-active",active);buttons.get(k)?.setAttribute("aria-selected",String(active));buttons.get(k)?.classList.toggle("is-active",active);});passport.dataset.activeTab=key;syncMobile();}
+function activate(key){panels.forEach((p,k)=>{const active=k===key;p.hidden=!active;p.classList.toggle("is-active",active);const button=buttons.get(k);button?.setAttribute("aria-selected",String(active));if(button)button.tabIndex=active?0:-1;button?.classList.toggle("is-active",active);});passport.dataset.activeTab=key;syncMobile();}
+function moveTab(event,container){const current=event.target.closest("[data-tab]");if(!current)return;const keys=defs.map(item=>item[0]);let index=keys.indexOf(current.dataset.tab);if(event.key==="ArrowRight"||event.key==="ArrowDown")index=(index+1)%keys.length;else if(event.key==="ArrowLeft"||event.key==="ArrowUp")index=(index-1+keys.length)%keys.length;else if(event.key==="Home")index=0;else if(event.key==="End")index=keys.length-1;else return;event.preventDefault();const key=keys[index];activate(key);const target=container.querySelector('[data-tab="'+key+'"]');target?.focus();}
+nav.addEventListener("keydown",event=>moveTab(event,nav));
 nav.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)activate(b.dataset.tab);});
-const mobile=make("nav","id-mobile-nav");mobile.setAttribute("aria-label","Ochre ID alt gezinme");
-defs.forEach(([key])=>{const b=make("button","id-mobile-tab");b.type="button";b.dataset.tab=key;b.innerHTML=buttons.get(key).innerHTML;b.addEventListener("click",()=>activate(key));mobile.append(b);});document.body.append(mobile);mobile.hidden=passport.hidden;
-function syncMobile(){mobile.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===passport.dataset.activeTab;b.classList.toggle("is-active",active);b.setAttribute("aria-current",active?"page":"false");});}
+const mobile=make("nav","id-mobile-nav");mobile.setAttribute("aria-label","Ochre ID alt gezinme");mobile.setAttribute("role","tablist");mobile.setAttribute("aria-orientation","horizontal");
+defs.forEach(([key])=>{const b=make("button","id-mobile-tab");b.type="button";b.dataset.tab=key;b.setAttribute("role","tab");b.setAttribute("aria-label",defs.find(item=>item[0]===key)?.[1]||key);b.setAttribute("aria-controls",defs.find(item=>item[0]===key)?.[2]||"");b.innerHTML=buttons.get(key).innerHTML;b.addEventListener("click",()=>activate(key));mobile.append(b);});document.body.append(mobile);mobile.hidden=passport.hidden;
+function syncMobile(){mobile.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===passport.dataset.activeTab;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});}
+mobile.addEventListener("keydown",event=>moveTab(event,mobile));
 activate("profile");
 function onPassport(){mobile.hidden=passport.hidden;if(passport.hidden)return;const input=$("#display-name");if(input?.value)savedName=input.value;renderAvatar(currentAvatar);if(currentCountry)setCountry(currentCountry);}
 new MutationObserver(onPassport).observe(passport,{attributes:true,attributeFilter:["hidden"]});if(!passport.hidden)onPassport();
