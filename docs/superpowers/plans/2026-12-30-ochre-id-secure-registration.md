@@ -82,7 +82,7 @@ This plan is code-complete only after Tasks 1–3 pass. Public registration is o
 - Preserved existing TOTP/MFA challenge and enrollment code.
 - Hid account-mode switching while the MFA challenge is pending; corrected the signed-out shortcut to focus `#auth-username`.
 
-### Task 3 — Security verification and backend deployment: complete; site publication pending
+### Task 3 — Security verification, backend deployment and production merge: complete; live verification pending
 - Confirmed RLS and grants on all three auth support tables; anon/authenticated access is absent, service_role only.
 - Confirmed both auth RPCs are executable only by service_role and are not SECURITY DEFINER.
 - Confirmed the applied rate-limit constraint already includes `change_password`; no duplicate migration is needed.
