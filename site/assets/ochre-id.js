@@ -624,7 +624,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       }
     } catch (error) {
       const code = error?.message || "service_unavailable";
-      setStatus("#auth-status", authErrorText(code), authErrorText(code));
+      const message = authErrorText(code);\n      if (currentUser) setStatus("#recovery-codes-status", message, message);\n      else setStatus("#auth-status", message, message);
     } finally {
       button.disabled = false;
       button.removeAttribute("aria-busy");
@@ -984,7 +984,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       setStatus("#claim-status", "Eski hesabın aynı oyuncu kimliği korunarak Ochre ID'ye yükseltildi.", "Your existing account was upgraded to Ochre ID without changing its player identity.");
     } catch (error) {
       const code = error?.message || "service_unavailable";
-      setStatus("#claim-status", authErrorText(code), authErrorText(code));
+      const message = authErrorText(code);\n      if (currentUser?.app_metadata?.auth_mode === "ochre_username_password") setStatus("#recovery-codes-status", message, message);\n      else setStatus("#claim-status", message, message);
     } finally {
       button.disabled = false;
     }
