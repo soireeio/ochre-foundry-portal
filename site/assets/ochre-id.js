@@ -864,7 +864,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       game_sessions: sessions.data || [],
       achievements: achievements.data || [],
       connected_platforms: platformAccounts.data || [],
-      player_stats: stats.data
+      player_stats: stats.data,
+      blocked_players: blocks.error ? [] : (blocks.data || []),
+      security_events: securityEvents.error ? [] : (securityEvents.data || []),
+      cloud_usage: cloudUsage.error ? null : cloudUsage.data
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
