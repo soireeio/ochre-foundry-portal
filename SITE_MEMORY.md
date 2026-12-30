@@ -616,3 +616,10 @@ Updated: 2026-12-29
 - Kaydırma göstergesinde küçük dekoratif drop-shadow ve dolum gölgesi kaldırıldı; gösterge paint/layout containment aldı. Scroll frame'inde yalnızca önceden ölçülmüş aralıkla transform güncelleniyor; belge yüksekliği scroll callback'inde okunmuyor.
 - Hesap ilerleme adımları eşit kolonlarda ortalandı. Sayı biçimi 1/2/3 oldu; tamamlanan adım yeşil onay işaretine dönüşüyor ve bağlantı çizgisi yeşil animasyonla sonraki daireye ilerliyor.
 - Kaynak sözleşme testleri eklendi. Gerçek tarayıcı/FPS doğrulaması henüz yapılmadı; PR #21 taslak, production merge/deploy yapılmadı.
+
+
+## 2026-12-30 — İlerleme göstergesi sınırı ve hesap adımları
+- Kaydırma dolumu artık JS tarafından hesaplanan ilerleme oranını CSS değişkenine de yazar; dolum çizgisi ölçülü iz içinde kalır ve en alta gelindiğinde tam olarak iz sınırında biter. Alt kök motifi kendi kutusunun içine alındı.
+- Ayar çarkı 8 eşit dişli, merkez deliği olan simetrik bir SVG geometrisiyle yeniden çizildi; 24×24 görünüm alanının dışına taşan koordinat bırakılmadı.
+- Hesap adımları tek sütunlu işaretçi/başlık/açıklama düzenine geçirildi; eski iki sütunlu grid yerleşimi kaldırıldı. Numaralar dairelerin ortasında, başlık ve açıklamalar altlarında merkezli. Tamamlanan adımlar yeşil ✓ olur; bağlantı çizgisi CSS değişkeniyle bir sonraki adıma ilerler.
+- Yeni kaynak sözleşme testi eklendi. Tarayıcı ekran görüntüsü ve gerçek cihaz FPS ölçümü hâlâ yapılmadı; üretim dalına merge/deploy yapılmadı.
