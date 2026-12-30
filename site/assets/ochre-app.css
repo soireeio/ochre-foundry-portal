@@ -520,6 +520,6 @@ body.ochre-app{background:linear-gradient(145deg,#111410 0%,#0d100e 58%,#12110e 
 @media(max-width:680px){.founder-layout{grid-template-columns:1fr}.founder-emblem{width:132px;height:132px}}
 
 
-/* Kokvara Oath preview uses the same optical mark size as the upcoming-project question mark. */
-.preview-game-icon img.preview-tree-mark{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;object-fit:contain;object-position:center;padding:0;margin:0;background:transparent}
+/* Original Kokvara Oath emblem: match the wolf mark treatment and question-mark footprint. */
+.preview-game-icon img.preview-tree-mark{display:block;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;object-fit:contain;object-position:center;padding:0;margin:auto;background:transparent;mix-blend-mode:screen;filter:drop-shadow(0 2px 5px #0009)}
 @media(max-width:680px){.preview-game-icon img.preview-tree-mark{width:38px;height:38px;min-width:38px;min-height:38px;max-width:38px;max-height:38px}}
