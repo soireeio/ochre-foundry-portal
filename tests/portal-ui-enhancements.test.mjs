@@ -340,16 +340,16 @@ test("Ochre ID profile uses one avatar action, capsule-only hero, and accessible
   const css = await read("../site/assets/ochre-id-redesign.css");
   const html = await read("../site/account/index.html");
 
-  assert.equal((css.match(/\\.id-profile-hero\\s*\\{/g) || []).length, 3);
-  assert.equal((css.match(/\\.id-profile-settings\\s*\\{/g) || []).length, 1);
-  assert.doesNotMatch(css, /\\.id-profile-hero\\s*\\{[^}]*border:\\s*1px solid var\\(--id-line\\)[^}]*border-radius:\\s*13px/);
-  assert.doesNotMatch(css, /#profile-panel\\s+\\.id-profile-bio-preview[^}]*border-radius:\\s*22px/);
-  assert.match(css, /#profile-panel\\s+\\.id-profile-bio-preview\\{[^}]*border-radius:\\s*999px/);
-  assert.match(css, /#profile-panel\\s+\\.id-country-line\\{[^}]*min-height:\\s*44px/);
-  assert.match(css, /#profile-panel\\s+\\.id-profile-bio-save\\{[^}]*min-height:\\s*44px/);
-  assert.match(css, /#profile-panel\\s+\\.id-avatar-button\\{[^}]*min-width:\\s*44px[^}]*min-height:\\s*44px/);
+  assert.equal((css.match(/\.id-profile-hero\s*\{/g) || []).length, 3);
+  assert.equal((css.match(/\.id-profile-settings\s*\{/g) || []).length, 1);
+  assert.doesNotMatch(css, /\.id-profile-hero\s*\{[^}]*border:\s*1px solid var\(--id-line\)[^}]*border-radius:\s*13px/);
+  assert.doesNotMatch(css, /#profile-panel\s+\.id-profile-bio-preview[^}]*border-radius:\s*22px/);
+  assert.match(css, /#profile-panel\s+\.id-profile-bio-preview\{[^}]*border-radius:\s*999px/);
+  assert.match(css, /#profile-panel\s+\.id-country-line\{[^}]*min-height:\s*44px/);
+  assert.match(css, /#profile-panel\s+\.id-profile-bio-save\{[^}]*min-height:\s*44px/);
+  assert.match(css, /#profile-panel\s+\.id-avatar-button\{[^}]*min-width:\s*44px[^}]*min-height:\s*44px/);
   assert.doesNotMatch(ui, /id-avatar-edit|Avatarı Değiştir/);
-  assert.doesNotMatch(ui, /avatarRow|profileSettings\\.append\\(avatarRow/);
-  assert.match(ui, /avatarButton\\)avatarButton\\.addEventListener\\("click",openAvatar\\)/);
-  assert.match(html, /ochre-id-redesign\\.css\\?v=20261231-profile-4/);
+  assert.doesNotMatch(ui, /avatarRow|profileSettings\.append\(avatarRow/);
+  assert.match(ui, /avatarButton\)avatarButton\.addEventListener\("click",openAvatar\)/);
+  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-4/);
 });
