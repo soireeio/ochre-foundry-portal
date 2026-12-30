@@ -209,3 +209,15 @@ test("new passwords require 12 characters, all character groups and stay within 
   assert.equal(validateNewPassword("A".repeat(12) + "1!"), false);
   assert.equal(validateNewPassword("Abcdefghijk1!" + "ş".repeat(30)), false);
 });
+
+
+test("synthetic account emails stay private and legacy account migration preserves MFA", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
+  assert.match(source, /user\.app_metadata\?\.auth_mode === "ochre_username_password"/);
+  assert.match(source, /\$\("#account-email"\)\.hidden = syntheticEmail \|\| !user\.email/);
+  assert.match(source, /\$\("#email-change-form"\)\.hidden = syntheticEmail/);
+  assert.match(source, /\$\("#claim-account-form"\)\.hidden = usernameAuth/);
+  assert.match(source, /client\.auth\.mfa\.challenge/);
+  assert.doesNotMatch(source, /client\.auth\.updateUser\(\{\s*password/);
+});
