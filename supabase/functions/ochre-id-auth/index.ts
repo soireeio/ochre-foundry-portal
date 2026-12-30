@@ -117,13 +117,13 @@ Deno.serve(async (req) => {
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_request" }, 400, origin);
   const action = String(body.action ?? "");
   const username = normalizeUsername(body.username);
-  if (!username && action !== "generate_recovery_codes" && action !== "change_password") return json({ error: "invalid_input" }, 400, origin);
+  if (!username && action !== "generate_recovery_codes" && action !== "change_password") return json({ error: "invalid_username" }, 400, origin);
 
   try {
     if (action === "register") {
       if (!validNewPassword(body.password)) return json({ error: "password_policy" }, 400, origin);
       const displayName = String(body.display_name ?? username).trim() || username;
-      if (displayName.length < 2 || displayName.length > 24) return json({ error: "invalid_input" }, 400, origin);
+      if (displayName.length < 2 || displayName.length > 24) return json({ error: "invalid_display_name" }, 400, origin);
       if (!await consumeRateLimit(req, "register", "all", 5, 86400)) return json({ error: "rate_limited" }, 429, origin);
       if (await isPwnedPassword(body.password)) return json({ error: "password_compromised" }, 400, origin);
       const email = loginEmail(username);
