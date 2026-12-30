@@ -485,3 +485,10 @@ body.of-theme-light .password-visibility{color:#8c572b}
 body.of-theme-light .of-account-skeleton{background:#f2f2ef}
 body.of-theme-light .of-account-skeleton-card{background:#fff;border-color:rgba(0,0,0,.13)}
 body.of-theme-light .of-account-skeleton-intro span,body.of-theme-light .of-account-skeleton-intro strong,body.of-theme-light .of-account-skeleton-intro i,body.of-theme-light .of-account-skeleton-card span,body.of-theme-light .of-account-skeleton-card strong,body.of-theme-light .of-account-skeleton-card i,body.of-theme-light .of-account-skeleton-card b{background:linear-gradient(100deg,#00000008 20%,#00000014 38%,#00000008 58%);background-size:220% 100%}
+
+/* Compact account entry layout after removing the redundant ecosystem introduction. */
+body.of-account-page .account-layout{width:min(760px,calc(100% - 40px));grid-template-columns:minmax(0,1fr);justify-content:center;gap:28px;padding-top:64px}
+body.of-account-page .account-card{grid-column:1;max-width:none;width:100%;padding:34px}
+body.of-account-page .passport-card,body.of-account-page .account-footnote{grid-column:1}
+@media(max-width:850px){body.of-account-page .account-layout{width:min(680px,calc(100% - 36px));grid-template-columns:1fr;padding-top:42px}body.of-account-page .account-card{padding:27px 22px}}
+@media(prefers-reduced-motion:reduce){.of-theme-toggle,.of-theme-icon,.of-theme-ornament{transition:none!important;animation:none!important}}
