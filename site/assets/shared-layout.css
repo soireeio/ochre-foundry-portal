@@ -358,6 +358,7 @@ body.of-theme-light .of-theme-icon-sun{opacity:1;transform:rotate(0) scale(1)}
  .of-global-nav.is-open{display:flex!important}
  .of-global-nav a{display:flex;align-items:center;min-height:54px;padding:0 8px;border-bottom:1px solid rgba(255,255,255,.1);font-size:.72rem;letter-spacing:.1em}
  .of-global-actions{gap:7px}
+ body.of-menu-open .of-account-link{opacity:0;pointer-events:none}
  .of-account-link{min-height:40px;padding:0 10px;font-size:.56rem;letter-spacing:.07em}
  .of-theme-toggle,.of-settings-trigger,.of-global-header .menu-toggle{width:40px;height:40px;min-width:40px;flex:0 0 40px}
  .of-global-header .menu-toggle{display:inline-flex!important;align-items:center;justify-content:center}
