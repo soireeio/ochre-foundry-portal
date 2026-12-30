@@ -111,8 +111,8 @@ if(!client||!uid){settingsStatus.textContent="Hesap bağlantısı hazır değil.
 const {error}=await client.from("ochre_profiles").update(patch).eq("user_id",uid);
 if(error){settingsStatus.textContent="Ayar kaydedilemedi. Sunucu migration'ı henüz uygulanmamış olabilir.";return false;}
 window.ochreIDProfile={...(window.ochreIDProfile||{}),...patch};
-if(Object.prototype.hasOwnProperty.call(patch,"show_presence")){
-if(patch.show_presence===true){await client.from("ochre_player_presence").upsert({user_id:uid,last_seen_at:new Date().toISOString()},{onConflict:"user_id"});if(!window.ochreIDPresenceTimer)window.ochreIDPresenceTimer=window.setInterval(async()=>{if(document.visibilityState==="visible"&&window.ochreIDProfile?.show_presence===true)await client.from("ochre_player_presence").upsert({user_id:uid,last_seen_at:new Date().toISOString()},{onConflict:"user_id"});},45000);}
+if(Object.prototype.hasOwnProperty.call(patch,"show_presence")||Object.prototype.hasOwnProperty.call(patch,"profile_visibility")){
+const presenceOn=window.ochreIDProfile.show_presence===true&&window.ochreIDProfile.profile_visibility!=="private";if(presenceOn){await client.from("ochre_player_presence").upsert({user_id:uid,last_seen_at:new Date().toISOString()},{onConflict:"user_id"});if(!window.ochreIDPresenceTimer)window.ochreIDPresenceTimer=window.setInterval(async()=>{if(document.visibilityState==="visible"&&window.ochreIDProfile?.show_presence===true&&window.ochreIDProfile?.profile_visibility!=="private")await client.from("ochre_player_presence").upsert({user_id:uid,last_seen_at:new Date().toISOString()},{onConflict:"user_id"});},45000);}
 else{await client.from("ochre_player_presence").delete().eq("user_id",uid);if(window.ochreIDPresenceTimer){clearInterval(window.ochreIDPresenceTimer);window.ochreIDPresenceTimer=null;}}
 }
 settingsStatus.textContent="Ayarlar kaydedildi.";return true;
