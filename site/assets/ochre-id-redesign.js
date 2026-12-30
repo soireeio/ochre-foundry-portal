@@ -109,6 +109,7 @@ const xpValue=make("span","id-xp-value","0 XP");
 levelRow.append(levelValue,xpValue);
 const xpTrack=make("div","id-xp-track"),xpFill=make("span","");xpTrack.append(xpFill);
 statsShell.append(statGrid,levelRow,xpTrack);profile.append(statsShell);
+if(profileForm){const idRow=$("#id-player-id-row");if(idRow)profile.insertBefore(idRow,profileForm);profile.insertBefore(warningRow,profileForm);profile.insertBefore(statsShell,profileForm);}
 if(stats)stats.hidden=true;
 const syncProfileStats=()=>{
  statValueNodes.forEach(({source,value,selector})=>{
