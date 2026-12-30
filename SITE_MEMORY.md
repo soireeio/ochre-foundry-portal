@@ -757,3 +757,5 @@ Updated: 2026-12-29
 
 - Ek yerleşim düzeltmesi: profil durum etiketi artık grid içinde kendi kapsül satırına sabitlendi; avatar, kimlik metni, aktif durumu ve avatar düzenleme eylemi ayrı grid alanlarında. CSS cache key 20261231-profile-3 olarak yenilendi. Son HEAD: 34f425f9c468009b03a512fb47ca1c6f6245862e.
 - Son kaynak doğrulaması bu committen sonra yeniden yapılmalı. CI ve Cloudflare Pages preview halen doğrulanmadı; ücretli browser QA cüzdanı kullanılmadı.
+
+- Final cache-key alignment: both ochre-id-redesign.js and ochre-id-redesign.css now use 20261231-profile-3. Account HTML cache update commit: 4672d88ca26ef0f3897bfd76f1cc0cbfa51cb20a. Latest memory update records the state before this final HTML cache-only commit.
