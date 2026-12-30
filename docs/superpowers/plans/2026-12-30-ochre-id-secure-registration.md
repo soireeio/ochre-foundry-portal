@@ -10,7 +10,7 @@
 - Keep HIBP screening fail-closed, server-side, k-anonymity only.
 - Keep trusted-IP-only rate limiting and service_role-only database access.
 - Preserve existing MFA/TOTP UI and the current compact account-page layout.
-- Do not deploy the Edge Function or merge to the Cloudflare production branch in this plan.
+- Do not toggle Supabase public signup. Edge Function deployment and production merge require explicit user approval; approval to continue and publish was given on 2026-12-30.
 
 ## Task 1 — Harden the deployed Edge Function source
 **Files:** `supabase/functions/ochre-id-auth/index.ts`, `tests/ochre-id-auth-core.test.mjs`
@@ -43,12 +43,12 @@
 
 1. Recheck Supabase table grants, RLS and rate-limit RPC privileges.
 2. Confirm the applied migration already allows `change_password`; do not apply a duplicate migration.
-3. Confirm deployed Edge Function version and record that the source update is still pending deployment.
+3. After explicit approval, deploy the updated Edge Function and verify its active version/configuration.
 4. Run all repository tests and JavaScript syntax/CSS balance checks.
 5. Update `SITE_MEMORY.md` with findings, completed work and explicit pending deployment steps.
-6. Create a draft PR against `ochre-foundry-portal`; do not merge or deploy.
+6. Create PR against `ochre-foundry-portal`; after approval, deploy the Edge Function first, then merge/publish the site.
 
-**Expected:** code and tests are ready for review, production remains unchanged, and the remaining deployment/security gate is explicit.
+**Expected:** server and browser source are hardened, tests are green, Edge Function deployment is verified, and the remaining site/E2E verification gate is explicit.
 
 ## Review focus
 - Existing Auth users without an Ochre handle; claim must preserve the same UID.
@@ -69,6 +69,7 @@ This plan is code-complete only after Tasks 1–3 pass. Public registration is o
 - Added `validNewPassword`: 12+ Unicode characters, 72 UTF-8 byte maximum, lowercase, uppercase, numeric and symbol classes.
 - Applied it to register, claim, recovery and password change. Username login retains the legacy 8–72 policy.
 - Password change now requires a verified session but no longer requires a username field or a handle lookup.
+- `claim`, `change_password` and `generate_recovery_codes` verify the exact bearer token and require AAL2 when the user has a verified MFA factor; factor lookup errors fail closed.
 - HIBP screening remains before account/password mutation and before recovery-code consumption.
 
 ### Task 2 — Account UI source: complete
@@ -79,8 +80,9 @@ This plan is code-complete only after Tasks 1–3 pass. Public registration is o
 - Removed direct browser calls to Auth signup, OTP signup, email password reset and password update.
 - Hid synthetic `.invalid` emails; retained legacy email editing only for real-email accounts.
 - Preserved existing TOTP/MFA challenge and enrollment code.
+- Hid account-mode switching while the MFA challenge is pending; corrected the signed-out shortcut to focus `#auth-username`.
 
-### Task 3 — Security verification: source-complete, production gate pending
+### Task 3 — Security verification and backend deployment: complete; site publication pending
 - Confirmed RLS and grants on all three auth support tables; anon/authenticated access is absent, service_role only.
 - Confirmed both auth RPCs are executable only by service_role and are not SECURITY DEFINER.
 - Confirmed the applied rate-limit constraint already includes `change_password`; no duplicate migration is needed.
