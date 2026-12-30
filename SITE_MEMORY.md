@@ -539,3 +539,6 @@ Updated: 2026-12-29
 ## 2026-12-30 — Fix Ulukayin transparency filter
 - Corrected the preview SVG alpha matrix: the prior coefficients produced near-zero alpha for the entire image, making the tree disappear. The new matrix preserves RGB and computes alpha from image brightness, removing near-black background pixels while retaining the brighter tree artwork.
 - Previous source-level validation did not test rendered alpha output; do not treat the icon as visually verified until browser screenshot QA confirms the result.
+
+
+- 2026-12-30 — Kokvara Oath ağacı görünürlük kök nedeni düzeltmesi: Önizleme kartı ağacı, dışarıdaki JPG dosyasını `<image href>` ile çağıran SVG wrapper üzerinden yüklemeye çalışıyordu. SVG bir HTML `<img>` olarak açıldığında tarayıcılar güvenlik nedeniyle iç içe dış kaynak görselini göstermeyebilir; bu, ağacın tamamen kaybolmasına yol açıyordu. Önizleme artık orijinal JPG'yi doğrudan yüklüyor; karanlık zemin `mix-blend-mode: screen` ile kart zeminine karıştırılıyor ve ağaç görseli 44px yerine ikon alanının tamamını kullanıyor. Kaynak kod değişti; gerçek tarayıcı görüntüsü ve dağıtım doğrulaması hâlâ yapılmadı.
