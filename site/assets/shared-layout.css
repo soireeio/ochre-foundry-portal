@@ -511,3 +511,9 @@ body.of-account-page .of-brand-copy{display:none!important}
 @media(prefers-reduced-motion:reduce){
   .of-settings-toast{transition:none!important;animation:none!important}
 }
+
+
+/* Keep the progress fill inside its measured track at every scroll position. */
+.of-scroll-progress-fill{height:auto;max-height:none;bottom:22px;transform:scaleY(var(--of-scroll-progress,0));transform-origin:top}
+.of-scroll-progress-root{bottom:3px}
+@media(max-width:767px){.of-scroll-progress-fill{bottom:18px}}
