@@ -763,11 +763,19 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   });
 
   $("#copy-player-id").addEventListener("click", async () => {
+    const button = $("#copy-player-id");
     const playerId = $("#player-id").textContent.trim();
     if (!playerId || playerId === "OCH-") return;
     try {
       await navigator.clipboard.writeText(playerId);
-      $("#copy-player-id").textContent = copy("Kopyalandı", "Copied");
+      button.dataset.copied = "true";
+      button.setAttribute("aria-label", copy("Kopyalandı", "Copied"));
+      button.title = copy("Kopyalandı", "Copied");
+      window.setTimeout(() => {
+        delete button.dataset.copied;
+        button.setAttribute("aria-label", copy("Ochre ID kimliğini kopyala", "Copy Ochre ID"));
+        button.title = copy("Ochre ID kimliğini kopyala", "Copy Ochre ID");
+      }, 1400);
     } catch (_) {
       setStatus("#dashboard-status", "Oyuncu ID'si kopyalanamadı. Kimliği seçerek kopyalayabilirsin.", "Could not copy the player ID. Select it and copy manually.");
     }
@@ -914,6 +922,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     $("#passport-player-name").textContent = passportName;
     $("#passport-player-avatar").textContent = initialsFor(passportName) || "O";
     setStatus("#profile-status", "Profilin güncellendi.", "Your profile has been updated.");
+    document.dispatchEvent(new CustomEvent("ochre-profile-saved", { detail: { displayName } }));
   });
 
   const passwordInput = $("#game-password");
