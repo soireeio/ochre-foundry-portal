@@ -49,7 +49,10 @@ const identity=$("#identity-section"),stats=$(".player-stats",passport),profileF
 if(identity)profile.append(identity);if(stats)profile.append(stats);if(profileForm)profile.append(profileForm);
 if(sec)security.append(sec);if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
-if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
+if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);
+if(cloudSec){const usage=make("div","id-cloud-usage");usage.innerHTML='<div class="id-group-heading"><h4>Bulut depolama</h4><strong id="id-cloud-usage-label">—</strong></div><div class="id-cloud-meter"><span id="id-cloud-meter-fill"></span></div><p id="id-cloud-usage-note" class="id-data-note">Kullanım verisi yükleniyor…</p>';cloudSec.prepend(usage);}
+function renderCloudUsage(data){const label=$("#id-cloud-usage-label"),fill=$("#id-cloud-meter-fill"),note=$("#id-cloud-usage-note");if(!label||!fill||!note)return;if(!data){label.textContent="—";note.textContent="Depolama kullanım servisi henüz etkin değil.";fill.style.width="0%";return;}const used=Number(data.used_bytes)||0,quota=Number(data.quota_bytes)||10485760,percent=Math.min(100,quota?used/quota*100:0),format=n=>n>=1048576?(n/1048576).toFixed(2)+" MB":(n/1024).toFixed(1)+" KB";label.textContent=format(used)+" / "+format(quota);fill.style.width=percent+"%";note.textContent=(Number(data.save_count)||0)+" bulut kayıt alanı kullanılıyor."; }
+renderCloudUsage(window.ochreIDCloudUsage??null);window.addEventListener("ochre-profile-ready",()=>renderCloudUsage(window.ochreIDCloudUsage??null));if(connections)cloud.append(connections);
 if(dash)passport.append(dash);if(signOut&&top)top.append(signOut);
 const avatarNode=$("#passport-player-avatar"),playerName=$("#passport-player-name"),playerId=$("#player-id"),copyId=$("#copy-player-id");
 if(avatarNode){
@@ -88,7 +91,39 @@ const countryRow=make("div","id-setting-row id-country-setting"),countryLabel=ma
 const countrySelect=make("select","id-country-select");countrySelect.id="id-country-select";countrySelect.setAttribute("aria-label","Ülke seç");
 const countryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" "),countryLocale=document.documentElement.lang==="en"?"en":"tr",regionNames=new Intl.DisplayNames([countryLocale],{type:"region"}),flagFor=code=>code.toUpperCase().split("").map(char=>String.fromCodePoint(127397+char.charCodeAt(0))).join(""),countryNames=Object.fromEntries(countryCodes.map(code=>{let name=code;try{name=regionNames.of(code)||code;}catch{}return [code,flagFor(code)+" "+name];}));
 countrySelect.innerHTML='<option value="">Ülke seçilmedi</option>'+Object.entries(countryNames).sort((a,b)=>a[1].localeCompare(b[1],countryLocale)).map(([code,label])=>'<option value="'+code+'">'+label+'</option>').join("");
-countryRow.append(countrySelect);profileSettings.append(avatarRow,countryRow);profile.append(profileSettings);
+countryRow.append(countrySelect);
+const bioLabel=make("label","","Kısa biyografi");bioLabel.htmlFor="id-profile-bio";
+const bio=make("textarea","id-profile-bio");bio.id="id-profile-bio";bio.maxLength=160;bio.rows=3;bio.placeholder="Kendini 160 karakterde tanıt.";
+const bioCount=make("small","id-bio-count","0 / 160");bio.addEventListener("input",()=>bioCount.textContent=bio.value.length+" / 160");
+const visibilityLabel=make("label","","Profil görünürlüğü");visibilityLabel.htmlFor="id-profile-visibility";
+const visibility=make("select","id-profile-visibility");visibility.id="id-profile-visibility";
+[["public","Herkese açık"],["friends","Yalnızca arkadaşlar"],["private","Gizli"]].forEach(([value,label])=>{const option=make("option","",label);option.value=value;visibility.append(option);});
+const privacy=make("div","id-privacy-toggles");
+const toggles=[["show_presence","Çevrimiçi durumumu arkadaşlarıma göster"],["show_game_activity","Oyun etkinliğimi göster"],["show_achievements","Başarımlarımı göster"],["allow_friend_requests","Arkadaşlık isteklerine izin ver"]];
+const toggleInputs={};
+toggles.forEach(([key,label])=>{const row=make("label","id-privacy-toggle"),input=make("input");input.type="checkbox";input.dataset.profileSetting=key;toggleInputs[key]=input;row.append(input,make("span","",label));privacy.append(row);});
+const savePrivacy=make("button","id-save-privacy","Gizlilik ayarlarını kaydet");savePrivacy.type="button";
+const settingsStatus=make("p","id-settings-status","");
+profileSettings.append(avatarRow,countryRow,bioLabel,bio,bioCount,visibilityLabel,visibility,privacy,savePrivacy,settingsStatus);
+async function persistProfilePatch(patch){
+const client=window.ochreIDClient,uid=window.ochreIDUserId;
+if(!client||!uid){settingsStatus.textContent="Hesap bağlantısı hazır değil.";return false;}
+const {error}=await client.from("ochre_profiles").update(patch).eq("user_id",uid);
+if(error){settingsStatus.textContent="Ayar kaydedilemedi. Sunucu migration'ı henüz uygulanmamış olabilir.";return false;}
+window.ochreIDProfile={...(window.ochreIDProfile||{}),...patch};settingsStatus.textContent="Ayarlar kaydedildi.";return true;
+}
+savePrivacy.addEventListener("click",async()=>{savePrivacy.disabled=true;const patch={bio:bio.value.trim(),profile_visibility:visibility.value};toggles.forEach(([key])=>patch[key]=toggleInputs[key].checked);await persistProfilePatch(patch);savePrivacy.disabled=false;});
+profile.addEventListener("ochre-profile-ready",()=>{});
+window.addEventListener("ochre-profile-ready",event=>{
+const p=event.detail?.profile||{};
+if(p.avatar_key){currentAvatar=p.avatar_key;selectedAvatar=currentAvatar;renderAvatar(currentAvatar);}
+if(p.country_code){currentCountry=p.country_code;selectedCountry=currentCountry;setCountryDisplay(p.country_code);}
+bio.value=p.bio||"";bioCount.textContent=bio.value.length+" / 160";visibility.value=p.profile_visibility||"friends";
+toggles.forEach(([key])=>toggleInputs[key].checked=p[key]===true);
+if(p.username)handle.textContent="@"+p.username;
+});
+function setCountryDisplay(code){countrySelect.value=code;$("#id-country-value").textContent=countryNames[code]||"Ülke seçilmedi";}
+profile.append(profileSettings);
 const layers=make("div","id-layer-status");layers.innerHTML='<div><span>Ochre ID</span><strong class="is-active">Aktif</strong></div><div><span>Ochre Play</span><strong>Altyapı hazır</strong></div><div><span>Ochre Cloud</span><strong>Altyapı hazır</strong></div>';profile.append(layers);
 if(profileForm){
 profileForm.classList.add("id-profile-edit-form");const oldSave=$("button[type=submit]",profileForm);if(oldSave){oldSave.classList.add("id-hidden-save");oldSave.textContent="Kaydet";}
@@ -96,8 +131,29 @@ profileForm.classList.add("id-profile-edit-form");const oldSave=$("button[type=s
 if(sec){
 const score=make("div","id-security-overview");score.innerHTML='<div class="id-security-ring"><span>—</span><small>PUAN</small></div><div><strong>Güvenlik durumu</strong><p>Sayısal güvenlik puanı servisi bağlı değil.</p><div class="id-security-tip" id="id-security-tip">İki adımlı doğrulama durumu kontrol ediliyor.</div></div>';
 const secHeading=$(".section-heading",sec);if(secHeading)secHeading.after(score);
-const devices=make("div","id-security-group");devices.innerHTML='<h4>Oturum açmış cihazlar</h4><div class="id-device-row"><span class="id-device-icon">▣</span><div><strong>Bu cihaz</strong><small>Mevcut oturum</small></div><span class="id-device-current">BU CİHAZ</span></div><p class="id-data-note">Diğer cihazların ayrıntılı listesi mevcut hesap API’sinde bulunmuyor. Diğer cihazlardan çıkış yapma işlemi kullanılabilir.</p>';sec.append(devices);
-const timeline=make("div","id-security-group");timeline.innerHTML='<h4>Son güvenlik etkinliği</h4><p class="id-data-note">Güvenlik etkinliği zaman çizelgesi için ayrı bir olay kaydı servisi bağlı değil.</p>';sec.append(timeline);
+const devices=make("div","id-security-group");devices.innerHTML='<div class="id-group-heading"><h4>Oturum açmış cihazlar</h4><button type="button" id="id-refresh-sessions">Yenile</button></div><div id="id-session-list"><p class="id-data-note">Oturum listesi yükleniyor…</p></div>';sec.append(devices);
+async function loadSecuritySessions(){
+const list=$("#id-session-list"),refresh=$("#id-refresh-sessions");if(!list||!window.ochreIDCall){if(list)list.textContent="Oturum servisi bağlı değil.";return;}
+if(refresh)refresh.disabled=true;
+const result=await window.ochreIDCall("list_sessions",{},true);
+if(result.error||!result.data?.ok){list.textContent="Oturum ayrıntıları alınamadı. Mevcut oturumdan çıkış yapma ve diğer oturumları topluca kapatma seçenekleri kullanılabilir.";if(refresh)refresh.disabled=false;return;}
+list.replaceChildren();
+result.data.sessions.forEach(session=>{
+const row=make("div","id-device-row"),info=make("div","id-device-info"),ua=String(session.user_agent||"").toLowerCase();
+const device=ua.includes("android")?"Android":ua.includes("iphone")?"iPhone":ua.includes("ipad")?"iPad":ua.includes("windows")?"Windows":ua.includes("mac")?"macOS":ua.includes("linux")?"Linux":"Tarayıcı oturumu";
+info.append(make("strong","",device),make("small","",new Date(session.updated_at||session.created_at).toLocaleString(document.documentElement.lang==="en"?"en":"tr-TR")));
+row.append(info);
+if(session.current)row.append(make("span","id-device-current","BU CİHAZ"));
+else{const revoke=make("button","id-session-revoke","Oturumu kapat");revoke.type="button";revoke.addEventListener("click",async()=>{revoke.disabled=true;const answer=await window.ochreIDCall("revoke_session",{session_id:session.id},true);if(answer.error||!answer.data?.ok){revoke.disabled=false;list.append(make("p","id-data-note","Oturum kapatılamadı."));return;}loadSecuritySessions();});row.append(revoke);}
+list.append(row);
+});
+if(!result.data.sessions.length)list.append(make("p","id-data-note","Aktif oturum bulunamadı."));
+if(refresh)refresh.disabled=false;
+}
+$("#id-refresh-sessions")?.addEventListener("click",loadSecuritySessions);loadSecuritySessions();
+const timeline=make("div","id-security-group");timeline.innerHTML='<h4>Son güvenlik etkinliği</h4><div id="id-security-events"><p class="id-data-note">Güvenlik geçmişi yükleniyor…</p></div>';sec.append(timeline);
+function renderSecurityEvents(events){const list=$("#id-security-events");if(!list)return;list.replaceChildren();if(events===null){list.append(make("p","id-data-note","Güvenlik geçmişi servisi henüz etkin değil."));return;}if(!events.length){list.append(make("p","id-data-note","Henüz kaydedilmiş güvenlik etkinliği yok."));return;}events.forEach(item=>{const row=make("div","id-event-row"),label=make("strong","",item.summary),date=make("small","",new Date(item.created_at).toLocaleString(document.documentElement.lang==="en"?"en":"tr-TR"));row.append(label,date);list.append(row);});}
+renderSecurityEvents(window.ochreIDSecurityEvents??null);window.addEventListener("ochre-profile-ready",()=>renderSecurityEvents(window.ochreIDSecurityEvents??null));
 const tipSync=()=>{const state=$("#mfa-state")?.textContent?.trim().toLocaleUpperCase("tr-TR")||"",tip=$("#id-security-tip");if(tip)tip.textContent=state.includes("ETKİN")||state.includes("ENABLED")?"İki adımlı doğrulama etkin. Kurtarma kodlarını güvenli yerde sakla.":"İki adımlı doğrulamayı etkinleştirerek hesabına ek koruma ekleyebilirsin.";};
 if($("#mfa-state"))new MutationObserver(tipSync).observe($("#mfa-state"),{childList:true,characterData:true,subtree:true});tipSync();
 }
@@ -129,20 +185,32 @@ if(cloudSec){const storage=make("div","id-storage-overview");storage.innerHTML='
 const confirm=make("div","id-confirm-bar");confirm.hidden=true;confirm.setAttribute("role","group");confirm.setAttribute("aria-label","Değişiklik onayı");confirm.innerHTML='<span id="id-confirm-label">Değişiklik kaydedilsin mi?</span><div><button type="button" class="id-confirm-yes">Evet</button><button type="button" class="id-confirm-no">Hayır</button></div>';document.body.append(confirm);
 const modal=make("div","id-avatar-modal");modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","id-avatar-modal-title");
 modal.innerHTML='<div class="id-modal-backdrop" data-avatar-close></div><div class="id-avatar-sheet"><div class="id-modal-top"><div><span>OCHRE ID / PROFİL</span><h2 id="id-avatar-modal-title">Avatar seç</h2></div><button type="button" class="id-modal-close" data-avatar-close aria-label="Kapat">×</button></div><div class="id-avatar-preview"><div id="id-avatar-preview-icon"></div><strong id="id-avatar-preview-name">Oyuncu</strong><small id="id-avatar-preview-handle">Ochre ID</small></div><div class="id-avatar-grid" id="id-avatar-grid"></div><p class="id-local-note">Avatar tercihi bu cihazda saklanır; hesaplar arasında eşitlenmez.</p></div>';document.body.append(modal);
-let currentAvatar=safeGet("ochre-id-avatar","star"),selectedAvatar=currentAvatar,currentCountry=safeGet("ochre-id-country",""),selectedCountry=currentCountry,savedName=$("#display-name")?.value||"",pending=null;
+let currentAvatar=window.ochreIDProfile?.avatar_key||safeGet("ochre-id-avatar","star"),selectedAvatar=currentAvatar,currentCountry=window.ochreIDProfile?.country_code||safeGet("ochre-id-country",""),selectedCountry=currentCountry,savedName=$("#display-name")?.value||"",pending=null;
 function renderAvatar(key){if(!avatarButton)return;avatarButton.dataset.avatarKey=key;avatarButton.innerHTML=icon(key)+'<span class="id-avatar-pencil" aria-hidden="true">✎</span>';avatarButton.setAttribute("aria-label","Avatarı değiştir: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));}
 function showConfirm(label,yes,no){pending={yes,no};$("#id-confirm-label",confirm).textContent=label;confirm.hidden=false;confirm.classList.add("is-visible");}
 function hideConfirm(){confirm.hidden=true;confirm.classList.remove("is-visible");pending=null;}
 function closeAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);modal.classList.remove("is-open");modal.hidden=true;hideConfirm();}
-function saveAvatar(){currentAvatar=selectedAvatar;safeSet("ochre-id-avatar",currentAvatar);renderAvatar(currentAvatar);closeAvatar();hideConfirm();}
+async function saveAvatar(){
+const client=window.ochreIDClient,uid=window.ochreIDUserId;
+if(!client||!uid){showConfirm("Hesap verisi hazır değil.",()=>{},cancelAvatar);return;}
+const {error}=await client.from("ochre_profiles").update({avatar_key:selectedAvatar}).eq("user_id",uid);
+if(error){const status=$("#profile-status");if(status)status.textContent="Avatar kaydedilemedi. Profil altyapısı güncellenmemiş olabilir.";return;}
+currentAvatar=selectedAvatar;safeSet("ochre-id-avatar",currentAvatar);if(window.ochreIDProfile)window.ochreIDProfile.avatar_key=currentAvatar;renderAvatar(currentAvatar);closeAvatar();hideConfirm();
+}
 function cancelAvatar(){closeAvatar();hideConfirm();}
 function openAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);$("#id-avatar-preview-icon",modal).innerHTML=icon(currentAvatar);$("#id-avatar-preview-name",modal).textContent=playerName?.textContent||"Oyuncu";$("#id-avatar-preview-handle",modal).textContent=playerId?.textContent||"Ochre ID";$("#id-avatar-grid",modal).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.avatar===currentAvatar)));modal.hidden=false;if(motionOK)modal.classList.add("is-open");$(".id-modal-close",modal)?.focus();}
 const grid=$("#id-avatar-grid",modal);
 avatars.forEach(([key,label])=>{const b=make("button","id-avatar-option");b.type="button";b.dataset.avatar=key;b.setAttribute("aria-label",label);b.innerHTML=icon(key)+"<span>"+label+"</span>";b.addEventListener("click",()=>{selectedAvatar=key;renderAvatar(key);$("#id-avatar-preview-icon",modal).innerHTML=icon(key);grid.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));showConfirm("Avatar değişikliği kaydedilsin?",saveAvatar,cancelAvatar);});grid.append(b);});
 countrySelect.value=currentCountry;
-function setCountry(code){currentCountry=code;safeSet("ochre-id-country",code);$("#id-country-value").textContent=countryNames[code]||"Ülke seçilmedi";countrySelect.value=code;}
+async function setCountry(code){
+const client=window.ochreIDClient,uid=window.ochreIDUserId;
+if(!client||!uid)return;
+const {error}=await client.from("ochre_profiles").update({country_code:code||null}).eq("user_id",uid);
+if(error){const status=$("#profile-status");if(status)status.textContent="Ülke kaydedilemedi. Profil altyapısı güncellenmemiş olabilir.";countrySelect.value=currentCountry;return;}
+currentCountry=code;safeSet("ochre-id-country",code);if(window.ochreIDProfile)window.ochreIDProfile.country_code=code;$("#id-country-value").textContent=countryNames[code]||"Ülke seçilmedi";countrySelect.value=code;
+}
 if(currentCountry)setCountry(currentCountry);
-countrySelect.addEventListener("change",()=>{selectedCountry=countrySelect.value;showConfirm("Ülke değişikliği kaydedilsin?",()=>{setCountry(selectedCountry);hideConfirm();},()=>{countrySelect.value=currentCountry;hideConfirm();});});
+countrySelect.addEventListener("change",()=>{selectedCountry=countrySelect.value;showConfirm("Ülke değişikliği kaydedilsin?",async()=>{await setCountry(selectedCountry);hideConfirm();},()=>{countrySelect.value=currentCountry;hideConfirm();});});
 modal.addEventListener("click",e=>{if(e.target.closest("[data-avatar-close]"))closeAvatar();});
 confirm.querySelector(".id-confirm-yes").addEventListener("click",()=>pending?.yes?.());
 confirm.querySelector(".id-confirm-no").addEventListener("click",()=>pending?.no?.());
