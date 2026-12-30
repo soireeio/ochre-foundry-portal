@@ -308,6 +308,7 @@ test("account registration uses a guided passwordless email verification flow",(
  assert.ok(js.includes('client.auth.signUp({ email, options: { emailRedirectTo: redirectTo } })'));
  assert.ok(js.includes('client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } })'));
  assert.ok(js.includes('setAttribute("aria-busy", "true")')&&js.includes('setAttribute("aria-busy", "false")'));
+ assert.ok(js.includes("function setAuthStep(step)")&&js.includes("setAuthStep(2)"));
  assert.ok(css.includes(".auth-steps")&&css.includes(".auth-submit-button")&&css.includes("@media(max-width:560px)"));
 });
 test("settings expose persistent appearance, accessibility and account preferences",()=>{

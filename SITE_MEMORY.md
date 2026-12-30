@@ -558,3 +558,5 @@ Updated: 2026-12-29
 - Settings now has four real categories: General, Appearance, Accessibility and Account. Appearance adds persistent Ochre/Forest/Ice accent presets and compact-interface preference; Accessibility adds a stronger keyboard focus outline; existing language, reduced-motion, large-text and high-contrast settings remain available. Account category links to the existing Ochre ID account center and explains the existing authenticator-based 2FA path.
 - Added portal contract tests for the registration flow, the four settings categories, accent persistence and preference controls. Static source assertions are run before commit; browser screenshot/runtime validation remains pending.
 - No production merge or Cloudflare deployment was started.
+
+- Follow-up: the signup progress indicator now advances to the email-verification step after Supabase accepts the request and resets to step one when switching between signup and login. The third step marker is explicitly numbered for consistent alignment.

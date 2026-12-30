@@ -16,8 +16,18 @@
   let loginChallengeId = null;
 
   const copy = (tr, en) => locale === "en" ? en : tr;
+  function setAuthStep(step) {
+    document.querySelectorAll("[data-auth-step]").forEach((item, index) => {
+      const current = index + 1 === step;
+      item.classList.toggle("is-current", current);
+      item.classList.toggle("is-complete", index + 1 < step);
+      if (current) item.setAttribute("aria-current", "step");
+      else item.removeAttribute("aria-current");
+    });
+  }
   function setAuthMode(mode) {
     authMode = mode === "login" ? "login" : "signup";
+    setAuthStep(1);
     document.querySelectorAll("[data-auth-mode]").forEach((button) => {
       const active = button.dataset.authMode === authMode;
       button.classList.toggle("is-active", active);
@@ -474,6 +484,7 @@
       }
       return;
     }
+    setAuthStep(2);
     setStatus("#auth-status", authMode === "signup" ? "Doğrulama bağlantısı e-posta adresine gönderildi. Adresini doğruladığında Ochre ID hesabın oluşturulacak." : "Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", authMode === "signup" ? "A verification link has been sent. Your Ochre ID will be created when you confirm your email." : "A sign-in link has been sent to your email. Check your inbox and spam folder.");
     $("#auth-form").reset();
   });
