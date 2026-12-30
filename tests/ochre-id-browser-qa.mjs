@@ -168,7 +168,12 @@ try {
   console.log("BROWSER_QA_RESULT=" + JSON.stringify({ desktop, mobile, tabsPassed: tabResults.length, avatarCancel: true, avatarSave: true, countryCancel: true, mobileConfirmClear: mobileBar.clear }));
 } finally {
   try { socket?.close(); } catch {}
-  chrome.kill("SIGTERM");
-  server.kill("SIGTERM");
-  await rm(userData, { recursive: true, force: true });
+  const stop = (child) => new Promise(resolve => {
+    if (child.exitCode !== null || child.signalCode !== null) return resolve();
+    const force = setTimeout(() => child.kill("SIGKILL"), 2500);
+    child.once("exit", () => { clearTimeout(force); resolve(); });
+    child.kill("SIGTERM");
+  });
+  await Promise.all([stop(chrome), stop(server)]);
+  await rm(userData, { recursive: true, force: true }).catch(() => {});
 }
