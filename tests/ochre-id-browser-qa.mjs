@@ -155,6 +155,7 @@ try {
 
   const countryState = await evaluate('(() => { const select=document.querySelector("#id-country-select"); return {exists:!!select,value:select?.value,options:select?.options?.length}; })()');
   console.log("COUNTRY_SELECT_STATE=" + JSON.stringify(countryState));
+  assert.ok(countryState.options >= 240, "Country selector must include the complete ISO list.");
   await evaluate('document.querySelector("#id-country-select").value = "TR"; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
   console.log("BROWSER_ERRORS_AFTER_COUNTRY=" + JSON.stringify(browserErrors));
   assert.equal(await evaluate('!document.querySelector(".id-confirm-bar").hidden'), true, "Country change must ask for confirmation.");
