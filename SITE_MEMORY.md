@@ -601,3 +601,10 @@ Updated: 2026-12-29
 - Tema değişiminde sayfa arka planı/metni için 320 ms renk geçişi kaldırıldı; tema paleti anında uygulanıyor. Animasyon yalnızca güneş/ay SVG simgesinin opacity/transform hareketine indirildi (180 ms), düğme paint containment kullanıyor. Böylece tüm sayfanın tekrar tekrar boyanmasına yol açan uzun geçiş azaltıldı.
 - Hesap sayfasındaki tekrar eden Ochre Foundry wordmark alt metni yalnızca bu rotada gizlendi; logo işareti korundu. Oyuncu ekosistemi başlığı, açıklaması, servis satırı ve beş bağlantılı rail kaldırıldı. Giriş kartı tek sütunda ortalanmış daha kompakt bir düzene alındı.
 - Tema performansı ve hesap sayfasındaki gereksiz metinlerin yokluğu için kaynak sözleşme testleri eklendi. Kaynak kontrolleri güncellenecek; gerçek tarayıcı animasyon/FPS ölçümü bu aşamada henüz yapılmadı.
+
+
+## 2026-12-30 — Tercih bildirimi, ayar simgesi ve kaydırma performansı
+- “Tercih kaydedildi” bildirimi alt gezinme alanını kapatmaması için güvenli alt boşluğa taşındı (masaüstünde 88px, mobilde 78px + safe-area). Giriş ve çıkış durumları ayrı sınıflarla yönetiliyor; hızlı ardışık kayıtlar eski zamanlayıcıları temizliyor.
+- Ayarlar düğmesindeki dişli SVG'si simetrik, merkezlenmiş bir çark geometrisiyle değiştirildi. SVG kendi kutusunda ortalanıyor ve hover/açık durumunda düşük maliyetli dönüş uyguluyor.
+- Kaydırma göstergesi her scroll frame'inde belge yüksekliğini tekrar ölçmüyor. Kaydırma aralığı resize/load ve ResizeObserver güncellemelerinde ölçülüyor; scroll frame'i yalnızca önceden hesaplanan aralıkla oranı güncelleyip dolum katmanına transform uyguluyor. Böylece tekrarlı layout ölçümü ve height hesaplama azaltıldı.
+- Kaynak sözleşme testleri eklendi. Gerçek cihaz FPS ve tarayıcı ekran görüntüsü doğrulaması henüz yapılmadı; PR #21 taslak kalıyor, production merge/deploy yapılmadı.
