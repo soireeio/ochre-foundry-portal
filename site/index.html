@@ -65,9 +65,19 @@
    <div class="section-heading"><p class="eyebrow" data-tr="STÜDYODAN GÖRSEL NOTLAR" data-en="VISUAL NOTES FROM THE STUDIO">STÜDYODAN GÖRSEL NOTLAR</p><h1 id="previews-title" data-tr="Ön İzlemeler" data-en="Previews">Ön İzlemeler</h1><p data-tr="Oyun dünyalarından ekran görüntüleri, kısa videolar ve geliştirme günlükleri." data-en="Screenshots, short videos and development logs from our game worlds.">Oyun dünyalarından ekran görüntüleri, kısa videolar ve geliştirme günlükleri.</p></div>
    <div class="preview-feed" id="preview-feed"></div>
   </section>
-  <section class="app-section" id="section-duyurular" data-section-panel="duyurular" aria-labelledby="announcements-title" hidden>
-   <div class="section-heading"><p class="eyebrow" data-tr="OCHRE FOUNDRY HABERLERİ" data-en="OCHRE FOUNDRY NEWS">OCHRE FOUNDRY HABERLERİ</p><h1 id="announcements-title" data-tr="Duyurular" data-en="News">Duyurular</h1><p data-tr="Stüdyodan haberler ve önemli geliştirme notları." data-en="Studio news and important development notes.">Stüdyodan haberler ve önemli geliştirme notları.</p></div>
-   <div class="announcement-feed" id="announcements-feed"></div>
+  <section class="app-section announcements-section" id="section-duyurular" data-section-panel="duyurular" aria-labelledby="announcements-title" hidden>
+   <div class="section-heading announcement-heading"><p class="eyebrow" data-tr="OCHRE FOUNDRY / HABER MERKEZİ" data-en="OCHRE FOUNDRY / NEWSROOM">OCHRE FOUNDRY / HABER MERKEZİ</p><h1 id="announcements-title" data-tr="Duyurular" data-en="News & Updates">Duyurular</h1><p data-tr="Stüdyodan, oyunlarımızdan ve geliştirme sürecinden doğrulanmış haberler." data-en="Verified news from the studio, our games and the development process.">Stüdyodan, oyunlarımızdan ve geliştirme sürecinden doğrulanmış haberler.</p></div>
+   <div class="announcement-toolbar">
+    <div class="announcement-filters" role="group" aria-label="Duyuru kategorileri" data-aria-tr="Duyuru kategorileri" data-aria-en="News categories">
+     <button class="announcement-filter is-active" type="button" data-announcement-filter="all" aria-pressed="true" data-tr="Tümü" data-en="All">Tümü</button>
+     <button class="announcement-filter" type="button" data-announcement-filter="studio" aria-pressed="false" data-tr="Stüdyo" data-en="Studio">Stüdyo</button>
+     <button class="announcement-filter" type="button" data-announcement-filter="development" aria-pressed="false" data-tr="Geliştirme" data-en="Development">Geliştirme</button>
+     <button class="announcement-filter" type="button" data-announcement-filter="game" aria-pressed="false" data-tr="Oyunlar" data-en="Games">Oyunlar</button>
+    </div>
+    <label class="announcement-search-wrap"><span aria-hidden="true">⌕</span><input id="announcement-search" type="search" autocomplete="off" placeholder="Duyurularda ara" aria-label="Duyurularda ara" data-aria-tr="Duyurularda ara" data-aria-en="Search announcements"></label>
+   </div>
+   <div class="announcement-feed-meta"><span data-tr="STÜDYODAN SON GELİŞMELER" data-en="LATEST FROM THE STUDIO">STÜDYODAN SON GELİŞMELER</span><span id="announcement-count" aria-live="polite">1 duyuru</span></div>
+   <div class="announcement-feed" id="announcements-feed" aria-live="polite"></div>
   </section>
   <section class="app-section" id="section-indir" data-section-panel="indir" aria-labelledby="downloads-title" hidden>
    <div class="section-heading"><p class="eyebrow" data-tr="OYUNLAR VE YAYINLAR" data-en="GAMES AND RELEASES">OYUNLAR VE YAYINLAR</p><h1 id="downloads-title" data-tr="İndir" data-en="Download">İndir</h1><p data-tr="Ochre Foundry oyunlarının resmî indirme ve launcher bağlantıları." data-en="Official downloads and launcher links for Ochre Foundry games.">Ochre Foundry oyunlarının resmî indirme ve launcher bağlantıları.</p></div>
