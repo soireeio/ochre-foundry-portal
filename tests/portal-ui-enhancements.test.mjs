@@ -368,3 +368,11 @@ test("Ochre ID account deletion requires reauthentication and removes the Auth u
   assert.match(ui, /id-delete-phrase/);
   assert.match(ui, /delete_account/);
 });
+
+test("Ochre ID friend requests and responses have only the required table privileges", async () => {
+  const migration = await read("../supabase/migrations/20261230190000_ochre_id_platform_suite.sql");
+  assert.match(migration, /grant insert on public\.ochre_friends to authenticated/);
+  assert.match(migration, /grant update \(status\) on public\.ochre_friends to authenticated/);
+  assert.match(migration, /ochre_friends_insert_requester/);
+  assert.match(migration, /ochre_friends_update_recipient/);
+});

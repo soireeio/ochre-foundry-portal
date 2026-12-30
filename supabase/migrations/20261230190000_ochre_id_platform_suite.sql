@@ -153,6 +153,9 @@ create policy ochre_player_directory_select_unblocked
   );
 
 drop policy if exists ochre_friends_insert_requester on public.ochre_friends;
+grant insert on public.ochre_friends to authenticated;
+grant update (status) on public.ochre_friends to authenticated;
+
 create policy ochre_friends_insert_requester
   on public.ochre_friends for insert to authenticated
   with check (
