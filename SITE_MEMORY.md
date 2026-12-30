@@ -693,7 +693,7 @@ Updated: 2026-12-29
 
 ## 2026-12-30 — Ochre ID arayüzü final QA (önceki açık notları günceller)
 - Son başarılı kod commit'i `36bef0f7a10cd357e573b25c19d0e0a2e86d1df4`; ardından yalnızca QA ekran görüntüleri `docs/qa/` altına eklendi. Branch preview son kod için başarılı; screenshot commit preview: `https://a22e4ada.ochre-foundry.pages.dev/account/`.
-- GitHub Actions run `52813197254`: 57/57 Node testi PASS; Chrome browser QA run `52813197254` (job `163480956339`): 1440x1000 desktop ve 390x844 mobile, 5/5 desktop tab ve 5/5 mobile tab PASS, yatay taşma yok, JS runtime exception yok.
+- GitHub Actions run `52813491922`: 57/57 Node testi PASS; Chrome browser QA job `163480956339`: 1440x1000 desktop ve 390x844 mobile, 5/5 desktop tab ve 5/5 mobile tab PASS, yatay taşma yok, JS runtime exception yok.
 - Browser QA: avatar Evet/Hayır/X, ülke Evet/Hayır, görünen ad Hayır, onay çubuğunun mobil alt nav üstünde kalması doğrulandı. Ülke listesinde 250 seçenek (249 ISO kodu + boş seçim) var.
 - Ekran görüntüleri: `docs/qa/ochre-id-desktop-1440x1000-2026-12-30.jpg` ve `docs/qa/ochre-id-mobile-390x844-2026-12-30.jpg`. Bunlar izole test tarayıcısında gerçek hesap verisi olmadan açılan hesap arayüzünün boş-veri durumudur; sahte kullanıcı/oyun verisi eklenmedi.
 - Kokvara Oath kartı için mevcut `kokvara-hero-background.png` kullanılır; diğer oyunların gerçek kapak dosyası yoksa 'Kapak görseli hazırlanıyor' yazılır. Kokvara için gerçek oyun sayfası `/games/kokvara-oath/` bağlantısı; diğerlerinde olmayan URL uydurulmaz.
