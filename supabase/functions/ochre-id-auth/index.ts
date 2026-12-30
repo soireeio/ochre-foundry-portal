@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_request" }, 400, origin);
   const action = String(body.action ?? "");
   const username = normalizeUsername(body.username);
-  if (!username && !["generate_recovery_codes","change_password","list_sessions","revoke_session"].includes(action)) return json({ error: "invalid_input" }, 400, origin);
+  if (!username && !["generate_recovery_codes","change_password","list_sessions","revoke_session","record_mfa_event"].includes(action)) return json({ error: "invalid_input" }, 400, origin);
 
   try {
     if (action === "register") {
