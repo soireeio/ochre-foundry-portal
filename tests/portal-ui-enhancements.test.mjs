@@ -103,7 +103,7 @@ test("settings gear is centered and scroll progress avoids layout reads on every
   assert.match(shared, /\.of-settings-trigger\{[^}]*align-items:center/);
   assert.match(shared, /\.of-settings-trigger svg\{[^}]*margin:auto/);
   assert.match(script, /scrollProgressRange = Math\.max\(root\.scrollHeight, document\.body\.scrollHeight\) - window\.innerHeight/);
-  assert.match(script, /scrollProgressFill\.style\.transform = "scaleY\("/);
+  assert.match(script, /scrollProgress\.style\.setProperty\("--of-scroll-progress", String\(progress\)\)/);
   assert.doesNotMatch(script, /const updateScrollProgress = \(\) => \{[\s\S]{0,300}root\.scrollHeight/);
 });
 
@@ -131,7 +131,7 @@ test("settings gear uses a centered symmetrical icon and scroll indicator remain
   assert.match(script, /M9\.8 2\.8h4\.4/);
   assert.match(css, /\.of-settings-trigger\{[^}]*place-items:center/);
   assert.match(css, /\.of-scroll-progress\{[^}]*contain:layout paint style/);
-  assert.match(script, /const updateScrollProgress = \(\) => \{[\s\S]*?scrollProgressFill\.style\.transform = "scaleY\("/);
+  assert.match(script, /const updateScrollProgress = \(\) => \{[\s\S]*?scrollProgress\.style\.setProperty\("--of-scroll-progress"/);
   assert.doesNotMatch(script, /const updateScrollProgress = \(\) => \{[\s\S]{0,500}(?:scrollHeight|getBoundingClientRect)/);
 });
 
