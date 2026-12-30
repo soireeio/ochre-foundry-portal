@@ -66,3 +66,22 @@ test("portal skeleton clears after data initialization and scroll progress is mo
   assert.match(await read("../site/assets/shared-layout.js"), /of-global-skeleton/);
   assert.match(appCss, /ofSkeletonShimmer/);
 });
+
+
+test("theme changes avoid page-wide color transitions and keep only the icon motion", async () => {
+  const theme = await read("../site/assets/ochre-global-theme.css");
+  const shared = await read("../site/assets/shared-layout.css");
+  assert.doesNotMatch(theme, /transition:background-color\\s*\\.32s/);
+  assert.match(shared, /of-theme-icon\\{[^}]*transition:transform \\.18s ease-out,opacity \\.12s linear/);
+  assert.match(shared, /of-theme-toggle\\{[^}]*contain:paint/);
+});
+
+test("account page removes the repeated studio introduction and ecosystem rail", async () => {
+  const html = await read("../site/account/index.html");
+  const shared = await read("../site/assets/shared-layout.css");
+  const css = await read("../site/assets/ochre-account.css");
+  assert.match(html, /<body class="of-account-page">/);
+  assert.doesNotMatch(html, /OCHRE FOUNDRY \/ OYUNCU EKOSİSTEMİ|Tek hesap\\.<br|Bütün dünyalar\\.|ecosystem-rail|OCHRE PASSPORT<\\/span>/);
+  assert.match(shared, /body\\.of-account-page \\.of-brand-copy\\{display:none!important\\}/);
+  assert.match(css, /body\\.of-account-page \\.account-layout\\{[^}]*grid-template-columns:minmax\\(0,1fr\\)/);
+});
