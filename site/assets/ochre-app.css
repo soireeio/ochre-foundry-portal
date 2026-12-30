@@ -629,3 +629,27 @@ body.of-theme-light.ochre-app .studio-faq-list summary{color:#111214}
 body.of-theme-light.ochre-app .studio-faq-list details p{color:#55575b}
 @media(max-width:680px){.studio-faq{margin:38px auto 20px;padding-top:22px}.studio-faq>h2{margin-bottom:16px}.studio-faq-list summary{min-height:54px;padding:12px 14px;font-size:.76rem}.studio-faq-list details p{padding:0 14px 14px;font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){.studio-faq-list details,.studio-faq-list summary:after{transition:none!important}}
+
+/* Expandable newsroom search */
+.announcement-search-expand{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:40px}
+.announcement-search-toggle,.announcement-search-close{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid var(--app-line);border-radius:50%;background:var(--app-surface);color:var(--app-amber);cursor:pointer;transition:background .22s,border-color .22s,transform .22s}
+.announcement-search-toggle:hover,.announcement-search-close:hover{border-color:var(--app-amber);background:color-mix(in srgb,var(--app-amber) 12%,transparent);transform:translateY(-1px)}
+.announcement-search-toggle svg{width:19px;height:19px;display:block}
+.announcement-search-panel{width:0;max-width:0;display:flex;align-items:center;gap:7px;overflow:hidden;opacity:0;transform:translateX(8px);pointer-events:none;transition:width .28s cubic-bezier(.2,.8,.2,1),max-width .28s,opacity .2s,transform .28s}
+.announcement-search-panel.is-open{width:min(340px,calc(100vw - 100px));max-width:340px;opacity:1;transform:translateX(0);pointer-events:auto}
+.announcement-search-panel .announcement-search-wrap{width:100%;min-width:0;flex:1}
+.announcement-search-close{width:34px;height:34px;flex-basis:34px;font-size:1.2rem}
+@media(max-width:680px){.announcement-toolbar{align-items:flex-start;flex-direction:column}.announcement-search-expand{align-self:flex-end}.announcement-search-panel.is-open{width:min(340px,calc(100vw - 88px))}}
+/* Layout-matched loading skeleton */
+.of-page-skeleton{position:absolute;z-index:8;inset:0;display:grid;align-content:start;gap:22px;padding:clamp(22px,4vw,54px);background:var(--app-bg);pointer-events:none}
+.of-skeleton-hero{display:grid;gap:14px;padding:10px 0 20px}
+.of-skeleton-line,.of-skeleton-title,.of-skeleton-grid>span{display:block;position:relative;overflow:hidden;border-radius:6px;background:linear-gradient(100deg,#ffffff09 20%,#ffffff18 38%,#ffffff09 58%);background-size:220% 100%;animation:ofSkeletonShimmer 1.35s linear infinite}
+.of-skeleton-line{height:11px;width:62%}.of-skeleton-line.short{width:18%;height:8px}.of-skeleton-line.medium{width:42%}.of-skeleton-line.wide{width:76%;height:15px}
+.of-skeleton-title{width:min(520px,78%);height:clamp(36px,5vw,58px)}
+.of-skeleton-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.of-skeleton-grid>span{height:clamp(115px,20vw,210px)}
+@keyframes ofSkeletonShimmer{to{background-position:-220% 0}}
+.of-page-skeleton[hidden]{display:none!important}
+.app-content{position:relative}
+@media(max-width:680px){.of-page-skeleton{padding:24px 18px}.of-skeleton-grid{grid-template-columns:1fr}.of-skeleton-grid>span{height:90px}.of-skeleton-grid>span:nth-child(n+2){display:none}}
+@media(prefers-reduced-motion:reduce){.of-skeleton-line,.of-skeleton-title,.of-skeleton-grid>span{animation:none!important}}
