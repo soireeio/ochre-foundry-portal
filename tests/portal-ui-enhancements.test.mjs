@@ -402,7 +402,7 @@ test("Player Passport profile uses a premium identity showcase and real metrics 
   assert.doesNotMatch(ui, /Toplam Ölüm/);
   assert.match(ui, /id-profile-bio-preview/);
   assert.match(ui, /profileHandle\.textContent="@"+p\.username/);
-  assert.match(ui, /Avatar tercihin Ochre ID profiline kaydedilir/);
+  assert.match(ui, /Avatar tercihi hesap profiline kaydedilir/);
   assert.match(css, /\.id-profile-hero\{[\s\S]*?min-height:248px/);
   assert.match(css, /\.id-profile-cover\{[\s\S]*?height:164px/);
   assert.match(css, /\.id-stat-grid\{[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);

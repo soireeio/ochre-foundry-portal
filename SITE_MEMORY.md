@@ -733,6 +733,6 @@ Updated: 2026-12-29
 - Updated only the account page cache versions, site/assets/ochre-id-redesign.css, site/assets/ochre-id-redesign.js, profile UI regression tests, and this memory record.
 - Profile hero now has a taller cinematic cover treatment, copper/ochre ornament, larger avatar, stronger name/handle hierarchy, country line, and an optional saved-bio preview. Desktop and narrow mobile layouts have dedicated sizing.
 - Profile metrics now use the existing real Games, Play Time and Achievements fields. Removed the synthetic Total Deaths placeholder. Empty game data remains represented by dashes. No XP progress percentage is drawn because the current API does not expose a level threshold.
-- Corrected avatar helper copy to reflect server-persisted Ochre ID profile storage; no local-only or cross-account sync claim remains.
+- Clarified avatar persistence copy: the account-profile migration must be active before the server save is available; no local-only or already-live persistence claim is made.
 - No Supabase schema, Auth/Edge Function, RLS, live data, production branch, or production deployment was changed. No paid service was used.
 - Regression assertions were added for profile layout, real metric bindings, saved bio preview, mobile CSS and cache-busting. Automated test execution and browser screenshot QA are not claimed in this commit; check the branch CI/Pages preview before acceptance.
