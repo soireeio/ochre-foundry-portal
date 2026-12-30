@@ -49,7 +49,7 @@ test("account progress uses numbered completion states and skeletons clear on re
   assert.match(script, /setAuthStep\(3\)/);
   assert.match(script, /finishAccountLoading/);
   assert.match(css, /auth-steps.*::before/);
-  assert.match(css, /is-complete.*check/);
+  assert.match(script, /marker\.textContent = complete \? "✓"/);
 });
 
 test("portal skeleton clears after data initialization and scroll progress is motion-safe", async () => {
