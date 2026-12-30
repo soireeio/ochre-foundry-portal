@@ -726,3 +726,13 @@ Updated: 2026-12-29
 - All five panels retain their existing data/behavior; section headings and card rows now use consistent spacing and stretch alignment. Mobile tab rail uses five equal columns with matching 52px hit areas and centered icons; friend search and data export stack cleanly on narrow screens.
 - Cache-busted ochre-id-redesign.css to 20261230-2. No Supabase schema, Edge Function, auth setting, paid service, production deployment or merge was performed.
 - Added regression test: Ochre ID workspace starts higher and keeps tab and action controls geometrically aligned. Browser screenshot QA is not claimed in this pass because the metered remote browser wallet was not used; automated Node test result must be checked before claiming test success.
+
+
+## 2026-12-30 — Player Passport profile showcase refinement
+- User-approved priority: complete the Profile workspace first; Security, Games, Friends and Cloud visual redesigns remain untouched until the profile is accepted.
+- Updated only the account page cache versions, site/assets/ochre-id-redesign.css, site/assets/ochre-id-redesign.js, profile UI regression tests, and this memory record.
+- Profile hero now has a taller cinematic cover treatment, copper/ochre ornament, larger avatar, stronger name/handle hierarchy, country line, and an optional saved-bio preview. Desktop and narrow mobile layouts have dedicated sizing.
+- Profile metrics now use the existing real Games, Play Time and Achievements fields. Removed the synthetic Total Deaths placeholder. Empty game data remains represented by dashes. No XP progress percentage is drawn because the current API does not expose a level threshold.
+- Corrected avatar helper copy to reflect server-persisted Ochre ID profile storage; no local-only or cross-account sync claim remains.
+- No Supabase schema, Auth/Edge Function, RLS, live data, production branch, or production deployment was changed. No paid service was used.
+- Regression assertions were added for profile layout, real metric bindings, saved bio preview, mobile CSS and cache-busting. Automated test execution and browser screenshot QA are not claimed in this commit; check the branch CI/Pages preview before acceptance.

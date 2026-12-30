@@ -390,3 +390,30 @@ test("Ochre ID workspace starts higher and keeps tab and action controls geometr
   assert.match(css, /\.id-profile-settings>\.id-save-privacy/);
   assert.match(css, /\.friend-search-row\{[^}]*align-items:stretch/);
 });
+
+
+test("Player Passport profile uses a premium identity showcase and real metrics only", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  const html = await read("../site/account/index.html");
+  assert.match(ui, /\["#stat-games","Oyun"\]/);
+  assert.match(ui, /\["#stat-playtime","Oynama süresi"\]/);
+  assert.match(ui, /\["#stat-achievements","Başarım"\]/);
+  assert.doesNotMatch(ui, /Toplam Ölüm/);
+  assert.match(ui, /id-profile-bio-preview/);
+  assert.match(ui, /profileHandle\.textContent="@"+p\.username/);
+  assert.match(ui, /Avatar tercihin Ochre ID profiline kaydedilir/);
+  assert.match(css, /\.id-profile-hero\{[\s\S]*?min-height:248px/);
+  assert.match(css, /\.id-profile-cover\{[\s\S]*?height:164px/);
+  assert.match(css, /\.id-stat-grid\{[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:420px\)/);
+  assert.match(html, /ochre-id-redesign\.css\?v=20261230-3/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20261230-2/);
+});
+
+test("Player Passport profile preview follows saved bio and hides empty bio", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  assert.match(ui, /const bioText=String\(p\.bio\|\|""\)\.trim\(\)/);
+  assert.match(ui, /profileBioPreview\.hidden=!bioText/);
+  assert.match(ui, /profileBioPreview\.textContent=bioText/);
+});
