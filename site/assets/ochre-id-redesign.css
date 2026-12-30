@@ -12,8 +12,8 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page .passport-top h2{margin:0;color:var(--id-text);font:600 1.25rem/1.3 system-ui,sans-serif}
 .of-account-page #sign-out{min-height:40px;border:1px solid var(--id-line);border-radius:8px;background:transparent;color:var(--id-muted);font-size:.7rem;letter-spacing:0}
 .of-account-page #sign-out:hover{border-color:var(--id-ochre);color:var(--id-text);transform:none}
-.of-account-page .id-workspace-shell{display:grid;grid-template-columns:170px minmax(0,1fr);gap:36px;align-items:start}
-.of-account-page .id-tab-nav{display:flex;flex-direction:column;gap:4px;padding:6px 0}
+.of-account-page .id-workspace-shell{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.of-account-page .id-tab-nav{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:0 0 12px;border-bottom:1px solid var(--id-line)}
 .of-account-page .id-tab-button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 13px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--id-muted);font:500 .78rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer;transition:background .24s var(--id-ease),color .24s var(--id-ease),transform .24s var(--id-ease)}
 .of-account-page .id-tab-button svg,.of-account-page .id-mobile-tab svg{width:19px;height:19px;flex:0 0 19px}
 .of-account-page .id-tab-button:hover{background:#ffffff08;color:var(--id-text)}
@@ -434,3 +434,54 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 @media(prefers-reduced-motion:reduce){
   .of-account-page .id-profile-hero,.of-account-page .id-stat-item{transition:none!important;animation:none!important}
 }
+
+
+/* PDF handoff alignment: compact centered workspace with a horizontal desktop tab rail. */
+.of-account-page .account-layout{width:min(920px,calc(100% - 40px));padding:12px 0 110px}
+.of-account-page .passport-top{justify-content:flex-end;margin:0 0 8px;padding:0;border:0}
+.of-account-page .passport-top h2{display:none}
+.of-account-page .id-tab-nav{width:100%;gap:clamp(8px,3vw,28px);border-bottom:1px solid var(--id-line)}
+.of-account-page .id-tab-button{position:relative;justify-content:center;gap:8px;min-width:104px;min-height:44px;padding:0 10px;border:0;border-radius:0;color:var(--id-muted);font-size:.78rem}
+.of-account-page .id-tab-button[aria-selected=true]{background:transparent;color:var(--id-ochre)}
+.of-account-page .id-tab-button[aria-selected=true]:after{content:"";position:absolute;left:12px;right:12px;bottom:-13px;height:2px;border-radius:2px;background:var(--id-ochre);box-shadow:0 0 12px #d9a44155}
+.of-account-page .id-tab-content{width:100%;max-width:760px;min-height:0;margin:0 auto;padding-top:20px}
+.of-account-page .id-panel-heading{margin:0 0 16px}
+.of-account-page .id-panel-heading h2{font-size:1.18rem;letter-spacing:-.02em}
+.of-account-page .id-profile-hero{min-height:0;padding:100px 18px 18px;gap:12px;border:0;border-bottom:1px solid var(--id-line);border-radius:0;background:transparent;box-shadow:none}
+.of-account-page .id-profile-cover{height:112px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:linear-gradient(110deg,#191a20 0%,#252832 54%,#17181d 100%)}
+.of-account-page .id-avatar-button{flex-basis:76px;width:76px;height:76px;margin-top:-43px;border:2px solid var(--id-ochre);box-shadow:0 0 0 4px #101014,0 0 22px #d9a44124}
+.of-account-page .id-avatar-button>svg{width:34px;height:34px}
+.of-account-page .id-profile-name-line{gap:8px;align-items:baseline}
+.of-account-page .identity-copy strong{font-size:1.2rem}
+.of-account-page .id-profile-handle,.of-account-page .id-country-line{font-size:.68rem}
+.of-account-page .id-player-id-row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;max-width:100%;white-space:nowrap}
+.of-account-page #player-id{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page .id-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:14px 0 8px;border-bottom:1px solid var(--id-line)}
+.of-account-page .id-stat-item{min-height:72px;padding:12px 8px;border:0;border-right:1px solid var(--id-line);border-radius:0;background:transparent}
+.of-account-page .id-stat-item:last-child{border-right:0}
+.of-account-page .id-stat-value{font-size:1.12rem}
+.of-account-page .id-stat-label{font-size:.58rem;letter-spacing:.08em}
+.of-account-page .id-profile-settings{margin-top:14px;padding-top:10px;border-top:0}
+.of-account-page .id-profile-settings:before{content:"";display:none}
+.of-account-page .id-profile-edit-form{margin-top:12px;padding:14px 0;border-top:1px solid var(--id-line)}
+.of-account-page .id-profile-settings .id-profile-setting-row,.of-account-page .id-profile-settings>label{font-size:.72rem}
+.of-account-page .id-status-badge{padding:0;border:0;background:transparent;font-size:.6rem}
+.of-account-page .id-tab-panel :is(.security-section,.game-section,.friends-section,.cloud-section){border:0;border-radius:0;background:transparent;box-shadow:none}
+@media(max-width:760px){
+ .of-account-page .account-layout{width:calc(100% - 28px);padding:10px 0 calc(92px + env(safe-area-inset-bottom))}
+ .of-account-page .passport-top{margin:0 0 4px}
+ .of-account-page .id-workspace-shell{display:block}
+ .of-account-page .id-tab-nav{display:none}
+ .of-account-page .id-tab-content{padding-top:12px}
+ .of-account-page .id-panel-heading{margin-bottom:12px}
+ .of-account-page .id-panel-heading h2{font-size:1.05rem}
+ .of-account-page .id-profile-hero{padding:94px 14px 14px;gap:10px}
+ .of-account-page .id-profile-cover{height:104px}
+ .of-account-page .id-avatar-button{flex-basis:64px;width:64px;height:64px;margin-top:-36px}
+ .of-account-page .id-avatar-button>svg{width:30px;height:30px}
+ .of-account-page .identity-copy strong{font-size:1.12rem}
+ .of-account-page .id-stat-item{min-height:66px;padding:10px 5px}
+ .of-account-page .id-stat-value{font-size:1rem}
+ .of-account-page .id-stat-label{font-size:.52rem}
+}
+@media(prefers-reduced-motion:reduce){.of-account-page .id-tab-button,.of-account-page .id-tab-panel{animation:none!important;transition:none!important}}
