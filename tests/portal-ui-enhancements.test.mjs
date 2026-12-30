@@ -148,22 +148,23 @@ test("account progress labels sit below centered markers and scroll fill reaches
 });
 
 
-test("mobile navigation allocates a reachable column to all five sections", async () => {
+test("mobile and compact tablet navigation exposes all five sections in one row", async () => {
   const html = await read("../site/index.html");
   const css = await read("../site/assets/ochre-app.css");
   const script = await read("../site/assets/ochre-app.js");
   const nav = html.match(/<nav class="primary-tabs"[\s\S]*?<\/nav>/)?.[0] ?? "";
   assert.equal((nav.match(/class="tab-button/g) || []).length, 5);
-  assert.match(css, /grid-template-columns:repeat\\(5,minmax\\(0,1fr\\)\\)/);
-  assert.match(script, /tabs\.addEventListener\("click",e=>\{const button=e\.target\.closest\("\[data-section\]"\)/);
+  assert.match(css, /@media\(max-width:900px\)[\s\S]*?grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.tab-indicator\{[^}]*width:calc\(\(100% - 14px\)\/5\)/);
+  assert.match(script, /matchMedia\("\(max-width:900px\)"\)/);
+  assert.match(script, /tabs\.addEventListener\("click",e=>\{const button=e\.target\.closest\("\[data-section\]"/);
 });
 
-test("mobile portal disables expensive fixed grain and blur layers", async () => {
+test("compact mobile and tablet layouts disable expensive fixed visual layers", async () => {
   const css = await read("../site/assets/ochre-app.css");
-  assert.match(css, /@media\(max-width:680px\)[\s\S]*?body\.ochre-app:before\{content:none\}/);
-  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.primary-tabs\{[^}]*backdrop-filter:none/);
+  assert.match(css, /@media\(max-width:900px\)[\s\S]*?body\.ochre-app:before\{content:none\}/);
+  assert.match(css, /@media\(max-width:900px\)[\s\S]*?\.primary-tabs\{[^}]*backdrop-filter:none/);
 });
-
 test("scroll indicator performs one compositor update without duplicate inline transforms", async () => {
   const script = await read("../site/assets/shared-layout.js");
   const css = await read("../site/assets/shared-layout.css");
