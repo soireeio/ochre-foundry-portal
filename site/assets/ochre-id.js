@@ -600,7 +600,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       setStatus("#auth-status", "Görünen ad 2–24 karakter olmalı.", "Display name must be 2–24 characters.");
       return;
     }
-    const button = $("#auth-submit"), idleText = $("#auth-submit-label").textContent;
+    const button = $("#auth-submit");
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     setStatus("#auth-status", authMode === "signup" ? "Parola güvenlik denetimi ve hesap oluşturma başlatıldı…" : "Ochre ID oturumu açılıyor…", authMode === "signup" ? "Password screening and account creation started…" : "Signing in to Ochre ID…");
@@ -630,7 +630,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     } finally {
       button.disabled = false;
       button.removeAttribute("aria-busy");
-      $("#auth-submit-label").textContent = idleText;
+      $("#auth-submit-label").textContent = copy(authMode === "signup" ? "Ücretsiz hesap oluştur" : "Giriş yap", authMode === "signup" ? "Create free account" : "Sign in");
     }
   });
 
