@@ -313,3 +313,19 @@ test("Ochre ID handoff hides the global account title and uses rounded horizonta
   assert.match(css, /\.id-mobile-nav\s*\{[^}]*border-radius:\s*999px/);
   assert.match(ui, /const hd=make\("div","id-panel-heading"\)/);
 });
+
+
+test("Ochre ID profile alone exposes a real username, editable bio and responsive capsule controls", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(ui, /user_metadata\?\.username/);
+  assert.match(ui, /id-profile-bio-input/);
+  assert.match(ui, /ochre-id-bio:/);
+  assert.match(ui, /id-profile-completion/);
+  assert.match(ui, /id-profile-bio-preview/);
+  assert.match(css, /\.id-profile-hero[\s\S]*?overflow-wrap:anywhere/);
+  assert.match(css, /\.id-profile-settings :is\(input,select,textarea\)\{[^}]*border-radius:999px/);
+  assert.match(css, /\.id-profile-bio-input\{[^}]*border-radius:999px/);
+  assert.match(css, /@media\(max-width:420px\)[\s\S]*?\.id-profile-meta/);
+  assert.doesNotMatch(css, /\.id-profile-settings[^}]*border-radius:0/);
+});
