@@ -39,7 +39,7 @@ import { getPasswordStrength } from "./ochre-id-auth-core.mjs";
         const marker = item.querySelector(".auth-step-marker");
         item.classList.toggle("is-current", current);
         item.classList.toggle("is-complete", complete);
-        if (marker) marker.textContent = complete ? "✓" : String(index + 1).padStart(2, "0");
+        if (marker) marker.textContent = complete ? "✓" : String(index + 1);
         if (current) item.setAttribute("aria-current", "step");
         else item.removeAttribute("aria-current");
       });
