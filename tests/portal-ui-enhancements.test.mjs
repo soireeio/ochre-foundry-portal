@@ -153,3 +153,29 @@ test("signed-out account shortcuts focus the current username field", async () =
   assert.match(html, /document\.querySelector\('#auth-username'\)\?\.focus/);
   assert.doesNotMatch(html, /document\.querySelector\('#email'\)\?\.focus/);
 });
+
+
+test("Ochre ID redesign keeps auth separate and exposes five responsive account tabs", async () => {
+  const html = await read("../site/account/index.html");
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(html, /ochre-id-redesign\.css/);
+  assert.match(html, /ochre-id-redesign\.js/);
+  for (const tab of ["Profil", "Güvenlik", "Oyunlar", "Arkadaşlar", "Bulut"]) assert.ok(ui.includes('"' + tab + '"'));
+  assert.match(ui, /id-confirm-yes/);
+  assert.match(ui, /id-confirm-no/);
+  assert.match(ui, /ochre-id-avatar/);
+  assert.match(ui, /ochre-id-country/);
+  assert.match(ui, /Oyun verisi bağlanınca dolacak/);
+  assert.match(ui, /presence servisi bağlı değil/);
+  assert.doesNotMatch(ui, /createClient|auth\.signUp|auth\.signIn/);
+  assert.match(css, /#101014/);
+  assert.match(css, /#18181c/);
+  assert.match(css, /#20232a/);
+  assert.match(css, /#d9a441/);
+  assert.match(css, /#35b350/);
+  assert.match(css, /#f85149/);
+  assert.match(css, /@media\(max-width:420px\)/);
+  assert.match(css, /prefers-reduced-motion/);
+  assert.doesNotMatch(css, /position:\s*sticky/);
+});

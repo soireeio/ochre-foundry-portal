@@ -25,7 +25,7 @@ const avatars=[["fox","Tilki"],["owl","Baykuş"],["cat","Kedi"],["bear","Ayı"],
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+(icons[k]||icons.star)+'" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const top=$(".passport-top",passport),oldNav=$(".passport-nav",passport),oldSteps=$("#passport-auth-steps",passport);
 oldNav?.remove();if(oldSteps)oldSteps.hidden=true;
-const title=$("#passport-title",passport);if(title)title.textContent="Profil";
+const title=$("#passport-title",passport);if(title)title.textContent="Ochre ID";
 const intro=$(".account-intro"),footnote=$(".account-footnote");if(intro)intro.hidden=true;if(footnote)footnote.hidden=true;
 passport.classList.add("id-workspace");
 const shell=make("div","id-workspace-shell"),nav=make("nav","id-tab-nav"),content=make("div","id-tab-content");
@@ -107,6 +107,23 @@ if(gameSec)gameSec.addEventListener("click",e=>{const card=e.target.closest(".ga
 gameModal.addEventListener("click",e=>{if(e.target.closest("[data-close-game]"))gameModal.hidden=true;});
 $("#id-game-search").addEventListener("input",e=>{const q=e.target.value.trim().toLocaleLowerCase("tr-TR");document.querySelectorAll("#games-list .game-card").forEach(card=>card.hidden=!card.textContent.toLocaleLowerCase("tr-TR").includes(q));});
 if($("#friend-search-form")){const active=make("div","id-active-friends");active.innerHTML="<strong>Aktif Şimdi</strong><p>Çevrimiçi durum bilgisi bağlı değil.</p>";$("#friend-search-form").after(active);active.after(make("p","id-data-note","Arkadaş listesi gerçek hesap verisinden yüklenir. Çevrimiçi durumları için presence servisi bağlı değil."));}
+const friendList=$("#friends-list");
+if(friendList)new MutationObserver(()=>{
+ if(friendList.querySelector(".id-friend-group"))return;
+ const rows=[...friendList.querySelectorAll(".friend-row")];if(!rows.length)return;
+ const incoming=rows.filter(row=>(row.querySelector(".friend-state")?.textContent||"").includes("GELEN İSTEK"));
+ const accepted=rows.filter(row=>(row.querySelector(".friend-state")?.textContent||"").includes("ARKADAŞ"));
+ const other=rows.filter(row=>!incoming.includes(row)&&!accepted.includes(row));
+ const groups=[["Gelen İstekler",incoming],["Arkadaşların",accepted],["Diğer",other]].filter(([,items])=>items.length);
+ friendList.replaceChildren();
+ groups.forEach(([label,items])=>{const group=make("section","id-friend-group"),heading=make("h4","id-friend-group-title",label);group.append(heading,...items);friendList.append(group);});
+}).observe(friendList,{childList:true});
+const libraryList=$("#games-list");
+if(libraryList)new MutationObserver(()=>{
+ const cards=[...libraryList.querySelectorAll(".game-card")];
+ const first=cards.find(card=>(card.querySelector("h4")?.textContent||"").toLocaleLowerCase("tr-TR").includes("kokvara oath"));
+ if(first&&libraryList.firstElementChild!==first)libraryList.insertBefore(first,libraryList.firstElementChild);
+}).observe(libraryList,{childList:true,subtree:true});
 if(cloudSec){const storage=make("div","id-storage-overview");storage.innerHTML='<div class="id-storage-ring">—</div><div><strong>Depolama kullanımı</strong><p>Kota ve dosya boyutu ölçümü mevcut kayıt API’sinde bulunmuyor.</p></div>';const list=$(".save-list",cloudSec);if(list)cloudSec.insertBefore(storage,list);cloudSec.append(make("p","id-data-note","Kayıt revizyonları ve güncelleme zamanları gösterilir. Boyut ve senkron çakışması bilgisi mevcut veri modelinde bulunmuyor."));}
 const confirm=make("div","id-confirm-bar");confirm.hidden=true;confirm.setAttribute("role","group");confirm.setAttribute("aria-label","Değişiklik onayı");confirm.innerHTML='<span id="id-confirm-label">Değişiklik kaydedilsin mi?</span><div><button type="button" class="id-confirm-yes">Evet</button><button type="button" class="id-confirm-no">Hayır</button></div>';document.body.append(confirm);
 const modal=make("div","id-avatar-modal");modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","id-avatar-modal-title");
@@ -134,7 +151,7 @@ const input=$("#display-name"),status=$("#profile-status");
 input?.addEventListener("input",()=>{if(input.value.trim()===savedName){hideConfirm();return;}showConfirm("Görünen ad değişikliği kaydedilsin?",()=>profileForm.requestSubmit(),()=>{input.value=savedName;hideConfirm();});});
 if(status)new MutationObserver(()=>{const s=status.textContent||"";if(s.includes("güncellendi")||s.includes("updated")){savedName=input.value;if(playerName)playerName.textContent=savedName||"Oyuncu";hideConfirm();}}).observe(status,{childList:true,characterData:true,subtree:true});
 }
-function activate(key){panels.forEach((p,k)=>{const active=k===key;p.hidden=!active;p.classList.toggle("is-active",active);buttons.get(k)?.setAttribute("aria-selected",String(active));buttons.get(k)?.classList.toggle("is-active",active);});if(title)title.textContent=defs.find(d=>d[0]===key)?.[1]||"Profil";passport.dataset.activeTab=key;syncMobile();}
+function activate(key){panels.forEach((p,k)=>{const active=k===key;p.hidden=!active;p.classList.toggle("is-active",active);buttons.get(k)?.setAttribute("aria-selected",String(active));buttons.get(k)?.classList.toggle("is-active",active);});passport.dataset.activeTab=key;syncMobile();}
 nav.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)activate(b.dataset.tab);});
 const mobile=make("nav","id-mobile-nav");mobile.setAttribute("aria-label","Ochre ID alt gezinme");
 defs.forEach(([key])=>{const b=make("button","id-mobile-tab");b.type="button";b.dataset.tab=key;b.innerHTML=buttons.get(key).innerHTML;b.addEventListener("click",()=>activate(key));mobile.append(b);});document.body.append(mobile);
