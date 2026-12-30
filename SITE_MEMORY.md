@@ -526,3 +526,11 @@ Updated: 2026-12-29
 - Validation: 13/13 targeted source assertions passed, covering the original JPG asset path, image dimensions, 44px/38px icon sizing, desktop/mobile account return behavior, settings second-press close, fixed-body scroll lock/restoration, dimmed backdrop and panel scroll containment. JavaScript runtime/parser and Obscura visual verification remain unverified. No production merge or Cloudflare deployment has been performed.
 
 - Follow-up correction after user clarification: the previous custom tree SVG was not the requested artwork. The exact JPG was fetched from the user-provided Kokvara Oath repository path, copied byte-for-byte into the portal repository, and substituted into the preview. It is styled like the existing wolf icon rather than redrawn or replaced with another tree asset.
+
+
+## 2026-12-30 — Ulukayın mark transparency and portal interaction stability
+- Preview tree now uses a same-origin SVG treatment around the exact original Kokvara Oath JPG. The filter suppresses the near-black photographic backdrop while preserving the tree artwork; the original source JPG remains unchanged.
+- Shared Ochre Foundry header mark is constrained with centered contain sizing and visible overflow (44px desktop / 38px mobile) so the emblem is not cropped by the image box.
+- Removed the full-page scale/filter effect when the game detail sheet opens. Transformed ancestors can establish containing blocks for fixed descendants and cause viewport/zoom interaction problems; the page now remains at its native scale.
+- Reduced section switching to a short opacity state change and shortened the tab indicator movement to reduce repeated full-panel compositing during navigation.
+- Runtime browser/Obscura screenshot QA is still pending; no production merge or Cloudflare deployment performed.
