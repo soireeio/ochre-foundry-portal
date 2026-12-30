@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeUsername, validatePassword, normalizeRecoveryCode, isRecoveryCode, formatRecoveryCode } from "../site/assets/ochre-id-auth-core.mjs";
+import { normalizeUsername, validatePassword, validateNewPassword, normalizeRecoveryCode, isRecoveryCode, formatRecoveryCode } from "../site/assets/ochre-id-auth-core.mjs";
 
 test("normalizes valid usernames to lowercase", () => {
   assert.equal(normalizeUsername("  Soiree_7  "), "soiree_7");
@@ -114,4 +114,148 @@ test("account password changes use the server-side screened action", async () =>
   const passwordForm = source.slice(formStart, formEnd);
   assert.match(passwordForm, /invokeAuth\("change_password", \{ new_password: password \}, true\)/);
   assert.doesNotMatch(passwordForm, /client\.auth\.updateUser\(\{ password \}\)/);
+});
+
+
+test("new and replacement passwords enforce the full server-side policy while legacy login remains compatible", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.match(source, /function validNewPassword\(value\)/);
+  assert.match(source, /const characters = Array\.from\(value\)\.length/);
+  assert.match(source, /return characters >= 12/);
+  assert.match(source, /\\p\{Ll\}/);
+  assert.match(source, /\\p\{Lu\}/);
+  assert.match(source, /\\p\{N\}/);
+  for (const [action, passwordField, nextAction] of [
+    ["register", "body.password", "login"],
+    ["claim", "body.password", "recover"],
+    ["recover", "body.new_password", "change_password"],
+    ["change_password", "body.new_password", "generate_recovery_codes"]
+  ]) {
+    const start = source.indexOf('if (action === "' + action + '")');
+    const end = nextAction === "unknown_action"
+      ? source.indexOf('return json({ error: "unknown_action" }', start + 1)
+      : source.indexOf('if (action === "' + nextAction + '")', start + 1);
+    assert.ok(start >= 0 && end > start, "Missing action block: " + action);
+    assert.match(source.slice(start, end), /validNewPassword\(/, action + " must use the new-password policy");
+    assert.ok(source.slice(start, end).includes(passwordField), action + " must validate its password field");
+  }
+  const loginStart = source.indexOf('if (action === "login")');
+  const loginEnd = source.indexOf('if (action === "claim")', loginStart + 1);
+  assert.match(source.slice(loginStart, loginEnd), /validPassword\(body\.password\)/);
+});
+
+test("public registration and username login use the screened Edge Function, not direct Auth signup or OTP", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../site/account/index.html", import.meta.url), "utf8");
+  const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
+  assert.match(html, /id="auth-username"/);
+  assert.match(html, /id="auth-password"/);
+  assert.match(source, /invokeAuth\("register"/);
+  assert.match(source, /invokeAuth\("login"/);
+  assert.doesNotMatch(source, /client\.auth\.signUp\(/);
+  assert.doesNotMatch(source, /client\.auth\.signInWithOtp\(/);
+});
+
+test("legacy email accounts can sign in and claim a username without creating a replacement user", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../site/account/index.html", import.meta.url), "utf8");
+  const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
+  const edge = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.match(html, /id="legacy-form"/);
+  assert.match(html, /id="claim-account-form"/);
+  assert.match(source, /client\.auth\.signInWithPassword\(/);
+  assert.match(source, /invokeAuth\("claim"/);
+  const claimStart = edge.indexOf('if (action === "claim")');
+  const recoverStart = edge.indexOf('if (action === "recover")', claimStart);
+  const claim = edge.slice(claimStart, recoverStart);
+  assert.match(claim, /currentUserFromRequest\(req\)/);
+  assert.match(claim, /updateUserById\(user\.id/);
+  assert.doesNotMatch(claim, /admin\.auth\.admin\.createUser/);
+});
+
+test("password recovery uses one-time recovery codes and never writes a password directly from the browser", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../site/account/index.html", import.meta.url), "utf8");
+  const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
+  assert.match(html, /id="recovery-username"/);
+  assert.match(html, /id="recovery-code"/);
+  assert.match(html, /id="recovery-codes-list"/);
+  assert.match(source, /invokeAuth\("recover"/);
+  assert.match(source, /invokeAuth\("generate_recovery_codes"/);
+  assert.doesNotMatch(source, /client\.auth\.resetPasswordForEmail\(/);
+  assert.doesNotMatch(source, /client\.auth\.updateUser\(\{\s*password/);
+});
+
+test("authenticated password changes do not require a username in the request or handle lookup", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.match(source, /action !== "change_password"/);
+  const start = source.indexOf('if (action === "change_password")');
+  const end = source.indexOf('if (action === "generate_recovery_codes")', start + 1);
+  const block = source.slice(start, end);
+  assert.match(block, /currentUserFromRequest\(req\)/);
+  assert.match(block, /isPwnedPassword\(body\.new_password\)/);
+  assert.match(block, /updateUserById\(user\.id/);
+  assert.doesNotMatch(block, /ochre_auth_handles/);
+});
+
+
+test("new passwords require 12 characters, all character groups and stay within 72 UTF-8 bytes", async () => {
+  const { validateNewPassword } = await import("../site/assets/ochre-id-auth-core.mjs");
+  assert.equal(validateNewPassword("StrongPass12!"), true);
+  assert.equal(validateNewPassword("longpassword12"), false);
+  assert.equal(validateNewPassword("Longpassword12"), false);
+  assert.equal(validateNewPassword("StrongPass12"), false);
+  assert.equal(validateNewPassword("StrongPass!"), false);
+  assert.equal(validateNewPassword("Abcdefghijk1!"), true);
+  assert.equal(validateNewPassword("A".repeat(12) + "1!"), false);
+  assert.equal(validateNewPassword("Abcdefghijk1!" + "ş".repeat(30)), false);
+});
+
+
+test("synthetic account emails stay private and legacy account migration preserves MFA", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
+  assert.match(source, /user\.app_metadata\?\.auth_mode === "ochre_username_password"/);
+  assert.match(source, /\$\("#account-email"\)\.hidden = syntheticEmail \|\| !user\.email/);
+  assert.match(source, /\$\("#email-change-form"\)\.hidden = syntheticEmail/);
+  assert.match(source, /\$\("#claim-account-form"\)\.hidden = usernameAuth/);
+  assert.match(source, /client\.auth\.mfa\.challenge/);
+  assert.doesNotMatch(source, /client\.auth\.updateUser\(\{\s*password/);
+});
+
+
+test("MFA challenge hides account mode switching until verification completes", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
+  const start = source.indexOf("async function beginLoginMfa");
+  const end = source.indexOf("function renderGames", start);
+  const challenge = source.slice(start, end);
+  assert.match(challenge, /\$\("#auth-mode-switch"\)\.hidden = true/);
+});
+
+
+test("privileged account actions enforce verified MFA assurance server-side", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../supabase/functions/ochre-id-auth/index.ts", import.meta.url), "utf8");
+  assert.match(source, /admin\.auth\.admin\.mfa\.listFactors\(\{ userId:/);
+  assert.match(source, /claims\.aal === "aal2"/);
+  assert.match(source, /userClient\.auth\.getUser\(token\)/);
+  for (const [action, nextAction] of [
+    ["claim", "recover"],
+    ["change_password", "generate_recovery_codes"],
+    ["generate_recovery_codes", "unknown_action"]
+  ]) {
+    const start = source.indexOf('if (action === "' + action + '")');
+    const end = nextAction === "unknown_action"
+      ? source.indexOf('return json({ error: "unknown_action" }', start + 1)
+      : source.indexOf('if (action === "' + nextAction + '")', start + 1);
+    assert.ok(start >= 0 && end > start, "Missing action block: " + action);
+    const block = source.slice(start, end);
+    assert.match(block, /requireMfaAssurance\(auth\)/);
+    assert.ok(block.indexOf("requireMfaAssurance(auth)") < block.indexOf("consumeRateLimit"), action + " checks MFA before rate limiting");
+  }
+  assert.match(source, /mfa_status_unavailable/);
+  assert.match(source, /mfa_required/);
 });

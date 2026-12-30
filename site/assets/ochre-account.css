@@ -542,3 +542,47 @@ body.of-theme-light .auth-steps li.is-complete>.auth-step-marker{
   .auth-steps li strong{font-size:.57rem;line-height:1.2}
   .auth-steps li small{font-size:.48rem;line-height:1.25}
 }
+
+
+/* Secure username-based Ochre ID forms */
+#auth-form>input,#auth-form .password-input-wrap input,#auth-register-fields input{
+  width:100%;min-height:56px;padding:0 15px;border:1px solid #e9dfcf38;border-radius:10px;
+  background:linear-gradient(110deg,#0b0d0c,#121411);color:#eeeae2;font-size:.9rem;
+}
+#auth-form .password-input-wrap input{padding-right:52px}
+#auth-form>input:focus,#auth-form .password-input-wrap input:focus,#auth-register-fields input:focus{
+  border-color:#c58a55;outline:1px solid #c58a55;box-shadow:0 0 0 3px #c58a5519;
+}
+#auth-register-fields{display:grid;gap:9px;margin-top:12px}
+#auth-register-fields[hidden]{display:none}
+#auth-register-fields>label{margin:8px 0 0;color:#e4d7c8;font-size:.68rem;font-weight:700;letter-spacing:.055em}
+#auth-form .auth-secure-note{display:flex;align-items:center;gap:9px;margin-top:16px;padding:12px 13px;border:1px solid #c58a5526;background:#c58a5509;color:#b9a994;font-size:.62rem;line-height:1.5}
+#auth-form .auth-secure-note>span:first-child{color:#d39a66;font-size:1.1rem}
+#legacy-form,#recovery-form{padding:18px;border:1px solid #e9dfcf22;background:#0b0d0c;border-radius:12px}
+#legacy-form[hidden],#recovery-form[hidden]{display:none}
+#claim-account-form .section-heading{grid-column:1/-1}
+#claim-account-form .password-field{min-width:0}
+#claim-account-form .password-field input{min-height:52px}
+.recovery-code-panel{margin-top:22px;padding:18px;border:1px solid #c58a5530;background:linear-gradient(145deg,#c58a550c,#090b0a)}
+.recovery-code-panel .section-heading{margin-bottom:10px}
+#recovery-codes-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0;padding-left:28px}
+#recovery-codes-list[hidden]{display:none}
+#recovery-codes-list li{padding:9px 10px;border:1px solid #e9dfcf24;background:#080a0b;color:#f1ddc6;font:600 .78rem ui-monospace,monospace;letter-spacing:.08em}
+#recovery-code-panel .security-actions{flex-wrap:wrap}
+#recovery-code-panel .security-actions .button{margin:3px}
+#recovery-codes-generate{border-color:#c58a5570}
+#recovery-codes-copy:disabled,#recovery-codes-download:disabled{opacity:.45;cursor:not-allowed}
+body.of-theme-light #auth-form>input,body.of-theme-light #auth-form .password-input-wrap input,body.of-theme-light #auth-register-fields input,body.of-theme-light #legacy-form input,body.of-theme-light #recovery-form input{
+  background:#f8f8f5;color:#111214;border-color:rgba(0,0,0,.2)
+}
+body.of-theme-light #auth-register-fields>label{color:#333538}
+body.of-theme-light .recovery-code-panel{background:#f4eee6;border-color:#8c572b40}
+body.of-theme-light #recovery-codes-list li{background:#fff;color:#2a2119;border-color:#8c572b35}
+@media(max-width:560px){
+  #recovery-codes-list{grid-template-columns:1fr}
+  .recovery-code-panel{padding:14px}
+}
+
+
+/* Keep hidden account states hidden even when their base classes define display. */
+#auth-form[hidden],#recovery-form[hidden],#legacy-form[hidden],#claim-account-form[hidden],#game-password-form[hidden],#recovery-code-panel[hidden],#email-change-form[hidden],#mfa-login-form[hidden],#reset-password[hidden],#legacy-login-link[hidden],#auth-register-fields[hidden],#account-email[hidden]{display:none!important}

@@ -34,7 +34,7 @@ test("newsroom search is expandable and retains its filter input", async () => {
 test("account password fields have independent visibility and strength guidance", async () => {
   const html = await read("../site/account/index.html");
   const script = await read("../site/assets/ochre-id.js");
-  assert.equal((html.match(/data-password-toggle/g) || []).length, 2);
+  assert.equal((html.match(/data-password-toggle/g) || []).length, 5);
   assert.match(html, /id="password-strength"/);
   assert.equal((html.match(/data-password-rule=/g) || []).length, 5);
   assert.match(script, /getPasswordStrength/);
@@ -128,7 +128,7 @@ test("preference toast sits clear of the mobile menu and animates in and out", a
 test("settings gear uses a centered symmetrical icon and scroll indicator remains paint-contained", async () => {
   const script = await read("../site/assets/shared-layout.js");
   const css = await read("../site/assets/shared-layout.css");
-  assert.match(script, /M9\.8 2\.8h4\.4/);
+  assert.match(script, /M19\.96 10\.02 L21\.85 10\.26[\s\S]*?circle cx="12" cy="12"/);
   assert.match(css, /\.of-settings-trigger\{[^}]*place-items:center/);
   assert.match(css, /\.of-scroll-progress\{[^}]*contain:layout paint style/);
   assert.match(script, /const updateScrollProgress = \(\) => \{[\s\S]*?scrollProgressFill\.style\.transform = "scaleY\("/);
@@ -145,4 +145,11 @@ test("account progress labels sit below centered markers and scroll fill reaches
   assert.match(sharedCss, /\.of-scroll-progress-fill\{[^}]*height:auto;max-height:none;bottom:22px/);
   assert.match(sharedJs, /scrollProgress\.style\.setProperty\("--of-scroll-progress", String\(progress\)\)/);
   assert.match(sharedCss, /\.of-scroll-progress-root\{[^}]*bottom:3px/);
+});
+
+
+test("signed-out account shortcuts focus the current username field", async () => {
+  const html = await read("../site/account/index.html");
+  assert.match(html, /document\.querySelector\('#auth-username'\)\?\.focus/);
+  assert.doesNotMatch(html, /document\.querySelector\('#email'\)\?\.focus/);
 });
