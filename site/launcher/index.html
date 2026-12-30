@@ -47,8 +47,6 @@
 <section class="launcher-final-cta"><div><span class="launcher-kicker">ONE ACCOUNT / EVERY WORLD</span><h2 data-tr="Ochre ID ile devam et." data-en="Continue with Ochre ID.">Ochre ID ile devam et.</h2><p data-tr="Oyuncu kimliğin, kütüphanen ve desteklenen oyun hizmetlerin tek hesapta birleşir." data-en="Your player identity, library and supported game services come together under one account.">Oyuncu kimliğin, kütüphanen ve desteklenen oyun hizmetlerin tek hesapta birleşir.</p></div><a class="launcher-button primary" href="/account/" data-tr="Oyuncu hesabını aç ↗" data-en="Open player account ↗">Oyuncu hesabını aç ↗</a></section>
 </main>
 <footer class="launcher-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="launcher-year"></span> OCHRE FOUNDRY</span><a href="/games/">GAMES</a></footer>
-<script>
-(()=>{"use strict";let lang="tr";const root=document.documentElement;const toggle=document.getElementById("language-toggle");function apply(){root.lang=lang;document.querySelectorAll("[data-tr][data-en]").forEach(el=>{el.innerHTML=el.dataset[lang]});toggle.textContent=lang==="tr"?"EN":"TR";toggle.setAttribute("aria-label",lang==="tr"?"Switch language":"Türkçe'ye geç");document.title=lang==="tr"?"Ochre Launcher | Ochre Foundry":"Ochre Launcher | Ochre Foundry";}toggle.addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";apply()});document.getElementById("launcher-year").textContent=String(new Date().getFullYear());apply();})();
-</script>
+
 </body>
 </html>
