@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, session }, 201, origin);
     }
     if (action === "login") {
-      if (!validNewPassword(body.password)) return json({ error: "invalid_credentials" }, 401, origin);
+      if (!validPassword(body.password)) return json({ error: "invalid_credentials" }, 401, origin);
       if (!await consumeRateLimit(req, "login", username, 12, 900)) return json({ error: "rate_limited" }, 429, origin);
       const { data: handle, error: handleError } = await admin.from("ochre_auth_handles").select("login_email").eq("username", username).maybeSingle();
       if (handleError || !handle) return json({ error: "invalid_credentials" }, 401, origin);
