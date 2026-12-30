@@ -718,3 +718,13 @@ Updated: 2026-12-29
 - Static verification: CSS braces 418/418; HTML duplicate IDs 0; stylesheet cache-buster points to `20261231-1`.
 - Cloudflare branch alias `https://feat-ochre-id-redesign.ochre-foundry.pages.dev/account/` is reachable, but the served stylesheet still contains the previous 34px workspace top padding and old 170px rail. The latest CSS is present in GitHub and in the CI screenshots, but the Cloudflare preview has not refreshed. Commit-specific preview hosts tested returned 404. Therefore the fresh Cloudflare preview is **not verified** and must not be represented as deployed.
 - PR #25 remains open and unmerged. No merge, production deployment, Auth/Supabase/Edge Function/API/database/RLS change, or new dependency.
+
+
+## 2026-12-31 — PDF handoff structural correction
+- User feedback confirmed the previous visual pass was not close enough to the supplied PDF. Re-opened `ochre-id-handoff.pdf` (pages 2–3 visual references; pages 4–13 detailed requirements) and compared the intended navigation/layout against the branch source.
+- Root cause: desktop workspace still used a vertical left sidebar despite the PDF requiring horizontal desktop tabs (mobile bottom tabs); a global "Ochre ID" title was also displayed above all tab pages rather than letting each tab own its heading.
+- Added a RED regression test in commit `0d51e5df82d10de81c03f46803278a535b8290be`; workflow run `52843703103` failed at the repository test step as expected before the implementation.
+- Changed desktop workspace to a compact centered column with a horizontal top tab rail; switched tab semantics to horizontal; retained mobile bottom navigation. Removed the persistent global title visually while retaining the existing sign-out action. Tightened profile banner/avatar/stat scale and reduced boxed surfaces to better match the handoff's restrained hierarchy. Updated stylesheet cache key to `20261231-2`.
+- Implementation commits: JS `2ac83992b56509f490d2f575db7b5a9f69025df6`, CSS `63389d3c2663b14ff1cb6f5f618c1c45e5b6fb6a`, account HTML `0bac1b07ac903c66dc35e1f0da75963669740f21`.
+- Auth, Supabase, Edge Functions, API, database, RLS, registration/login/password/MFA and account migration remain untouched. No new dependency. PR #25 remains open and unmerged; production was not deployed.
+- GREEN workflow result and fresh Cloudflare preview / screenshot comparison are still pending; do not mark the PDF acceptance checklist complete until desktop and mobile screenshots are reviewed against the supplied reference.
