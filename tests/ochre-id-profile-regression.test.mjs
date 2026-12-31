@@ -25,10 +25,7 @@ test("recent activity empty state shows a deliberate, truthful data layout", asy
 
 test("profile editor opens as a centered dialog instead of a bottom sheet", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
-  const centeredRule = css.slice(css.lastIndexOf("#id-profile-edit-modal{"));
-  const modalRule = centeredRule.slice(0, centeredRule.indexOf("}"));
-  assert.match(modalRule, /align-items:center/);
-  assert.match(modalRule, /padding:20px/);
+  assert.match(css, /#id-profile-edit-modal\\{position:fixed;z-index:1900;inset:0;display:grid;align-items:center;justify-items:center;padding:20px\\}/);
   assert.match(css, /\.id-profile-edit-sheet\s*\{[^}]*border-radius:16px/);
 });
 
