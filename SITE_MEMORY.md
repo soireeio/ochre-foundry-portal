@@ -948,3 +948,4 @@ Updated: 2026-12-29
 - Test paketi ve giriş yapılmış profil ekranı screenshot QA henüz tamamlanmadı. Cloudflare preview asset doğrulaması bekleniyor. main, production, diğer sekmeler ve hesap backend'i değiştirilmedi.
 
 - Regresyon düzeltmesi: mevcut `onPassport()` çağrısının uyumluluğu için `refreshShowcase` alias'ı korundu; arkadaş metriği yalnız kabul edilmiş arkadaş satırlarını sayıyor. JS asset cache anahtarı Step 1 sürümüne yükseltildi.
+- Son responsive doğrulama düzeltmesi: masaüstü üst navigasyonu statik kaldı; yalnız mobilde beşli alt navigasyon sabit. Gerçek XP değeri 0 XP ise de aynen gösterilir; doğrulanmamış yüzde barı doldurulmaz.
