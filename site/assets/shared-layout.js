@@ -20,11 +20,11 @@ const menu=mount.querySelector(".menu-toggle"),navNode=mount.querySelector("#"+g
 const accountLink=mount.querySelector(".of-account-link");
 if(accountLink&&/^\/account\/?$/.test(window.location.pathname)){
  const accountLabel=accountLink.querySelector(".of-account-label");
- accountLink.href="/#ana-sayfa";
+ accountLink.href="/account/";
  const mobileAccountLink=mount.querySelector(".of-mobile-account-link");
- if(mobileAccountLink)mobileAccountLink.href="/#ana-sayfa";
- accountLink.setAttribute("aria-label",document.documentElement.lang==="en"?"Back to studio":"Stüdyoya dön");
- if(accountLabel){accountLabel.dataset.tr="Stüdyoya dön";accountLabel.dataset.en="Back to studio";accountLabel.textContent=document.documentElement.lang==="en"?"Back to studio":"Stüdyoya dön"}
+ if(mobileAccountLink)mobileAccountLink.href="/account/";
+ accountLink.setAttribute("aria-label",document.documentElement.lang==="en"?"Account":"Hesap");
+ if(accountLabel){accountLabel.dataset.tr="Hesap";accountLabel.dataset.en="Account";accountLabel.textContent=document.documentElement.lang==="en"?"Account":"Hesap"}
 }
 const close=()=>{menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label",document.documentElement.lang==="en"?"Open menu":"Menüyü aç");navNode.classList.remove("is-open");navNode.setAttribute("aria-hidden","true");document.body.classList.remove("of-menu-open")};
 menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?(document.documentElement.lang==="en"?"Close menu":"Menüyü kapat"):(document.documentElement.lang==="en"?"Open menu":"Menüyü aç"));navNode.classList.toggle("is-open",open);navNode.setAttribute("aria-hidden",String(!open));document.body.classList.toggle("of-menu-open",open);if(open)navNode.scrollTop=0});
