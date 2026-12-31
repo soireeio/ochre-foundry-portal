@@ -594,7 +594,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (emailApplicable) baselineChecks.push(emailVerified);
     const checkedCount = baselineChecks.length;
     const passedCount = baselineChecks.filter(Boolean).length;
-    const { data: activeSession } = await client.auth.getSession();
     document.dispatchEvent(new CustomEvent("ochre-security-telemetry", { detail: {
       mfaAvailable: mfaTelemetry.available,
       mfaEnabled: mfaTelemetry.verifiedCount > 0,
@@ -606,7 +605,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       accountCreatedAt: user.created_at || null,
       checkedCount,
       passedCount,
-      sessionExpiresAt: activeSession?.session?.expires_at || null
     }}));
     renderEntitlements(entitlementsResult.data || [], games);
     renderFriends(friends, friendProfiles, user.id);
