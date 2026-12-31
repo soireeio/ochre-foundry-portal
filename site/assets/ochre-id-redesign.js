@@ -269,6 +269,8 @@ if(avatarNode){
  avatarNode.replaceWith(button);
 }
 const avatarButton=$("#passport-player-avatar");
+const headerAvatarLink=$(".of-account-page #of-site-header .of-account-link");
+const headerAvatarSymbol=headerAvatarLink?.querySelector(".of-account-symbol");
 const banner=make("div","id-profile-banner");
 banner.setAttribute("aria-hidden","true");
 const usernameNode=make("small","id-profile-username");
@@ -411,13 +413,7 @@ const updateProfileShowcase=()=>{
   const empty=make("div","id-profile-activity-empty");
   const copy=make("div","id-profile-empty-copy");
   copy.append(make("strong","","Henüz oyun oturumu yok"),make("span","","Oyun oturumların burada platform ve süre bilgileriyle görünür."));
-  const preview=make("div","id-profile-activity-empty-preview");
-  [["OYUN","—"],["PLATFORM","—"],["SÜRE","—"]].forEach(([label,value])=>{
-   const field=make("div","id-profile-activity-empty-field");
-   field.append(make("span","",label),make("strong","",value));
-   preview.append(field);
-  });
-  empty.append(make("span","id-profile-empty-glyph","◷"),copy,preview);
+  empty.append(make("span","id-profile-empty-glyph","◷"),copy);
   activityShow.append(empty);
  }
 };
@@ -428,7 +424,17 @@ const idPill=make("div","id-player-id-pill");
 if(playerId&&copyId){idPill.append(playerId,copyId);copyId.setAttribute("aria-label","Ochre ID kopyala");}
 nameRow.append(idPill);
 if(identityCopy){usernameNode.textContent=profileUser?"@"+profileUser:"@—";countryNode.textContent="";identityCopy.replaceChildren(nameRow,usernameNode);}
-if(top){top.hidden=true;top.replaceChildren();}
+const profileEditButton=make("button","id-profile-edit-button");
+profileEditButton.type="button";
+profileEditButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-tr="Profili Düzenle" data-en="Edit Profile">Profili Düzenle</span>';
+const profileSettingsButton=make("button","id-profile-settings-button");
+profileSettingsButton.type="button";
+profileSettingsButton.dataset.openSettings="";
+profileSettingsButton.setAttribute("aria-label","Ayarları aç");
+profileSettingsButton.setAttribute("aria-expanded","false");
+profileSettingsButton.title="Ayarlar";
+profileSettingsButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.96 10.02 21.85 10.26v3.48l-1.89.24-.93 2.24 1.16 1.52-2.45 2.45-1.52-1.16-2.24.93-.24 1.89h-3.48l-.24-1.89-2.24-.93-1.52 1.16-2.45-2.45 1.16-1.52-.93-2.24-1.89-.24v-3.48l1.89-.24.93-2.24L3.81 6.26l2.45-2.45 1.52 1.16 2.24-.93.24-1.89h3.48l.24 1.89 2.24.93 1.52-1.16 2.45 2.45-1.16 1.52.93 2.24Z" transform="translate(0 1)" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+if(top){top.hidden=false;top.replaceChildren(profileEditButton,profileSettingsButton);}
 const profileSheet=make("div","id-profile-edit-modal");profileSheet.hidden=true;profileSheet.setAttribute("role","dialog");profileSheet.setAttribute("aria-modal","true");profileSheet.setAttribute("aria-labelledby","id-profile-edit-title");
 profileSheet.innerHTML='<button class="id-profile-edit-backdrop" type="button" data-profile-edit-close aria-label="Kapat"></button><section class="id-profile-edit-sheet"><header class="id-profile-edit-head"><div><span>OCHRE ID / PROFİL</span><h2 id="id-profile-edit-title">Profili Düzenle</h2></div><button type="button" class="id-profile-edit-close" data-profile-edit-close aria-label="Kapat">×</button></header><div class="id-profile-edit-content"><div class="id-profile-edit-preview"><div id="id-profile-edit-preview-avatar"></div><div><strong id="id-profile-edit-preview-name">Oyuncu</strong><small id="id-profile-edit-preview-username">@—</small></div></div><div class="id-profile-edit-avatar"><span>Profil fotoğrafı</span><button type="button" id="id-sheet-avatar">Avatarı Değiştir <span aria-hidden="true">›</span></button></div><div class="id-profile-edit-name"><span>Görünen ad</span></div><div class="id-profile-edit-username"><span>Kullanıcı adı</span><strong id="id-profile-edit-username">@—</strong><small>Ochre ID kullanıcı adı</small></div><div class="id-profile-edit-country"><span>Ülke</span></div><div class="id-profile-edit-logout"></div></div></section>';
 document.body.append(profileSheet);
@@ -436,6 +442,7 @@ if(profileFormEditor){profileFormEditor.hidden=false;profileFormEditor.classList
 if(countryEditor){countryEditor.hidden=false;countryEditor.classList.add("id-profile-sheet-country");$(".id-profile-edit-country",profileSheet).append(countryEditor);}
 if(signOut){signOut.classList.add("id-profile-sheet-signout");$(".id-profile-edit-logout",profileSheet).append(signOut);}
 const openProfileSheet=()=>{syncProfileEditorPreview();profileSheet.hidden=false;document.body.classList.add("id-profile-sheet-open");$(".id-profile-edit-close",profileSheet)?.focus();};
+profileEditButton.addEventListener("click",openProfileSheet);
 const closeProfileSheet=()=>{profileSheet.hidden=true;document.body.classList.remove("id-profile-sheet-open");avatarButton?.focus();};
 avatarButton?.addEventListener("click",openProfileSheet);
 $("#id-sheet-avatar",profileSheet).addEventListener("click",()=>{returnToProfileSheet=true;closeProfileSheet();openAvatar();});
@@ -465,7 +472,11 @@ const syncProfileEditorPreview=()=>{
  const readOnlyHandle=$("#id-profile-edit-username",profileSheet);
  if(readOnlyHandle)readOnlyHandle.textContent=handle;
 };
-function renderAvatar(key){if(!avatarButton)return;avatarButton.dataset.avatarKey=key;avatarButton.innerHTML=icon(key);avatarButton.setAttribute("aria-label","Profili düzenle. Mevcut avatar: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));}
+function renderAvatar(key){
+ if(avatarButton){avatarButton.dataset.avatarKey=key;avatarButton.innerHTML=icon(key);avatarButton.setAttribute("aria-label","Profili düzenle. Mevcut avatar: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));}
+ if(headerAvatarSymbol)headerAvatarSymbol.innerHTML=icon(key);
+ if(headerAvatarLink)headerAvatarLink.setAttribute("aria-label","Profil: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));
+}
 function showConfirm(label,yes,no){pending={yes,no};$("#id-confirm-label",confirm).textContent=label;confirm.hidden=false;confirm.classList.add("is-visible");}
 function hideConfirm(){confirm.hidden=true;confirm.classList.remove("is-visible");pending=null;}
 function closeAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);modal.classList.remove("is-open");modal.hidden=true;hideConfirm();if(returnToProfileSheet){returnToProfileSheet=false;openProfileSheet();}}
@@ -492,7 +503,13 @@ document.addEventListener("ochre-profile-saved",()=>{
 });
 document.addEventListener("ochre-profile-loaded",()=>{savedName=displayInput?.value?.trim()||"";updateNameSummary();if(saveButton)saveButton.disabled=true;});
 
-function activate(key){panels.forEach((p,k)=>{const active=k===key;p.hidden=!active;p.classList.toggle("is-active",active);const button=buttons.get(k);button?.setAttribute("aria-selected",String(active));if(button)button.tabIndex=active?0:-1;button?.classList.toggle("is-active",active);});passport.dataset.activeTab=key;if(passportTitle){passportTitle.textContent=document.documentElement.lang==="en"?"Profile":"Profil";passportTitle.hidden=key!=="profile";}if(editButton)editButton.hidden=key!=="profile";syncMobile();}
+function activate(key){panels.forEach((p,k)=>{const active=k===key;p.hidden=!active;p.classList.toggle("is-active",active);const button=buttons.get(k);button?.setAttribute("aria-selected",String(active));if(button)button.tabIndex=active?0:-1;button?.classList.toggle("is-active",active);});passport.dataset.activeTab=key;if(passportTitle){passportTitle.textContent=document.documentElement.lang==="en"?"Profile":"Profil";passportTitle.hidden=key!=="profile";}if(top)top.hidden=key!=="profile";syncMobile();}
+headerAvatarLink?.addEventListener("click",event=>{
+ if(passport.hidden)return;
+ event.preventDefault();
+ activate("profile");
+ window.scrollTo({top:0,behavior:motionOK?"smooth":"auto"});
+});
 function moveTab(event,container){const current=event.target.closest("[data-tab]");if(!current)return;const keys=defs.map(item=>item[0]);let index=keys.indexOf(current.dataset.tab);if(event.key==="ArrowRight"||event.key==="ArrowDown")index=(index+1)%keys.length;else if(event.key==="ArrowLeft"||event.key==="ArrowUp")index=(index-1+keys.length)%keys.length;else if(event.key==="Home")index=0;else if(event.key==="End")index=keys.length-1;else return;event.preventDefault();const key=keys[index];activate(key);const target=container.querySelector('[data-tab="'+key+'"]');target?.focus();}
 nav.addEventListener("keydown",event=>moveTab(event,nav));
 nav.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)activate(b.dataset.tab);});
