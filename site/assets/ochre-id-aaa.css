@@ -1377,3 +1377,19 @@ body.of-account-page .of-setting-toggle{
  border:0!important;border-bottom:1px solid rgba(211,190,160,.16)!important;border-radius:0!important;
  background:transparent!important;box-shadow:none!important;
 }
+
+
+/* Final profile spacing and hierarchy correction. */
+.of-account-page #profile-panel .id-profile-stats{
+ margin:0!important;padding:0 0 14px!important;border-bottom:1px solid #2E313A!important;
+}
+.of-account-page #profile-panel .id-profile-showcase::before{display:none!important}
+.of-account-page #profile-panel .id-showcase-achievements{
+ padding-bottom:18px!important;border-bottom:1px solid #2E313A!important;
+}
+.of-account-page #profile-panel .id-showcase-activity{
+ padding-bottom:0!important;margin-bottom:0!important;border-bottom:0!important;
+}
+.of-account-page #profile-panel .id-showcase-activity .id-profile-activity-empty{
+ min-height:0!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;
+}
