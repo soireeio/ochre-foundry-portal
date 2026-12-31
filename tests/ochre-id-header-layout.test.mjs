@@ -58,3 +58,27 @@ test("settings category and preference rows are line-separated and unboxed", asy
   assert.match(css, /body\.of-account-page \.of-setting-toggle[\s\S]*?border-bottom:1px solid/);
   assert.match(css, /body\.of-account-page \.of-setting-toggle[\s\S]*?border-radius:0/);
 });
+
+
+test("account menu pins a working Settings action at the bottom", async () => {
+  const js = await read("site/assets/shared-layout.js");
+  const css = await read("site/assets/shared-layout.css");
+  assert.match(js, /class="of-menu-settings"[^>]*data-open-settings/);
+  assert.match(js, /data-tr="Ayarlar" data-en="Settings"/);
+  assert.match(css, /\.of-global-nav \.of-menu-settings\{[^}]*margin-top:auto/);
+  assert.match(js, /closest\("#"\+globalNavId\)\?menu:activeSettingsTrigger/);
+});
+
+test("theme tree ornament stays compact and inside the theme control", async () => {
+  const css = await read("site/assets/shared-layout.css");
+  assert.match(css, /\.of-theme-ornament\{[^}]*right:7px;bottom:6px;width:10px;height:12px/);
+  assert.match(css, /\.of-theme-ornament\{[^}]*pointer-events:none/);
+});
+
+test("profile stats and achievements have clear dividers while activity ends at its copy", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(css, /\.id-profile-stats\{[^}]*border-bottom:1px solid #2E313A/);
+  assert.match(css, /\.id-showcase-achievements\{[^}]*border-bottom:1px solid #2E313A/);
+  assert.match(css, /\.id-showcase-activity\{[^}]*padding-bottom:0/);
+  assert.match(css, /\.id-profile-activity-empty\{[^}]*padding:0/);
+});
