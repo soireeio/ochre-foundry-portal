@@ -30,7 +30,7 @@ test("all five account tabs use open, divider-led surfaces instead of cards", as
     "#security-panel", "#games-panel", "#friends-panel", "#cloud-panel",
     ".game-card", ".license-card", ".save-card", ".friend-row"
   ]) assert.ok(css.includes(selector), "Missing AAA styling for " + selector);
-  assert.match(css, /\.game-card,\.license-card,\.save-card/);
+  assert.match(css, /\.game-card,\s*\n\.of-account-page #games-panel \.license-card/);
   assert.match(css, /border-radius:0/);
   assert.match(css, /border-bottom:1px solid/);
 });
