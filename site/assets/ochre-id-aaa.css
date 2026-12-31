@@ -1729,3 +1729,154 @@ body.of-theme-light.of-account-page #profile-panel .id-profile-game-art{box-shad
  .of-account-page #profile-panel .id-profile-game-art,
  .of-account-page #profile-panel .id-profile-open-games{transition:none!important}
 }
+
+
+/* Security AAA pass — structured account protection, no fabricated security score. */
+.of-account-page #security-panel .id-panel-heading{
+  min-height:46px;margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid var(--id-line);
+}
+.of-account-page #security-panel .id-panel-heading h2{
+  font-size:clamp(20px,2.4vw,25px);letter-spacing:-.035em;
+}
+.of-account-page #security-panel #security-section>.section-heading{
+  gap:7px;margin:0 0 10px;padding:0;
+}
+.of-account-page #security-panel #security-section>.section-heading>span{
+  font-size:9px;letter-spacing:.18em;
+}
+.of-account-page #security-panel #security-section>.section-heading h3{
+  font-size:clamp(19px,2.2vw,23px);letter-spacing:-.035em;line-height:1.2;
+}
+.of-account-page #security-panel .id-security-overview{
+  grid-template-columns:76px minmax(0,1fr);gap:16px;
+  margin:16px 0 10px;padding:17px 0 20px;
+}
+.of-account-page #security-panel .id-security-ring{
+  width:68px;height:68px;border-width:1px;
+  background:rgba(217,164,65,.07);color:var(--id-ochre-soft);
+  transition:border-color .2s ease,background-color .2s ease,color .2s ease;
+}
+.of-account-page #security-panel .id-security-ring svg{display:block;width:30px;height:30px}
+.of-account-page #security-panel .id-security-ring[data-state="enabled"]{
+  border-color:var(--id-green);background:rgba(53,179,80,.08);color:var(--id-green);
+}
+.of-account-page #security-panel .id-security-ring[data-state="unavailable"]{border-color:var(--id-red);color:var(--id-red)}
+.of-account-page #security-panel #id-security-copy>strong{font-size:15px;letter-spacing:-.015em}
+.of-account-page #security-panel #id-security-copy>p{max-width:650px;font-size:12px;line-height:1.6}
+.of-account-page #security-panel #id-security-recommendation{justify-content:flex-start;flex-wrap:wrap;gap:8px 14px;margin-top:3px}
+.of-account-page #security-panel #id-security-recommendation>span{font-size:11px;font-weight:650}
+.of-account-page #security-panel #id-security-recommendation button{
+  min-height:34px;padding:0 12px;border-color:rgba(217,164,65,.55);
+  color:var(--id-ochre-soft);font-size:10px;font-weight:700;letter-spacing:.035em;
+  cursor:pointer;transition:background-color .18s ease,border-color .18s ease;
+}
+.of-account-page #security-panel #id-security-recommendation button:hover:not(:disabled){
+  border-color:var(--id-ochre);background:rgba(217,164,65,.1);
+}
+.of-account-page #security-panel #id-security-recommendation button:disabled{opacity:.55;cursor:wait}
+.of-account-page #security-panel #security-section .game-password-form{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;
+  max-width:780px;margin:0;padding:16px 0 18px;border-top:1px solid var(--id-line);
+}
+.of-account-page #security-panel #security-section .game-password-form[hidden]{display:none!important}
+.of-account-page #security-panel #security-section .game-password-form>.section-heading,
+.of-account-page #security-panel #security-section .game-password-form>.password-strength,
+.of-account-page #security-panel #security-section .game-password-form>.password-requirements,
+.of-account-page #security-panel #security-section .game-password-form>button[type="submit"],
+.of-account-page #security-panel #security-section .game-password-form>.status-message{grid-column:1/-1}
+.of-account-page #security-panel #security-section .game-password-form>.password-field{min-width:0}
+.of-account-page #security-panel #security-section .password-strength{max-width:100%;margin:2px 0 0}
+.of-account-page #security-panel #security-section .password-requirements{margin:0;max-width:100%}
+.of-account-page #security-panel #security-section .email-change-form{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:8px;
+  max-width:780px;margin:0;padding:16px 0;border-top:1px solid var(--id-line);
+}
+.of-account-page #security-panel #security-section .email-change-form>label{margin:0 0 2px;font-size:13px;color:var(--id-text)}
+.of-account-page #security-panel #security-section .email-change-form .profile-edit{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;
+}
+.of-account-page #security-panel #security-section .email-change-form .profile-edit .button{white-space:nowrap}
+.of-account-page #security-panel .mfa-security-panel{padding:18px 0}
+.of-account-page #security-panel .mfa-heading{align-items:flex-start}
+.of-account-page #security-panel .mfa-heading>div{display:grid;gap:5px;min-width:0}
+.of-account-page #security-panel .mfa-heading .form-hint{margin:0;max-width:620px}
+.of-account-page #security-panel .mfa-state{
+  flex:0 0 auto;padding:5px 8px;border:1px solid var(--id-line);
+  color:var(--id-muted);font-size:9px;white-space:nowrap;
+}
+.of-account-page #security-panel .mfa-state.enabled{
+  border-color:rgba(53,179,80,.45);color:var(--id-green);background:rgba(53,179,80,.06);
+}
+.of-account-page #security-panel .mfa-enroll-controls{margin-top:14px}
+.of-account-page #security-panel .mfa-setup{max-width:560px;margin-top:16px;padding:16px 0 0}
+.of-account-page #security-panel .mfa-setup form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;max-width:420px}
+.of-account-page #security-panel .mfa-setup form label{grid-column:1/-1}
+.of-account-page #security-panel .recovery-code-panel{padding:18px 0}
+.of-account-page #security-panel .recovery-code-panel .section-heading{gap:5px}
+.of-account-page #security-panel .recovery-code-panel .section-heading h4{margin:0;font-size:15px}
+.of-account-page #security-panel #recovery-codes-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;
+  max-width:560px;margin:12px 0;padding:0;list-style:none;
+}
+.of-account-page #security-panel #recovery-codes-list[hidden]{display:none!important}
+.of-account-page #security-panel #recovery-codes-list li{
+  padding:8px 0;border-bottom:1px solid var(--id-line);
+  color:var(--id-text);font:600 12px/1.3 ui-monospace,SFMono-Regular,monospace;
+  letter-spacing:.04em;
+}
+.of-account-page #security-panel .recovery-code-panel>.security-actions{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;border:0;
+}
+.of-account-page #security-panel .security-actions:has(#sign-out-others){
+  align-items:center;justify-content:space-between;gap:16px;padding:18px 0;
+}
+.of-account-page #security-panel .security-actions:has(#sign-out-others)>div{min-width:0}
+.of-account-page #security-panel .security-actions:has(#sign-out-others) .button{flex:0 0 auto}
+.of-account-page #security-panel .account-data-tools{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.of-account-page #security-panel .account-data-tools>div{min-width:0}
+.of-account-page #security-panel .account-data-tools strong{font-size:13px;color:var(--id-text)}
+.of-account-page #security-panel .account-data-tools p{margin:5px 0 0;max-width:620px}
+.of-account-page #security-panel :is(button,input,select):focus-visible{
+  outline:2px solid var(--id-ochre);outline-offset:3px;
+}
+body.of-theme-light.of-account-page #security-panel{
+  --id-text:#1b1c20;--id-muted:#5e6066;--id-quiet:#777980;
+  --id-line:rgba(25,27,31,.16);--id-surface:#fff;--id-ochre:#98621e;
+  --id-ochre-soft:#895817;--id-green:#187a3b;--id-red:#b93832;
+}
+body.of-theme-light.of-account-page #security-panel .id-security-ring{background:rgba(152,98,30,.07)}
+body.of-theme-light.of-account-page #security-panel .id-security-ring[data-state="enabled"]{background:rgba(24,122,59,.07)}
+body.of-theme-light.of-account-page #security-panel .mfa-state{background:rgba(25,27,31,.025)}
+body.of-theme-light.of-account-page #security-panel input,
+body.of-theme-light.of-account-page #security-panel select{
+  background:#fff;color:#1b1c20;border-color:rgba(25,27,31,.2);
+}
+@media(max-width:760px){
+  .of-account-page #security-panel .id-security-overview{grid-template-columns:66px minmax(0,1fr);gap:12px}
+  .of-account-page #security-panel .id-security-ring{width:58px;height:58px}
+  .of-account-page #security-panel .id-security-ring svg{width:25px;height:25px}
+  .of-account-page #security-panel #security-section .game-password-form{gap:12px}
+  .of-account-page #security-panel #security-section .email-change-form .profile-edit{grid-template-columns:minmax(0,1fr)}
+  .of-account-page #security-panel #security-section .email-change-form .profile-edit .button{width:100%}
+  .of-account-page #security-panel .security-actions:has(#sign-out-others){align-items:flex-start;flex-direction:column;gap:10px}
+  .of-account-page #security-panel .security-actions:has(#sign-out-others) .button{width:100%}
+  .of-account-page #security-panel .account-data-tools{align-items:flex-start;flex-direction:column}
+  .of-account-page #security-panel .account-data-tools .button{width:100%}
+}
+@media(max-width:430px){
+  .of-account-page #security-panel .id-security-overview{grid-template-columns:1fr;gap:10px}
+  .of-account-page #security-panel .id-security-ring{width:48px;height:48px}
+  .of-account-page #security-panel #security-section .game-password-form{grid-template-columns:1fr}
+  .of-account-page #security-panel #security-section .game-password-form>*{grid-column:1}
+  .of-account-page #security-panel #security-section .password-requirements{grid-template-columns:1fr 1fr}
+  .of-account-page #security-panel .mfa-heading{flex-direction:column;align-items:flex-start}
+  .of-account-page #security-panel #recovery-codes-list{grid-template-columns:1fr}
+  .of-account-page #security-panel .recovery-code-panel>.security-actions{align-items:stretch;flex-direction:column}
+  .of-account-page #security-panel .recovery-code-panel>.security-actions .button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .of-account-page #security-panel .id-security-ring,
+  .of-account-page #security-panel #id-security-recommendation button{transition:none!important}
+}
