@@ -1359,3 +1359,21 @@
 }
 .of-account-page #profile-panel .id-profile-activity-empty>.id-profile-empty-glyph{grid-column:1;grid-row:1}
 .of-account-page #profile-panel .id-profile-activity-empty>.id-profile-empty-copy{grid-column:2;grid-row:1}
+
+
+/* Keep account settings rows editorial in both colour themes. */
+body.of-account-page .of-settings-category,
+body.of-account-page .of-settings-category.is-active{
+ border:0!important;border-bottom:1px solid rgba(211,190,160,.16)!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+body.of-account-page .of-settings-category.is-active{color:#d0a06e}
+body.of-account-page .of-language-options button,
+body.of-account-page .of-language-options button[aria-pressed=true]{
+ border:0!important;border-bottom:1px solid rgba(211,190,160,.16)!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+body.of-account-page .of-setting-toggle{
+ border:0!important;border-bottom:1px solid rgba(211,190,160,.16)!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
