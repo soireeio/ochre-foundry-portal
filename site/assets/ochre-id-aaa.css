@@ -2062,11 +2062,11 @@ body.of-theme-light.of-account-page #security-panel #security-section :is(input,
   max-width:620px;margin:0;color:#aaa397;font-size:11px;line-height:1.65;
 }
 .of-account-page #security-panel .id-security-live-state{
-  min-width:154px;padding:11px 13px;border-left:2px solid var(--sec-brass);
+  display:block;justify-items:initial;min-width:154px;padding:11px 13px;border-left:2px solid var(--sec-brass);
   background:rgba(196,154,88,.07);text-align:left;
 }
 .of-account-page #security-panel .id-security-live-state>span{
-  display:block;color:#d7c5a4;font:700 9px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em;
+  display:block;box-shadow:none;color:#d7c5a4;font:700 9px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em;
 }
 .of-account-page #security-panel .id-security-live-state>span[data-state="clear"]{color:#a9b59a}
 .of-account-page #security-panel .id-security-live-state>span[data-state="partial"]{color:#d8b675}
