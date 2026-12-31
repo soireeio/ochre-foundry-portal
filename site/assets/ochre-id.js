@@ -200,14 +200,19 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   }
 
   async function refreshMfaStatus() {
-    if (!currentUser) return;
+    if (!currentUser) return { available: false, verifiedCount: 0 };
     const { data, error } = await client.auth.mfa.listFactors();
-    if (error) { $("#mfa-state").textContent = copy("DURUM ALINAMADI", "STATUS UNAVAILABLE"); setStatus("#mfa-status", "Güvenlik durumu alınamadı.", "Could not load security status."); return; }
+    if (error) {
+      $("#mfa-state").textContent = copy("DURUM ALINAMADI", "STATUS UNAVAILABLE");
+      setStatus("#mfa-status", "Güvenlik durumu alınamadı.", "Could not load security status.");
+      return { available: false, verifiedCount: 0 };
+    }
     const factors = (data.totp || []).filter((factor) => factor.status === "verified");
     $("#mfa-state").textContent = factors.length ? copy("ETKİN", "ENABLED") : copy("KAPALI", "OFF");
     $("#mfa-state").classList.toggle("enabled", factors.length > 0);
     $("#mfa-enroll").hidden = factors.length > 0;
     $("#mfa-remove").hidden = factors.length === 0;
+    return { available: true, verifiedCount: factors.length };
   }
 
   function showMfaBlocked(tr, en) {
@@ -581,7 +586,28 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     renderGames(games, saves);
     renderSaves(saves, games);
     renderPlatformAccounts(platformAccountsResult.data || []);
-    await refreshMfaStatus();
+    const mfaTelemetry = await refreshMfaStatus();
+    const emailApplicable = !syntheticEmail && Boolean(user.email);
+    const emailVerified = emailApplicable && Boolean(user.email_confirmed_at || user.confirmed_at);
+    const baselineChecks = [];
+    if (mfaTelemetry.available) baselineChecks.push(mfaTelemetry.verifiedCount > 0);
+    if (emailApplicable) baselineChecks.push(emailVerified);
+    const checkedCount = baselineChecks.length;
+    const passedCount = baselineChecks.filter(Boolean).length;
+    const { data: activeSession } = await client.auth.getSession();
+    document.dispatchEvent(new CustomEvent("ochre-security-telemetry", { detail: {
+      mfaAvailable: mfaTelemetry.available,
+      mfaEnabled: mfaTelemetry.verifiedCount > 0,
+      verifiedMfaFactors: mfaTelemetry.verifiedCount,
+      emailApplicable,
+      emailVerified,
+      assuranceLevel: assurance.data.currentLevel || null,
+      lastSignInAt: user.last_sign_in_at || null,
+      accountCreatedAt: user.created_at || null,
+      checkedCount,
+      passedCount,
+      sessionExpiresAt: activeSession?.session?.expires_at || null
+    }}));
     renderEntitlements(entitlementsResult.data || [], games);
     renderFriends(friends, friendProfiles, user.id);
     renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
