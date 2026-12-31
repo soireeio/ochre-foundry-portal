@@ -946,3 +946,5 @@ Updated: 2026-12-29
 - site/account/index.html: yalnız stylesheet cache anahtarı yenilendi.
 - Commitler: JS a8061daad5e8d50eba7b7c26ca8bbf14379d10c1; CSS 666528c881dcb6a4e1497d5eb3f734b3c8053cab; HTML fd53cba06af55721667485642230a7398ed662bc; son CSS düzeltmesi ve SVG ölçü normalizasyonu bu kayda ekleniyor.
 - Test paketi ve giriş yapılmış profil ekranı screenshot QA henüz tamamlanmadı. Cloudflare preview asset doğrulaması bekleniyor. main, production, diğer sekmeler ve hesap backend'i değiştirilmedi.
+
+- Regresyon düzeltmesi: mevcut `onPassport()` çağrısının uyumluluğu için `refreshShowcase` alias'ı korundu; arkadaş metriği yalnız kabul edilmiş arkadaş satırlarını sayıyor. JS asset cache anahtarı Step 1 sürümüne yükseltildi.
