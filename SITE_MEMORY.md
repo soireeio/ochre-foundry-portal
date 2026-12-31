@@ -907,3 +907,11 @@ Updated: 2026-12-29
 
 
 - Son ince ayar: sekme içeriği animasyonu artık `is-active` sınıfıyla her sekme açılışında yeniden tetikleniyor; commit 944a55f8e8497a6ccbf2117eab8b832edeb1477f. Avatar modal test seçicileri gruplanmış CSS kurallarına uyarlandı; commit 246720d2d62602318403d64819e029dfe6e61aaf. Son statik doğrulama 23/23 PASS; tam Node test paketi ve gerçek tarayıcı görsel QA hâlâ bekliyor.
+
+
+## 2026-12-31 — Ochre ID Step 1 (scope-limited)
+- Kullanıcı talimatı: bundan sonra her seferinde yalnızca tek adım; bitince preview ve kullanıcı onayı bekle. Adım 1 kapsamı: #101014 zemin, #18181C/#20232A yüzey, #D9A441 vurgu; mobil sabit Profil/Güvenlik/Oyunlar/Arkadaşlar/Bulut alt sekmeleri; Profil başlığı yalnız Profil sekmesinde; profil düzeni PDF ilk görseline göre.
+- site/assets/ochre-id-aaa.css içinde yalnız profil hero geometrisi, profil başlığı görünürlüğü, mobil alt navigasyon rengi ve istenen palet düzeltildi. Banner 44px, profil alanı 78px, taşan avatar 48px; isim avatarın sağına hizalandı; istatistikler ortalandı ve profil satırları sıkılaştırıldı.
+- Mobil alt sekme sırası mevcut JS tanımında zaten doğruydu ve sabit alt konum korunuyor. Başlığın yalnız Profil sekmesinde gösterilmesi mevcut JS passportTitle.hidden davranışıyla korunuyor; yalnız CSS görünürlük çakışmasına karşı netleştirildi.
+- Auth, Supabase, hesap işlem kodları, Güvenlik/Oyunlar/Arkadaşlar/Bulut içerikleri ve avatar seçim ekranı değiştirilmedi. main ve production'a dokunulmadı.
+- Bu adımın gerçek 390px tarayıcı ekran görüntüsü ve Pages preview deploy doğrulaması henüz yapılmadı; TinyFish görsel test cüzdanı -$0.28. Preview yalnız branch dağıtımıyla doğrulanınca paylaşılacak.

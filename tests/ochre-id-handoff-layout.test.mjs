@@ -70,3 +70,20 @@ test("motion is short, compositor-friendly, and respects reduced-motion", async 
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /animation:\s*none\s*!important/);
 });
+
+
+test("Step 1 uses the requested palette, compact PDF profile geometry, and profile-only heading", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  const js = await read("site/assets/ochre-id-redesign.js");
+  assert.match(css, /--id-bg:#101014/);
+  assert.match(css, /--id-surface:#18181C/i);
+  assert.match(css, /--id-raised:#20232A/i);
+  assert.match(css, /--id-ochre:#d9a441/i);
+  assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*height:78px/);
+  assert.match(css, /#profile-panel \.id-profile-banner\s*\{[^}]*height:44px/);
+  assert.match(css, /#profile-panel \.id-avatar-button\s*\{[^}]*width:48px/);
+  assert.match(css, /#profile-panel \.identity-copy\s*\{[^}]*left:68px/);
+  assert.match(css, /\.id-mobile-nav\s*\{[^}]*position:fixed/);
+  assert.match(js, /const defs=\[[\s\S]*?\["profile","Profil"[\s\S]*?\["security","Güvenlik"[\s\S]*?\["games","Oyunlar"[\s\S]*?\["friends","Arkadaşlar"[\s\S]*?\["cloud","Bulut"/);
+  assert.match(js, /passportTitle\.hidden=key!=="profile"/);
+});
