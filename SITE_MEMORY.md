@@ -1013,3 +1013,15 @@ Updated: 2026-12-29
 - Security advisor still reports three RLS-enabled server-only tables without client policies (`ochre_auth_handles`, `ochre_auth_rate_limits`, `ochre_recovery_codes`) and leaked-password protection disabled; these were not changed by this task.
 - Visual browser screenshot QA and Cloudflare preview deployment status remain unverified. Known preview URL: `https://feat-ochre-id-profile-aaa.ochre-foundry.pages.dev/account/`.
 - Latest feature branch commit: `2126469d675e08376236e6bee3802e7fc4db140e`.
+
+
+## 2026-12-31 — Ochre ID compact header and settings entry
+- Branch: `feat/ochre-id-profile-aaa`; main and production were not changed.
+- Account page top bar: removed the global settings gear; action order is theme toggle, player avatar shortcut, menu button. The global navigation link row is hidden on the account page until the menu button is pressed. The player shortcut mirrors the selected profile avatar and returns to the Profile tab when clicked while signed in.
+- Profile tab: restored a compact `Profili Düzenle` action and placed a small settings gear immediately beside it. The gear opens the existing settings drawer through delegated `data-open-settings` handling; focus returns to the initiating gear when the drawer closes. The action row is hidden on non-Profile tabs.
+- Menu presentation: on the account page, menu links are simple horizontal rows with thin separators; removed the large card backgrounds, borders, rounded corners and shadows. Settings category, language and preference rows use the same line-based treatment in both themes.
+- Recent Activity: removed the empty-state game/platform/duration placeholder row and all related CSS. The empty state now ends directly after its explanatory copy and no longer reserves a second row or tall minimum height.
+- Files changed: `site/assets/shared-layout.js`, `site/assets/shared-layout.css`, `site/assets/ochre-id-redesign.js`, `site/assets/ochre-id-aaa.css`, `site/account/index.html`, and `tests/ochre-id-header-layout.test.mjs`.
+- Account asset cache keys refreshed to `20261231-account-header-2`.
+- Verification: 13/13 source-level checks passed; shared layout and profile redesign JavaScript parse; regression test source parses; CSS braces balanced. The Node test runner itself was not executed. Browser screenshot QA and fresh Cloudflare preview deployment status remain unverified.
+- No changes to Auth, Supabase, database data, other account tab content, main or production.
