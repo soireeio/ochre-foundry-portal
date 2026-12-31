@@ -24,7 +24,7 @@ compass:"M12 2v3m0 14v3M2 12h3m14 0h3M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 
 const avatars=[["fox","Tilki"],["owl","Baykuş"],["cat","Kedi"],["bear","Ayı"],["mountain","Dağ"],["wave","Dalga"],["flame","Alev"],["leaf","Yaprak"],["star","Yıldız"],["moon","Ay"],["diamond","Elmas"],["compass","Pusula"]];
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+(icons[k]||icons.star)+'" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const top=$(".passport-top",passport),oldNav=$(".passport-nav",passport),oldSteps=$("#passport-auth-steps",passport);
-oldNav?.remove();if(oldSteps)oldSteps.hidden=true;
+oldNav?.remove();oldSteps?.remove();
 const title=$("#passport-title",passport);if(title)title.textContent="";
 const intro=$(".account-intro"),footnote=$(".account-footnote");if(intro)intro.hidden=true;if(footnote)footnote.hidden=true;
 passport.classList.add("id-workspace");
@@ -120,8 +120,9 @@ const xpFill=make("span","id-xp-fill");xpTrack.append(xpFill);
 const profileRows=make("div","id-profile-rows");
 const makeRow=(key,label,description,status)=>{
  const wrap=make("div","id-profile-row id-profile-row-"+key);
- const trigger=make("button","id-profile-row-trigger");
- trigger.type="button";trigger.setAttribute("aria-expanded","false");
+ const interactive=!status;
+ const trigger=make(interactive?"button":"div",interactive?"id-profile-row-trigger":"id-profile-row-static");
+ if(interactive){trigger.type="button";trigger.setAttribute("aria-expanded","false");}
  const copy=make("span","id-profile-row-copy");
  const title=make("strong","id-profile-row-title",label);
  const subtitle=make("small","id-profile-row-subtitle",description);
@@ -177,7 +178,7 @@ function syncProfileStats(){
  const xpAvailable=xpSource?.dataset.available==="true";
  levelValue.textContent=levelAvailable?(levelSource.textContent.trim().replace(/^Lv\.?\s*/i,"")||"—"):"—";
  xpValue.textContent=xpAvailable?(xpSource.textContent.trim()||"— XP"):"— XP";
- dataNote.hidden=statItems.some(item=>item.source?.dataset.available==="true")&&levelAvailable&&xpAvailable;
+ dataNote.hidden=false;
  xpFill.style.width="0%";
 }
 if(stats)stats.hidden=true;
