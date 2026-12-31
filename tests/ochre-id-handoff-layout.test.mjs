@@ -264,7 +264,7 @@ test("Security command center renders only authenticated telemetry and clearly s
   assert.ok(css.includes("@media(max-width:380px)"));
   assert.ok(css.includes("prefers-reduced-motion:reduce"));
   assert.ok(html.includes("ochre-id-redesign.js?v=20270101-security-aaa-2"));
-  assert.ok(html.includes("ochre-id-aaa.css?v=20270101-security-aaa-2"));
+  assert.ok(html.includes("ochre-id-aaa.css?v=20270101-security-aaa-3"));
 });
 
 
@@ -282,11 +282,17 @@ test("Ochre security dashboard uses warm brand styling, truthful telemetry and a
   assert.match(js, /aria-valuetext/);
   assert.match(js, /PARTIAL VISIBILITY/);
   assert.match(css, /security-ochre-operations/);
-  assert.match(css, /#c49a58/);
+  assert.match(css, /#b86b35/);
+  assert.match(css, /#d98a4e/);
+  assert.match(css, /#090a0b/);
+  assert.match(css, /#eeeae2/);
   assert.match(css, /security-signal-matrix/);
   assert.match(css, /body\.of-theme-light\.of-account-page #security-panel/);
   assert.match(css, /@media\(max-width:620px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.doesNotMatch(css.slice(css.lastIndexOf("security-ochre-operations")), /#(?:1677c8|39c2ee|39b9ee|57b9f4)/i);
+  assert.doesNotMatch(css.slice(css.lastIndexOf("security-ochre-operations")), /#(?:1677c8|39c2ee|39b9ee|57b9f4|c49a58|a9b59a|b4c09f)/i);
+  assert.match(css, /border-radius:0/);
+  assert.match(css, /radial-gradient\(ellipse at 4% 0%,rgba\(184,107,53/);
+  assert.match(css, /body\.of-theme-light\.of-account-page #security-panel/);
   assert.doesNotMatch(js, /activeDeviceCount|threatCount|failedLoginCount|ipAddress|attackMap/i);
 });
