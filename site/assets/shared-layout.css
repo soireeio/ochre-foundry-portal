@@ -517,3 +517,91 @@ body.of-account-page .of-brand-copy{display:none!important}
 .of-scroll-progress-fill{height:auto;max-height:none;bottom:22px;transform:scaleY(var(--of-scroll-progress,0));transform-origin:top}
 .of-scroll-progress-root{bottom:3px}
 @media(max-width:767px){.of-scroll-progress-fill{bottom:18px}}
+
+
+/* Account workspace header: logo left, theme / player avatar / menu right. */
+body.of-account-page #of-site-header{position:sticky;top:0;z-index:1400}
+body.of-account-page .of-global-header{height:72px}
+body.of-account-page .of-global-head{width:calc(100% - 36px);max-width:1440px;gap:12px}
+body.of-account-page .of-global-nav{display:none!important}
+body.of-account-page .of-global-actions{display:flex;align-items:center;gap:8px}
+body.of-account-page .of-theme-toggle,
+body.of-account-page .of-account-link,
+body.of-account-page .of-global-header .menu-toggle{
+ display:grid!important;place-items:center;flex:0 0 42px;width:42px;min-width:42px;height:42px;min-height:42px;
+ padding:0;border:1px solid rgba(211,190,160,.2);border-radius:50%;background:rgba(255,255,255,.035);color:#eeeae2;
+}
+body.of-account-page .of-account-link{border-color:rgba(197,138,85,.48);background:rgba(197,138,85,.09)}
+body.of-account-page .of-account-label{display:none!important}
+body.of-account-page .of-account-symbol{display:grid!important;place-items:center;width:22px;height:22px;margin:0}
+body.of-account-page .of-account-symbol svg{display:block;width:22px;height:22px}
+body.of-account-page .of-global-header .menu-toggle{position:relative;z-index:1402}
+body.of-account-page .of-global-header .menu-toggle .menu-icon{display:flex;flex-direction:column;gap:4px}
+body.of-account-page .of-global-header .menu-toggle .menu-icon i{display:block;width:15px;height:1.5px;border-radius:2px;background:currentColor}
+body.of-account-page .of-global-nav.is-open{
+ position:fixed!important;inset:72px 0 0!important;z-index:1401!important;display:flex!important;flex-direction:column;
+ align-items:stretch;gap:0!important;width:100%;height:calc(100dvh - 72px);max-height:calc(100dvh - 72px);
+ overflow-y:auto;overscroll-behavior:contain;padding:12px 24px calc(28px + env(safe-area-inset-bottom))!important;
+ background:rgba(10,11,12,.98);border-top:1px solid rgba(233,223,207,.12);
+ -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+}
+body.of-account-page.of-menu-open{overflow:hidden;overscroll-behavior:none}
+body.of-account-page .of-global-nav .of-menu-item,
+body.of-account-page .of-global-nav .of-mobile-account-link{
+ display:flex!important;align-items:center;gap:14px;grid-template-columns:none;min-height:58px!important;
+ margin:0;padding:0 8px!important;border:0!important;border-bottom:1px solid rgba(233,223,207,.13)!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;
+}
+body.of-account-page .of-global-nav .of-mobile-account-link{display:flex!important;border-top:1px solid rgba(233,223,207,.13)!important}
+body.of-account-page .of-global-nav .of-menu-item:hover,
+body.of-account-page .of-global-nav .of-mobile-account-link:hover{
+ border-color:rgba(233,223,207,.2)!important;background:rgba(255,255,255,.025)!important;box-shadow:none!important;transform:none!important;
+}
+body.of-account-page .of-global-nav .of-menu-item>svg,
+body.of-account-page .of-global-nav .of-mobile-account-link>svg{
+ display:block;width:20px!important;height:20px!important;flex:0 0 20px!important;margin:0!important;padding:0;
+ border:0;border-radius:0;background:transparent;box-shadow:none;color:#d0a06e;
+}
+body.of-account-page .of-global-nav .of-menu-copy{flex:1;gap:3px}
+body.of-account-page .of-global-nav .of-menu-copy strong{font-size:.76rem;letter-spacing:.045em}
+body.of-account-page .of-global-nav .of-menu-copy small{font-size:.63rem}
+body.of-account-page .of-global-nav .of-menu-arrow{width:20px;height:20px}
+body.of-account-page .of-settings-categories{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(211,190,160,.16)}
+body.of-account-page .of-settings-category{
+ display:flex;flex-direction:row;justify-content:flex-start;gap:10px;min-height:46px;padding:9px 6px;
+ border:0!important;border-bottom:1px solid rgba(211,190,160,.16)!important;border-radius:0!important;
+ background:transparent!important;color:#b8b1a5;
+}
+body.of-account-page .of-settings-category.is-active{
+ border-color:rgba(211,190,160,.2)!important;background:transparent!important;color:#d0a06e;
+}
+body.of-account-page .of-settings-category-icon{width:22px;height:22px}
+body.of-account-page .of-language-options{gap:0;border-top:1px solid rgba(211,190,160,.16)}
+body.of-account-page .of-language-options button{
+ min-height:54px;padding:8px 4px;border:0;border-bottom:1px solid rgba(211,190,160,.16);
+ background:transparent;color:#eeeae2;
+}
+body.of-account-page .of-language-options button[aria-pressed=true]{border-color:rgba(211,190,160,.22);background:transparent}
+body.of-account-page .of-language-code{width:30px;height:30px;border:0;background:transparent}
+body.of-account-page .of-setting-toggle{
+ grid-template-columns:28px minmax(0,1fr) 42px;gap:10px;margin:0;padding:12px 2px;
+ border:0;border-bottom:1px solid rgba(211,190,160,.16);border-radius:0;background:transparent;
+}
+body.of-account-page .of-setting-toggle-icon{width:24px;height:24px;border:0;background:transparent}
+body.of-account-page .of-settings-info-card,
+body.of-account-page .of-settings-theme-note{border:0;border-top:1px solid rgba(211,190,160,.16);border-radius:0;background:transparent;box-shadow:none}
+@media(max-width:767px){
+ body.of-account-page .of-global-header{height:70px}
+ body.of-account-page .of-global-head{width:calc(100% - 24px);gap:8px}
+ body.of-account-page .of-brand{flex:1 1 auto;min-width:0}
+ body.of-account-page .of-brand img{width:42px;height:42px;flex-basis:42px}
+ body.of-account-page .of-global-actions{gap:7px}
+ body.of-account-page .of-theme-toggle,
+ body.of-account-page .of-account-link,
+ body.of-account-page .of-global-header .menu-toggle{width:40px;min-width:40px;height:40px;min-height:40px;flex-basis:40px}
+ body.of-account-page .of-global-nav.is-open{
+  inset:70px 0 0!important;height:calc(100dvh - 70px);max-height:calc(100dvh - 70px);
+  padding:10px 18px calc(24px + env(safe-area-inset-bottom))!important;
+ }
+ body.of-account-page .of-settings-categories{display:flex;flex-direction:column}
+}
