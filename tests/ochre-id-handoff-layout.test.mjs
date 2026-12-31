@@ -136,3 +136,16 @@ test("Profile revision removes legacy stats and uses compact controls with expli
   assert.match(css, /\.id-player-id-pill\{[\s\S]*?display:flex/);
   assert.match(css, /\.id-avatar-pencil\s*\{[^}]*display:none/);
 });
+
+
+test("signed-in account shell keeps the shared header and aligns Ochre ID beside the player name", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  const js = await read("site/assets/ochre-id-redesign.js");
+  const html = await read("site/account/index.html");
+  assert.doesNotMatch(css, /:has\(#passport-panel:not\(\[hidden\]\)\) #of-site-header[^}]*display:none/);
+  assert.match(css, /#of-site-header\s*\{[^}]*display:block/);
+  assert.match(css, /#profile-panel \.id-profile-name-row\s*\{[^}]*display:flex/);
+  assert.match(js, /nameRow\.append\(idPill\)/);
+  assert.match(js, /identityCopy\.replaceChildren\(nameRow,usernameNode\)/);
+  assert.match(html, /shared-layout\.js/);
+});
