@@ -1047,3 +1047,12 @@ Updated: 2026-12-29
 - Browser screenshot QA and fresh Cloudflare preview deployment status remain unverified. No Actions workflow or production deployment was started.
 
 - Test-contract cleanup: the new AAA profile regression test uses direct source inclusion assertions to avoid fragile escaped regular-expression patterns. Runtime Node test execution remains unverified.
+
+
+## 2026-12-31 — Ochre ID Security AAA visual pass
+- User approved completing the entire Security tab before moving to other account areas. Scope: security overview, account credentials, password policy feedback, email change, authenticator-based two-factor authentication, recovery codes, other-device session revocation, and account-data export presentation.
+- `site/assets/ochre-id-redesign.js`: added a live security overview immediately beneath the Security tab heading. It reads the existing MFA state label/class and updates the recommendation/action copy for enabled, disabled, checking, and unavailable states. The action only scrolls/focuses the existing authenticator controls; it does not enroll or disable MFA automatically. No numeric security score or fabricated status was added.
+- `site/assets/ochre-id-aaa.css`: expanded the security visual hierarchy, credential form grids, MFA status treatment, recovery-code list, session controls, focus states, and mobile layouts; added explicit light-theme contrast overrides. Kept the existing line-based design language without introducing card stacks.
+- `site/account/index.html`: refreshed only the account redesign JS and account AAA CSS cache keys to `20261231-security-aaa-1`.
+- `tests/ochre-id-handoff-layout.test.mjs`: added regression contracts for the live overview, truthful state handling, absence of an invented security score, theme styles, responsive breakpoints, and asset cache keys.
+- Auth, Supabase, database schema/data, password/recovery/MFA/session handlers, Profile, Games, Friends, Cloud, Store, main, and production were not changed. No Actions workflow or deployment was started. Browser screenshot QA and fresh Cloudflare preview deployment status remain unverified.
