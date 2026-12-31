@@ -426,12 +426,14 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       empty.className = "empty-state";
       empty.textContent = copy("Oyunlara ait resmî başarım kataloğu henüz yayımlanmadı.", "The official achievement catalogue has not been published yet.");
       list.append(empty);
-      $("#stat-achievements").textContent = "0";
+      $("#stat-achievements").textContent = "—";
+      $("#stat-achievements").dataset.available = "false";
       return;
     }
     const unlocked = new Map(unlocks.map((item) => [item.game_id + ":" + item.achievement_key, item]));
     const verifiedCount = unlocks.filter((item) => item.verification_status === "server_verified").length;
     $("#stat-achievements").textContent = String(verifiedCount);
+    $("#stat-achievements").dataset.available = "true";
     catalogue.forEach((achievement) => {
       const unlock = unlocked.get(achievement.game_id + ":" + achievement.achievement_key);
       const isUnlocked = Boolean(unlock);
@@ -461,10 +463,14 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   function renderActivity(sessions, games, stats = null) {
     const list = $("#activity-list");
     list.replaceChildren();
-    $("#stat-games").textContent = String(stats?.games_played || 0);
-    $("#stat-playtime").textContent = formatDuration(stats?.total_playtime_seconds || 0);
-    $("#stat-level").textContent = "Lv. " + String(stats?.reported_level || 1);
-    $("#stat-xp").textContent = String(stats?.reported_xp || 0) + " XP";
+    $("#stat-games").textContent = stats?.games_played != null ? String(stats.games_played) : "—";
+    $("#stat-games").dataset.available = String(stats?.games_played != null);
+    $("#stat-playtime").textContent = stats?.total_playtime_seconds != null ? formatDuration(stats.total_playtime_seconds) : "—";
+    $("#stat-playtime").dataset.available = String(stats?.total_playtime_seconds != null);
+    $("#stat-level").textContent = stats?.reported_level != null ? "Lv. " + String(stats.reported_level) : "—";
+    $("#stat-level").dataset.available = String(stats?.reported_level != null);
+    $("#stat-xp").textContent = stats?.reported_xp != null ? String(stats.reported_xp) + " XP" : "—";
+    $("#stat-xp").dataset.available = String(stats?.reported_xp != null);
     if (!sessions.length) {
       const empty = document.createElement("p");
       empty.className = "empty-state";
@@ -922,7 +928,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     const passportName = displayName || copy("Oyuncu", "Player");
     $("#passport-player-name").textContent = passportName;
-    $("#passport-player-avatar").textContent = initialsFor(passportName) || "O";
+    const avatarTarget = $("#passport-player-avatar");
+    if (avatarTarget && !avatarTarget.classList.contains("id-avatar-button")) avatarTarget.textContent = initialsFor(passportName) || "O";
     setStatus("#profile-status", "Profilin güncellendi.", "Your profile has been updated.");
     document.dispatchEvent(new CustomEvent("ochre-profile-saved", { detail: { displayName } }));
   });
