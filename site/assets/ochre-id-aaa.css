@@ -831,3 +831,44 @@
  .of-account-page #passport-panel .id-tab-content{width:min(100%,470px);padding:18px 20px 110px}
  .of-account-page #passport-panel .id-tab-panel{width:100%;max-width:430px}
 }
+
+
+/* Profile shell correction: restore the shared account controls without changing other screens. */
+.of-account-page:has(#passport-panel:not([hidden])) #of-site-header{
+ display:block!important;position:relative;z-index:1400;
+}
+.of-account-page:has(#passport-panel:not([hidden])) .topline{display:none!important}
+.of-account-page:has(#passport-panel:not([hidden])) .account-footer{display:none!important}
+.of-account-page #passport-panel .passport-top{
+ min-height:44px;padding:4px 16px;border:0;background:transparent;
+}
+.of-account-page #passport-panel .passport-top h2[hidden]{display:none!important}
+.of-account-page #profile-panel .id-profile-hero{height:174px;min-height:174px}
+.of-account-page #profile-panel .id-profile-banner{
+ left:0;right:0;height:96px;border-radius:16px;
+}
+.of-account-page #profile-panel .id-avatar-button{left:0;top:54px}
+.of-account-page #profile-panel .identity-copy{left:104px;right:12px;top:105px}
+.of-account-page #profile-panel .id-profile-name-row{
+ display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0;width:100%;
+}
+.of-account-page #profile-panel #passport-player-name{flex:0 1 auto;min-width:0}
+.of-account-page #profile-panel .id-player-id-pill{
+ position:static;display:inline-flex;align-items:center;flex:0 1 auto;min-width:0;
+ max-width:100%;gap:3px;margin:0;padding:1px 5px 1px 8px;
+}
+.of-account-page #profile-panel #player-id{
+ display:block;flex:0 1 auto;min-width:0;max-width:none;overflow-wrap:anywhere;
+ white-space:normal;text-overflow:clip;
+}
+.of-account-page #profile-panel #copy-player-id{flex:0 0 24px}
+@media(max-width:760px){
+ .of-account-page #profile-panel .id-avatar-button{left:0}
+ .of-account-page #profile-panel .identity-copy{left:100px;right:8px}
+}
+@media(max-width:420px){
+ .of-account-page #profile-panel .identity-copy{left:96px;right:6px}
+ .of-account-page #profile-panel .id-profile-name-row{gap:5px}
+ .of-account-page #profile-panel #passport-player-name{font-size:17px}
+ .of-account-page #profile-panel #player-id{font-size:9px}
+}
