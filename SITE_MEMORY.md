@@ -1025,3 +1025,13 @@ Updated: 2026-12-29
 - Account asset cache keys refreshed to `20261231-account-header-2`.
 - Verification: 13/13 source-level checks passed; shared layout and profile redesign JavaScript parse; regression test source parses; CSS braces balanced. The Node test runner itself was not executed. Browser screenshot QA and fresh Cloudflare preview deployment status remain unverified.
 - No changes to Auth, Supabase, database data, other account tab content, main or production.
+
+
+## 2026-12-31 — Account menu, profile divider and activity spacing follow-up
+- User reported remaining empty space beneath the Recent Activity empty-state copy, missing divider rules under profile statistics and achievements, an oversized/overflowing tree ornament in the theme control, and a menu with no Settings entry and excessive empty lower space.
+- `site/assets/ochre-id-aaa.css`: removed the short decorative separator above the showcase; added a full-width divider beneath the three profile statistics and retained a single full-width divider beneath Achievements. Removed bottom padding/border from the final Recent Activity section and its empty state so it ends immediately after the explanatory copy.
+- `site/assets/shared-layout.css`: reduced the Ulukayin tree ornament to 10×12px and inset it 7px from the right and 6px from the bottom, keeping it fully inside the theme button.
+- `site/assets/shared-layout.js`: added a bottom-pinned Settings row only to the account-page menu. It opens the existing settings drawer through the existing delegated `data-open-settings` handler. Closing settings returns keyboard focus to the menu button rather than a hidden menu item.
+- `site/account/index.html`: refreshed shared header assets and profile CSS cache keys.
+- `tests/ochre-id-header-layout.test.mjs`: added source contracts for the menu Settings action, contained tree ornament, profile dividers, and compact Recent Activity ending.
+- Scope remains account header/menu and Profile showcase spacing only. No Auth, Supabase, backend, other tabs, main branch or production changes. Browser screenshot QA and fresh Cloudflare deployment status remain pending.
