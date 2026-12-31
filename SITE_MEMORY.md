@@ -1067,3 +1067,5 @@ Updated: 2026-12-29
 - Changed the Security heading to “Giriş ve hesap güvenliği”; updated only the account redesign JS and AAA CSS cache keys to 20270101-security-refined-1.
 - Updated the Security regression test to assert the restrained overview and absence of the old decorative ring or fabricated score.
 - No Auth handlers, Supabase, database schema/data, security actions, Profile, Games, Friends, Cloud, Store, main, or production changes. Browser screenshot QA and Cloudflare preview deployment remain unverified.
+
+- Follow-up source inspection found an older duplicate Security overview block later in the same redesign script; it injected a decorative empty shield/ring (—) in addition to the newer overview. Removed that duplicate block and all obsolete ring styling, which was the main source of the artificial-looking security graphic.
