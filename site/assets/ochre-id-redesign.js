@@ -337,7 +337,8 @@ const nameRow=make("div","id-profile-name-row");
 if(playerName)nameRow.append(playerName);
 const idPill=make("div","id-player-id-pill");
 if(playerId&&copyId){idPill.append(playerId,copyId);copyId.setAttribute("aria-label","Ochre ID kopyala");}
-if(identityCopy){usernameNode.textContent=profileUser?"@"+profileUser:"@—";countryNode.textContent="";identityCopy.replaceChildren(nameRow,idPill,usernameNode);}
+nameRow.append(idPill);
+if(identityCopy){usernameNode.textContent=profileUser?"@"+profileUser:"@—";countryNode.textContent="";identityCopy.replaceChildren(nameRow,usernameNode);}
 const editButton=make("button","id-profile-edit-button");
 editButton.type="button";
 editButton.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8 4 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Profili Düzenle</span>';
