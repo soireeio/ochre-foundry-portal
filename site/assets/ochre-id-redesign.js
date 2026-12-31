@@ -54,25 +54,22 @@ if(sec){
  security.append(sec);
  const securityOverview=make("div","id-security-overview");
  securityOverview.setAttribute("role","group");
- securityOverview.setAttribute("aria-label","Güvenlik özeti");
- const securityRing=make("div","id-security-ring");
- securityRing.setAttribute("aria-hidden","true");
- securityRing.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3 5.5 6v5.1c0 4.2 2.7 7.5 6.5 9.9 3.8-2.4 6.5-5.7 6.5-9.9V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- const securityCopy=make("div");
- securityCopy.id="id-security-copy";
- const securityTitle=make("strong","","Hesap koruman");
- const securityDescription=make("p","","İki adımlı doğrulama ve hesap kurtarma seçeneklerini buradan yönet.");
+ securityOverview.setAttribute("aria-label","Giriş güvenliği");
+ const securityCopy=make("div","id-security-copy");
+ const securityEyebrow=make("span","id-security-eyebrow","SIGN-IN SECURITY");
+ const securityDescription=make("p","","İki adımlı doğrulama durumu kontrol ediliyor.");
+ securityDescription.id="id-security-description";
  const securityRecommendation=make("div");
  securityRecommendation.id="id-security-recommendation";
- const securityStatus=make("span","","İki adımlı doğrulama durumu kontrol ediliyor");
+ const securityStatus=make("span","","Durum kontrol ediliyor");
  securityStatus.setAttribute("aria-live","polite");
- const securityAction=make("button","","Ayarı görüntüle");
+ const securityAction=make("button","","Görüntüle");
  securityAction.type="button";
  securityAction.dataset.securityAction="";
  securityAction.setAttribute("aria-controls","mfa-security-panel");
  securityRecommendation.append(securityStatus,securityAction);
- securityCopy.append(securityTitle,securityDescription,securityRecommendation);
- securityOverview.append(securityRing,securityCopy);
+ securityCopy.append(securityEyebrow,securityDescription,securityRecommendation);
+ securityOverview.append(securityCopy);
  const securityHeading=sec.querySelector(".section-heading");
  if(securityHeading)securityHeading.after(securityOverview);else sec.prepend(securityOverview);
  const mfaPanel=$(".mfa-security-panel",sec);
@@ -87,27 +84,23 @@ if(sec){
   const enabled=Boolean(state?.classList.contains("enabled"))||value.includes("ETKİN")||value.includes("ENABLED");
   const unavailable=value.includes("ALINAMADI")||value.includes("UNAVAILABLE");
   if(enabled){
-   securityRing.dataset.state="enabled";
-   setSecurityText(securityDescription,"İki adımlı doğrulama etkin. Kurtarma kodlarını güvenli bir yerde sakla.","Two-factor authentication is enabled. Keep your recovery codes somewhere safe.");
-   setSecurityText(securityStatus,"İki adımlı doğrulama etkin","Two-factor authentication enabled");
-   setSecurityText(securityAction,"Ayarları yönet","Manage settings");
+   setSecurityText(securityDescription,"Doğrulama uygulaması bu hesap için etkin. Girişlerde ikinci bir doğrulama adımı istenir.","An authenticator is active for this account. Sign-ins require a second verification step.");
+   setSecurityText(securityStatus,"ETKİN","ENABLED");
+   setSecurityText(securityAction,"Yönet","Manage");
    securityAction.disabled=false;
   }else if(unavailable){
-   securityRing.dataset.state="unavailable";
-   setSecurityText(securityDescription,"Güvenlik durumu şu anda alınamıyor. İşlem yapmadan önce bağlantıyı tekrar kontrol et.","Security status is unavailable. Check the connection before making changes.");
-   setSecurityText(securityStatus,"Durum alınamadı","Status unavailable");
-   setSecurityText(securityAction,"Ayarları görüntüle","View settings");
+   setSecurityText(securityDescription,"Doğrulama durumu alınamadı. Güvenlik ayarlarını değiştirmeden önce yeniden kontrol et.","Verification status could not be loaded. Check again before changing security settings.");
+   setSecurityText(securityStatus,"DURUM ALINAMADI","STATUS UNAVAILABLE");
+   setSecurityText(securityAction,"Görüntüle","View");
    securityAction.disabled=false;
   }else if(value.includes("KAPALI")||value==="OFF"){
-   securityRing.dataset.state="recommended";
-   setSecurityText(securityDescription,"Hesabına ek koruma sağlamak için doğrulama uygulaması bağlayabilirsin.","Add an authenticator app to give your account another layer of protection.");
-   setSecurityText(securityStatus,"İki adımlı doğrulama kapalı","Two-factor authentication is off");
-   setSecurityText(securityAction,"Kuruluma git","Set up now");
+   setSecurityText(securityDescription,"Bu hesapta doğrulama uygulaması henüz etkin değil.","An authenticator app is not enabled for this account.");
+   setSecurityText(securityStatus,"KAPALI","OFF");
+   setSecurityText(securityAction,"Kur","Set up");
    securityAction.disabled=false;
   }else{
-   securityRing.dataset.state="checking";
-   setSecurityText(securityDescription,"İki adımlı doğrulama ve hesap kurtarma seçeneklerini buradan yönet.","Manage two-factor authentication and account recovery here.");
-   setSecurityText(securityStatus,"Güvenlik durumu kontrol ediliyor","Checking security status");
+   setSecurityText(securityDescription,"İki adımlı doğrulama durumu kontrol ediliyor.","Checking two-step verification status.");
+   setSecurityText(securityStatus,"KONTROL EDİLİYOR","CHECKING");
    setSecurityText(securityAction,"Ayarları görüntüle","View settings");
    securityAction.disabled=true;
   }
