@@ -46,3 +46,10 @@ test("MFA RLS checks verified factors through a private, scoped helper", async (
   }
   assert.doesNotMatch(sql, /GRANT\s+SELECT\s+ON\s+auth\.mfa_factors/i);
 });
+
+test("profile bootstrap and display-name edits use narrow authenticated grants", async () => {
+  const sql = await read("supabase/migrations/20261231190500_grant_profile_display_name_client_access.sql");
+  assert.match(sql, /GRANT INSERT \(user_id\) ON TABLE public\.ochre_profiles TO authenticated/i);
+  assert.match(sql, /GRANT UPDATE \(display_name\) ON TABLE public\.ochre_profiles TO authenticated/i);
+  assert.doesNotMatch(sql, /GRANT\s+(INSERT|UPDATE)\s+ON TABLE public\.ochre_profiles/i);
+});
