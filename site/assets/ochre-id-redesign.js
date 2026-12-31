@@ -52,72 +52,69 @@ const identity=$("#identity-section"),stats=$(".player-stats",passport),profileF
 if(identity)profile.append(identity);if(stats){stats.hidden=true;stats.classList.add("id-profile-data-source");}if(profileForm)profile.append(profileForm);
 if(sec){
  security.append(sec);
- const securityOverview=make("div","id-security-overview");
- securityOverview.setAttribute("role","group");
- securityOverview.setAttribute("aria-label","Giriş güvenliği");
- const securityCopy=make("div","id-security-copy");
- const securityEyebrow=make("span","id-security-eyebrow","SIGN-IN SECURITY");
- const securityDescription=make("p","","İki adımlı doğrulama durumu kontrol ediliyor.");
- securityDescription.id="id-security-description";
- const securityRecommendation=make("div");
- securityRecommendation.id="id-security-recommendation";
- const securityStatus=make("span","","Durum kontrol ediliyor");
- securityStatus.setAttribute("aria-live","polite");
- const securityAction=make("button","","Görüntüle");
- securityAction.type="button";
- securityAction.dataset.securityAction="";
- securityAction.setAttribute("aria-controls","mfa-security-panel");
- securityRecommendation.append(securityStatus,securityAction);
- securityCopy.append(securityEyebrow,securityDescription,securityRecommendation);
- securityOverview.append(securityCopy);
- const securityHeading=sec.querySelector(".section-heading");
- if(securityHeading)securityHeading.after(securityOverview);else sec.prepend(securityOverview);
  const mfaPanel=$(".mfa-security-panel",sec);
  if(mfaPanel)mfaPanel.id="mfa-security-panel",mfaPanel.tabIndex=-1;
- const setSecurityText=(node,tr,en)=>{
-  node.dataset.tr=tr;node.dataset.en=en;
-  node.textContent=document.documentElement.lang==="en"?en:tr;
- };
- const refreshSecurityOverview=()=>{
-  const state=$("#mfa-state",sec);
-  const value=state?.textContent?.trim().toLocaleUpperCase()||"";
-  const enabled=Boolean(state?.classList.contains("enabled"))||value.includes("ETKİN")||value.includes("ENABLED");
-  const unavailable=value.includes("ALINAMADI")||value.includes("UNAVAILABLE");
-  if(enabled){
-   setSecurityText(securityDescription,"Doğrulama uygulaması bu hesap için etkin. Girişlerde ikinci bir doğrulama adımı istenir.","An authenticator is active for this account. Sign-ins require a second verification step.");
-   setSecurityText(securityStatus,"ETKİN","ENABLED");
-   setSecurityText(securityAction,"Yönet","Manage");
-   securityAction.disabled=false;
-  }else if(unavailable){
-   setSecurityText(securityDescription,"Doğrulama durumu alınamadı. Güvenlik ayarlarını değiştirmeden önce yeniden kontrol et.","Verification status could not be loaded. Check again before changing security settings.");
-   setSecurityText(securityStatus,"DURUM ALINAMADI","STATUS UNAVAILABLE");
-   setSecurityText(securityAction,"Görüntüle","View");
-   securityAction.disabled=false;
-  }else if(value.includes("KAPALI")||value==="OFF"){
-   setSecurityText(securityDescription,"Bu hesapta doğrulama uygulaması henüz etkin değil.","An authenticator app is not enabled for this account.");
-   setSecurityText(securityStatus,"KAPALI","OFF");
-   setSecurityText(securityAction,"Kur","Set up");
-   securityAction.disabled=false;
-  }else{
-   setSecurityText(securityDescription,"İki adımlı doğrulama durumu kontrol ediliyor.","Checking two-step verification status.");
-   setSecurityText(securityStatus,"KONTROL EDİLİYOR","CHECKING");
-   setSecurityText(securityAction,"Ayarları görüntüle","View settings");
-   securityAction.disabled=true;
-  }
- };
- securityAction.addEventListener("click",()=>{
+ const focusMfa=$("#id-security-focus-mfa",sec);
+ focusMfa?.addEventListener("click",()=>{
   mfaPanel?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
-  const enroll=$("#mfa-enroll",sec),remove=$("#mfa-remove",sec);
-  const target=enroll&&!enroll.hidden?enroll:remove&&!remove.hidden?remove:mfaPanel;
+  const target=$("#mfa-enroll",sec)?.hidden?$("#mfa-remove",sec):$("#mfa-enroll",sec);
   target?.focus({preventScroll:true});
  });
- const stateNode=$("#mfa-state",sec);
- if(stateNode){
-  const securityStateObserver=new MutationObserver(refreshSecurityOverview);
-  securityStateObserver.observe(stateNode,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
- }
- document.addEventListener("ochre-language-change",refreshSecurityOverview);
- refreshSecurityOverview();
+ let securityTelemetry=null;
+ const text=(id,tr,en)=>{
+  const node=$("#"+id,sec);
+  if(node){node.dataset.tr=tr;node.dataset.en=en;node.textContent=document.documentElement.lang==="en"?en:tr;}
+ };
+ const dateText=value=>{
+  if(!value)return "—";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return "—";
+  return new Intl.DateTimeFormat(document.documentElement.lang==="en"?"en-US":"tr-TR",{dateStyle:"medium",timeStyle:"short"}).format(date);
+ };
+ const renderSecurityTelemetry=()=>{
+  const data=securityTelemetry;
+  if(!data)return;
+  const locale=document.documentElement.lang==="en"?"en":"tr";
+  const mfaValue=$("#id-security-mfa-value",sec);
+  const emailValue=$("#id-security-email-value",sec);
+  const sessionValue=$("#id-security-session-value",sec);
+  const set=(node,tr,en)=>{if(node)node.textContent=locale==="en"?en:tr;};
+  if(data.mfaAvailable){
+   set(mfaValue,data.mfaEnabled?"ETKİN":"KAPALI",data.mfaEnabled?"ENABLED":"OFF");
+   text("id-security-mfa-detail",data.mfaEnabled?data.verifiedMfaFactors+" doğrulanmış TOTP faktörü":"İkinci doğrulama faktörü eklenmemiş",data.mfaEnabled?data.verifiedMfaFactors+" verified TOTP factor(s)":"No second factor is enrolled");
+  }else{
+   set(mfaValue,"BİLİNMİYOR","UNKNOWN");
+   text("id-security-mfa-detail","MFA durumu okunamadı","MFA state could not be read");
+  }
+  if(data.emailApplicable){
+   set(emailValue,data.emailVerified?"DOĞRULANDI":"DOĞRULANMADI",data.emailVerified?"VERIFIED":"UNVERIFIED");
+   text("id-security-email-detail",data.emailVerified?"Kayıtlı e-posta doğrulandı":"Kayıtlı e-posta henüz doğrulanmadı",data.emailVerified?"Registered email is verified":"Registered email is not verified");
+  }else{
+   set(emailValue,"UYGULANMIYOR","NOT USED");
+   text("id-security-email-detail","Bu hesap e-posta kullanmıyor","This account does not use email");
+  }
+  const level=String(data.assuranceLevel||"").toLowerCase();
+  set(sessionValue,level==="aal2"?"AAL2 · GÜÇLÜ":level==="aal1"?"AAL1 · TEMEL":"BİLİNMİYOR",level==="aal2"?"AAL2 · STRONG":level==="aal1"?"AAL1 · BASIC":"UNKNOWN");
+  text("id-security-session-detail",level==="aal2"?"Çok faktörlü oturum güvencesi":"Mevcut kimlik doğrulama güvence seviyesi",level==="aal2"?"Multi-factor session assurance":"Current authentication assurance level");
+  $("#id-security-last-login",sec).textContent=dateText(data.lastSignInAt);
+  $("#id-security-created",sec).textContent=dateText(data.accountCreatedAt);
+  const checked=Number(data.checkedCount)||0,passed=Number(data.passedCount)||0;
+  const percent=checked?Math.round((passed/checked)*100):null;
+  $("#id-security-coverage-count",sec).textContent=checked?passed+" / "+checked:"— / —";
+  $("#id-security-coverage-percent",sec).textContent=percent===null?"—":percent+"%";
+  const fill=$("#id-security-coverage-fill",sec),progress=$("#id-security-coverage-progress",sec);
+  if(fill)fill.style.width=(percent===null?0:percent)+"%";
+  if(progress)progress.setAttribute("aria-valuenow",String(percent===null?0:percent));
+  const state=$("#id-security-overall-state",sec);
+  if(state){
+   const status=checked===0?"unavailable":passed===checked?"clear":"review";
+   state.dataset.state=status;
+   state.textContent=locale==="en"?(status==="clear"?"CONTROLS CLEAR":status==="review"?"REVIEW REQUIRED":"DATA UNAVAILABLE"):(status==="clear"?"KONTROLLER TAMAM":status==="review"?"İNCELEME GEREKLİ":"VERİ ALINAMADI");
+  }
+ };
+ document.addEventListener("ochre-security-telemetry",event=>{securityTelemetry=event.detail||null;renderSecurityTelemetry();});
+ document.addEventListener("ochre-language-change",renderSecurityTelemetry);
+ renderSecurityTelemetry();
 }
 if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
