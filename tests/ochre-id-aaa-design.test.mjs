@@ -28,7 +28,7 @@ test("all five account tabs use open, divider-led surfaces instead of cards", as
   const css = await read("site/assets/ochre-id-aaa.css");
   for (const selector of [
     "#security-panel", "#games-panel", "#friends-panel", "#cloud-panel",
-    ".game-card", ".license-card", ".save-card", ".friend-card"
+    ".game-card", ".license-card", ".save-card", ".friend-row"
   ]) assert.ok(css.includes(selector), "Missing AAA styling for " + selector);
   assert.match(css, /\.game-card,\.license-card,\.save-card/);
   assert.match(css, /border-radius:0/);
@@ -63,4 +63,9 @@ test("reference-led tab surfaces are built from real account records", async () 
   assert.match(css, /#games-panel \\.id-recent-card/);
   assert.match(css, /#cloud-panel \\.id-storage-overview/);
   assert.match(css, /#security-panel \\.id-security-overview/);
+});
+
+test("the changed interaction script has a fresh cache key", async () => {
+  const html = await read("site/account/index.html");
+  assert.match(html, /ochre-id-redesign\\.js\\?v=20261231-aaa-2/);
 });
