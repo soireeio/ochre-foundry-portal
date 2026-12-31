@@ -123,7 +123,7 @@ test("Profile revision removes legacy stats and uses compact controls with expli
   const js = await read("site/assets/ochre-id-redesign.js");
   const css = await read("site/assets/ochre-id-aaa.css");
   assert.match(js, /realLevelSource/);
-  assert.match(js, /stats\.remove\(\)/);
+  assert.match(js, /stats\.hidden=true/);
   assert.doesNotMatch(js, /<span class="id-avatar-pencil"/);
   assert.match(js, /width="18" height="18"/);
   assert.match(js, /setAttribute\("width","24"\)/);
