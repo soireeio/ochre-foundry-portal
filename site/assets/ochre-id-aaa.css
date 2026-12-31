@@ -1271,3 +1271,9 @@
  .of-account-page #friends-panel .id-friends-empty{grid-template-columns:38px minmax(0,1fr);gap:12px;padding:18px 2px}
  .of-account-page #friends-panel .id-friends-empty-mark{width:36px;height:36px;font-size:17px}
 }
+
+@media(max-width:760px){
+ .of-account-page #passport-panel .id-tab-content{
+  padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px));
+ }
+}
