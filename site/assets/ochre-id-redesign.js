@@ -50,7 +50,83 @@ shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);el
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
 const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),purchases=$("#purchases-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
 if(identity)profile.append(identity);if(stats){stats.hidden=true;stats.classList.add("id-profile-data-source");}if(profileForm)profile.append(profileForm);
-if(sec)security.append(sec);if(exportTools)security.append(exportTools);
+if(sec){
+ security.append(sec);
+ const securityOverview=make("div","id-security-overview");
+ securityOverview.setAttribute("role","group");
+ securityOverview.setAttribute("aria-label","Güvenlik özeti");
+ const securityRing=make("div","id-security-ring");
+ securityRing.setAttribute("aria-hidden","true");
+ securityRing.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3 5.5 6v5.1c0 4.2 2.7 7.5 6.5 9.9 3.8-2.4 6.5-5.7 6.5-9.9V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const securityCopy=make("div");
+ securityCopy.id="id-security-copy";
+ const securityTitle=make("strong","","Hesap koruman");
+ const securityDescription=make("p","","İki adımlı doğrulama ve hesap kurtarma seçeneklerini buradan yönet.");
+ const securityRecommendation=make("div");
+ securityRecommendation.id="id-security-recommendation";
+ const securityStatus=make("span","","İki adımlı doğrulama durumu kontrol ediliyor");
+ securityStatus.setAttribute("aria-live","polite");
+ const securityAction=make("button","","Ayarı görüntüle");
+ securityAction.type="button";
+ securityAction.dataset.securityAction="";
+ securityAction.setAttribute("aria-controls","mfa-security-panel");
+ securityRecommendation.append(securityStatus,securityAction);
+ securityCopy.append(securityTitle,securityDescription,securityRecommendation);
+ securityOverview.append(securityRing,securityCopy);
+ const securityHeading=sec.querySelector(".section-heading");
+ if(securityHeading)securityHeading.after(securityOverview);else sec.prepend(securityOverview);
+ const mfaPanel=$(".mfa-security-panel",sec);
+ if(mfaPanel)mfaPanel.id="mfa-security-panel",mfaPanel.tabIndex=-1;
+ const setSecurityText=(node,tr,en)=>{
+  node.dataset.tr=tr;node.dataset.en=en;
+  node.textContent=document.documentElement.lang==="en"?en:tr;
+ };
+ const refreshSecurityOverview=()=>{
+  const state=$("#mfa-state",sec);
+  const value=state?.textContent?.trim().toLocaleUpperCase()||"";
+  const enabled=Boolean(state?.classList.contains("enabled"))||value.includes("ETKİN")||value.includes("ENABLED");
+  const unavailable=value.includes("ALINAMADI")||value.includes("UNAVAILABLE");
+  if(enabled){
+   securityRing.dataset.state="enabled";
+   setSecurityText(securityDescription,"İki adımlı doğrulama etkin. Kurtarma kodlarını güvenli bir yerde sakla.","Two-factor authentication is enabled. Keep your recovery codes somewhere safe.");
+   setSecurityText(securityStatus,"İki adımlı doğrulama etkin","Two-factor authentication enabled");
+   setSecurityText(securityAction,"Ayarları yönet","Manage settings");
+   securityAction.disabled=false;
+  }else if(unavailable){
+   securityRing.dataset.state="unavailable";
+   setSecurityText(securityDescription,"Güvenlik durumu şu anda alınamıyor. İşlem yapmadan önce bağlantıyı tekrar kontrol et.","Security status is unavailable. Check the connection before making changes.");
+   setSecurityText(securityStatus,"Durum alınamadı","Status unavailable");
+   setSecurityText(securityAction,"Ayarları görüntüle","View settings");
+   securityAction.disabled=false;
+  }else if(value.includes("KAPALI")||value==="OFF"){
+   securityRing.dataset.state="recommended";
+   setSecurityText(securityDescription,"Hesabına ek koruma sağlamak için doğrulama uygulaması bağlayabilirsin.","Add an authenticator app to give your account another layer of protection.");
+   setSecurityText(securityStatus,"İki adımlı doğrulama kapalı","Two-factor authentication is off");
+   setSecurityText(securityAction,"Kuruluma git","Set up now");
+   securityAction.disabled=false;
+  }else{
+   securityRing.dataset.state="checking";
+   setSecurityText(securityDescription,"İki adımlı doğrulama ve hesap kurtarma seçeneklerini buradan yönet.","Manage two-factor authentication and account recovery here.");
+   setSecurityText(securityStatus,"Güvenlik durumu kontrol ediliyor","Checking security status");
+   setSecurityText(securityAction,"Ayarları görüntüle","View settings");
+   securityAction.disabled=true;
+  }
+ };
+ securityAction.addEventListener("click",()=>{
+  mfaPanel?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
+  const enroll=$("#mfa-enroll",sec),remove=$("#mfa-remove",sec);
+  const target=enroll&&!enroll.hidden?enroll:remove&&!remove.hidden?remove:mfaPanel;
+  target?.focus({preventScroll:true});
+ });
+ const stateNode=$("#mfa-state",sec);
+ if(stateNode){
+  const securityStateObserver=new MutationObserver(refreshSecurityOverview);
+  securityStateObserver.observe(stateNode,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+ }
+ document.addEventListener("ochre-language-change",refreshSecurityOverview);
+ refreshSecurityOverview();
+}
+if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
 if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
 
