@@ -321,7 +321,7 @@ const updateProfileShowcase=()=>{
  const levelAvailable=realLevelSource?.dataset.available==="true";
  levelValue.textContent=levelAvailable?(realLevelSource.textContent.trim().replace(/^Lv\\.?\\s*/i,"")||"—"):"—";
  const xpText=$("#stat-xp",stats||passport)?.textContent?.trim()||"";
- xpValue.textContent=xpText&&xpText!=="0 XP"?xpText:"—";
+ xpValue.textContent=xpText||"—";
  xpFill.style.width="0%";
  statNodes.forEach(item=>{const source=$(item.selector,stats||passport);if(item.key==="friends"){item.value.textContent=String(Array.from(friendSource?.querySelectorAll(".friend-row,[data-friend]")||[]).filter(row=>/^(ARKADAŞ|FRIEND)$/i.test(row.querySelector(".friend-state")?.textContent?.trim()||"")).length);}else item.value.textContent=source?.textContent?.trim()||"—";});
  const achievementsRows=achievementSource?Array.from(achievementSource.children).filter(row=>row.matches(".achievement-row,.achievement-item,[data-achievement]")):[];
@@ -359,9 +359,6 @@ if(profile){profile.append(profileHeader,showcase);}
 updateProfileShowcase();
 [achievementSource,gameSource,friendSource].filter(Boolean).forEach(source=>new MutationObserver(updateProfileShowcase).observe(source,{childList:true,subtree:true,characterData:true,attributes:true}));
 if(realLevelSource)new MutationObserver(updateProfileShowcase).observe(realLevelSource,{characterData:true,attributes:true,childList:true});
-const normalizeProfileIcons=()=>document.querySelectorAll("svg").forEach(svg=>{if(!svg.hasAttribute("width"))svg.setAttribute("width","24");if(!svg.hasAttribute("height"))svg.setAttribute("height","24");});
-normalizeProfileIcons();
-new MutationObserver(normalizeProfileIcons).observe(document.documentElement,{childList:true,subtree:true});
 const updateCountryFlag=()=>{countryNode.textContent=countrySelect.value?flagFor(countrySelect.value):"";};
 const updateCountrySummary=updateCountryFlag;
 const updateNameSummary=()=>{if(playerName&&displayInput?.value?.trim())playerName.textContent=displayInput.value.trim();};
