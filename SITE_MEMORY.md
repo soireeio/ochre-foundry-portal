@@ -968,3 +968,6 @@ Updated: 2026-12-29
 - `tests/ochre-id-handoff-layout.test.mjs`: added a regression test for the single avatar entry point, removal of top edit control, profile preview, and read-only username.
 - Commits: RED test `c43a4d3e1529faa55d8564f593b667d1243b5833`; JS `afc0cbfd858578606d012c43e1f1dd5aeb996291`; CSS `d8dc7a206886d827dc319065fc8b7c35e8d1bebb`; HTML `4e6e22232a64b0517fa04780b92ffdb08b541527`; test alignment `fc486645e6b1e4b69a0ce8c95f86616d5cb4c3f7`.
 - No other tab content, Auth, Supabase or backend changed. No main commit or production deploy. Automated Node tests and authenticated visual screenshot QA remain unverified.
+
+- Follow-up accessibility refinement: avatar button accessible name now describes its actual action (opens profile editing) and identifies the current avatar; commit `e035225438867ff92282631c2b60db62e9fe9b3d`.
+- Final verification status: source-level assertions confirm the old top edit control is absent, `.passport-top` is hidden, avatar opens the editor sheet, editor preview/read-only username exist, avatar selection returns to the editor, and CSS has left-aligned avatar/name/ID plus <=420px rules. Runtime Node tests and screenshot were not run in this environment.
