@@ -57,5 +57,5 @@ test("reference-led tab surfaces are built from real account records", async () 
   assert.match(ui, /id-friends-active/);
   assert.match(ui, /id-friend-group-title/);
   assert.match(ui, /activity-list/);
-  assert.match(ui, /friend-row/);
+  assert.match(ui, /friend-row/);\n  assert.match(css, /#friends-panel \\.friend-row/);\n  assert.match(css, /#games-panel \\.id-recent-card/);\n  assert.match(css, /#cloud-panel \\.id-storage-overview/);\n  assert.match(css, /#security-panel \\.id-security-overview/);
 });
