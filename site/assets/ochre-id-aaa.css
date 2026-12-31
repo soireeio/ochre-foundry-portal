@@ -8,7 +8,6 @@
 }
 .of-account-page,.of-account-page *{box-sizing:border-box}
 .of-account-page{min-width:320px;min-height:100vh;min-height:100dvh;margin:0;background:var(--id-bg);color:var(--id-text);overflow-x:clip}
-.of-account-page:has(#passport-panel:not([hidden])) #of-site-header,
 .of-account-page:has(#passport-panel:not([hidden])) .topline,
 .of-account-page:has(#passport-panel:not([hidden])) .account-footer{display:none!important}
 .of-account-page .account-layout:has(#passport-panel:not([hidden])){
