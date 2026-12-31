@@ -195,8 +195,8 @@ test("profile removes the friends showcase and uses one centered separator below
   assert.doesNotMatch(js, /makeShowcase\("friends"/);
   assert.match(js, /const statSources=\[\["games","Oyun","#stat-games"\],\["achievements","Başarım","#stat-achievements"\],\["playtime","Oyun Süresi","#stat-playtime"\]\]/);
   assert.match(css, /\.id-profile-stats\s*\{[^}]*border-bottom:0/);
-  assert.match(css, /#id-profile-showcase::before\s*\{[^}]*margin:0 auto/);
-  assert.match(css, /#id-profile-showcase::before\s*\{[^}]*width:84px/);
+  assert.match(css, /\.id-profile-showcase::before\s*\{[^}]*margin:0 auto/);
+  assert.match(css, /\.id-profile-showcase::before\s*\{[^}]*width:84px/);
 });
 
 test("profile showcase renders descriptive achievement, game and activity content even when sources are empty", async () => {
