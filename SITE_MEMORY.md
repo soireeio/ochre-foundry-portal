@@ -1056,3 +1056,14 @@ Updated: 2026-12-29
 - `site/account/index.html`: refreshed only the account redesign JS and account AAA CSS cache keys to `20261231-security-aaa-1`.
 - `tests/ochre-id-handoff-layout.test.mjs`: added regression contracts for the live overview, truthful state handling, absence of an invented security score, theme styles, responsive breakpoints, and asset cache keys.
 - Auth, Supabase, database schema/data, password/recovery/MFA/session handlers, Profile, Games, Friends, Cloud, Store, main, and production were not changed. No Actions workflow or deployment was started. Browser screenshot QA and fresh Cloudflare preview deployment status remain unverified.
+
+
+## 2027-01-01 — Ochre ID Security visual refinement after reference research
+- User said the first Security AAA pass looked untrustworthy and visibly AI-generated; requested real-world design research before another implementation.
+- Research reviewed: UI Patterns account security overview and account-security pattern catalog; Bitwarden/1Password security settings comparisons; 1Password product/security UX; UX Patterns account-settings guidance. Key findings: real settings interfaces prioritize clear per-setting status, actionable controls, compact text hierarchy, explicit labels rather than decorative scores/icons, and responsive rows. Sensitive changes should remain behind existing re-authentication flows; destructive actions should be confirmed.
+- Branch feat/ochre-id-profile-aaa; read current SITE_MEMORY.md, latest branch commits, and current Security HTML/JS/CSS before editing.
+- Replaced the oversized shield/ring motif with a restrained text-first sign-in status row. The row reflects the existing MFA state only (enabled, disabled, checking, unavailable) and its action focuses the existing MFA controls.
+- Reworked Security typography, field labels/inputs, MFA state, recovery-code presentation, session revocation, and data-export rows toward a sober account-settings interface: consistent thin dividers, neutral control styling, clear labels, less decorative emphasis, and narrower mobile layouts.
+- Changed the Security heading to “Giriş ve hesap güvenliği”; updated only the account redesign JS and AAA CSS cache keys to 20270101-security-refined-1.
+- Updated the Security regression test to assert the restrained overview and absence of the old decorative ring or fabricated score.
+- No Auth handlers, Supabase, database schema/data, security actions, Profile, Games, Friends, Cloud, Store, main, or production changes. Browser screenshot QA and Cloudflare preview deployment remain unverified.
