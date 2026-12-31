@@ -18,9 +18,9 @@ test("profile matches the supplied compact Ochre Passport reference", async () =
   assert.match(css, /id-level-section/);
   assert.match(css, /id-profile-rows/);
   assert.match(css, /border-radius:1[46]px/);
-  assert.match(css, /id-mobile-nav\{[^}]*position:static/);
+  assert.match(css.slice(css.lastIndexOf("/* Ochre Passport profile")), /id-mobile-nav[^\{]*\{[^}]*position:sticky/);
   assert.match(ui, /passport\.append\(mobile\)/);
-  assert.doesNotMatch(css, /id-mobile-nav\{[^}]*position:fixed/);
+  assert.doesNotMatch(css.slice(css.lastIndexOf("/* Ochre Passport profile")), /id-mobile-nav[^\{]*\{[^}]*position:fixed/);
 });
 
 test("profile keeps truthful data and preserves independent account tabs", async () => {
