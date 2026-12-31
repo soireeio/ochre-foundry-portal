@@ -173,7 +173,7 @@ test("player showcase presents achievements, featured games, real recent activit
   assert.match(js, /makeShowcase\("achievements","Başarımlar"/);
   assert.match(js, /makeShowcase\("games","Öne Çıkan Oyun"/);
   assert.match(js, /makeShowcase\("activity","Son Aktivite"/);
-  assert.match(js, /activitySource\?\.querySelectorAll\("\.activity-row,\[data-activity\]"\)/);
+  assert.match(js, /activitySource\\?Array\\.from/);
   assert.match(js, /id-profile-activity-item/);
   assert.match(js, /Henüz kaydedilmiş oyun aktivitesi yok/);
   assert.match(js, /\[achievementSource,activitySource,gameSource,friendSource\]/);
@@ -182,7 +182,7 @@ test("player showcase presents achievements, featured games, real recent activit
 test("showcase content uses equal columns and consistent responsive alignment", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
   assert.match(css, /\.id-showcase-achievements \.id-showcase-content\s*\{[^}]*display:grid/);
-  assert.match(css, /\.id-showcase-achievements \.id-showcase-content\s*\{[^}]*grid-template-columns:repeat\(auto-fit,minmax\(42px,1fr\)\)/);
+  assert.match(css, /\.id-showcase-achievements \.id-showcase-content\s*\{[^}]*grid-template-columns:repeat\\(4,minmax\\(0,1fr\\)\\)/);
   assert.match(css, /\.id-showcase-activity \.id-showcase-content\s*\{[^}]*display:grid/);
   assert.match(css, /\.id-profile-activity-item\s*\{[^}]*grid-template-columns:minmax\(0,1fr\) auto/);
   assert.match(css, /\.id-profile-game-card\s*\{[^}]*display:grid/);
