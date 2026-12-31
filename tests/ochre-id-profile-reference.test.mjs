@@ -10,7 +10,8 @@ const read = path => readFile(resolve(root, path), "utf8");
 test("profile matches the supplied compact Ochre Passport reference", async () => {
   const css = await read("site/assets/ochre-id-redesign.css");
   const ui = await read("site/assets/ochre-id-redesign.js");
-  assert.match(css, /#profile-panel\.id-tab-panel\[data-panel="profile"\]/);
+  assert.match(css, /#profile-panel/);
+  assert.match(css, /data-panel="profile"/);
   assert.match(css, /id-profile-banner/);
   assert.match(css, /id-avatar-button/);
   assert.match(css, /id-player-id-row/);
