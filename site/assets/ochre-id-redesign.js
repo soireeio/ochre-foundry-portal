@@ -22,7 +22,7 @@ moon:"M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z",
 diamond:"m12 2 9 10-9 10L3 12 12 2Zm-9 10h18M12 2l-3 10 3 10 3-10-3-10Z",
 compass:"M12 2v3m0 14v3M2 12h3m14 0h3M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 6-2 6-6 2 2-6 6-2Z"};
 const avatars=[["fox","Tilki"],["owl","Baykuş"],["cat","Kedi"],["bear","Ayı"],["mountain","Dağ"],["wave","Dalga"],["flame","Alev"],["leaf","Yaprak"],["star","Yıldız"],["moon","Ay"],["diamond","Elmas"],["compass","Pusula"]];
-const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+(icons[k]||icons.star)+'" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const icon=k=>'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+(icons[k]||icons.star)+'" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const top=$(".passport-top",passport),oldNav=$(".passport-nav",passport),oldSteps=$("#passport-auth-steps",passport);
 oldNav?.remove();oldSteps?.remove();
 const title=$("#passport-title",passport);if(title)title.textContent="";
@@ -31,7 +31,7 @@ passport.classList.add("id-workspace");
 const shell=make("div","id-workspace-shell"),nav=make("nav","id-tab-nav"),content=make("div","id-tab-content");
 nav.setAttribute("aria-label","Ochre ID bölümleri");nav.setAttribute("role","tablist");nav.setAttribute("aria-orientation","horizontal");
 const defs=[
-["profile","Profil","profile-panel","M4 4h16v16H4z M8 9h8M8 13h5"],
+["profile","Profil","profile-panel","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0"],
 ["security","Güvenlik","security-panel","M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"],
 ["games","Oyunlar","games-panel","M5 7h14a3 3 0 0 1 3 3v7a2 2 0 0 1-3 2l-3-3H8l-3 3a2 2 0 0 1-3-2v-7a3 3 0 0 1 3-3Zm3 3v5m-2.5-2.5h5"],
 ["friends","Arkadaşlar","friends-panel","M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m5-9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-7a4 4 0 0 1 0 8m2 3a4 4 0 0 1 3 4v1"],
@@ -39,14 +39,14 @@ const defs=[
 const panels=new Map(),buttons=new Map();
 defs.forEach(([key,label,id,path],i)=>{
 const b=make("button","id-tab-button");b.type="button";b.dataset.tab=key;b.setAttribute("role","tab");b.setAttribute("aria-label",label);b.setAttribute("aria-controls",id);b.setAttribute("aria-selected",String(i===0));b.tabIndex=i===0?0:-1;
-b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+label+'</span>';nav.append(b);buttons.set(key,b);
+b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+label+'</span>';nav.append(b);buttons.set(key,b);
 const p=make("section","id-tab-panel");p.id=id;p.dataset.panel=key;p.hidden=i!==0;p.setAttribute("role","tabpanel");p.tabIndex=0;p.setAttribute("aria-labelledby",id+"-heading");
 const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading";hd.append(h);p.append(hd);content.append(p);panels.set(key,p);
 });
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
-const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),purchases=$("#purchases-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport);
-if(identity)profile.append(identity);if(stats)profile.append(stats);if(profileForm)profile.append(profileForm);
+const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),purchases=$("#purchases-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
+if(identity)profile.append(identity);if(stats)stats.remove();if(profileForm)profile.append(profileForm);
 if(sec)security.append(sec);if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
 if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
@@ -280,7 +280,7 @@ const idStatus=make("span","id-player-status","AKTİF");
 idStatus.insertAdjacentHTML("afterbegin",'<i aria-hidden="true"></i>');
 if(playerId&&copyId){
  idRow.append(playerId,copyId,idStatus);
- copyId.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="sr-only">Kopyala</span>';
+ copyId.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="sr-only">Kopyala</span>';
  copyId.setAttribute("aria-label","Ochre ID kimliğini kopyala");copyId.title="Ochre ID kimliğini kopyala";
 }
 const profileFormEditor=profileForm;
@@ -312,10 +312,11 @@ const copyRealItems=(target,source,kind,message)=>{if(!source){emptyState(target
  }
  const clone=row.cloneNode(true);clone.removeAttribute("id");target.append(clone);
 });};
-const refreshShowcase=()=>{const levelSource=$("#stat-level"),levelAvailable=levelSource?.dataset.available==="true";levelMetric.textContent=levelAvailable?(levelSource.textContent.trim().replace(/^Lv\.?\s*/i,"")||"—"):"—";const count=(kind)=>sourceLists[kind]?Array.from(sourceLists[kind].children).filter(node=>node.matches(selectors[kind])&&(kind!=="friends"||/^(ARKADAŞ|FRIEND)$/i.test(node.querySelector(".friend-state")?.textContent?.trim()||""))).length:0;achievementMetric.textContent=String(count("achievements"));friendMetric.textContent=String(count("friends"));copyRealItems(achievementShow,sourceLists.achievements,"achievements","Henüz gösterilecek başarım yok.");copyRealItems(activityShow,sourceLists.activity,"activity","Henüz kaydedilmiş oyun aktivitesi yok.");copyRealItems(friendsShow,sourceLists.friends,"friends","Henüz arkadaş eklenmemiş.");};
+const refreshShowcase=()=>{const levelSource=realLevelSource,levelAvailable=levelSource?.dataset.available==="true";levelMetric.textContent=levelAvailable?(levelSource.textContent.trim().replace(/^Lv\.?\s*/i,"")||"—"):"—";const count=(kind)=>sourceLists[kind]?Array.from(sourceLists[kind].children).filter(node=>node.matches(selectors[kind])&&(kind!=="friends"||/^(ARKADAŞ|FRIEND)$/i.test(node.querySelector(".friend-state")?.textContent?.trim()||""))).length:0;achievementMetric.textContent=String(count("achievements"));friendMetric.textContent=String(count("friends"));copyRealItems(achievementShow,sourceLists.achievements,"achievements","Henüz gösterilecek başarım yok.");copyRealItems(activityShow,sourceLists.activity,"activity","Henüz kaydedilmiş oyun aktivitesi yok.");copyRealItems(friendsShow,sourceLists.friends,"friends","Henüz arkadaş eklenmemiş.");};
 refreshShowcase();
 Object.values(sourceLists).filter(Boolean).forEach(source=>new MutationObserver(refreshShowcase).observe(source,{childList:true,subtree:true,characterData:true,attributes:true}));
-const editButton=make("button","id-profile-edit-button");editButton.type="button";editButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z M19.4 15a7.8 7.8 0 0 0 .1-6l1.3-1-1.8-3.1-1.6.6a7.8 7.8 0 0 0-5.2-3L11.7.8H8.1L7.6 2.5a7.8 7.8 0 0 0-4.1 3l-1.7-.2L.5 8.5l1.3 1a7.8 7.8 0 0 0 .1 4l-1.2 1.2 1.8 3.1 1.7-.5a7.8 7.8 0 0 0 4 2.3l.6 1.7h3.6l.5-1.7a7.8 7.8 0 0 0 4.1-2.3l1.6.5 1.8-3.1-1-1.7Z" transform="translate(2 1) scale(.83)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Profili Düzenle</span>';
+if(realLevelSource)new MutationObserver(refreshShowcase).observe(realLevelSource,{characterData:true,attributes:true,childList:true});
+const editButton=make("button","id-profile-edit-button");editButton.type="button";editButton.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8 4 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Profili Düzenle</span>';
 if(top)top.append(editButton);
 const profileSheet=make("div","id-profile-edit-modal");profileSheet.hidden=true;profileSheet.setAttribute("role","dialog");profileSheet.setAttribute("aria-modal","true");profileSheet.setAttribute("aria-labelledby","id-profile-edit-title");
 profileSheet.innerHTML='<button class="id-profile-edit-backdrop" type="button" data-profile-edit-close aria-label="Kapat"></button><section class="id-profile-edit-sheet"><header class="id-profile-edit-head"><div><span>OCHRE ID / PROFİL</span><h2 id="id-profile-edit-title">Profili Düzenle</h2></div><button type="button" class="id-profile-edit-close" data-profile-edit-close aria-label="Kapat">×</button></header><div class="id-profile-edit-content"><div class="id-profile-edit-avatar"><span>Avatar</span><button type="button" id="id-sheet-avatar">Avatarı Değiştir <span aria-hidden="true">›</span></button></div><div class="id-profile-edit-name"><span>Görünen Ad</span></div><div class="id-profile-edit-country"><span>Ülke</span></div><div class="id-profile-edit-logout"></div></div></section>';
@@ -343,7 +344,7 @@ const confirm=make("div","id-confirm-bar");confirm.hidden=true;confirm.setAttrib
 const modal=make("div","id-avatar-modal");modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","id-avatar-modal-title");
 modal.innerHTML='<div class="id-modal-backdrop" data-avatar-close></div><div class="id-avatar-sheet"><div class="id-modal-top"><div><span>OCHRE ID / PROFİL</span><h2 id="id-avatar-modal-title">Avatar seç</h2></div><button type="button" class="id-modal-close" data-avatar-close aria-label="Kapat">×</button></div><div class="id-avatar-preview"><div id="id-avatar-preview-icon"></div><strong id="id-avatar-preview-name">Oyuncu</strong><small id="id-avatar-preview-handle">Ochre ID</small></div><div class="id-avatar-grid" id="id-avatar-grid"></div><p class="id-local-note">Avatar tercihi bu cihazda saklanır; hesaplar arasında eşitlenmez.</p></div>';document.body.append(modal);
 let currentAvatar=safeGet("ochre-id-avatar","star"),selectedAvatar=currentAvatar,pending=null;
-function renderAvatar(key){if(!avatarButton)return;avatarButton.dataset.avatarKey=key;avatarButton.innerHTML=icon(key)+'<span class="id-avatar-pencil" aria-hidden="true">✎</span>';avatarButton.setAttribute("aria-label","Avatarı değiştir: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));}
+function renderAvatar(key){if(!avatarButton)return;avatarButton.dataset.avatarKey=key;avatarButton.innerHTML=icon(key);avatarButton.setAttribute("aria-label","Avatarı değiştir: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));}
 function showConfirm(label,yes,no){pending={yes,no};$("#id-confirm-label",confirm).textContent=label;confirm.hidden=false;confirm.classList.add("is-visible");}
 function hideConfirm(){confirm.hidden=true;confirm.classList.remove("is-visible");pending=null;}
 function closeAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);modal.classList.remove("is-open");modal.hidden=true;hideConfirm();}
