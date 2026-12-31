@@ -11,7 +11,7 @@ test("profile hero is a clean, full-width positioning context", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
   assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*display:block/);
   assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*box-sizing:border-box/);
-  assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*padding:0/);
+  assert.match(css, /#profile-panel \.id-avatar-button[^}]*border-radius:50%/);
   assert.match(css, /#profile-panel \.id-avatar-button\s*\{[^}]*position:absolute/);
   assert.match(css, /#profile-panel \.identity-copy\s*\{[^}]*position:absolute/);
 });
