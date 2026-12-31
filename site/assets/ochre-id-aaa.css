@@ -1943,3 +1943,75 @@ body.of-theme-light.of-account-page #security-panel #security-section :is(input,
  .of-account-page #security-panel #sign-out-others,.of-account-page #security-panel .account-data-tools .button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.of-account-page #security-panel *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Security operations telemetry — data-bound dashboard, no synthetic score or device claims. */
+.of-account-page #security-panel .id-security-command{
+  position:relative;isolation:isolate;overflow:hidden;margin:18px 0 24px;padding:20px 21px 0;
+  border:1px solid rgba(107,165,157,.28);border-radius:0;background:#0a1215;color:#e6efed;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+.of-account-page #security-panel .id-security-command::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+  background-image:linear-gradient(rgba(115,166,158,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(115,166,158,.08) 1px,transparent 1px);
+  background-size:28px 28px;mask-image:linear-gradient(90deg,#000,transparent 90%);
+}
+.of-account-page #security-panel .id-security-command-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:0 0 18px;border-bottom:1px solid rgba(139,183,176,.2)}
+.of-account-page #security-panel .id-security-command-intro{min-width:0}
+.of-account-page #security-panel .id-security-eyebrow{color:#79b5a7;font:650 9px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em}
+.of-account-page #security-panel .id-security-command-intro h4{margin:8px 0 5px;color:#f1f5f3;font-size:clamp(18px,2.1vw,23px);font-weight:650;letter-spacing:-.035em}
+.of-account-page #security-panel .id-security-command-intro p{max-width:570px;margin:0;color:#9aadaa;font-size:11px;line-height:1.55}
+.of-account-page #security-panel .id-security-live-state{display:grid;justify-items:end;gap:6px;flex:0 0 auto;padding-top:2px}
+.of-account-page #security-panel .id-security-live-state>span{display:inline-flex;align-items:center;gap:7px;color:#9aa9a6;font:700 9px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em}
+.of-account-page #security-panel .id-security-live-state>span::before{content:"";width:6px;height:6px;border-radius:50%;background:#8b9b97;box-shadow:0 0 8px currentColor}
+.of-account-page #security-panel .id-security-live-state>span[data-state="clear"]{color:#70d5a4}
+.of-account-page #security-panel .id-security-live-state>span[data-state="clear"]::before{background:#70d5a4}
+.of-account-page #security-panel .id-security-live-state>span[data-state="review"]{color:#e3b76d}
+.of-account-page #security-panel .id-security-live-state>span[data-state="review"]::before{background:#e3b76d}
+.of-account-page #security-panel .id-security-live-state>span[data-state="unavailable"]{color:#e28b83}
+.of-account-page #security-panel .id-security-live-state>span[data-state="unavailable"]::before{background:#e28b83}
+.of-account-page #security-panel .id-security-live-state small{color:#657a76;font:600 8px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em}
+.of-account-page #security-panel .id-security-coverage{display:grid;grid-template-columns:minmax(180px,1fr) minmax(120px,2.4fr) auto;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid rgba(139,183,176,.18)}
+.of-account-page #security-panel .id-security-coverage-label{display:grid;gap:4px}
+.of-account-page #security-panel .id-security-coverage-label span{color:#9aadaa;font-size:10px}
+.of-account-page #security-panel .id-security-coverage-label strong{color:#e6efed;font:600 12px/1.4 ui-monospace,SFMono-Regular,monospace}
+.of-account-page #security-panel .id-security-coverage-track{height:4px;overflow:hidden;background:rgba(172,202,195,.14)}
+.of-account-page #security-panel #id-security-coverage-fill{display:block;width:0;height:100%;background:linear-gradient(90deg,#4b9e89,#86d7ad);transition:width .35s ease}
+.of-account-page #security-panel .id-security-coverage-percent{min-width:42px;color:#8ddbb4;text-align:right;font:700 17px/1 ui-monospace,SFMono-Regular,monospace}
+.of-account-page #security-panel .id-security-readouts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.of-account-page #security-panel .id-security-readout{display:grid;align-content:start;gap:7px;min-width:0;padding:15px 12px 17px 0;border-right:1px solid rgba(139,183,176,.15)}
+.of-account-page #security-panel .id-security-readout:not(:first-child){padding-left:13px}
+.of-account-page #security-panel .id-security-readout:last-child{border-right:0}
+.of-account-page #security-panel .id-security-readout>span{color:#72938d;font:650 8px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.09em}
+.of-account-page #security-panel .id-security-readout>strong{overflow-wrap:anywhere;color:#e8f1ee;font:650 clamp(12px,1.35vw,15px)/1.35 ui-monospace,SFMono-Regular,monospace}
+.of-account-page #security-panel .id-security-readout>small{color:#8d9e9a;font-size:9px;line-height:1.45}
+.of-account-page #security-panel .id-security-command-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(139,183,176,.18)}
+.of-account-page #security-panel .id-security-command-foot p{max-width:620px;margin:0;color:#81938f;font-size:9px;line-height:1.5}
+.of-account-page #security-panel #id-security-focus-mfa{flex:0 0 auto;min-height:32px;padding:0 11px;border:1px solid rgba(119,183,164,.42);border-radius:0;background:rgba(73,137,118,.1);color:#b5e3d0;font-size:9px;font-weight:650;cursor:pointer}
+.of-account-page #security-panel #id-security-focus-mfa:hover{border-color:#82c6aa;background:rgba(73,137,118,.2)}
+.of-account-page #security-panel #id-security-focus-mfa:focus-visible{outline:2px solid #8bd7b4;outline-offset:3px}
+@media(max-width:900px){
+ .of-account-page #security-panel .id-security-readouts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .of-account-page #security-panel .id-security-readout:nth-child(3){border-right:0}
+ .of-account-page #security-panel .id-security-readout:nth-child(4){padding-left:0}
+}
+@media(max-width:620px){
+ .of-account-page #security-panel .id-security-command{padding:16px 14px 0}
+ .of-account-page #security-panel .id-security-command-head{gap:12px}
+ .of-account-page #security-panel .id-security-live-state{max-width:112px;text-align:right}
+ .of-account-page #security-panel .id-security-live-state>span{font-size:8px}
+ .of-account-page #security-panel .id-security-coverage{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+ .of-account-page #security-panel .id-security-coverage-track{grid-column:1/-1;grid-row:2}
+ .of-account-page #security-panel .id-security-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .of-account-page #security-panel .id-security-readout:nth-child(odd){padding-left:0;border-right:1px solid rgba(139,183,176,.15)}
+ .of-account-page #security-panel .id-security-readout:nth-child(even){padding-left:12px;border-right:0}
+ .of-account-page #security-panel .id-security-command-foot{align-items:flex-start;flex-direction:column}
+ .of-account-page #security-panel #id-security-focus-mfa{width:100%}
+}
+@media(max-width:380px){
+ .of-account-page #security-panel .id-security-command-head{flex-direction:column}
+ .of-account-page #security-panel .id-security-live-state{justify-items:start;text-align:left}
+ .of-account-page #security-panel .id-security-readout{padding-right:8px}
+ .of-account-page #security-panel .id-security-readout:not(:first-child){padding-left:8px}
+}
+@media(prefers-reduced-motion:reduce){.of-account-page #security-panel #id-security-coverage-fill{transition:none}}
