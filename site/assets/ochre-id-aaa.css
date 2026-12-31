@@ -963,3 +963,122 @@
  .of-account-page #profile-panel .id-player-id-pill #player-id{font-size:9px}
  .of-account-page .id-profile-edit-content{padding-right:16px;padding-left:16px}
 }
+
+
+/* Game-profile showcase: equal rhythm, readable achievements and real play history. */
+.of-account-page #profile-panel .id-profile-stats{
+ grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:0;
+}
+.of-account-page #profile-panel .id-profile-stat{
+ min-height:44px;justify-content:center;padding:0 5px;
+}
+.of-account-page #profile-panel .id-profile-stat:not(:last-child){
+ border-right:1px solid #2E313A;
+}
+.of-account-page #profile-panel .id-profile-showcase{
+ display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;
+ padding:0 clamp(12px,3vw,20px);
+}
+.of-account-page #profile-panel .id-showcase-section{
+ min-width:0;margin:0;padding:18px 0 19px;border-top:1px solid #2E313A;border-bottom:0;
+}
+.of-account-page #profile-panel .id-showcase-heading{
+ display:flex;align-items:center;gap:10px;min-height:28px;margin:0 0 14px;
+}
+.of-account-page #profile-panel .id-showcase-heading h3{
+ min-width:0;margin:0;color:#EDEDEF;font-size:15px;font-weight:650;line-height:1.25;
+}
+.of-account-page #profile-panel .id-showcase-glyph{
+ display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;
+ color:#D9A441;font-size:17px;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-showcase-content{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;
+ justify-items:center;gap:13px 10px;width:100%;max-width:360px;overflow:visible;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-badge{
+ display:grid;place-items:center;width:46px;height:46px;min-width:46px;min-height:46px;
+ border:1px solid #34343A;border-radius:50%;background:#18181C;color:#656873;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-badge.earned{
+ border-color:#D9A441;color:#D9A441;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-badge svg{
+ width:22px;height:22px;max-width:22px;max-height:22px;
+}
+.of-account-page #profile-panel .id-showcase-games .id-showcase-content{
+ display:block;width:100%;overflow:visible;
+}
+.of-account-page #profile-panel .id-profile-game-card{
+ display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;
+ gap:14px;width:100%;min-width:0;min-height:64px;padding:0;
+ border:0;border-radius:0;background:transparent;
+}
+.of-account-page #profile-panel .id-profile-game-card>img,
+.of-account-page #profile-panel .id-profile-game-card>.id-game-cover,
+.of-account-page #profile-panel .id-profile-game-card>.game-cover{
+ display:block;width:64px;height:64px;min-width:0;overflow:hidden;
+ border:1px solid #34343A;border-radius:8px;object-fit:cover;
+}
+.of-account-page #profile-panel .id-profile-game-copy{
+ display:flex;min-width:0;flex-direction:column;justify-content:center;gap:5px;
+}
+.of-account-page #profile-panel .id-profile-game-copy strong{
+ overflow-wrap:anywhere;color:#EDEDEF;font-size:14px;font-weight:650;line-height:1.3;
+}
+.of-account-page #profile-panel .id-profile-game-copy span{
+ color:#96969E;font-size:11px;line-height:1.4;
+}
+.of-account-page #profile-panel .id-showcase-activity .id-showcase-content{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:100%;overflow:visible;
+}
+.of-account-page #profile-panel .id-profile-activity-item{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:12px;min-width:0;min-height:54px;padding:10px 0;
+ border-bottom:1px solid #2E313A;
+}
+.of-account-page #profile-panel .id-profile-activity-item:first-child{padding-top:0}
+.of-account-page #profile-panel .id-profile-activity-item:last-child{border-bottom:0;padding-bottom:0}
+.of-account-page #profile-panel .id-profile-activity-copy{
+ display:flex;min-width:0;flex-direction:column;gap:4px;
+}
+.of-account-page #profile-panel .id-profile-activity-copy strong{
+ overflow:hidden;color:#EDEDEF;font-size:12px;font-weight:650;text-overflow:ellipsis;white-space:nowrap;
+}
+.of-account-page #profile-panel .id-profile-activity-copy span,
+.of-account-page #profile-panel .id-profile-activity-item>small{
+ overflow:hidden;color:#96969E;font-size:10px;line-height:1.35;text-overflow:ellipsis;
+}
+.of-account-page #profile-panel .id-profile-activity-item>small{
+ max-width:120px;text-align:right;white-space:nowrap;
+}
+.of-account-page #profile-panel .id-showcase-activity .id-showcase-empty{
+ display:flex;align-items:center;min-height:38px;margin:0;padding:0;
+ color:#96969E;font-size:11px;line-height:1.45;
+}
+.of-account-page #profile-panel .id-profile-invite{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ width:100%;min-width:0;padding:12px 0;border:0;border-top:1px solid #2E313A;
+ border-radius:0;background:transparent;
+}
+.of-account-page #profile-panel .id-profile-invite-copy{
+ display:flex;min-width:0;flex-direction:column;gap:4px;
+}
+.of-account-page #profile-panel .id-profile-invite-copy strong{
+ color:#EDEDEF;font-size:12px;font-weight:650;
+}
+.of-account-page #profile-panel .id-profile-invite-copy span{
+ color:#96969E;font-size:10px;line-height:1.4;
+}
+.of-account-page #profile-panel #id-profile-invite-button{
+ flex:0 0 auto;min-height:36px;padding:0 15px;border:1px solid #D9A441;
+ border-radius:999px;background:transparent;color:#D9A441;font-size:11px;font-weight:700;
+}
+@media(max-width:420px){
+ .of-account-page #profile-panel .id-profile-stats{margin-bottom:8px}
+ .of-account-page #profile-panel .id-profile-stat-value{font-size:17px}
+ .of-account-page #profile-panel .id-profile-stat-label{font-size:9px;letter-spacing:0}
+ .of-account-page #profile-panel .id-showcase-achievements .id-showcase-content{gap:12px 7px}
+ .of-account-page #profile-panel .id-profile-activity-item{gap:8px}
+ .of-account-page #profile-panel .id-profile-activity-item>small{max-width:92px}
+}
