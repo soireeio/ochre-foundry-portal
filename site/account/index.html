@@ -121,7 +121,39 @@
       <p class="status-message" id="profile-status" role="status" aria-live="polite"></p>
     </form>
     <div class="passport-section" id="security-section">
-      <div class="section-heading"><span>ACCOUNT / SECURITY</span><h3 data-tr="Giriş ve hesap güvenliği" data-en="Sign-in and account security.">Ochre ID parolanı yönet.</h3></div>
+      <div class="section-heading"><span>ACCOUNT / SECURITY</span><h3 data-tr="Giriş ve hesap güvenliği" data-en="Sign-in and account security">Giriş ve hesap güvenliği</h3></div>
+      <section class="id-security-command" aria-labelledby="id-security-command-title">
+        <header class="id-security-command-head">
+          <div class="id-security-command-intro">
+            <span class="id-security-eyebrow">OCHRE ID / SECURITY OPERATIONS</span>
+            <h4 id="id-security-command-title" data-tr="Güvenlik telemetrisi" data-en="Security telemetry">Güvenlik telemetrisi</h4>
+            <p data-tr="Hesabından alınan doğrulanabilir kimlik ve oturum sinyalleri." data-en="Verifiable identity and session signals read from your account.">Hesabından alınan doğrulanabilir kimlik ve oturum sinyalleri.</p>
+          </div>
+          <div class="id-security-live-state">
+            <span id="id-security-overall-state" data-state="loading">VERİ BEKLENİYOR</span>
+            <small>LIVE AUTH DATA</small>
+          </div>
+        </header>
+        <div class="id-security-coverage">
+          <div class="id-security-coverage-label">
+            <span data-tr="Kontrol edilen temel önlemler" data-en="Verified baseline controls">Kontrol edilen temel önlemler</span>
+            <strong id="id-security-coverage-count">— / —</strong>
+          </div>
+          <div class="id-security-coverage-track" role="progressbar" aria-label="Temel güvenlik kontrolleri" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="id-security-coverage-progress"><span id="id-security-coverage-fill"></span></div>
+          <strong class="id-security-coverage-percent" id="id-security-coverage-percent">—</strong>
+        </div>
+        <div class="id-security-readouts">
+          <div class="id-security-readout"><span>MFA / TOTP</span><strong id="id-security-mfa-value">—</strong><small id="id-security-mfa-detail" data-tr="Doğrulama bekleniyor" data-en="Waiting for verification">Doğrulama bekleniyor</small></div>
+          <div class="id-security-readout"><span>EMAIL / IDENTITY</span><strong id="id-security-email-value">—</strong><small id="id-security-email-detail" data-tr="Hesap durumu okunuyor" data-en="Reading account state">Hesap durumu okunuyor</small></div>
+          <div class="id-security-readout"><span>SESSION / ASSURANCE</span><strong id="id-security-session-value">—</strong><small id="id-security-session-detail" data-tr="Mevcut oturum seviyesi" data-en="Current session assurance">Mevcut oturum seviyesi</small></div>
+          <div class="id-security-readout"><span>LAST SIGN-IN</span><strong id="id-security-last-login">—</strong><small id="id-security-last-login-detail" data-tr="Son başarılı kimlik doğrulama" data-en="Most recent successful authentication">Son başarılı kimlik doğrulama</small></div>
+          <div class="id-security-readout"><span>ACCOUNT / CREATED</span><strong id="id-security-created">—</strong><small id="id-security-created-detail" data-tr="Hesap oluşturulma tarihi" data-en="Account creation date">Hesap oluşturulma tarihi</small></div>
+        </div>
+        <footer class="id-security-command-foot">
+          <p data-tr="Oran yalnızca okunabilen MFA ve kayıtlı e-posta doğrulaması kontrollerini kapsar. Genel güvenlik puanı, saldırı tespiti veya cihaz sayısı değildir." data-en="This ratio covers only readable MFA and registered-email verification checks. It is not an overall security score, threat detection result or device count.">Oran yalnızca okunabilen MFA ve kayıtlı e-posta doğrulaması kontrollerini kapsar. Genel güvenlik puanı, saldırı tespiti veya cihaz sayısı değildir.</p>
+          <button type="button" id="id-security-focus-mfa" data-tr="İki adımlı doğrulamayı yönet" data-en="Manage two-factor authentication">İki adımlı doğrulamayı yönet</button>
+        </footer>
+      </section>
       <form class="game-password-form" id="claim-account-form" hidden>
         <div class="section-heading"><span>OCHRE ID / LEGACY UPGRADE</span><h4 data-tr="Mevcut hesabını Ochre ID'ye bağla." data-en="Upgrade your existing account to Ochre ID.">Mevcut hesabını Ochre ID'ye bağla.</h4></div>
         <div class="password-field"><label for="claim-username" data-tr="Yeni Ochre kullanıcı adı" data-en="New Ochre username">Yeni Ochre kullanıcı adı</label><input id="claim-username" type="text" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required></div>
