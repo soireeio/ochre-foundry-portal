@@ -79,10 +79,10 @@ test("Step 1 palette and profile-only heading remain intact after the showcase r
   assert.match(css, /--id-surface:#18181C/i);
   assert.match(css, /--id-raised:#20232A/i);
   assert.match(css, /--id-ochre:#d9a441/i);
-  assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*height:78px/);
-  assert.match(css, /#profile-panel \.id-profile-banner\s*\{[^}]*height:44px/);
-  assert.match(css, /#profile-panel \.id-avatar-button\s*\{[^}]*width:48px/);
-  assert.match(css, /#profile-panel \.identity-copy\s*\{[^}]*left:68px/);
+  assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*height:174px/);
+  assert.match(css, /#profile-panel \.id-profile-banner\s*\{[^}]*height:96px/);
+  assert.match(css, /#profile-panel \.id-avatar-button\s*\{[^}]*width:84px/);
+  assert.match(css, /#profile-panel \.identity-copy\s*\{[^}]*left:112px/);
   assert.match(css, /\.id-mobile-nav\s*\{[^}]*position:fixed/);
   assert.match(js, /const defs=\[[\s\S]*?\["profile","Profil"[\s\S]*?\["security","Güvenlik"[\s\S]*?\["games","Oyunlar"[\s\S]*?\["friends","Arkadaşlar"[\s\S]*?\["cloud","Bulut"/);
   assert.match(js, /passportTitle\.hidden=key!=="profile"/);
