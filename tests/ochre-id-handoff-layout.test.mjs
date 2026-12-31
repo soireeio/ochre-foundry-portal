@@ -239,3 +239,21 @@ test("AAA profile pass strengthens the player hero, progression, showcase and re
   assert.ok(css.includes("body.of-theme-light.of-account-page #profile-panel"));
   assert.ok(html.includes("ochre-id-aaa.css?v=20261231-profile-aaa-1"));
 });
+
+test("Security tab has a live, truthful protection overview and a responsive AAA layout", async () => {
+  const js = await read("site/assets/ochre-id-redesign.js");
+  const css = await read("site/assets/ochre-id-aaa.css");
+  const html = await read("site/account/index.html");
+  assert.match(js, /id-security-overview/);
+  assert.match(js, /refreshSecurityOverview/);
+  assert.match(js, /securityStateObserver/);
+  assert.match(js, /data-security-action/);
+  assert.match(js, /Two-factor authentication is enabled/);
+  assert.match(css, /#security-panel \.id-security-overview/);
+  assert.match(css, /body\.of-theme-light\.of-account-page #security-panel/);
+  assert.match(css, /@media\(max-width:760px\)/);
+  assert.match(css, /@media\(max-width:430px\)/);
+  assert.ok(html.includes("ochre-id-redesign.js?v=20261231-security-aaa-1"));
+  assert.ok(html.includes("ochre-id-aaa.css?v=20261231-security-aaa-1"));
+  assert.doesNotMatch(js, /security-score|securityScore/);
+});
