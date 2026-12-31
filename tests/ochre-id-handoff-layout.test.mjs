@@ -240,22 +240,28 @@ test("AAA profile pass strengthens the player hero, progression, showcase and re
   assert.ok(html.includes("ochre-id-aaa.css?v=20261231-profile-aaa-1"));
 });
 
-test("Security tab uses a restrained, truthful account-settings layout", async () => {
+test("Security command center renders only authenticated telemetry and clearly scoped control coverage", async () => {
+  const auth = await read("site/assets/ochre-id.js");
   const js = await read("site/assets/ochre-id-redesign.js");
   const css = await read("site/assets/ochre-id-aaa.css");
   const html = await read("site/account/index.html");
-  assert.match(js, /id-security-overview/);
-  assert.match(js, /id-security-eyebrow/);
-  assert.match(js, /securityStateObserver/);
-  assert.match(js, /data-security-action/);
-  assert.match(js, /Two-factor authentication is enabled/);
-  assert.doesNotMatch(js, /id-security-ring|security-score|securityScore/);
-  assert.doesNotMatch(css, /id-security-ring/);
-  assert.match(css, /#security-panel #id-security-copy/);
-  assert.match(css, /body\.of-theme-light\.of-account-page #security-panel/);
-  assert.match(css, /@media\(max-width:700px\)/);
-  assert.match(css, /@media\(max-width:430px\)/);
-  assert.ok(html.includes("Giriş ve hesap güvenliği"));
+  assert.match(auth, /ochre-security-telemetry/);
+  assert.match(auth, /mfaTelemetry\\.available/);
+  assert.match(auth, /user\\.last_sign_in_at/);
+  assert.match(auth, /user\\.created_at/);
+  assert.match(auth, /assurance\\.data\\.currentLevel/);
+  assert.match(js, /ochre-security-telemetry/);
+  assert.match(js, /id-security-coverage-percent/);
+  assert.match(js, /id-security-focus-mfa/);
+  assert.doesNotMatch(js, /securityScore|security-score|activeDeviceCount|ipAddress/);
+  assert.match(html, /id-security-command/);
+  assert.match(html, /id-security-coverage-progress/);
+  assert.match(html, /id-security-last-login/);
+  assert.match(html, /not an overall security score/i);
+  assert.match(css, /id-security-readouts/);
+  assert.match(css, /data-state="review"/);
+  assert.match(css, /@media\\(max-width:620px\\)/);
+  assert.match(css, /@media\\(max-width:380px\\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
   assert.ok(html.includes("ochre-id-redesign.js?v=20270101-security-refined-1"));
-  assert.ok(html.includes("ochre-id-aaa.css?v=20270101-security-refined-1"));
 });
