@@ -128,7 +128,7 @@ test("Profile revision removes legacy stats and uses compact controls with expli
   assert.match(js, /setAttribute\("height","24"\)/);
   assert.match(js, /avatarButton\?\.addEventListener\("click",openProfileSheet\)/);
   assert.match(js, /M12 12a4 4 0 1 0 0-8/);
-  assert.match(css, /#profile-panel \\.id-avatar-button[^}]*border-radius:50%/);
+  assert.match(css, /#profile-panel \.id-avatar-button[^}]*border-radius:50%/);
   assert.match(css, /\.id-showcase-heading h3[^}]*font-size:17px/);
   assert.match(css, /\.id-profile-banner\{[^}]*border-radius:14px/);
   assert.match(css, /\.id-player-id-pill\{[\s\S]*?display:flex/);
