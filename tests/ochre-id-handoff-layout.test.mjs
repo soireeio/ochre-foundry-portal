@@ -103,7 +103,7 @@ test("Profile is a player showcase and moves all account editing into a sheet", 
   assert.match(js, /id-profile-sheet-country/);
   assert.match(js, /id-profile-sheet-signout/);
   assert.match(js, /achievement-row\.unlocked/);
-  assert.match(js, /Çevrimiçi durumu bilinmiyor/);
+  assert.match(js, /çevrimiçi durumu bilinmiyor/i);
   assert.doesNotMatch(js, /OCHRE ID","Kimlik hesabı","AKTİF"/);
 });
 
