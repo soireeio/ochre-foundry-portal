@@ -881,3 +881,13 @@ Updated: 2026-12-29
 - Preview: `https://feat-ochre-id-profile-aaa.ochre-foundry.pages.dev/account/` bu turda web erişiminden doğrulanamadı (Internal Error). Cloudflare branch preview deploy doğrulanmış değil. `main`, production, Supabase ve diğer backend davranışları değiştirilmedi.
 
 - Son regresyon testi düzeltmesi `6d633a19e1985643d364d5843f3d1d51589427f1` ile gerçek friend-row ve kart ayırıcı CSS seçicilerine hizalandı; test dosyasının modül sözdizimi ve kaynak sözleşmeleri tekrar kontrol edildi. Tam Node test paketi ve browser screenshot QA hâlâ bekliyor.
+
+
+## 2026-12-31 — Ochre ID motion ve performans iyileştirmesi
+- Kullanıcının beş hesap sekmesinin tamamında animasyon talebi doğrultusunda site/assets/ochre-id-aaa.css genişletildi. Profil hero/kimlik/istatistik/XP/ayar satırları; Güvenlik, Oyunlar, Arkadaşlar ve Bulut bölümleri için kısa, tek seferlik giriş animasyonları eklendi.
+- Sekme seçimi, mobil alt navigasyon, avatar, satırlar ve işlem düğmelerine küçük hover/active geçişleri eklendi. Animasyonlar ağırlıklı olarak opacity ve transform kullanıyor; sürekli çalışan döngü veya scroll event animasyonu eklenmedi.
+- Mobil alt navigasyon ve oyun detay modalındaki backdrop-filter blur kaldırıldı; opak/yarı opak yüzey ve daha hafif gölge kullanılıyor. prefers-reduced-motion tüm yeni hareketleri ve geçişleri kapatıyor.
+- Kimlik doğrulama, Supabase sorguları, hesap verisi ve işlem handler'ları değiştirilmedi. HTML'de yalnızca AAA CSS cache anahtarı 20261231-aaa-2 yapıldı.
+- Yeni regresyon sözleşmesi: tests/ochre-id-motion-performance.test.mjs. Commitler: test 24d96eae2846f11961556fe92b0acce599027359, test doğrulama düzenlemesi 06d8cefa2bb24d31a90a51036284a234f957d9ae, CSS 8bf17a19f2c75078a3dc7970a32ac082505639c9, HTML cache aaea1f9251dac44852b249b84987e395abdc06a0.
+- Kaynak kontrolleri: beş sekme animasyon kapsamı, compositor keyframe kuralları, sonsuz animasyon bulunmaması, mobil nav/modal blur kaldırılması, reduced-motion, cache anahtarı, redesign JS parse ve CSS brace dengesi dahil 10/10 PASS. Tam node --test tests/*.test.mjs paketi bu ortamda çalıştırılmadı.
+- Gerçek tarayıcı ekran görüntüsü, mobil cihaz FPS/performans ölçümü ve Cloudflare Pages branch preview yayını henüz doğrulanmadı. main, production ve backend değiştirilmedi.
