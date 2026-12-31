@@ -327,7 +327,7 @@
   .of-account-page .id-mobile-nav{display:none!important}
 }
 @media(max-width:760px){
-  .of-account-page .account-layout:has(#passport-panel:not([hidden])){min-height:100dvh;padding:0 0 calc(74px + env(safe-area-inset-bottom))}
+  .of-account-page .account-layout:has(#passport-panel:not([hidden])){min-height:100dvh;padding:0}
   .of-account-page #passport-panel:not([hidden]){min-height:100dvh}
   .of-account-page #passport-panel .passport-top{min-height:58px;padding:9px 16px}
   .of-account-page #passport-panel .passport-top h2{font-size:.98rem}
