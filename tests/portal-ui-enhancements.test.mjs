@@ -363,3 +363,20 @@ test("Ochre ID profile has one capsule hierarchy, one save control and 48px touc
   assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-6/);
   assert.match(html, /ochre-id\.js\?v=20261231-profile-6/);
 });
+
+
+test("Ochre ID profile layout has one canonical responsive hierarchy without narrow or colliding fields", async () => {
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  const html = await read("../site/account/index.html");
+  assert.equal((css.match(/\\.id-profile-hero\\s*\\{/g) || []).length, 1);
+  assert.equal((css.match(/\\.id-stat-capsule\\s*\\{/g) || []).length, 1);
+  assert.match(css, /id-profile-field-meta\\{[^}]*flex-wrap:wrap/);
+  assert.match(css, /#profile-panel #id-country-select\\{[\\s\\S]*?width:100%/);
+  assert.match(css, /#profile-panel \\.id-stat-grid\\{[^}]*grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)/);
+  assert.match(css, /@media\\(max-width:767px\\)[\\s\\S]*?id-stat-label\\{font-size:\\.62rem/);
+  assert.match(css, /#passport-panel\\[data-active-tab="profile"\\] \\.passport-top #sign-out\\{[^}]*min-height:48px/);
+  assert.match(css, /#profile-panel \\.id-profile-field :is\\(input,select,textarea\\)[^}]*min-height:56px;height:56px/);
+  assert.doesNotMatch(css, /width:min\\(100%,230px\\)/);
+  assert.match(html, /ochre-id-redesign\\.css\\?v=20261231-profile-7/);
+  assert.match(html, /ochre-id-redesign\\.js\\?v=20261231-profile-7/);
+});
