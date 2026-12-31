@@ -56,9 +56,8 @@
   width:100%;min-width:0;min-height:calc(100dvh - 114px);
   padding:22px clamp(16px,4vw,36px) 48px;background:transparent;
 }
-.of-account-page #passport-panel .id-tab-panel{
-  width:min(100%,980px);min-width:0;margin:0 auto;animation:idContentReveal .28s var(--id-ease) both;
-}
+.of-account-page #passport-panel .id-tab-panel{width:min(100%,980px);min-width:0;margin:0 auto}
+.of-account-page #passport-panel .id-tab-panel.is-active{animation:idContentReveal .28s var(--id-ease) both}
 .of-account-page #passport-panel .id-tab-panel[hidden]{display:none!important}
 .of-account-page #passport-panel .id-panel-heading{
   display:flex;align-items:center;justify-content:space-between;min-height:38px;
