@@ -149,3 +149,20 @@ test("signed-in account shell keeps the shared header and aligns Ochre ID beside
   assert.match(js, /identityCopy\.replaceChildren\(nameRow,usernameNode\)/);
   assert.match(html, /shared-layout\.js/);
 });
+
+
+test("Discord-inspired profile identity opens one profile editor from the avatar, without a top edit control", async () => {
+  const js = await read("site/assets/ochre-id-redesign.js");
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.doesNotMatch(js, /id-profile-edit-button/);
+  assert.match(js, /top\.hidden=true/);
+  assert.match(js, /avatarButton\.addEventListener\("click",openProfileSheet\)/);
+  assert.match(js, /id-profile-edit-preview/);
+  assert.match(js, /id-profile-edit-username/);
+  assert.match(js, /id-sheet-avatar/);
+  assert.match(js, /openAvatar\(\)/);
+  assert.match(js, /returnToProfileSheet/);
+  assert.match(css, /\.id-profile-edit-preview/);
+  assert.match(css, /\.id-profile-edit-username/);
+  assert.match(css, /#profile-panel \.id-avatar-button[^}]*cursor:pointer/);
+});
