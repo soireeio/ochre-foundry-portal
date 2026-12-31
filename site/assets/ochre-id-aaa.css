@@ -378,3 +378,165 @@
   .of-account-page .id-mobile-tab{animation:none!important;transition:none!important}
   .of-account-page #passport-panel .id-tab-panel{transform:none!important}
 }
+
+
+/* Reference-led live-data surfaces: game discovery, social grouping and cloud summary. */
+.of-account-page #games-panel .id-game-search{
+  display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:12px;
+  max-width:760px;margin:0 0 24px;padding:0 0 14px;border-bottom:1px solid var(--id-rule);
+}
+.of-account-page #games-panel .id-game-search>span{color:var(--id-muted);font-size:.59rem;font-weight:700;letter-spacing:.13em}
+.of-account-page #games-panel .id-game-search input{
+  width:100%;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--id-rule);
+  border-radius:0;background:#0d0f12;color:var(--id-paper);font-size:.76rem;
+}
+.of-account-page #games-panel .id-game-search input::placeholder{color:var(--id-quiet)}
+.of-account-page #games-panel .id-recent-shelf{margin:0 0 30px;padding:0 0 22px;border-bottom:1px solid var(--id-rule)}
+.of-account-page #games-panel #id-recent-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}
+.of-account-page #games-panel #id-recent-heading h3{margin:0;color:var(--id-paper);font:550 1.08rem/1.3 Georgia,serif}
+.of-account-page #games-panel #id-recent-count{color:var(--id-quiet);font-size:.62rem;font-variant-numeric:tabular-nums}
+.of-account-page #games-panel #id-recent-track{display:flex;gap:12px;overflow-x:auto;padding:0 0 8px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.of-account-page #games-panel .id-recent-card{
+  display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;
+  flex:0 0 min(290px,78vw);min-width:0;padding:10px 12px 10px 0;
+  border:0;border-bottom:1px solid var(--id-rule);border-radius:0;background:transparent;
+  color:var(--id-paper);text-align:left;scroll-snap-align:start;
+}
+.of-account-page #games-panel .id-recent-card:hover{background:rgba(255,255,255,.025)}
+.of-account-page #games-panel .id-recent-cover,
+.of-account-page #games-panel .id-game-cover{
+  display:block;position:relative;overflow:hidden;background:
+   radial-gradient(ellipse at 68% 28%,rgba(224,173,121,.42),transparent 30%),
+   linear-gradient(145deg,#39352f 0%,#1b1d20 48%,#101214 100%);
+}
+.of-account-page #games-panel .id-recent-cover{width:64px;height:58px}
+.of-account-page #games-panel .id-recent-cover:after,
+.of-account-page #games-panel .id-game-cover:after{
+  content:"";position:absolute;inset:18% 28%;border:1px solid rgba(224,173,121,.5);
+  transform:rotate(45deg);box-shadow:0 0 24px rgba(197,139,88,.13);
+}
+.of-account-page #games-panel .id-recent-copy{display:grid;gap:4px;min-width:0}
+.of-account-page #games-panel .id-recent-copy strong{overflow:hidden;color:var(--id-paper);font:550 .9rem/1.2 Georgia,serif;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page #games-panel .id-recent-copy span,.of-account-page #games-panel .id-recent-copy small{color:var(--id-muted);font-size:.61rem;line-height:1.35}
+.of-account-page #games-panel #id-recent-empty{margin:0;color:var(--id-muted);font-size:.68rem}
+.of-account-page #games-panel #games-list .game-card{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-content:start}
+.of-account-page #games-panel #games-list .id-game-cover{width:100%;height:104px;margin:0 0 5px}
+.of-account-page #games-panel #games-list .game-card:nth-child(3n+2) .id-game-cover{
+  background:radial-gradient(ellipse at 30% 25%,rgba(197,139,88,.34),transparent 34%),linear-gradient(145deg,#252b2b,#121516 72%);
+}
+.of-account-page #games-panel #games-list .game-card:nth-child(3n) .id-game-cover{
+  background:radial-gradient(ellipse at 70% 22%,rgba(171,166,153,.25),transparent 32%),linear-gradient(145deg,#33312c,#121416 70%);
+}
+.of-account-page #games-panel #games-list .id-game-open{
+  justify-self:start;min-height:34px;margin-top:5px;padding:0 11px;border:1px solid var(--id-rule);
+  border-radius:0;background:transparent;color:var(--id-copper-bright);font-size:.58rem;
+  font-weight:700;letter-spacing:.09em;
+}
+.of-account-page #games-panel #games-list .id-game-open:hover{border-color:var(--id-copper);background:rgba(197,139,88,.08)}
+.of-account-page #games-panel .game-card.is-highlighted{outline:1px solid var(--id-copper-bright);outline-offset:4px}
+.of-account-page #games-panel .id-game-no-results{margin:0;padding:16px 0;color:var(--id-muted);font-size:.7rem}
+.of-account-page #games-panel .id-game-no-results[hidden]{display:none!important}
+.of-account-page .id-game-modal[hidden]{display:none!important}
+.of-account-page .id-game-modal{
+  position:fixed;z-index:1800;inset:0;display:grid;place-items:center;padding:24px;
+  opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;
+}
+.of-account-page .id-game-modal.is-open{opacity:1;visibility:visible}
+.of-account-page .id-game-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.76);backdrop-filter:blur(8px)}
+.of-account-page .id-game-sheet{
+  position:relative;width:min(560px,100%);padding:24px;border:0;border-top:2px solid var(--id-copper);
+  border-radius:0;background:#15171a;box-shadow:0 24px 80px #0009;
+  transform:translateY(12px);transition:transform .24s cubic-bezier(.16,1,.3,1);
+}
+.of-account-page .id-game-modal.is-open .id-game-sheet{transform:none}
+.of-account-page .id-game-sheet header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px}
+.of-account-page .id-game-sheet header span{color:var(--id-copper-bright);font-size:.58rem;letter-spacing:.16em}
+.of-account-page .id-game-sheet header button{width:38px;height:38px;border:1px solid var(--id-rule);border-radius:0;background:transparent;color:var(--id-paper);font-size:1.2rem}
+.of-account-page .id-game-sheet h2{margin:0 0 7px;color:var(--id-paper);font:550 1.8rem/1.15 Georgia,serif}
+.of-account-page .id-game-sheet>p{margin:0;color:var(--id-muted);font-size:.7rem}
+.of-account-page .id-game-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0;padding:16px 0;border-top:1px solid var(--id-rule);border-bottom:1px solid var(--id-rule)}
+.of-account-page .id-game-detail-grid>div{display:grid;gap:7px;min-width:0}
+.of-account-page .id-game-detail-grid small{color:var(--id-quiet);font-size:.52rem;letter-spacing:.1em}
+.of-account-page .id-game-detail-grid strong{color:var(--id-paper);font-size:.68rem;line-height:1.45;overflow-wrap:anywhere}
+.of-account-page .id-game-modal-action{min-height:44px;padding:0 16px;border:1px solid var(--id-copper);border-radius:0;background:var(--id-copper);color:#17120d;font-size:.62rem;font-weight:700;letter-spacing:.08em}
+.of-account-page #cloud-panel .id-storage-overview{
+  display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:18px;
+  width:100%;margin:0 0 24px;padding:0 0 22px;border:0;border-bottom:1px solid var(--id-rule);
+  border-radius:0;background:transparent;
+}
+.of-account-page #cloud-panel .id-storage-ring{
+  display:grid;place-items:center;width:78px;height:78px;border:3px solid var(--id-copper);
+  border-radius:50%;background:transparent;color:var(--id-paper);font:650 1.25rem/1 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.of-account-page #cloud-panel .id-storage-copy{display:grid;gap:6px;min-width:0}
+.of-account-page #cloud-panel .id-storage-copy>strong{color:var(--id-paper);font-size:.76rem;letter-spacing:.1em}
+.of-account-page #cloud-panel .id-storage-copy p{margin:0;color:var(--id-muted);font-size:.69rem;line-height:1.55}
+.of-account-page #cloud-panel .id-storage-copy small{color:var(--id-quiet);font-size:.61rem;line-height:1.45}
+.of-account-page #friends-panel .id-friends-active{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin:0 0 24px;padding:14px 0;border-top:1px solid var(--id-rule);border-bottom:1px solid var(--id-rule);
+}
+.of-account-page #friends-panel .id-friends-active h3{margin:0;color:var(--id-paper);font:550 1rem/1.2 Georgia,serif}
+.of-account-page #friends-panel .id-friends-active p{margin:0;color:var(--id-quiet);font-size:.64rem;text-align:right}
+.of-account-page #friends-panel .id-friend-group{margin:0 0 20px}
+.of-account-page #friends-panel .id-friend-group-title{
+  margin:0 0 5px;padding:0 0 9px;border-bottom:1px solid var(--id-rule);
+  color:var(--id-copper-bright);font-size:.57rem;letter-spacing:.13em;
+}
+.of-account-page #friends-panel .id-friend-group-rows{display:grid;grid-template-columns:1fr}
+.of-account-page #friends-panel .friend-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;
+  min-width:0;margin:0;padding:14px 0;border:0;border-bottom:1px solid var(--id-rule);
+  border-radius:0;background:transparent;
+}
+.of-account-page #friends-panel .friend-identity{display:grid;gap:4px;min-width:0}
+.of-account-page #friends-panel .friend-identity strong{overflow:hidden;color:var(--id-paper);font-size:.78rem;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page #friends-panel .friend-identity small{color:var(--id-muted);font-size:.62rem}
+.of-account-page #friends-panel .friend-state{color:var(--id-muted);font-size:.55rem;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.of-account-page #friends-panel .friend-actions{display:flex;align-items:center;gap:7px}
+.of-account-page #friends-panel .friend-actions button{
+  min-height:34px;padding:0 10px;border:1px solid var(--id-rule);border-radius:0;
+  background:transparent;color:var(--id-paper);font-size:.58rem;
+}
+.of-account-page #friends-panel .friend-actions button[data-friend-action="accept"]{border-color:rgba(112,183,139,.55);color:#9ed4b1}
+.of-account-page #friends-panel .friend-actions button[data-friend-action="decline"]{color:#d58d80}
+.of-account-page #security-panel .id-security-overview{
+  display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:20px;
+  width:100%;margin:0 0 24px;padding:0 0 24px;border:0;border-bottom:1px solid var(--id-rule);
+  border-radius:0;background:transparent;
+}
+.of-account-page #security-panel .id-security-ring{
+  display:grid;place-items:center;width:92px;height:92px;border:4px solid #6f6b62;
+  border-radius:50%;background:transparent;color:var(--id-paper);font:650 1.45rem/1 system-ui,sans-serif;
+}
+.of-account-page #security-panel .id-security-copy{display:grid;gap:7px;min-width:0}
+.of-account-page #security-panel .id-security-copy>strong{color:var(--id-paper);font-size:.76rem;letter-spacing:.1em}
+.of-account-page #security-panel .id-security-copy>p{margin:0;color:var(--id-muted);font-size:.66rem;line-height:1.6}
+.of-account-page #security-panel .id-security-recommendation{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px;
+  padding:10px 0;border-top:1px solid var(--id-rule);
+}
+.of-account-page #security-panel .id-security-recommendation span{color:var(--id-copper-bright);font-size:.67rem}
+.of-account-page #security-panel .id-security-action{
+  min-height:34px;padding:0 11px;border:1px solid var(--id-copper);border-radius:0;
+  background:transparent;color:var(--id-copper-bright);font-size:.57rem;font-weight:700;
+}
+.of-account-page #security-panel .id-security-action[hidden]{display:none!important}
+@media(max-width:760px){
+  .of-account-page #games-panel .id-game-search{grid-template-columns:1fr;gap:7px;margin-bottom:20px}
+  .of-account-page #games-panel #id-recent-track{margin-right:-16px;padding-right:16px}
+  .of-account-page #games-panel .id-recent-card{flex-basis:245px}
+  .of-account-page .id-game-modal{align-items:end;padding:0}
+  .of-account-page .id-game-sheet{width:100%;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-top-width:2px}
+  .of-account-page .id-game-detail-grid{gap:8px}
+  .of-account-page .id-game-detail-grid small{font-size:.48rem}
+  .of-account-page .id-game-detail-grid strong{font-size:.61rem}
+  .of-account-page #friends-panel .id-friends-active{align-items:flex-start;flex-direction:column;gap:6px}
+  .of-account-page #friends-panel .id-friends-active p{text-align:left}
+  .of-account-page #friends-panel .friend-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  .of-account-page #friends-panel .friend-state{grid-column:1;grid-row:2}
+  .of-account-page #friends-panel .friend-actions{grid-column:2;grid-row:1/3;flex-direction:column;align-items:stretch}
+  .of-account-page #security-panel .id-security-overview{grid-template-columns:78px minmax(0,1fr);gap:13px}
+  .of-account-page #security-panel .id-security-ring{width:72px;height:72px;font-size:1.2rem}
+}
