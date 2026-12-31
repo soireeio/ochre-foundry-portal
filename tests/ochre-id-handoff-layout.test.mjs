@@ -187,3 +187,41 @@ test("showcase content uses equal columns and consistent responsive alignment", 
   assert.match(css, /\.id-profile-activity-item\s*\{[^}]*grid-template-columns:minmax\(0,1fr\) auto/);
   assert.match(css, /\.id-profile-game-card\s*\{[^}]*display:grid/);
 });
+
+
+test("profile removes the friends showcase and uses one centered separator below level statistics", async () => {
+  const js = await read("site/assets/ochre-id-redesign.js");
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.doesNotMatch(js, /makeShowcase\("friends"/);
+  assert.match(js, /const statSources=\[\["games","Oyun","#stat-games"\],\["achievements","Başarım","#stat-achievements"\],\["playtime","Oyun Süresi","#stat-playtime"\]\]/);
+  assert.match(css, /\.id-profile-stats\s*\{[^}]*border-bottom:0/);
+  assert.match(css, /#id-profile-showcase::before\s*\{[^}]*margin:0 auto/);
+  assert.match(css, /#id-profile-showcase::before\s*\{[^}]*width:84px/);
+});
+
+test("profile showcase renders descriptive achievement, game and activity content even when sources are empty", async () => {
+  const js = await read("site/assets/ochre-id-redesign.js");
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(js, /id-profile-achievement-row/);
+  assert.match(js, /achievement-status/);
+  assert.match(js, /Henüz yayımlanmış başarım kataloğu yok/);
+  assert.match(js, /id-profile-game-art/);
+  assert.match(js, /Henüz vitrine eklenmiş oyun yok/);
+  assert.match(js, /id-profile-activity-empty/);
+  assert.match(js, /Oyun oturumların burada platform ve süre bilgileriyle görünür/);
+  assert.match(css, /\.id-profile-achievement-row/);
+  assert.match(css, /\.id-profile-game-art/);
+  assert.match(css, /\.id-profile-activity-empty/);
+});
+
+test("friends tab removes player search while retaining a full-width friends list and useful empty state", async () => {
+  const html = await read("site/account/index.html");
+  const js = await read("site/assets/ochre-id.js");
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.doesNotMatch(html, /friend-search-form|friend-player-id|friend-status/);
+  assert.doesNotMatch(js, /friend-search-form|friend-player-id/);
+  assert.match(html, /id="friends-list"/);
+  assert.match(js, /Arkadaş listen burada görünecek/);
+  assert.match(css, /#friends-panel \.friend-list\s*\{[^}]*width:100%/);
+  assert.match(css, /#friends-panel \.friend-list \.empty-state/);
+});
