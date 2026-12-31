@@ -1246,3 +1246,58 @@
   padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px));
  }
 }
+
+
+/* Final profile correction: keep achievement copy horizontal and full-width. */
+.of-account-page #profile-panel .id-showcase-achievements .id-showcase-content{
+ display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-items:stretch;
+ gap:0;width:100%;max-width:none;overflow:visible;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-summary,
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-progress,
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-row,
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-empty{
+ grid-column:1/-1;width:100%;min-width:0;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-row{
+ display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px;
+ padding:12px 0;border-bottom:1px solid #ffffff15;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-row .id-profile-achievement-copy{
+ display:grid;gap:4px;min-width:0;text-align:left;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-row .id-profile-achievement-copy strong,
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-row .id-profile-achievement-copy small{
+ display:block;max-width:none;overflow:visible;text-overflow:clip;white-space:normal;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-empty{
+ display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:12px;
+ padding:12px 0;text-align:left;
+}
+
+/* Recent activity empty state: show the real fields without inventing sessions. */
+.of-account-page #profile-panel .id-profile-activity-empty-preview{
+ grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+ width:100%;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff12;
+}
+.of-account-page #profile-panel .id-profile-activity-empty-field{display:grid;gap:5px;min-width:0}
+.of-account-page #profile-panel .id-profile-activity-empty-field span{
+ color:#777982;font-size:9px;font-weight:700;letter-spacing:.1em;
+}
+.of-account-page #profile-panel .id-profile-activity-empty-field strong{
+ color:#8d9099;font-size:15px;font-weight:550;line-height:1;
+}
+
+/* Discord-style profile editor: centered modal on desktop and mobile. */
+.of-account-page #id-profile-edit-modal{position:fixed;z-index:1900;inset:0;display:grid;align-items:center;justify-items:center;padding:20px}
+.of-account-page .id-profile-edit-sheet{
+ width:min(560px,100%);max-height:min(88dvh,760px);border:1px solid #2E313A;
+ border-bottom:1px solid #2E313A;border-radius:16px;
+ box-shadow:0 18px 54px rgba(0,0,0,.4);
+}
+@media(max-width:760px){
+ .of-account-page #id-profile-edit-modal{align-items:center;padding:14px}
+ .of-account-page .id-profile-edit-sheet{width:min(560px,100%);max-height:88dvh;border-radius:16px}
+ .of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-row{grid-template-columns:30px minmax(0,1fr) auto;gap:9px}
+ .of-account-page #profile-panel .id-profile-activity-empty-preview{gap:7px}
+}
