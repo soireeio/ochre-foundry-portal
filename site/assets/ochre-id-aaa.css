@@ -228,10 +228,6 @@
   display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:14px;
   width:100%;min-width:0;margin:0 0 12px;padding:8px 0 18px;border:0;border-bottom:1px solid var(--id-line);
 }
-.of-account-page #security-panel .id-security-ring{
-  display:grid;place-items:center;width:78px;height:78px;border:4px solid var(--id-ochre);
-  border-radius:50%;color:var(--id-text);font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;
-}
 .of-account-page #security-panel #id-security-copy{display:grid;gap:6px;min-width:0}
 .of-account-page #security-panel #id-security-copy>strong{color:var(--id-text);font-size:14px}
 .of-account-page #security-panel #id-security-copy>p{margin:0;color:var(--id-muted);font-size:11px;line-height:1.5}
@@ -464,7 +460,6 @@
   .of-account-page #profile-panel .id-profile-row-trigger,
   .of-account-page #profile-panel .id-profile-row-static{min-height:46px}
   .of-account-page #security-panel .id-security-overview{grid-template-columns:74px minmax(0,1fr);gap:10px}
-  .of-account-page #security-panel .id-security-ring{width:66px;height:66px;font-size:19px}
   .of-account-page #security-panel .security-actions{align-items:flex-start;flex-direction:column;gap:9px}
   .of-account-page #security-panel .password-requirements{grid-template-columns:1fr 1fr;gap:7px}
   .of-account-page #games-panel .game-list,
@@ -1751,16 +1746,6 @@ body.of-theme-light.of-account-page #profile-panel .id-profile-game-art{box-shad
   grid-template-columns:76px minmax(0,1fr);gap:16px;
   margin:16px 0 10px;padding:17px 0 20px;
 }
-.of-account-page #security-panel .id-security-ring{
-  width:68px;height:68px;border-width:1px;
-  background:rgba(217,164,65,.07);color:var(--id-ochre-soft);
-  transition:border-color .2s ease,background-color .2s ease,color .2s ease;
-}
-.of-account-page #security-panel .id-security-ring svg{display:block;width:30px;height:30px}
-.of-account-page #security-panel .id-security-ring[data-state="enabled"]{
-  border-color:var(--id-green);background:rgba(53,179,80,.08);color:var(--id-green);
-}
-.of-account-page #security-panel .id-security-ring[data-state="unavailable"]{border-color:var(--id-red);color:var(--id-red)}
 .of-account-page #security-panel #id-security-copy>strong{font-size:15px;letter-spacing:-.015em}
 .of-account-page #security-panel #id-security-copy>p{max-width:650px;font-size:12px;line-height:1.6}
 .of-account-page #security-panel #id-security-recommendation{justify-content:flex-start;flex-wrap:wrap;gap:8px 14px;margin-top:3px}
@@ -1846,8 +1831,6 @@ body.of-theme-light.of-account-page #security-panel{
   --id-line:rgba(25,27,31,.16);--id-surface:#fff;--id-ochre:#98621e;
   --id-ochre-soft:#895817;--id-green:#187a3b;--id-red:#b93832;
 }
-body.of-theme-light.of-account-page #security-panel .id-security-ring{background:rgba(152,98,30,.07)}
-body.of-theme-light.of-account-page #security-panel .id-security-ring[data-state="enabled"]{background:rgba(24,122,59,.07)}
 body.of-theme-light.of-account-page #security-panel .mfa-state{background:rgba(25,27,31,.025)}
 body.of-theme-light.of-account-page #security-panel input,
 body.of-theme-light.of-account-page #security-panel select{
@@ -1855,8 +1838,6 @@ body.of-theme-light.of-account-page #security-panel select{
 }
 @media(max-width:760px){
   .of-account-page #security-panel .id-security-overview{grid-template-columns:66px minmax(0,1fr);gap:12px}
-  .of-account-page #security-panel .id-security-ring{width:58px;height:58px}
-  .of-account-page #security-panel .id-security-ring svg{width:25px;height:25px}
   .of-account-page #security-panel #security-section .game-password-form{gap:12px}
   .of-account-page #security-panel #security-section .email-change-form .profile-edit{grid-template-columns:minmax(0,1fr)}
   .of-account-page #security-panel #security-section .email-change-form .profile-edit .button{width:100%}
@@ -1867,7 +1848,6 @@ body.of-theme-light.of-account-page #security-panel select{
 }
 @media(max-width:430px){
   .of-account-page #security-panel .id-security-overview{grid-template-columns:1fr;gap:10px}
-  .of-account-page #security-panel .id-security-ring{width:48px;height:48px}
   .of-account-page #security-panel #security-section .game-password-form{grid-template-columns:1fr}
   .of-account-page #security-panel #security-section .game-password-form>*{grid-column:1}
   .of-account-page #security-panel #security-section .password-requirements{grid-template-columns:1fr 1fr}
@@ -1877,8 +1857,6 @@ body.of-theme-light.of-account-page #security-panel select{
   .of-account-page #security-panel .recovery-code-panel>.security-actions .button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
-  .of-account-page #security-panel .id-security-ring,
-  .of-account-page #security-panel #id-security-recommendation button{transition:none!important}
 }
 
 
