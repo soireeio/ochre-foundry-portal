@@ -536,6 +536,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     $("#passport-player-name").textContent = passportName;
     const passportAvatar = $("#passport-player-avatar");
     if (passportAvatar && !passportAvatar.classList.contains("id-avatar-button")) passportAvatar.textContent = initialsFor(passportName) || "O";
+    document.dispatchEvent(new CustomEvent("ochre-profile-loaded"));
 
     const [gamesResult, savesResult, entitlementsResult, friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult, platformAccountsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
