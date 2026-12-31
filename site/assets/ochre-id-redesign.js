@@ -342,14 +342,12 @@ countrySelect.addEventListener("change",()=>{
  if(next===currentCountry)return;
  showConfirm("Ülke değişikliği kaydedilsin?",()=>{
   if(!safeSet("ochre-id-country",next)){if(dash)dash.textContent="Ülke tercihi bu cihazda saklanamadı.";countrySelect.value=currentCountry;hideConfirm();return;}
-  currentCountry=next;updateCountrySummary();countryEditor.hidden=true;countryRow.trigger.setAttribute("aria-expanded","false");hideConfirm();
- },()=>{
-  countrySelect.value=currentCountry;countryEditor.hidden=true;countryRow.trigger.setAttribute("aria-expanded","false");hideConfirm();
- });
+  currentCountry=next;updateCountrySummary();hideConfirm();
+ },()=>{countrySelect.value=currentCountry;updateCountrySummary();hideConfirm();});
 });
 document.addEventListener("ochre-profile-saved",()=>{
  savedName=displayInput?.value?.trim()||"";updateNameSummary();
- profileFormEditor.hidden=true;saveButton.disabled=true;nameRow.trigger.setAttribute("aria-expanded","false");
+ profileFormEditor.hidden=false;saveButton.disabled=true;
 });
 document.addEventListener("ochre-profile-loaded",()=>{savedName=displayInput?.value?.trim()||"";updateNameSummary();if(saveButton)saveButton.disabled=true;});
 
@@ -362,7 +360,7 @@ defs.forEach(([key])=>{const b=make("button","id-mobile-tab");b.type="button";b.
 function syncMobile(){mobile.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===passport.dataset.activeTab;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});}
 mobile.addEventListener("keydown",event=>moveTab(event,mobile));
 activate("profile");
-function onPassport(){mobile.hidden=passport.hidden;if(passport.hidden)return;profileUser=document.documentElement.dataset.ochreUsername||"";usernameNode.textContent=profileUser?"@"+profileUser:"";usernameNode.hidden=!profileUser;warningRow.hidden=Boolean(profileUser);currentCountry=safeGet("ochre-id-country","");countrySelect.value=currentCountry;const input=$("#display-name");if(input?.value)savedName=input.value.trim();updateNameSummary();updateCountrySummary();if(saveButton)saveButton.disabled=true;profileFormEditor.hidden=true;countryEditor.hidden=true;nameRow.trigger.setAttribute("aria-expanded","false");countryRow.trigger.setAttribute("aria-expanded","false");renderAvatar(currentAvatar);syncProfileStats();}
+function onPassport(){mobile.hidden=passport.hidden;if(passport.hidden)return;profileUser=document.documentElement.dataset.ochreUsername||"";usernameNode.textContent=profileUser?"@"+profileUser:"@—";usernameNode.hidden=false;currentCountry=safeGet("ochre-id-country","");countrySelect.value=currentCountry;const input=$("#display-name");if(input?.value)savedName=input.value.trim();updateNameSummary();updateCountrySummary();if(saveButton)saveButton.disabled=true;profileFormEditor.hidden=false;countryEditor.hidden=false;renderAvatar(currentAvatar);refreshShowcase();}
 new MutationObserver(onPassport).observe(passport,{attributes:true,attributeFilter:["hidden"]});if(!passport.hidden)onPassport();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!modal.hidden)closeAvatar();if(!gameModal.hidden)closeGameModal();}});
 
