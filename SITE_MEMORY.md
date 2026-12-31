@@ -1089,3 +1089,13 @@ Updated: 2026-12-29
 - No synthetic network traffic, threat alerts, IP/geolocation, device inventory, attack map, or login-failure metrics were added. Existing security actions and handlers are preserved.
 - Modified only `site/account/index.html`, `site/assets/ochre-id-redesign.js`, `site/assets/ochre-id-aaa.css`, and the Security regression test, plus this memory file. No Auth/backend/Supabase schema, other account tab, main branch, or production deployment changes.
 - Cache keys updated to `20270101-trellix-security-1` for the redesigned JS and CSS. Source-level checks are included in `tests/ochre-id-handoff-layout.test.mjs`. Browser screenshot QA and Cloudflare preview deployment are still pending until deployment/browser verification is available.
+
+
+## 2027-01-01 — Ochre ID Security AAA refinement
+- User requested a deeper visual and structural refinement and explicitly rejected the previous blue palette.
+- Replaced the blue/cyan Trellix treatment with Ochre Foundry's graphite, warm stone, aged-brass and restrained sage/rust status palette; added a coordinated light-theme treatment.
+- Removed the decorative circular gauge in favor of a clear numerical control-coverage readout and accessible horizontal progress indicator. Added per-signal state semantics for MFA, email applicability/verification, and AAL assurance.
+- Corrected the overall status classification: when MFA telemetry cannot be read, the dashboard now reports partial visibility rather than implying all security controls are clear. Added accessible progress value text.
+- Reworked the signal matrix and the existing MFA, recovery-code, password, email-change and session controls into a consistent sharp-edged, rule-based hierarchy. Existing Auth operations and data sources remain unchanged.
+- Updated cache keys to `20270101-security-aaa-2`. Regression assertions cover the Ochre palette, removal of the gauge, partial-visibility semantics, accessible progress text, responsive layout and reduced motion.
+- Only `site/account/index.html`, `site/assets/ochre-id-redesign.js`, `site/assets/ochre-id-aaa.css`, `tests/ochre-id-handoff-layout.test.mjs` and this memory file were changed. No backend/Auth/Supabase schema, other account tabs, main branch or production deployment was changed. Browser screenshot QA, Node test execution and Cloudflare preview deployment remain pending verification.

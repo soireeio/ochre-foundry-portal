@@ -81,20 +81,25 @@ if(sec){
   const set=(node,tr,en)=>{if(node)node.textContent=locale==="en"?en:tr;};
   if(data.mfaAvailable){
    set(mfaValue,data.mfaEnabled?"ETKİN":"KAPALI",data.mfaEnabled?"ENABLED":"OFF");
+   if(mfaValue)mfaValue.dataset.state=data.mfaEnabled?"secure":"attention";
    text("id-security-mfa-detail",data.mfaEnabled?data.verifiedMfaFactors+" doğrulanmış TOTP faktörü":"İkinci doğrulama faktörü eklenmemiş",data.mfaEnabled?data.verifiedMfaFactors+" verified TOTP factor(s)":"No second factor is enrolled");
   }else{
    set(mfaValue,"BİLİNMİYOR","UNKNOWN");
+   if(mfaValue)mfaValue.dataset.state="unknown";
    text("id-security-mfa-detail","MFA durumu okunamadı","MFA state could not be read");
   }
   if(data.emailApplicable){
    set(emailValue,data.emailVerified?"DOĞRULANDI":"DOĞRULANMADI",data.emailVerified?"VERIFIED":"UNVERIFIED");
+   if(emailValue)emailValue.dataset.state=data.emailVerified?"secure":"attention";
    text("id-security-email-detail",data.emailVerified?"Kayıtlı e-posta doğrulandı":"Kayıtlı e-posta henüz doğrulanmadı",data.emailVerified?"Registered email is verified":"Registered email is not verified");
   }else{
    set(emailValue,"UYGULANMIYOR","NOT USED");
+   if(emailValue)emailValue.dataset.state="na";
    text("id-security-email-detail","Bu hesap e-posta kullanmıyor","This account does not use email");
   }
   const level=String(data.assuranceLevel||"").toLowerCase();
   set(sessionValue,level==="aal2"?"AAL2 · GÜÇLÜ":level==="aal1"?"AAL1 · TEMEL":"BİLİNMİYOR",level==="aal2"?"AAL2 · STRONG":level==="aal1"?"AAL1 · BASIC":"UNKNOWN");
+  if(sessionValue)sessionValue.dataset.state=level==="aal2"?"secure":level==="aal1"?"standard":"unknown";
   text("id-security-session-detail",level==="aal2"?"Çok faktörlü oturum güvencesi":"Mevcut kimlik doğrulama güvence seviyesi",level==="aal2"?"Multi-factor session assurance":"Current authentication assurance level");
   $("#id-security-last-login",sec).textContent=dateText(data.lastSignInAt);
   $("#id-security-created",sec).textContent=dateText(data.accountCreatedAt);
@@ -104,14 +109,15 @@ if(sec){
   $("#id-security-coverage-percent",sec).textContent=percent===null?"—":percent+"%";
   const fill=$("#id-security-coverage-fill",sec),progress=$("#id-security-coverage-progress",sec);
   if(fill)fill.style.width=(percent===null?0:percent)+"%";
-  const gauge=$("#id-security-gauge",sec);
-  if(gauge)gauge.style.setProperty("--coverage",(percent===null?0:percent)+"%");
-  if(progress)progress.setAttribute("aria-valuenow",String(percent===null?0:percent));
+  if(progress){
+   progress.setAttribute("aria-valuenow",String(percent===null?0:percent));
+   progress.setAttribute("aria-valuetext",percent===null?(locale==="en"?"No verified control data":"Doğrulanmış kontrol verisi yok"):(locale==="en"?percent+" percent of verified baseline controls": "Doğrulanmış temel kontrollerin yüzde "+percent+"’i"));
+  }
   const state=$("#id-security-overall-state",sec);
   if(state){
-   const status=checked===0?"unavailable":passed===checked?"clear":"review";
+   const status=checked===0?"unavailable":!data.mfaAvailable?"partial":passed===checked?"clear":"review";
    state.dataset.state=status;
-   state.textContent=locale==="en"?(status==="clear"?"CONTROLS CLEAR":status==="review"?"REVIEW REQUIRED":"DATA UNAVAILABLE"):(status==="clear"?"KONTROLLER TAMAM":status==="review"?"İNCELEME GEREKLİ":"VERİ ALINAMADI");
+   state.textContent=locale==="en"?(status==="clear"?"VERIFIED CONTROLS CLEAR":status==="partial"?"PARTIAL VISIBILITY":status==="review"?"REVIEW REQUIRED":"DATA UNAVAILABLE"):(status==="clear"?"DOĞRULANAN KONTROLLER TAMAM":status==="partial"?"KISMİ GÖRÜNÜRLÜK":status==="review"?"İNCELEME GEREKLİ":"VERİ ALINAMADI");
   }
  };
  document.addEventListener("ochre-security-telemetry",event=>{securityTelemetry=event.detail||null;renderSecurityTelemetry();});

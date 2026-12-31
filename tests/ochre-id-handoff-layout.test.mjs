@@ -263,8 +263,8 @@ test("Security command center renders only authenticated telemetry and clearly s
   assert.ok(css.includes("@media(max-width:620px)"));
   assert.ok(css.includes("@media(max-width:380px)"));
   assert.ok(css.includes("prefers-reduced-motion:reduce"));
-  assert.ok(html.includes("ochre-id-redesign.js?v=20270101-security-telemetry-1"));
-  assert.ok(html.includes("ochre-id-aaa.css?v=20270101-security-telemetry-1"));
+  assert.ok(html.includes("ochre-id-redesign.js?v=20270101-security-aaa-2"));
+  assert.ok(html.includes("ochre-id-aaa.css?v=20270101-security-aaa-2"));
 });
 
 
@@ -272,13 +272,14 @@ test("Trellix-inspired security dashboard uses only real account telemetry", asy
   const html = await read("site/account/index.html");
   const js = await read("site/assets/ochre-id-redesign.js");
   const css = await read("site/assets/ochre-id-aaa.css");
-  assert.match(html, /id-security-gauge/);
+  assert.doesNotMatch(html, /id-security-gauge/);
   assert.match(html, /IDENTITY AUTHENTICATION SIGNALS/);
   assert.match(js, /gauge\.style\.setProperty\("--coverage"/);
   assert.match(js, /id-security-coverage-percent/);
   assert.match(css, /\.id-security-gauge\s*\{/);
   assert.match(css, /grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:620px\)/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /prefers-reduced-motion:reduce/);\n  assert.match(js, /PARTIAL VISIBILITY/);\n  assert.match(js, /aria-valuetext/);
   assert.doesNotMatch(js, /activeDeviceCount|threatCount|failedLoginCount|ipAddress|attackMap/i);
 });
+\n\ntest("security interface uses Ochre graphite and brass styling with truthful partial telemetry states", async () => {\n  const html = await read("site/account/index.html");\n  const js = await read("site/assets/ochre-id-redesign.js");\n  const css = await read("site/assets/ochre-id-aaa.css");\n  assert.match(html, /id-security-coverage-summary/);\n  assert.match(html, /SECURITY CONTROL MATRIX/);\n  assert.match(js, /data\\.mfaAvailable\\?\\(data\\.mfaEnabled\\?"secure":"attention"\\):"unknown"/);\n  assert.match(js, /data\\.mfaAvailable\\?"clear":"partial"/);\n  assert.match(css, /security-ochre-operations/);\n  assert.match(css, /body\\.of-theme-light\\.of-account-page #security-panel/);\n  assert.match(css, /:focus-visible/);\n});\n

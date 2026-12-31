@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
 <script type="module" src="../assets/ochre-id.js?v=20261231-profile-fix-2"></script>
-<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-trellix-security-1"></script>
+<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-aaa-2"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
-<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-trellix-security-1">
+<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-aaa-2">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -140,15 +140,17 @@
               <span data-tr="DOĞRULANMIŞ TEMEL KONTROLLER" data-en="VERIFIED BASELINE CONTROLS">DOĞRULANMIŞ TEMEL KONTROLLER</span>
               <strong id="id-security-coverage-count">— / —</strong>
             </div>
-            <div class="id-security-coverage-track" role="progressbar" aria-label="Temel güvenlik kontrolleri" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="id-security-coverage-progress"><span id="id-security-coverage-fill"></span></div>
+            <div class="id-security-coverage-track" role="progressbar" aria-label="Temel güvenlik kontrolleri" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Veri bekleniyor" id="id-security-coverage-progress"><span id="id-security-coverage-fill"></span></div>
             <p data-tr="Yalnızca okunabilen MFA ve uygulanabilir e-posta kontrolleri." data-en="Only readable MFA and applicable email controls.">Yalnızca okunabilen MFA ve uygulanabilir e-posta kontrolleri.</p>
           </div>
-          <div class="id-security-gauge" id="id-security-gauge" role="img" aria-label="Temel kontrol kapsamı">
-            <div class="id-security-gauge-inner"><strong class="id-security-coverage-percent" id="id-security-coverage-percent">—</strong><span data-tr="KAPSAM" data-en="COVERAGE">KAPSAM</span></div>
+          <div class="id-security-coverage-summary" id="id-security-coverage-summary">
+            <strong class="id-security-coverage-percent" id="id-security-coverage-percent">—</strong>
+            <span data-tr="KONTROL KAPSAMI" data-en="CONTROL COVERAGE">KONTROL KAPSAMI</span>
+            <small data-tr="Yalnızca doğrulanabilen kontroller" data-en="Verified controls only">Yalnızca doğrulanabilen kontroller</small>
           </div>
         </div>
-        <div class="id-security-readout-heading"><span data-tr="KİMLİK DOĞRULAMA SİNYALLERİ" data-en="IDENTITY AUTHENTICATION SIGNALS">KİMLİK DOĞRULAMA SİNYALLERİ</span><small>AUTH / 03 SIGNALS + 02 TIMESTAMPS</small></div>
-        <div class="id-security-readouts">
+        <div class="id-security-readout-heading"><span data-tr="GÜVENLİK KONTROL MATRİSİ" data-en="SECURITY CONTROL MATRIX">GÜVENLİK KONTROL MATRİSİ</span><small>AUTH / 03 SIGNALS + 02 TIMESTAMPS</small></div>
+        <div class="id-security-readouts security-signal-matrix">
           <div class="id-security-readout"><span>MFA / TOTP</span><strong id="id-security-mfa-value">—</strong><small id="id-security-mfa-detail" data-tr="Doğrulama bekleniyor" data-en="Waiting for verification">Doğrulama bekleniyor</small></div>
           <div class="id-security-readout"><span>EMAIL / IDENTITY</span><strong id="id-security-email-value">—</strong><small id="id-security-email-detail" data-tr="Hesap durumu okunuyor" data-en="Reading account state">Hesap durumu okunuyor</small></div>
           <div class="id-security-readout"><span>SESSION / ASSURANCE</span><strong id="id-security-session-value">—</strong><small id="id-security-session-detail" data-tr="Mevcut oturum seviyesi" data-en="Current session assurance">Mevcut oturum seviyesi</small></div>
