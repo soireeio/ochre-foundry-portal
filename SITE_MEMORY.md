@@ -936,3 +936,5 @@ Updated: 2026-12-29
 - Ochre ID kopyalama butonunun metni ekran okuyucuya özel; ikon 18px, ID metni flex satırında tam metin ve buton ayrı sağ uçta. Banner 96px ve 14px yuvarlak köşe. Vitrin başlıkları inherit sans-serif, 17px; ikonlar 18px; bölüm aralıkları ve boş durum aralığı daraltıldı.
 - `tests/ochre-id-handoff-layout.test.mjs` bu görsel/DOM sözleşmelerini kapsayacak şekilde güncellendi. Test komutu bu ortamda henüz çalıştırılmadı; statik kaynak kontrolleri ve preview asset doğrulaması bekleniyor.
 - Commitler: test RED `dcf4db2`; JS `551e12d`, `05e65d5`, `4651b47`; CSS `edaff4c`; test düzeltmeleri `9d14b24`, `d76040d`, `554b8f5`; HTML asset cache `0ac4e09`.
+
+- Son doğrulama: Cloudflare Pages branch preview HTML ve cache-bust edilmiş JS/CSS asset URL'leri TinyFish fetch ile açıldı; yeni cache anahtarı `20261231-profile-cleanup-1`, kişi ikon yolu, 96px yuvarlak banner, kompakt hap ve gizli istatistik veri kaynağı sunuluyor. Gerçek oturum açılmış profil ekranı screenshot QA hâlâ yok; preview fetch oturumsuz HTML'i gösteriyor ve önceki browser otomasyon aracı bakiye hatası vermişti. Tam test suite çalıştırılmadı. `main`/production'a deploy veya commit yok.
