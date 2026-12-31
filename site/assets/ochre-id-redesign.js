@@ -288,41 +288,6 @@ if(friendList&&friendSec){
  new MutationObserver(groupFriends).observe(friendList,{childList:true});
  groupFriends();
 }
-if(sec){
- const firstHeading=$(".section-heading",sec);
- const overview=make("section","id-security-overview");
- const ring=make("div","id-security-ring","—");ring.setAttribute("aria-label","Güvenlik puanı hesaplanamıyor");
- const copy=make("div","id-security-copy"),title=make("strong","","GÜVENLİK DURUMU");
- title.dataset.tr="GÜVENLİK DURUMU";title.dataset.en="SECURITY STATUS";
- const note=make("p","","Cihaz geçmişi ve güvenlik olayları verisi bulunmadığından sayısal puan gösterilmiyor.");
- note.dataset.tr="Cihaz geçmişi ve güvenlik olayları verisi bulunmadığından sayısal puan gösterilmiyor.";
- note.dataset.en="A numeric score is not shown because device history and security-event data are unavailable.";
- const recommendation=make("div","id-security-recommendation");
- const recommendationText=make("span","","İki adımlı doğrulama durumu kontrol ediliyor.");
- recommendationText.dataset.tr="İki adımlı doğrulama durumu kontrol ediliyor.";
- recommendationText.dataset.en="Checking two-factor authentication status.";
- const recommendationAction=make("button","id-security-action","Yönet");
- recommendationAction.type="button";recommendationAction.addEventListener("click",()=>$("#mfa-enroll")?.click());
- recommendation.append(recommendationText,recommendationAction);copy.append(title,note,recommendation);overview.append(ring,copy);
- if(firstHeading?.parentNode===sec)sec.insertBefore(overview,firstHeading.nextSibling);else sec.prepend(overview);
- const mfaState=$("#mfa-state",sec);
- const syncSecurityRecommendation=()=>{
-  const state=mfaState?.textContent?.trim()||"";
-  if(state==="KAPALI"||state==="OFF"){
-   recommendationText.textContent=document.documentElement.lang==="en"?"Two-factor authentication is off.":"İki adımlı doğrulama kapalı.";
-   recommendationAction.hidden=false;
-  }else if(state==="ETKİN"||state==="ENABLED"){
-   recommendationText.textContent=document.documentElement.lang==="en"?"Two-factor authentication is enabled.":"İki adımlı doğrulama etkin.";
-   recommendationAction.hidden=true;
-  }else{
-   recommendationText.textContent=document.documentElement.lang==="en"?"Two-factor authentication status is being checked.":"İki adımlı doğrulama durumu kontrol ediliyor.";
-   recommendationAction.hidden=true;
-  }
- };
- if(mfaState)new MutationObserver(syncSecurityRecommendation).observe(mfaState,{childList:true,characterData:true,subtree:true});
- syncSecurityRecommendation();
-}
-
 if(dash){dash.classList.add("id-status-toast");document.body.append(dash);let toastTimer;const toastObserver=new MutationObserver(()=>{dash.classList.toggle("is-visible",Boolean(dash.textContent.trim()));window.clearTimeout(toastTimer);if(dash.textContent.trim())toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);});toastObserver.observe(dash,{childList:true,characterData:true,subtree:true});if(dash.textContent.trim()){dash.classList.add("is-visible");toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);}}if(signOut&&top)top.append(signOut);
 const avatarNode=$("#passport-player-avatar"),playerName=$("#passport-player-name"),playerId=$("#player-id"),copyId=$("#copy-player-id");
 const identityCopy=$(".identity-copy",identity);
