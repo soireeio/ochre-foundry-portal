@@ -196,7 +196,14 @@ if(friendList&&friendSec){
    {key:"outgoing",title:document.documentElement.lang==="en"?"SENT REQUESTS":"GİDEN İSTEKLER",match:s=>s.includes("İSTEK GÖNDERİLDİ")||s.includes("REQUEST SENT")},
    {key:"other",title:document.documentElement.lang==="en"?"OTHER":"DİĞER",match:s=>true}
   ];
-  const groups=buckets.map(bucket=>({bucket,rows:rows.filter(row=>bucket.match(row.querySelector(".friend-state")?.textContent?.trim()||""))})).filter(group=>group.rows.length);
+  const assigned=new Set();
+  const groups=buckets.slice(0,3).map(bucket=>{
+   const matches=rows.filter(row=>bucket.match(row.querySelector(".friend-state")?.textContent?.trim()||""));
+   matches.forEach(row=>assigned.add(row));
+   return {bucket,rows:matches};
+  }).filter(group=>group.rows.length);
+  const otherRows=rows.filter(row=>!assigned.has(row));
+  if(otherRows.length)groups.push({bucket:buckets[3],rows:otherRows});
   friendList.replaceChildren();
   groups.forEach(({bucket,rows:items})=>{
    const section=make("section","id-friend-group id-friend-group-"+bucket.key);
