@@ -1275,19 +1275,6 @@
  padding:12px 0;text-align:left;
 }
 
-/* Recent activity empty state: show the real fields without inventing sessions. */
-.of-account-page #profile-panel .id-profile-activity-empty-preview{
- grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
- width:100%;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff12;
-}
-.of-account-page #profile-panel .id-profile-activity-empty-field{display:grid;gap:5px;min-width:0}
-.of-account-page #profile-panel .id-profile-activity-empty-field span{
- color:#777982;font-size:9px;font-weight:700;letter-spacing:.1em;
-}
-.of-account-page #profile-panel .id-profile-activity-empty-field strong{
- color:#8d9099;font-size:15px;font-weight:550;line-height:1;
-}
-
 /* Discord-style profile editor: centered modal on desktop and mobile. */
 .of-account-page #id-profile-edit-modal{position:fixed;z-index:1900;inset:0;display:grid;align-items:center;justify-items:center;padding:20px}
 .of-account-page .id-profile-edit-sheet{
@@ -1340,3 +1327,37 @@
 .of-account-page #profile-panel .id-profile-activity-empty .id-profile-empty-copy strong{color:var(--id-text);font-size:12px;line-height:1.35}
 .of-account-page #profile-panel .id-profile-activity-empty .id-profile-empty-copy span{color:var(--id-muted);font-size:10px;line-height:1.5}
 .of-account-page #profile-panel .id-profile-activity-empty-preview{grid-column:2;grid-row:2}
+
+
+/* Compact profile action row: edit and settings live together inside Profile. */
+.of-account-page #passport-panel .passport-top{
+ display:flex;align-items:center;justify-content:flex-end;gap:8px;
+ min-height:48px;height:auto;margin:0;padding:6px 0 10px;border:0;background:transparent;
+}
+.of-account-page #passport-panel #id-profile-edit-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;height:36px;
+ margin:0;padding:0 12px;border:1px solid #34343A;border-radius:6px;
+ background:transparent;color:#c9c8c4;font-size:11px;font-weight:650;line-height:1;
+}
+.of-account-page #passport-panel #id-profile-edit-button svg{display:block;width:16px;height:16px;flex:0 0 16px;stroke:#D9A441}
+.of-account-page #passport-panel #id-profile-edit-button span{white-space:nowrap}
+.of-account-page #passport-panel #id-profile-settings-button{
+ display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;min-height:36px;
+ margin:0;padding:0;border:1px solid #34343A;border-radius:6px;background:transparent;color:#D9A441;
+}
+.of-account-page #passport-panel #id-profile-settings-button svg{display:block;width:17px;height:17px;stroke:currentColor}
+.of-account-page #passport-panel #id-profile-edit-button:hover,
+.of-account-page #passport-panel #id-profile-settings-button:hover{border-color:#D9A441;background:rgba(217,164,65,.06)}
+@media(max-width:760px){
+ .of-account-page #passport-panel .passport-top{min-height:44px;padding:4px 0 8px}
+ .of-account-page #passport-panel #id-profile-edit-button{min-height:34px;height:34px;padding:0 10px;font-size:10px}
+ .of-account-page #passport-panel #id-profile-settings-button{width:34px;height:34px;min-height:34px;flex-basis:34px}
+}
+
+/* Recent activity empty state ends directly after its explanatory line. */
+.of-account-page #profile-panel .id-profile-activity-empty{
+ grid-template-columns:25px minmax(0,1fr);align-items:center;gap:9px;
+ min-height:0!important;height:auto;padding:7px 0!important;
+}
+.of-account-page #profile-panel .id-profile-activity-empty>.id-profile-empty-glyph{grid-column:1;grid-row:1}
+.of-account-page #profile-panel .id-profile-activity-empty>.id-profile-empty-copy{grid-column:2;grid-row:1}
