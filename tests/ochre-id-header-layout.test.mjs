@@ -38,7 +38,8 @@ test("selected profile avatar is reflected in the top-bar player shortcut", asyn
 test("recent activity empty state does not reserve a second metadata row", async () => {
   const js = await read("site/assets/ochre-id-redesign.js");
   const css = await read("site/assets/ochre-id-aaa.css");
-  assert.doesNotMatch(js, /id-profile-activity-empty-preview/);\n  assert.doesNotMatch(css, /id-profile-activity-empty-preview/);
+  assert.doesNotMatch(js, /id-profile-activity-empty-preview/);
+  assert.doesNotMatch(css, /id-profile-activity-empty-preview/);
   assert.match(css, /\.id-profile-activity-empty\s*\{[^}]*min-height:0/);
   assert.match(css, /\.id-profile-activity-empty\s*\{[^}]*grid-template-columns:25px minmax\(0,1fr\)/);
 });
