@@ -40,7 +40,7 @@ test("all five screens keep their own headings and only Profile contains the pro
   assert.match(css, /#profile-panel>\.id-panel-heading\s*\{[^}]*display:none/);
   assert.match(css, /#security-panel \.id-panel-heading/);
   assert.match(css, /#games-panel \.id-panel-heading/);
-  assert.match(css, /#friends-panel \.id-panel-heading/);
+  assert.match(css, /#friends-panel \.friend-list \.id-friends-empty/);
   assert.match(css, /#cloud-panel \.id-panel-heading/);
 });
 
@@ -102,7 +102,7 @@ test("Profile is a player showcase and moves all account editing into a sheet", 
   assert.match(js, /id-profile-sheet-form/);
   assert.match(js, /id-profile-sheet-country/);
   assert.match(js, /id-profile-sheet-signout/);
-  assert.match(js, /achievement-row\.unlocked/);
+  assert.match(js, /row\.classList\.contains\("unlocked"\)/);
   assert.match(js, /çevrimiçi durumu bilinmiyor/i);
   assert.doesNotMatch(js, /OCHRE ID","Kimlik hesabı","AKTİF"/);
 });
@@ -113,9 +113,9 @@ test("Profile showcase has descriptive empty states and uses no invented game co
   assert.match(js, /Henüz yayımlanmış başarım kataloğu yok/);
   assert.match(js, /Henüz vitrine eklenmiş oyun yok/);
   assert.match(js, /Oyun oturumların burada platform ve süre bilgileriyle görünür/);
-  assert.doesNotMatch(js, /cloneNode\\(true\\).*?game/i);
-  assert.match(css, /\\.id-profile-game-art/);
-  assert.match(css, /\\.id-profile-activity-empty/);
+  assert.doesNotMatch(js, /cloneNode\(true\).*?game/i);
+  assert.match(css, /\.id-profile-game-art/);
+  assert.match(css, /\.id-profile-activity-empty/);
 });
 
 test("Profile revision removes legacy stats and uses compact controls with explicit icon dimensions", async () => {
