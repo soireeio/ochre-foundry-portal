@@ -397,7 +397,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 .of-account-page #profile-panel .id-stat-capsule{
   width:100%;min-width:0;margin:20px 0 0;padding:14px 16px 15px;
-  border:1px solid var(--id-line);border-radius:28px;
+  border:1px solid var(--id-line);border-radius:999px;
   background:rgba(255,255,255,.022);box-shadow:none;
 }
 .of-account-page #profile-panel .id-stat-grid{
@@ -467,7 +467,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 .of-account-page #profile-panel .id-profile-save{
   display:inline-flex;align-items:center;justify-content:center;
-  width:100%;min-height:54px;margin:0;padding:0 22px;
+  width:100%;min-height:52px;margin:0;padding:0 22px;
   border:1px solid #d9a441;border-radius:999px;
   background:linear-gradient(110deg,#d9a441,#e7bd6c);color:#17140e;
   font-size:.84rem;font-weight:750;letter-spacing:0;text-transform:none;cursor:pointer;
