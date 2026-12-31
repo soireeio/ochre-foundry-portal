@@ -411,7 +411,13 @@ const updateProfileShowcase=()=>{
   const empty=make("div","id-profile-activity-empty");
   const copy=make("div","id-profile-empty-copy");
   copy.append(make("strong","","Henüz oyun oturumu yok"),make("span","","Oyun oturumların burada platform ve süre bilgileriyle görünür."));
-  empty.append(make("span","id-profile-empty-glyph","◷"),copy);
+  const preview=make("div","id-profile-activity-empty-preview");
+  [["OYUN","—"],["PLATFORM","—"],["SÜRE","—"]].forEach(([label,value])=>{
+   const field=make("div","id-profile-activity-empty-field");
+   field.append(make("span","",label),make("strong","",value));
+   preview.append(field);
+  });
+  empty.append(make("span","id-profile-empty-glyph","◷"),copy,preview);
   activityShow.append(empty);
  }
 };
