@@ -87,3 +87,33 @@ test("Step 1 uses the requested palette, compact PDF profile geometry, and profi
   assert.match(js, /const defs=\[[\s\S]*?\["profile","Profil"[\s\S]*?\["security","Güvenlik"[\s\S]*?\["games","Oyunlar"[\s\S]*?\["friends","Arkadaşlar"[\s\S]*?\["cloud","Bulut"/);
   assert.match(js, /passportTitle\.hidden=key!=="profile"/);
 });
+
+
+test("Profile is a player showcase and moves all account editing into a sheet", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  const js = await read("site/assets/ochre-id-redesign.js");
+  assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*height:174px/);
+  assert.match(css, /#profile-panel \.id-profile-banner\s*\{[^}]*height:96px/);
+  assert.match(css, /#profile-panel \.id-avatar-button\s*\{[^}]*width:84px/);
+  assert.match(css, /#profile-panel \.id-profile-pill\s*\{[^}]*border-radius:999px/);
+  assert.match(css, /#id-profile-edit-modal\s*\{[^}]*position:fixed/);
+  assert.match(js, /id-profile-edit-modal/);
+  assert.match(js, /id-sheet-avatar/);
+  assert.match(js, /id-profile-sheet-form/);
+  assert.match(js, /id-profile-sheet-country/);
+  assert.match(js, /id-profile-sheet-signout/);
+  assert.match(js, /achievement-row\.unlocked/);
+  assert.match(js, /Çevrimiçi durumu bilinmiyor/);
+  assert.doesNotMatch(js, /OCHRE ID","Kimlik hesabı","AKTİF"/);
+});
+
+test("Profile showcase has honest empty states and never invents game cover art", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  const js = await read("site/assets/ochre-id-redesign.js");
+  assert.match(js, /Henüz gösterilecek başarım yok/);
+  assert.match(js, /Henüz kaydedilmiş oyun aktivitesi yok/);
+  assert.match(js, /Henüz arkadaş eklenmemiş/);
+  assert.match(js, /\.friend-state/);
+  assert.match(css, /avoid invented activity cover and online states/);
+  assert.match(css, /\.id-showcase-activity \.activity-row:before[\s\S]*?display:none/);
+});
