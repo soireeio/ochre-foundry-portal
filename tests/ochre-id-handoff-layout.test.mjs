@@ -227,15 +227,15 @@ test("friends tab removes player search while retaining a full-width friends lis
 test("AAA profile pass strengthens the player hero, progression, showcase and responsive themes", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
   const html = await read("site/account/index.html");
-  assert.match(css, /id-profile-banner[\\s\\S]*kokvara-hero-background\\.png/);
-  assert.match(css, /id-profile-banner:after[\\s\\S]*ulukayin-nine-branches\\.svg/);
-  assert.match(css, /id-profile-level-head/);
-  assert.match(css, /id-profile-stats/);
-  assert.match(css, /id-profile-achievement-row/);
-  assert.match(css, /id-profile-game-feature/);
-  assert.match(css, /id-profile-activity-item/);
-  assert.match(css, /@media\\(min-width:900px\\)/);
-  assert.match(css, /@media\\(max-width:390px\\)/);
-  assert.match(css, /body\\.of-theme-light\\.of-account-page #profile-panel/);
-  assert.match(html, /ochre-id-aaa\\.css\\?v=20261231-profile-aaa-1/);
+  assert.ok(css.includes("kokvara-hero-background.png"));
+  assert.ok(css.includes("id-profile-banner:after") && css.includes("ulukayin-nine-branches.svg"));
+  assert.ok(css.includes("id-profile-level-head"));
+  assert.ok(css.includes("id-profile-stats"));
+  assert.ok(css.includes("id-profile-achievement-row"));
+  assert.ok(css.includes("id-profile-game-feature"));
+  assert.ok(css.includes("id-profile-activity-item"));
+  assert.ok(css.includes("@media(min-width:900px)"));
+  assert.ok(css.includes("@media(max-width:390px)"));
+  assert.ok(css.includes("body.of-theme-light.of-account-page #profile-panel"));
+  assert.ok(html.includes("ochre-id-aaa.css?v=20261231-profile-aaa-1"));
 });

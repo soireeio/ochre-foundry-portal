@@ -1045,3 +1045,5 @@ Updated: 2026-12-29
 - `tests/ochre-id-handoff-layout.test.mjs`: added source contracts for existing artwork use, identity/progression/showcase layout, desktop/mobile breakpoints, light theme and cache key.
 - No JavaScript, Auth, Supabase, database, backend, security, Games, Friends, Cloud, Store, account header/menu, main branch or production changes.
 - Browser screenshot QA and fresh Cloudflare preview deployment status remain unverified. No Actions workflow or production deployment was started.
+
+- Test-contract cleanup: the new AAA profile regression test uses direct source inclusion assertions to avoid fragile escaped regular-expression patterns. Runtime Node test execution remains unverified.
