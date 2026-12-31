@@ -319,6 +319,8 @@ const profileHeader=make("div","id-profile-header");profileHeader.append(identit
 if(identityCopy){usernameNode.textContent=profileUser?"@"+profileUser:"@—";countryNode.textContent="";identityCopy.replaceChildren(playerName,usernameNode,countryNode);}
 if(profile){profile.append(profileHeader,profileView);}
 const updateCountryFlag=()=>{countryNode.textContent=countrySelect.value?flagFor(countrySelect.value):"";};
+const updateCountrySummary=updateCountryFlag;
+const updateNameSummary=()=>{if(playerName&&displayInput?.value?.trim())playerName.textContent=displayInput.value.trim();};
 countrySelect.addEventListener("change",updateCountryFlag);updateCountryFlag();
 const confirm=make("div","id-confirm-bar");confirm.hidden=true;confirm.setAttribute("role","group");confirm.setAttribute("aria-label","Avatar değişikliği onayı");confirm.innerHTML='<span id="id-confirm-label">Avatar değişikliği kaydedilsin mi?</span><div><button type="button" class="id-confirm-yes">Evet</button><button type="button" class="id-confirm-no">Hayır</button></div>';document.body.append(confirm);
 const modal=make("div","id-avatar-modal");modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","id-avatar-modal-title");
