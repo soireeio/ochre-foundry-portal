@@ -265,6 +265,7 @@ test("Ochre ID profile follows the supplied PDF hierarchy and actions", async ()
   assert.match(ui, /showConfirm\("Ülke değişikliği kaydedilsin\?"/);
   assert.match(ui, /showConfirm\("Görünen ad değişikliği kaydedilsin\?"/);
   assert.match(ui, /ochre-profile-saved/);
+  assert.match(ui, /ochre-profile-loaded/);
   assert.match(ui, /oldSteps\?\.remove\(\)/);
   assert.match(css, /#profile-panel \.id-profile-banner/);
   assert.match(css, /#profile-panel \.id-avatar-button\{[^}]*position:absolute/);
@@ -358,9 +359,10 @@ test("Ochre ID profile uses the PDF's open rows, banner and separated level trac
   assert.match(css, /#profile-panel \.id-username-verify\{[^}]*min-height:48px/);
   assert.match(css, /#profile-panel\{[^}]*safe-area-inset-bottom/);
   assert.match(auth, /if \(avatarTarget && !avatarTarget\.classList\.contains\("id-avatar-button"\)\)/);
-  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-8/);
-  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-8/);
-  assert.match(html, /ochre-id\.js\?v=20261231-profile-8/);
+  assert.match(auth, /ochre-profile-loaded/);
+  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-9/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-9/);
+  assert.match(html, /ochre-id\.js\?v=20261231-profile-9/);
 });
 
 test("Ochre ID profile cache and responsive constraints match the current handoff implementation", async () => {
@@ -373,7 +375,7 @@ test("Ochre ID profile cache and responsive constraints match the current handof
   assert.match(css, /#passport-panel\[data-active-tab="profile"\] \.passport-top #sign-out\{[^}]*min-height:48px/);
   assert.match(css, /#profile-panel \.id-profile-row-trigger/);
   assert.doesNotMatch(css, /width:min\(100%,230px\)|id-stat-capsule/);
-  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-8/);
-  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-8/);
-  assert.match(html, /ochre-id\.js\?v=20261231-profile-8/);
+  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-9/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-9/);
+  assert.match(html, /ochre-id\.js\?v=20261231-profile-9/);
 });
