@@ -156,7 +156,7 @@ test("Discord-inspired profile identity opens one profile editor from the avatar
   const css = await read("site/assets/ochre-id-aaa.css");
   assert.doesNotMatch(js, /id-profile-edit-button/);
   assert.match(js, /top\.hidden=true/);
-  assert.match(js, /avatarButton\.addEventListener\("click",openProfileSheet\)/);
+  assert.match(js, /avatarButton\?\.addEventListener\("click",openProfileSheet\)/);
   assert.match(js, /id-profile-edit-preview/);
   assert.match(js, /id-profile-edit-username/);
   assert.match(js, /id-sheet-avatar/);
