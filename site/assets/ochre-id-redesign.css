@@ -311,7 +311,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 .of-account-page #passport-panel[data-active-tab="profile"] .passport-top #sign-out{
   display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
-  min-width:90px;min-height:40px;padding:0 14px;
+  min-width:90px;min-height:48px;padding:0 14px;
   border:1px solid var(--id-line);border-radius:999px;
   background:transparent;color:var(--id-muted);
   font:600 .68rem/1 system-ui,sans-serif;letter-spacing:0;text-transform:none;
@@ -392,7 +392,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
   letter-spacing:.035em;white-space:nowrap;overflow:hidden;text-overflow:clip;
 }
 .of-account-page #profile-panel #copy-player-id{
-  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-height:40px;
+  display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;min-height:48px;
   margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#c9c4b8;cursor:pointer;
 }
 .of-account-page #profile-panel #copy-player-id svg{
@@ -420,7 +420,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 .of-account-page #profile-panel .id-username-warning[hidden]{display:none}
 .of-account-page #profile-panel .id-username-verify{
   display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
-  min-width:76px;min-height:38px;padding:0 12px;border:1px solid rgba(217,164,65,.42);
+  min-width:76px;min-height:48px;padding:0 12px;border:1px solid rgba(217,164,65,.42);
   border-radius:999px;background:transparent;color:#e4bd76;font-size:.66rem;font-weight:650;
 }
 .of-account-page #profile-panel .id-profile-data{width:100%;min-width:0;margin:5px 0 0}
@@ -501,13 +501,13 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 .of-account-page #profile-panel .id-profile-inline-editor input,
 .of-account-page #profile-panel .id-profile-inline-editor select{
-  display:block;width:100%;min-width:0;min-height:46px;height:46px;margin:0;padding:0 13px;
+  display:block;width:100%;min-width:0;min-height:48px;height:48px;margin:0;padding:0 13px;
   border:1px solid var(--id-line);border-radius:8px;background:var(--id-surface);color:var(--id-text);
   font:500 .84rem/1.3 system-ui,sans-serif;
 }
 .of-account-page #profile-panel .id-profile-inline-save{
   display:inline-flex;align-items:center;justify-content:center;justify-self:start;
-  min-width:96px;min-height:42px;margin:2px 0 0;padding:0 16px;
+  min-width:96px;min-height:48px;margin:2px 0 0;padding:0 16px;
   border:1px solid var(--id-ochre);border-radius:999px;background:var(--id-ochre);
   color:#18130a;font-size:.68rem;font-weight:700;letter-spacing:0;text-transform:none;
 }
@@ -567,7 +567,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
     background:rgba(18,18,22,.96);box-shadow:0 8px 30px rgba(0,0,0,.4);backdrop-filter:blur(16px);
     transform:translateX(-50%);
   }
-  .of-account-page .id-mobile-tab{min-height:46px;gap:3px;border-radius:999px;font-size:.55rem}
+   .of-account-page .id-mobile-tab{min-height:52px;gap:3px;border-radius:999px;font-size:.55rem}
   .of-account-page .id-mobile-tab.is-active{background:rgba(217,164,65,.12);color:var(--id-ochre)}
   .of-account-page .id-mobile-tab svg{width:17px;height:17px}
   .of-account-page .id-confirm-bar{bottom:calc(68px + env(safe-area-inset-bottom));border-radius:18px}
