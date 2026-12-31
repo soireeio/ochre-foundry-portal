@@ -117,3 +117,20 @@ test("Profile showcase has honest empty states and never invents game cover art"
   assert.match(css, /avoid invented activity cover and online states/);
   assert.match(css, /\.id-showcase-activity \.activity-row:before[\s\S]*?display:none/);
 });
+
+
+test("Profile revision removes legacy stats and uses compact controls with explicit icon dimensions", async () => {
+  const js = await read("site/assets/ochre-id-redesign.js");
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(js, /realLevelSource/);
+  assert.match(js, /stats\.remove\(\)/);
+  assert.doesNotMatch(js, /<span class="id-avatar-pencil"/);
+  assert.match(js, /width="18" height="18"/);
+  assert.match(js, /id-profile-edit-button[\s\S]*?width="18" height="18"/);
+  assert.match(js, /M12 12a4 4 0 1 0 0-8/);
+  assert.match(css, /\.id-profile-edit-button[^}]*border-radius:999px/);
+  assert.match(css, /\.id-showcase-heading h3[^}]*font-size:17px/);
+  assert.match(css, /\.id-profile-banner[^}]*border-radius:14px/);
+  assert.match(css, /\.id-player-id-pill[^}]*display:flex/);
+  assert.match(css, /\.id-avatar-pencil\s*\{[^}]*display:none/);
+});
