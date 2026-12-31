@@ -366,9 +366,22 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const list = $("#friends-list");
     list.replaceChildren();
     if (!rows.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = copy("Henüz arkadaşın yok. OCH- oyuncu kimliğiyle arkadaş ekleyebilirsin.", "You have no friends yet. Add players using their OCH- ID.");
+      const empty = document.createElement("div");
+      empty.className = "empty-state id-friends-empty";
+      const mark = document.createElement("span");
+      mark.className = "id-friends-empty-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "♧";
+      const copyBlock = document.createElement("div");
+      copyBlock.className = "id-friends-empty-copy";
+      const title = document.createElement("strong");
+      title.textContent = copy("Henüz arkadaş bağlantısı yok", "No player connections yet");
+      const detail = document.createElement("p");
+      detail.textContent = copy("Gelen ve giden arkadaş isteklerin ile kabul ettiğin bağlantılar burada listelenecek.", "Incoming and outgoing requests, along with accepted connections, will appear here.");
+      const meta = document.createElement("small");
+      meta.textContent = "OCHRE SOCIAL / OYUNCU LİSTESİ";
+      copyBlock.append(title, detail, meta);
+      empty.append(mark, copyBlock);
       list.append(empty);
       return;
     }
@@ -1094,40 +1107,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     $("#game-password-form").reset();
     updatePasswordStrength();
     setStatus("#password-status", "Ochre ID parolan ayarlandı. Aynı giriş bilgileri ortak hesap sistemini kullanan oyunlarda geçerli olacak.", "Your Ochre ID password is set. The same credentials will work in games connected to the shared account system.");
-  });
-
-  $("#friend-search-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!currentUser) return showSignedOut();
-    const playerId = $("#friend-player-id").value.trim().toUpperCase();
-    if (!/^OCH-[A-F0-9]{10}$/.test(playerId)) {
-      setStatus("#friend-status", "Geçerli bir OCH- oyuncu kimliği gir.", "Enter a valid OCH- player ID.");
-      return;
-    }
-    setStatus("#friend-status", "Oyuncu aranıyor…", "Searching for player…");
-    const { data: target, error: searchError } = await client.from("ochre_profiles")
-      .select("user_id,player_id,display_name").eq("player_id", playerId).maybeSingle();
-    if (searchError || !target) {
-      setStatus("#friend-status", "Bu oyuncu kimliği bulunamadı.", "This player ID was not found.");
-      return;
-    }
-    if (target.user_id === currentUser.id) {
-      setStatus("#friend-status", "Kendini arkadaş olarak ekleyemezsin.", "You cannot add yourself as a friend.");
-      return;
-    }
-    const { error } = await client.from("ochre_friends").insert({ requester_id: currentUser.id, addressee_id: target.user_id });
-    if (error) {
-      setStatus("#friend-status", /duplicate|unique/i.test(error.message || "")
-        ? "Bu oyuncuyla zaten bekleyen veya kabul edilmiş bir bağlantın var."
-        : "Arkadaş isteği gönderilemedi. Lütfen tekrar dene.",
-        /duplicate|unique/i.test(error.message || "")
-        ? "A pending or accepted connection with this player already exists."
-        : "The friend request could not be sent. Please try again.");
-      return;
-    }
-    $("#friend-search-form").reset();
-    setStatus("#friend-status", "Arkadaş isteği gönderildi.", "Friend request sent.");
-    await refreshPassport();
   });
 
   $("#friends-list").addEventListener("click", async (event) => {
