@@ -997,3 +997,19 @@ Updated: 2026-12-29
 - No changes to `main`, production, Auth, Supabase schema/data, friend records, or other tabs' contents. Friends tab itself and existing friend list actions remain.
 
 - Final cleanup follow-up: removed the remaining obsolete `.friend-search-row`, `.id-showcase-friend-status`, and `.id-profile-invite` CSS rules. Updated all three account asset cache keys to `20261231-friends-cleanup-5`. Latest CSS commit `2852421b89344d9af0284b6f40858b7d5f13c2af`; latest HTML/cache commit `0e2154a9ea8bd35157f4d206383352487340d408`. Final in-memory regression harness re-run: 18/18 checks passed; JavaScript/test syntax checks passed; CSS braces balanced 638/638; no friend-search or profile-friends remnants remain in HTML/JS/CSS. Browser screenshot QA remains blocked by TinyFish wallet balance (-$0.28); no screenshot or preview deployment verification was produced.
+
+
+## 2026-12-31 — Ochre ID profile layout and MFA RLS correction
+- Branch: `feat/ochre-id-profile-aaa`; main and production were not changed.
+- Profile achievements: changed the showcase body from a narrow four-column grid to a full-width single-column flow. Achievement text now uses a horizontal icon / copy / status row; the empty catalogue message spans the full width.
+- Recent activity: the empty state now includes a compact three-field preview (game, platform, duration) with em dashes. This is explicitly an empty-state guide, not fabricated session data.
+- Avatar editor: changed the profile editor from a bottom-anchored sheet to a centered modal on desktop and mobile, with a bounded scroll area and rounded panel.
+- Diagnosed the player-profile warning from Supabase Postgres logs: `42501 permission denied for table mfa_factors`. The restrictive `require_aal2_for_mfa_enabled_users` policy directly queried `auth.mfa_factors`, but client roles must not receive direct access to that Auth table.
+- Added migration `20261231190000_fix_mfa_rls_factor_access.sql`: created `private.user_has_verified_mfa_factor()` as a narrowly scoped SECURITY DEFINER SQL function, fixed `search_path` to empty, checks only `auth.uid()`, returns only a boolean, revokes PUBLIC/anon execution, and grants execution only to authenticated. Updated the existing MFA policy on all eight affected player-data tables to use this helper. No direct SELECT grant on `auth.mfa_factors` was added.
+- Added migration `20261231190500_grant_profile_display_name_client_access.sql`: grants only column-level INSERT on `ochre_profiles.user_id` and UPDATE on `ochre_profiles.display_name` to authenticated. Existing own-profile RLS policies remain in force; no table-wide write grant was added.
+- Supabase migrations recorded as `fix_mfa_rls_factor_access` and `grant_profile_display_name_client_access` (versions `20261231183912`, `20261231184053`).
+- Database verification: authenticated role can execute the private MFA helper; anon/PUBLIC cannot; authenticated still cannot SELECT `auth.mfa_factors`; all eight MFA policies reference the helper and none directly query `auth.mfa_factors`. A rollback-only authenticated transaction successfully inserted a missing profile row and updated its display name. No new `permission denied for table mfa_factors` log entry appeared in the five-minute post-fix check.
+- Source verification: 16/16 custom static checks passed; redesign JS parses; regression test source parses; CSS braces balanced. The Node test runner itself was not executed.
+- Security advisor still reports three RLS-enabled server-only tables without client policies (`ochre_auth_handles`, `ochre_auth_rate_limits`, `ochre_recovery_codes`) and leaked-password protection disabled; these were not changed by this task.
+- Visual browser screenshot QA and Cloudflare preview deployment status remain unverified. Known preview URL: `https://feat-ochre-id-profile-aaa.ochre-foundry.pages.dev/account/`.
+- Latest feature branch commit: `2126469d675e08376236e6bee3802e7fc4db140e`.
