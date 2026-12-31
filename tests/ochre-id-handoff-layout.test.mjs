@@ -107,17 +107,16 @@ test("Profile is a player showcase and moves all account editing into a sheet", 
   assert.doesNotMatch(js, /OCHRE ID","Kimlik hesabı","AKTİF"/);
 });
 
-test("Profile showcase has honest empty states and never invents game cover art", async () => {
+test("Profile showcase has descriptive empty states and uses no invented game cover art", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
   const js = await read("site/assets/ochre-id-redesign.js");
-  assert.match(js, /Henüz gösterilecek başarım yok/);
-  assert.match(js, /Henüz kaydedilmiş oyun aktivitesi yok/);
-  assert.match(js, /Henüz arkadaş eklenmemiş/);
-  assert.match(js, /\.friend-state/);
-  assert.match(css, /avoid invented activity cover and online states/);
-  assert.match(css, /\.id-showcase-activity \.activity-row:before[\s\S]*?display:none/);
+  assert.match(js, /Henüz yayımlanmış başarım kataloğu yok/);
+  assert.match(js, /Henüz vitrine eklenmiş oyun yok/);
+  assert.match(js, /Oyun oturumların burada platform ve süre bilgileriyle görünür/);
+  assert.doesNotMatch(js, /cloneNode\\(true\\).*?game/i);
+  assert.match(css, /\\.id-profile-game-art/);
+  assert.match(css, /\\.id-profile-activity-empty/);
 });
-
 
 test("Profile revision removes legacy stats and uses compact controls with explicit icon dimensions", async () => {
   const js = await read("site/assets/ochre-id-redesign.js");
@@ -220,7 +219,7 @@ test("friends tab removes player search while retaining a full-width friends lis
   assert.doesNotMatch(html, /friend-search-form|friend-player-id|friend-status/);
   assert.doesNotMatch(js, /friend-search-form|friend-player-id/);
   assert.match(html, /id="friends-list"/);
-  assert.match(js, /Arkadaş listen burada görünecek/);
+  assert.match(js, /Henüz arkadaş bağlantısı yok/);
   assert.match(css, /#friends-panel \.friend-list\s*\{[^}]*width:100%/);
   assert.match(css, /#friends-panel \.friend-list \.empty-state/);
 });
