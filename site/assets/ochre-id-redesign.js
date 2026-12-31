@@ -57,8 +57,7 @@ const displayInput=$("#display-name");
 const profileStatus=$("#profile-status");
 const saveButton=$('button[type="submit"]',profileForm);
 let profileUser=document.documentElement.dataset.ochreUsername||"";
-let profileUserId=document.documentElement.dataset.ochreUserId||"guest";
-let currentCountry=safeGet("ochre-id-country",""),selectedCountry=currentCountry;
+let currentCountry=safeGet("ochre-id-country","");
 let savedName=displayInput?.value?.trim()||"";
 if(avatarNode){
  const button=make("button","id-avatar-button");
@@ -135,9 +134,9 @@ const makeRow=(key,label,description,status)=>{
 const avatarRow=makeRow("avatar","Avatarı Değiştir","Hazır simgelerden seç");
 const nameRow=makeRow("name","Görünen Ad",savedName||"Oyuncu adı");
 const countryRow=makeRow("country","Ülke","Ülke seçilmedi");
-const accountRow=makeRow("ochre-id","Ochre ID","Kimlik hesabı","AKTİF");
-const playRow=makeRow("ochre-play","Ochre Play","Oyun kütüphanesi","HAZIR");
-const cloudRow=makeRow("ochre-cloud","Ochre Cloud","Bulut kayıtları","PLANLANAN");
+makeRow("ochre-id","Ochre ID","Kimlik hesabı","AKTİF");
+makeRow("ochre-play","Ochre Play","Oyun kütüphanesi","HAZIR");
+makeRow("ochre-cloud","Ochre Cloud","Bulut kayıtları","PLANLANAN");
 const profileFormEditor=profileForm;
 let nameSaveConfirmed=false;
 if(profileFormEditor){
@@ -238,16 +237,17 @@ countrySelect.addEventListener("change",()=>{
  const next=countrySelect.value;
  if(next===currentCountry)return;
  showConfirm("Ülke değişikliği kaydedilsin?",()=>{
-  if(!safeSet("ochre-id-country",next)){profileStatus.textContent="Ülke tercihi bu cihazda saklanamadı.";countrySelect.value=currentCountry;hideConfirm();return;}
-  currentCountry=next;selectedCountry=next;updateCountrySummary();countryEditor.hidden=true;countryRow.trigger.setAttribute("aria-expanded","false");hideConfirm();
+  if(!safeSet("ochre-id-country",next)){if(dash)dash.textContent="Ülke tercihi bu cihazda saklanamadı.";countrySelect.value=currentCountry;hideConfirm();return;}
+  currentCountry=next;updateCountrySummary();countryEditor.hidden=true;countryRow.trigger.setAttribute("aria-expanded","false");hideConfirm();
  },()=>{
-  countrySelect.value=currentCountry;selectedCountry=currentCountry;countryEditor.hidden=true;countryRow.trigger.setAttribute("aria-expanded","false");hideConfirm();
+  countrySelect.value=currentCountry;countryEditor.hidden=true;countryRow.trigger.setAttribute("aria-expanded","false");hideConfirm();
  });
 });
 document.addEventListener("ochre-profile-saved",()=>{
  savedName=displayInput?.value?.trim()||"";updateNameSummary();
  profileFormEditor.hidden=true;saveButton.disabled=true;nameRow.trigger.setAttribute("aria-expanded","false");
 });
+document.addEventListener("ochre-profile-loaded",()=>{savedName=displayInput?.value?.trim()||"";updateNameSummary();if(saveButton)saveButton.disabled=true;});
 
 function activate(key){panels.forEach((p,k)=>{const active=k===key;p.hidden=!active;p.classList.toggle("is-active",active);const button=buttons.get(k);button?.setAttribute("aria-selected",String(active));if(button)button.tabIndex=active?0:-1;button?.classList.toggle("is-active",active);});passport.dataset.activeTab=key;if(passportTitle){passportTitle.textContent=document.documentElement.lang==="en"?"Profile":"Profil";passportTitle.hidden=key!=="profile";}syncMobile();}
 function moveTab(event,container){const current=event.target.closest("[data-tab]");if(!current)return;const keys=defs.map(item=>item[0]);let index=keys.indexOf(current.dataset.tab);if(event.key==="ArrowRight"||event.key==="ArrowDown")index=(index+1)%keys.length;else if(event.key==="ArrowLeft"||event.key==="ArrowUp")index=(index-1+keys.length)%keys.length;else if(event.key==="Home")index=0;else if(event.key==="End")index=keys.length-1;else return;event.preventDefault();const key=keys[index];activate(key);const target=container.querySelector('[data-tab="'+key+'"]');target?.focus();}
@@ -258,7 +258,7 @@ defs.forEach(([key])=>{const b=make("button","id-mobile-tab");b.type="button";b.
 function syncMobile(){mobile.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===passport.dataset.activeTab;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});}
 mobile.addEventListener("keydown",event=>moveTab(event,mobile));
 activate("profile");
-function onPassport(){mobile.hidden=passport.hidden;if(passport.hidden)return;profileUser=document.documentElement.dataset.ochreUsername||"";profileUserId=document.documentElement.dataset.ochreUserId||"guest";usernameNode.textContent=profileUser?"@"+profileUser:"";usernameNode.hidden=!profileUser;warningRow.hidden=Boolean(profileUser);currentCountry=safeGet("ochre-id-country","");selectedCountry=currentCountry;countrySelect.value=currentCountry;const input=$("#display-name");if(input?.value)savedName=input.value.trim();updateNameSummary();updateCountrySummary();if(saveButton)saveButton.disabled=true;profileFormEditor.hidden=true;countryEditor.hidden=true;nameRow.trigger.setAttribute("aria-expanded","false");countryRow.trigger.setAttribute("aria-expanded","false");renderAvatar(currentAvatar);syncProfileStats();}
+function onPassport(){mobile.hidden=passport.hidden;if(passport.hidden)return;profileUser=document.documentElement.dataset.ochreUsername||"";usernameNode.textContent=profileUser?"@"+profileUser:"";usernameNode.hidden=!profileUser;warningRow.hidden=Boolean(profileUser);currentCountry=safeGet("ochre-id-country","");selectedCountry=currentCountry;countrySelect.value=currentCountry;const input=$("#display-name");if(input?.value)savedName=input.value.trim();updateNameSummary();updateCountrySummary();if(saveButton)saveButton.disabled=true;profileFormEditor.hidden=true;countryEditor.hidden=true;nameRow.trigger.setAttribute("aria-expanded","false");countryRow.trigger.setAttribute("aria-expanded","false");renderAvatar(currentAvatar);syncProfileStats();}
 new MutationObserver(onPassport).observe(passport,{attributes:true,attributeFilter:["hidden"]});if(!passport.hidden)onPassport();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!modal.hidden)closeAvatar();if(!gameModal.hidden)gameModal.hidden=true;}});
 
