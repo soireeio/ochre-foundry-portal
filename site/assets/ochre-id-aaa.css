@@ -623,8 +623,8 @@
  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;margin-left:auto;padding:0 12px;
  border:1px solid rgba(217,164,65,.35);border-radius:999px;background:#1a1918;color:var(--id-text);font-size:11px;font-weight:650;
 }
-.of-account-page #passport-panel #id-profile-edit-button svg{width:15px;height:15px;fill:none;stroke:var(--id-ochre);stroke-width:1.5}
-.of-account-page #passport-panel #id-profile-edit-button span{white-space:nowrap}
+.of-account-page #passport-panel .id-profile-edit-button svg{width:15px;height:15px;fill:none;stroke:var(--id-ochre);stroke-width:1.5}
+.of-account-page #passport-panel .id-profile-edit-button span{white-space:nowrap}
 .of-account-page #profile-panel .id-profile-edit-modal[hidden],
 .of-account-page #id-profile-edit-modal[hidden]{display:none!important}
 .of-account-page #id-profile-edit-modal{position:fixed;z-index:1900;inset:0;display:grid;align-items:end;justify-items:center}
@@ -649,7 +649,7 @@
 .of-account-page.id-profile-sheet-open{overflow:hidden}
 @media(max-width:760px){
  .of-account-page #passport-panel .passport-top{min-height:58px;padding:8px 12px}
- .of-account-page #passport-panel #id-profile-edit-button{min-height:34px;padding:0 10px;font-size:10px}
+ .of-account-page #passport-panel .id-profile-edit-button{min-height:34px;padding:0 10px;font-size:10px}
  .of-account-page #profile-panel .id-profile-hero{height:174px;min-height:174px}
  .of-account-page #profile-panel .id-profile-banner{height:96px}
  .of-account-page #profile-panel .id-avatar-button{left:13px;top:54px;width:84px;height:84px;min-width:84px;min-height:84px}
@@ -776,7 +776,7 @@
 .of-account-page #profile-panel .id-avatar-pencil{display:none!important}
 .of-account-page #profile-panel .identity-copy{left:108px;right:0;bottom:8px;gap:3px;overflow:visible}
 .of-account-page #profile-panel #passport-player-name{width:auto;max-width:100%;font-size:21px}
-.of-account-page #profile-panel #id-profile-name-row{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0}
+.of-account-page #profile-panel .id-profile-name-row{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0}
 .of-account-page #profile-panel .id-player-id-pill{display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;max-width:100%;color:#96969E;font-size:11px}
 .of-account-page #profile-panel #player-id{flex:1 1 auto;min-width:0;max-width:none;overflow:visible;white-space:normal;overflow-wrap:anywhere;color:#96969E;font:500 11px/1.2 system-ui,sans-serif;text-overflow:clip}
 .of-account-page #profile-panel #copy-player-id{flex:0 0 20px;width:20px;min-width:20px;height:20px;min-height:20px;border:0;border-radius:50%;background:transparent}
@@ -786,10 +786,10 @@
 .of-account-page #profile-panel .id-profile-level{margin:0 0 18px}
 .of-account-page #profile-panel .id-profile-level-head{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#96969E;font-size:12px}
 .of-account-page #profile-panel .id-profile-level-head strong{color:#EDEDEF;font-size:13px}
-.of-account-page #profile-panel .id-profile-level-head #id-profile-level-value{color:#D9A441;font-weight:700}
+.of-account-page #profile-panel .id-profile-level-head .id-profile-level-value{color:#D9A441;font-weight:700}
 .of-account-page #profile-panel .id-profile-xp-value{margin-left:auto;color:#96969E}
-.of-account-page #profile-panel #id-profile-xp-track{height:6px;overflow:hidden;border-radius:999px;background:#20232A}
-.of-account-page #profile-panel #id-profile-xp-fill{display:block;width:0;height:100%;border-radius:999px;background:#D9A441}
+.of-account-page #profile-panel .id-profile-xp-track{height:6px;overflow:hidden;border-radius:999px;background:#20232A}
+.of-account-page #profile-panel .id-profile-xp-fill{display:block;width:0;height:100%;border-radius:999px;background:#D9A441}
 .of-account-page #profile-panel .id-profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid #2E313A}
 .of-account-page #profile-panel .id-profile-stat{display:flex;min-width:0;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .of-account-page #profile-panel .id-profile-stat-value{display:block;max-width:100%;overflow:hidden;color:#EDEDEF;font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums;text-overflow:ellipsis;white-space:nowrap}
@@ -823,3 +823,5 @@
  .of-account-page #profile-panel .id-profile-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
  .of-account-page #profile-panel .id-profile-stat-label{font-size:9px;letter-spacing:0}
 }
+
+.of-account-page #passport-panel .passport-top:has(#passport-title[hidden]) .id-profile-edit-button{display:none!important}
