@@ -671,3 +671,22 @@
  .of-account-page #profile-panel .identity-copy{left:106px;right:8px}
  .of-account-page #profile-panel #passport-player-name{font-size:18px}
 }
+
+/* Data-honest showcase refinements: no synthetic game cover or online presence. */
+.of-account-page #profile-panel .id-showcase-activity .activity-row:before,
+.of-account-page #profile-panel .id-showcase-activity [data-activity]:before{display:none;content:none}
+.of-account-page #profile-panel .id-showcase-activity .activity-row,
+.of-account-page #profile-panel .id-showcase-activity [data-activity]{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-height:0;padding:12px 14px}
+.of-account-page #profile-panel .id-showcase-activity .activity-row strong,
+.of-account-page #profile-panel .id-showcase-activity [data-activity] strong{color:var(--id-text);font-size:13px}
+.of-account-page #profile-panel .id-showcase-activity .activity-row span,
+.of-account-page #profile-panel .id-showcase-activity [data-activity] span,
+.of-account-page #profile-panel .id-showcase-activity .activity-row small,
+.of-account-page #profile-panel .id-showcase-activity [data-activity] small{color:var(--id-muted);font-size:10px}
+.of-account-page #profile-panel .id-showcase-friend-avatar{
+ position:relative;display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+ border:1px solid rgba(255,255,255,.12);border-radius:50%;background:#20232a;color:#d9d9dd;font-size:13px;font-weight:650;
+}
+.of-account-page #profile-panel .id-showcase-friend-status{
+ position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border:2px solid #101014;border-radius:50%;background:#777982;
+}
