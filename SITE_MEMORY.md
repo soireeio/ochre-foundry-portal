@@ -1108,3 +1108,5 @@ Updated: 2026-12-29
 - Harmonized the existing password, MFA, recovery-code, email and session-control surfaces with the same copper/paper/charcoal system. Added a coordinated light-theme palette and refined narrow-screen stacking, focus-visible states, and reduced-motion handling.
 - Updated only the Security CSS asset, its cache key, Security regression assertions, and this memory file. No Auth handlers, Supabase, backend, other account tabs, main branch, production or deployment workflow were changed.
 - Browser screenshot QA, Node test execution and Cloudflare preview deployment remain unverified; no deployment or Actions workflow was started.
+
+- Final palette check: aligned the dashboard's central charcoal stop directly to the shared site background token (#090a0b); the stylesheet cache key remains 20270101-security-aaa-3 for this unreleased revision.
