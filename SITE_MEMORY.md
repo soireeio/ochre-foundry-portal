@@ -938,3 +938,11 @@ Updated: 2026-12-29
 - Commitler: test RED `dcf4db2`; JS `551e12d`, `05e65d5`, `4651b47`; CSS `edaff4c`; test düzeltmeleri `9d14b24`, `d76040d`, `554b8f5`; HTML asset cache `0ac4e09`.
 
 - Son doğrulama: Cloudflare Pages branch preview HTML ve cache-bust edilmiş JS/CSS asset URL'leri TinyFish fetch ile açıldı; yeni cache anahtarı `20261231-profile-cleanup-1`, kişi ikon yolu, 96px yuvarlak banner, kompakt hap ve gizli istatistik veri kaynağı sunuluyor. Gerçek oturum açılmış profil ekranı screenshot QA hâlâ yok; preview fetch oturumsuz HTML'i gösteriyor ve önceki browser otomasyon aracı bakiye hatası vermişti. Tam test suite çalıştırılmadı. `main`/production'a deploy veya commit yok.
+
+## 2026-12-31 — Ochre ID supplied design / Step 1: shell + Profile
+- Kullanıcı dört parçalı tasarım referansını tamamladı ve yalnızca Adım 1 (kabuk + Profil) uygulanmasını istedi. Renkler ve ölçüler kullanıcı referansındaki değerlerle eşlendi; diğer sekmelerin içeriklerine dokunulmadı.
+- site/assets/ochre-id-redesign.js: Profil vitrini, gerçek DOM/Supabase kaynaklarından dört istatistik, gerçek seviye ve XP metni, mevcut başarım kayıtlarından kazanılmış/kilitli rozet yuvaları, mevcut oyun kataloğundan oyun satırı ve Arkadaşlar sekmesine yönlenen davet yüzeyi olarak düzenlendi. Profili Düzenle formu mevcut sheet içinde kaldı. Auth/Supabase sorguları ve işlem handler'ları değiştirilmedi.
+- site/assets/ochre-id-aaa.css: kullanıcı paleti, 430px mobil içerik sınırı, 20px yatay boşluk, 110px alt güvenlik boşluğu, sabit alt navigasyon, 96px banner, 84px taşan avatar, dört sütun istatistik ve referanstaki yatay hap/kart stilleri eklendi. XP yüzdesi için doğrulanmış eşik bulunmadığından doluluk yüzdesi uydurulmadı; gerçek XP metni gösterilir.
+- site/account/index.html: yalnız stylesheet cache anahtarı yenilendi.
+- Commitler: JS a8061daad5e8d50eba7b7c26ca8bbf14379d10c1; CSS 666528c881dcb6a4e1497d5eb3f734b3c8053cab; HTML fd53cba06af55721667485642230a7398ed662bc; son CSS düzeltmesi ve SVG ölçü normalizasyonu bu kayda ekleniyor.
+- Test paketi ve giriş yapılmış profil ekranı screenshot QA henüz tamamlanmadı. Cloudflare preview asset doğrulaması bekleniyor. main, production, diğer sekmeler ve hesap backend'i değiştirilmedi.
