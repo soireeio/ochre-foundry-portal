@@ -72,7 +72,7 @@ test("motion is short, compositor-friendly, and respects reduced-motion", async 
 });
 
 
-test("Step 1 uses the requested palette, compact PDF profile geometry, and profile-only heading", async () => {
+test("Step 1 palette and profile-only heading remain intact after the showcase revision", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
   const js = await read("site/assets/ochre-id-redesign.js");
   assert.match(css, /--id-bg:#101014/);
