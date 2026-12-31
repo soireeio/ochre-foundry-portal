@@ -472,8 +472,6 @@
   .of-account-page #games-panel .game-card,
   .of-account-page #games-panel .license-card{padding-top:10px;padding-bottom:11px}
   .of-account-page #games-panel #games-list .id-game-cover{height:72px}
-  .of-account-page #friends-panel .friend-search-row{grid-template-columns:minmax(0,1fr) 112px;gap:6px}
-  .of-account-page #friends-panel .friend-search-row .button{padding:0 6px;font-size:10px}
   .of-account-page #passport-panel .account-data-tools{align-items:flex-start;flex-direction:column}
   .of-account-page #passport-panel .account-data-tools .button{width:100%}
   .of-account-page .id-mobile-nav{
@@ -510,8 +508,6 @@
   .of-account-page #profile-panel .identity-copy{left:68px;right:8px}
   .of-account-page #profile-panel #passport-player-name{font-size:15px}
   .of-account-page #profile-panel .id-player-status{display:none}
-  .of-account-page #friends-panel .friend-search-row{grid-template-columns:1fr}
-  .of-account-page #friends-panel .friend-search-row .button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   .of-account-page #passport-panel .id-tab-panel,
