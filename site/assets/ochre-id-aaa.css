@@ -2346,3 +2346,6 @@ body.of-theme-light.of-account-page #security-panel #mfa-secret{color:#77572b;ba
  .of-account-page #security-panel .id-security-command *::before,
  .of-account-page #security-panel .id-security-command *::after{transition:none!important;animation:none!important}
 }
+
+/* Remove legacy accent bars from the old telemetry card treatment. */
+.of-account-page #security-panel .security-signal-matrix .id-security-readout::before{content:none!important}

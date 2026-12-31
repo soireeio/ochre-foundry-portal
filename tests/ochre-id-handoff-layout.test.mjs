@@ -278,6 +278,7 @@ test("Ochre security dashboard uses warm brand styling, truthful telemetry and a
   assert.match(html, /SECURITY CONTROL MATRIX/);
   assert.match(js, /mfaValue\.dataset\.state=data\.mfaEnabled\?"secure":"attention"/);
   assert.match(js, /!data\.mfaAvailable\?"partial"/);
+  assert.match(css, /security-signal-matrix \.id-security-readout::before\{content:none!important\}/);
   assert.match(js, /aria-valuetext/);
   assert.match(js, /PARTIAL VISIBILITY/);
   assert.match(css, /security-ochre-operations/);
