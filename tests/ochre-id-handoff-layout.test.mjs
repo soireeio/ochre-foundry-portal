@@ -268,18 +268,24 @@ test("Security command center renders only authenticated telemetry and clearly s
 });
 
 
-test("Trellix-inspired security dashboard uses only real account telemetry", async () => {
+
+test("Ochre security dashboard uses warm brand styling, truthful telemetry and accessible responsive controls", async () => {
   const html = await read("site/account/index.html");
   const js = await read("site/assets/ochre-id-redesign.js");
   const css = await read("site/assets/ochre-id-aaa.css");
   assert.doesNotMatch(html, /id-security-gauge/);
-  assert.match(html, /IDENTITY AUTHENTICATION SIGNALS/);
-  assert.match(js, /gauge\.style\.setProperty\("--coverage"/);
-  assert.match(js, /id-security-coverage-percent/);
-  assert.match(css, /\.id-security-gauge\s*\{/);
-  assert.match(css, /grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
+  assert.match(html, /id-security-coverage-summary/);
+  assert.match(html, /SECURITY CONTROL MATRIX/);
+  assert.match(js, /mfaValue\.dataset\.state=data\.mfaEnabled\?"secure":"attention"/);
+  assert.match(js, /!data\.mfaAvailable\?"partial"/);
+  assert.match(js, /aria-valuetext/);
+  assert.match(js, /PARTIAL VISIBILITY/);
+  assert.match(css, /security-ochre-operations/);
+  assert.match(css, /#c49a58/);
+  assert.match(css, /security-signal-matrix/);
+  assert.match(css, /body\.of-theme-light\.of-account-page #security-panel/);
   assert.match(css, /@media\(max-width:620px\)/);
-  assert.match(css, /prefers-reduced-motion:reduce/);\n  assert.match(js, /PARTIAL VISIBILITY/);\n  assert.match(js, /aria-valuetext/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(css.slice(css.lastIndexOf("security-ochre-operations")), /#(?:1677c8|39c2ee|39b9ee|57b9f4)/i);
   assert.doesNotMatch(js, /activeDeviceCount|threatCount|failedLoginCount|ipAddress|attackMap/i);
 });
-\n\ntest("security interface uses Ochre graphite and brass styling with truthful partial telemetry states", async () => {\n  const html = await read("site/account/index.html");\n  const js = await read("site/assets/ochre-id-redesign.js");\n  const css = await read("site/assets/ochre-id-aaa.css");\n  assert.match(html, /id-security-coverage-summary/);\n  assert.match(html, /SECURITY CONTROL MATRIX/);\n  assert.match(js, /data\\.mfaAvailable\\?\\(data\\.mfaEnabled\\?"secure":"attention"\\):"unknown"/);\n  assert.match(js, /data\\.mfaAvailable\\?"clear":"partial"/);\n  assert.match(css, /security-ochre-operations/);\n  assert.match(css, /body\\.of-theme-light\\.of-account-page #security-panel/);\n  assert.match(css, /:focus-visible/);\n});\n
