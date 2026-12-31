@@ -296,31 +296,51 @@ const countrySelect=make("select","id-country-select");countrySelect.id="id-coun
 countrySelect.innerHTML='<option value="">Ülke seçilmedi</option>'+Object.entries(countryNames).sort((a,b)=>a[1].localeCompare(b[1],countryLocale)).map(([code,label])=>'<option value="'+code+'">'+label+"</option>").join("");
 const countryEditor=make("div","id-profile-inline-editor id-country-editor");countryEditor.hidden=false;const countryLabel=make("label","","Ülke");countryLabel.htmlFor="id-country-select";countryEditor.append(countryLabel,countrySelect);
 const profileView=make("div","id-profile-showcase");
-const metricBar=make("div","id-profile-metrics");
-const levelPill=make("div","id-profile-pill"),achievementPill=make("div","id-profile-pill"),friendPill=make("div","id-profile-pill");
-const metricValue=(pill,label)=>{const value=make("strong","id-profile-pill-value","—"),caption=make("span","id-profile-pill-label",label);pill.append(value,caption);return value;};
-const levelMetric=metricValue(levelPill,"SEVİYE"),achievementMetric=metricValue(achievementPill,"BAŞARIM"),friendMetric=metricValue(friendPill,"ARKADAŞ");
-metricBar.append(levelPill,achievementPill,friendPill);
-const makeShowcase=(key,title,icon)=>{const section=make("section","id-showcase-section id-showcase-"+key),heading=make("div","id-showcase-heading"),glyph=make("span","id-showcase-glyph",icon),body=make("div","id-showcase-content");glyph.setAttribute("aria-hidden","true");heading.append(glyph,make("h3","",title));section.append(heading,body);profileView.append(section);return body;};
-const achievementShow=makeShowcase("achievements","Vitrin","✧"),activityShow=makeShowcase("activity","Son Aktivite","◷"),friendsShow=makeShowcase("friends","Arkadaşlar","♧");
-const emptyState=(target,icon,message)=>{const empty=make("div","id-showcase-empty"),symbol=make("span","id-showcase-empty-icon",icon);symbol.setAttribute("aria-hidden","true");empty.append(symbol,make("span","",message));target.replaceChildren(empty);};
-const sourceLists={achievements:achievements?.querySelector("#achievements-list"),activity:history?.querySelector("#activity-list"),friends:friends?.querySelector("#friends-list")};
-const selectors={achievements:".achievement-row.unlocked,.achievement-item.unlocked,[data-achievement].unlocked",activity:".activity-row,[data-activity]",friends:".friend-row,[data-friend]"};
-const copyRealItems=(target,source,kind,message)=>{if(!source){emptyState(target,"◇",message);return;}const rows=Array.from(source.children).filter(node=>node.matches(selectors[kind])&&(kind!=="friends"||/^(ARKADAŞ|FRIEND)$/i.test(node.querySelector(".friend-state")?.textContent?.trim()||"")));if(!rows.length){emptyState(target,kind==="achievements"?"✧":kind==="activity"?"◷":"♧",message);return;}target.replaceChildren();rows.slice(0,kind==="friends"?10:kind==="achievements"?8:1).forEach(row=>{
- if(kind==="friends"){
-  const name=row.querySelector(".friend-identity strong")?.textContent?.trim()||"";
-  const avatar=make("div","id-showcase-friend-avatar",Array.from(name).slice(0,1).join("").toLocaleUpperCase()||"•");
-  avatar.setAttribute("role","img");avatar.setAttribute("aria-label",name+" — çevrimiçi durumu bilinmiyor");
-  const dot=make("span","id-showcase-friend-status");dot.setAttribute("aria-hidden","true");avatar.append(dot);target.append(avatar);return;
- }
- const clone=row.cloneNode(true);clone.removeAttribute("id");target.append(clone);
-});};
-const refreshShowcase=()=>{const levelSource=realLevelSource,levelAvailable=levelSource?.dataset.available==="true";levelMetric.textContent=levelAvailable?(levelSource.textContent.trim().replace(/^Lv\.?\s*/i,"")||"—"):"—";const count=(kind)=>sourceLists[kind]?Array.from(sourceLists[kind].children).filter(node=>node.matches(selectors[kind])&&(kind!=="friends"||/^(ARKADAŞ|FRIEND)$/i.test(node.querySelector(".friend-state")?.textContent?.trim()||""))).length:0;achievementMetric.textContent=String(count("achievements"));friendMetric.textContent=String(count("friends"));copyRealItems(achievementShow,sourceLists.achievements,"achievements","Henüz gösterilecek başarım yok.");copyRealItems(activityShow,sourceLists.activity,"activity","Henüz kaydedilmiş oyun aktivitesi yok.");copyRealItems(friendsShow,sourceLists.friends,"friends","Henüz arkadaş eklenmemiş.");};
-refreshShowcase();
-Object.values(sourceLists).filter(Boolean).forEach(source=>new MutationObserver(refreshShowcase).observe(source,{childList:true,subtree:true,characterData:true,attributes:true}));
-if(realLevelSource)new MutationObserver(refreshShowcase).observe(realLevelSource,{characterData:true,attributes:true,childList:true});
-const editButton=make("button","id-profile-edit-button");editButton.type="button";editButton.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8 4 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Profili Düzenle</span>';
-if(top)top.append(editButton);
+const levelBlock=make("section","id-profile-level");
+const levelHead=make("div","id-profile-level-head");
+const levelLabel=make("strong","","SEVİYE");
+const levelValue=make("span","id-profile-level-value","—");
+const xpValue=make("span","id-profile-xp-value","—");
+levelHead.append(levelLabel,levelValue,xpValue);
+const xpTrack=make("div","id-profile-xp-track");
+const xpFill=make("span","id-profile-xp-fill");
+xpTrack.append(xpFill);levelBlock.append(levelHead,xpTrack);
+const statsBar=make("div","id-profile-stats");
+const statSources=[["games","Oyun","#stat-games"],["achievements","Başarım","#stat-achievements"],["playtime","Oyun Süresi","#stat-playtime"],["friends","Arkadaş","#stat-friends"]];
+const statNodes=statSources.map(([key,label,selector])=>{const cell=make("div","id-profile-stat");const value=make("strong","id-profile-stat-value","—");const caption=make("span","id-profile-stat-label",label);cell.append(value,caption);statsBar.append(cell);return {key,selector,value};});
+const showcase=make("div","id-profile-showcase");
+const makeShowcase=(key,title,icon)=>{const section=make("section","id-showcase-section id-showcase-"+key),heading=make("div","id-showcase-heading"),glyph=make("span","id-showcase-glyph",icon),body=make("div","id-showcase-content");glyph.setAttribute("aria-hidden","true");heading.append(glyph,make("h3","",title));section.append(heading,body);showcase.append(section);return body;};
+const achievementShow=makeShowcase("achievements","Vitrin","✧");
+const gamesShow=makeShowcase("games","Oyunlarım","◈");
+const friendsShow=makeShowcase("friends","Arkadaşlar","♧");
+const achievementSource=achievements?.querySelector("#achievements-list");
+const activitySource=history?.querySelector("#activity-list");
+const gameSource=games?.querySelector("#games-list");
+const friendSource=friends?.querySelector("#friends-list");
+const updateProfileShowcase=()=>{
+ const levelAvailable=realLevelSource?.dataset.available==="true";
+ levelValue.textContent=levelAvailable?(realLevelSource.textContent.trim().replace(/^Lv\\.?\\s*/i,"")||"—"):"—";
+ const xpText=$("#stat-xp",stats||passport)?.textContent?.trim()||"";
+ xpValue.textContent=xpText&&xpText!=="0 XP"?xpText:"—";
+ xpFill.style.width="0%";
+ statNodes.forEach(item=>{const source=$(item.selector,stats||passport);if(item.key==="friends"){item.value.textContent=String(friendSource?.querySelectorAll(".friend-row,[data-friend]").length||0);}else item.value.textContent=source?.textContent?.trim()||"—";});
+ const achievementsRows=achievementSource?Array.from(achievementSource.children).filter(row=>row.matches(".achievement-row,.achievement-item,[data-achievement]")):[];
+ achievementShow.replaceChildren();
+ achievementsRows.slice(0,8).forEach(row=>{const earned=row.classList.contains("unlocked")||row.dataset.unlocked==="true";const slot=make("div","id-profile-badge"+(earned?" earned":" locked"));slot.title=row.querySelector("strong,h4,.achievement-name")?.textContent?.trim()||row.getAttribute("aria-label")||"Başarım";slot.setAttribute("aria-label",slot.title+(earned?" — kazanıldı":" — kilitli"));const sourceIcon=row.querySelector("svg");if(sourceIcon){const icon=sourceIcon.cloneNode(true);icon.setAttribute("width","22");icon.setAttribute("height","22");slot.append(icon);}else slot.textContent=earned?"✧":"⌑";achievementShow.append(slot);});
+ const game=gameSource?.querySelector(".game-card");
+ gamesShow.replaceChildren();
+ if(game){const card=make("div","id-profile-game-card"),cover=game.querySelector(".id-game-cover,.game-cover,img");if(cover){const visual=cover.cloneNode(true);visual.setAttribute("aria-hidden","true");card.append(visual);}const copy=make("div","id-profile-game-copy");const title=game.querySelector("h3,h4,strong")?.textContent?.trim()||"Kokvara Oath";const meta=game.querySelector("p,.game-platform,.game-state")?.textContent?.trim()||"Geliştirme aşamasında";copy.append(make("strong","",title),make("span","",meta));card.append(copy);gamesShow.append(card);}
+ const invite=make("div","id-profile-invite"),inviteCopy=make("div","id-profile-invite-copy");inviteCopy.append(make("strong","","Arkadaşlarını bul"),make("span","","Oyuncu kimliğiyle arkadaş ekle."));const inviteButton=make("button","id-profile-invite-button","Arkadaş bul");inviteButton.type="button";inviteButton.addEventListener("click",()=>document.querySelector('.id-tab-button[data-tab="friends"]')?.click());invite.append(inviteCopy,inviteButton);friendsShow.replaceChildren(invite);
+};
+const nameRow=make("div","id-profile-name-row");
+if(playerName)nameRow.append(playerName);
+const idPill=make("div","id-player-id-pill");
+if(playerId&&copyId){idPill.append(playerId,copyId);copyId.setAttribute("aria-label","Ochre ID kopyala");}
+if(identityCopy){usernameNode.textContent=profileUser?"@"+profileUser:"@—";countryNode.textContent="";identityCopy.replaceChildren(nameRow,idPill,usernameNode);}
+const editButton=make("button","id-profile-edit-button");
+editButton.type="button";
+editButton.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8 4 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Profili Düzenle</span>';
+if(top){top.replaceChildren(passportTitle,editButton);}
 const profileSheet=make("div","id-profile-edit-modal");profileSheet.hidden=true;profileSheet.setAttribute("role","dialog");profileSheet.setAttribute("aria-modal","true");profileSheet.setAttribute("aria-labelledby","id-profile-edit-title");
 profileSheet.innerHTML='<button class="id-profile-edit-backdrop" type="button" data-profile-edit-close aria-label="Kapat"></button><section class="id-profile-edit-sheet"><header class="id-profile-edit-head"><div><span>OCHRE ID / PROFİL</span><h2 id="id-profile-edit-title">Profili Düzenle</h2></div><button type="button" class="id-profile-edit-close" data-profile-edit-close aria-label="Kapat">×</button></header><div class="id-profile-edit-content"><div class="id-profile-edit-avatar"><span>Avatar</span><button type="button" id="id-sheet-avatar">Avatarı Değiştir <span aria-hidden="true">›</span></button></div><div class="id-profile-edit-name"><span>Görünen Ad</span></div><div class="id-profile-edit-country"><span>Ülke</span></div><div class="id-profile-edit-logout"></div></div></section>';
 document.body.append(profileSheet);
@@ -333,12 +353,11 @@ $("#id-sheet-avatar",profileSheet).addEventListener("click",()=>{closeProfileShe
 editButton.addEventListener("click",openProfileSheet);
 profileSheet.querySelectorAll("[data-profile-edit-close]").forEach(button=>button.addEventListener("click",closeProfileSheet));
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!profileSheet.hidden)closeProfileSheet();});
-const idPill=make("div","id-player-id-pill");
-if(playerId&&copyId){idPill.append(playerId,copyId);copyId.setAttribute("aria-label","Ochre ID kopyala");}
-if(identity){identity.append(idPill);}
-const profileHeader=make("div","id-profile-header");profileHeader.append(identity,metricBar);
-if(identityCopy){usernameNode.textContent=profileUser?"@"+profileUser:"@—";countryNode.textContent="";identityCopy.replaceChildren(playerName,usernameNode,countryNode);}
-if(profile){profile.append(profileHeader,profileView);}
+const profileHeader=make("div","id-profile-header");profileHeader.append(identity,levelBlock,statsBar);
+if(profile){profile.append(profileHeader,showcase);}
+updateProfileShowcase();
+[achievementSource,gameSource,friendSource].filter(Boolean).forEach(source=>new MutationObserver(updateProfileShowcase).observe(source,{childList:true,subtree:true,characterData:true,attributes:true}));
+if(realLevelSource)new MutationObserver(updateProfileShowcase).observe(realLevelSource,{characterData:true,attributes:true,childList:true});
 const updateCountryFlag=()=>{countryNode.textContent=countrySelect.value?flagFor(countrySelect.value):"";};
 const updateCountrySummary=updateCountryFlag;
 const updateNameSummary=()=>{if(playerName&&displayInput?.value?.trim())playerName.textContent=displayInput.value.trim();};
