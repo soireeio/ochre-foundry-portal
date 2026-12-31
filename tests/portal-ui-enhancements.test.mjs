@@ -263,6 +263,7 @@ test("Ochre ID profile follows the supplied PDF hierarchy and actions", async ()
   assert.match(ui, /makeRow\("ochre-play","Ochre Play"/);
   assert.match(ui, /makeRow\("ochre-cloud","Ochre Cloud"/);
   assert.match(ui, /showConfirm\("Ülke değişikliği kaydedilsin\?"/);
+  assert.match(ui, /showConfirm\("Görünen ad değişikliği kaydedilsin\?"/);
   assert.match(ui, /ochre-profile-saved/);
   assert.match(ui, /oldSteps\?\.remove\(\)/);
   assert.match(css, /#profile-panel \.id-profile-banner/);
@@ -345,7 +346,7 @@ test("Ochre ID profile uses the PDF's open rows, banner and separated level trac
   const auth = await read("../site/assets/ochre-id.js");
   assert.equal((css.match(/\.id-profile-hero\s*\{/g) || []).length, 1);
   assert.doesNotMatch(css, /id-stat-capsule|id-profile-edit-form|id-profile-bio-input/);
-  assert.match(css, /#profile-panel \.id-profile-banner\{[^}]*height:86px/);
+  assert.match(css, /#profile-panel \.id-profile-banner\{[^}]*height:clamp\(76px,9vw,86px\)/);
   assert.match(css, /#profile-panel \.id-avatar-button\{[^}]*border-radius:50%/);
   assert.match(css, /#profile-panel \.id-player-id-row\{[^}]*border-radius:0/);
   assert.match(css, /#profile-panel \.id-xp-track\{[^}]*overflow:hidden/);
