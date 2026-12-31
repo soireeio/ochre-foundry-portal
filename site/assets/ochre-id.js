@@ -173,6 +173,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   function showSignedOut() {
     activeUserId = null;
     currentUser = null;
+    delete document.documentElement.dataset.ochreUserId;
+    delete document.documentElement.dataset.ochreUsername;
     $("#auth-panel").hidden = false;
     $("#passport-panel").hidden = true;
     $("#auth-form").reset();
@@ -198,14 +200,19 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   }
 
   async function refreshMfaStatus() {
-    if (!currentUser) return;
+    if (!currentUser) return { available: false, verifiedCount: 0 };
     const { data, error } = await client.auth.mfa.listFactors();
-    if (error) { $("#mfa-state").textContent = copy("DURUM ALINAMADI", "STATUS UNAVAILABLE"); setStatus("#mfa-status", "Güvenlik durumu alınamadı.", "Could not load security status."); return; }
+    if (error) {
+      $("#mfa-state").textContent = copy("DURUM ALINAMADI", "STATUS UNAVAILABLE");
+      setStatus("#mfa-status", "Güvenlik durumu alınamadı.", "Could not load security status.");
+      return { available: false, verifiedCount: 0 };
+    }
     const factors = (data.totp || []).filter((factor) => factor.status === "verified");
     $("#mfa-state").textContent = factors.length ? copy("ETKİN", "ENABLED") : copy("KAPALI", "OFF");
     $("#mfa-state").classList.toggle("enabled", factors.length > 0);
     $("#mfa-enroll").hidden = factors.length > 0;
     $("#mfa-remove").hidden = factors.length === 0;
+    return { available: true, verifiedCount: factors.length };
   }
 
   function showMfaBlocked(tr, en) {
@@ -364,9 +371,22 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const list = $("#friends-list");
     list.replaceChildren();
     if (!rows.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = copy("Henüz arkadaşın yok. OCH- oyuncu kimliğiyle arkadaş ekleyebilirsin.", "You have no friends yet. Add players using their OCH- ID.");
+      const empty = document.createElement("div");
+      empty.className = "empty-state id-friends-empty";
+      const mark = document.createElement("span");
+      mark.className = "id-friends-empty-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "♧";
+      const copyBlock = document.createElement("div");
+      copyBlock.className = "id-friends-empty-copy";
+      const title = document.createElement("strong");
+      title.textContent = copy("Henüz arkadaş bağlantısı yok", "No player connections yet");
+      const detail = document.createElement("p");
+      detail.textContent = copy("Gelen ve giden arkadaş isteklerin ile kabul ettiğin bağlantılar burada listelenecek.", "Incoming and outgoing requests, along with accepted connections, will appear here.");
+      const meta = document.createElement("small");
+      meta.textContent = "OCHRE SOCIAL / OYUNCU LİSTESİ";
+      copyBlock.append(title, detail, meta);
+      empty.append(mark, copyBlock);
       list.append(empty);
       return;
     }
@@ -424,12 +444,14 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       empty.className = "empty-state";
       empty.textContent = copy("Oyunlara ait resmî başarım kataloğu henüz yayımlanmadı.", "The official achievement catalogue has not been published yet.");
       list.append(empty);
-      $("#stat-achievements").textContent = "0";
+      $("#stat-achievements").textContent = "—";
+      $("#stat-achievements").dataset.available = "false";
       return;
     }
     const unlocked = new Map(unlocks.map((item) => [item.game_id + ":" + item.achievement_key, item]));
     const verifiedCount = unlocks.filter((item) => item.verification_status === "server_verified").length;
     $("#stat-achievements").textContent = String(verifiedCount);
+    $("#stat-achievements").dataset.available = "true";
     catalogue.forEach((achievement) => {
       const unlock = unlocked.get(achievement.game_id + ":" + achievement.achievement_key);
       const isUnlocked = Boolean(unlock);
@@ -459,10 +481,14 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   function renderActivity(sessions, games, stats = null) {
     const list = $("#activity-list");
     list.replaceChildren();
-    $("#stat-games").textContent = String(stats?.games_played || 0);
-    $("#stat-playtime").textContent = formatDuration(stats?.total_playtime_seconds || 0);
-    $("#stat-level").textContent = "Lv. " + String(stats?.reported_level || 1);
-    $("#stat-xp").textContent = String(stats?.reported_xp || 0) + " XP";
+    $("#stat-games").textContent = stats?.games_played != null ? String(stats.games_played) : "—";
+    $("#stat-games").dataset.available = String(stats?.games_played != null);
+    $("#stat-playtime").textContent = stats?.total_playtime_seconds != null ? formatDuration(stats.total_playtime_seconds) : "—";
+    $("#stat-playtime").dataset.available = String(stats?.total_playtime_seconds != null);
+    $("#stat-level").textContent = stats?.reported_level != null ? "Lv. " + String(stats.reported_level) : "—";
+    $("#stat-level").dataset.available = String(stats?.reported_level != null);
+    $("#stat-xp").textContent = stats?.reported_xp != null ? String(stats.reported_xp) + " XP" : "—";
+    $("#stat-xp").dataset.available = String(stats?.reported_xp != null);
     if (!sessions.length) {
       const empty = document.createElement("p");
       empty.className = "empty-state";
@@ -493,6 +519,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (activeUserId === user.id && !force) return;
     activeUserId = user.id;
     currentUser = user;
+    document.documentElement.dataset.ochreUserId = user.id;
+    document.documentElement.dataset.ochreUsername = user.user_metadata?.username || "";
     $("#auth-panel").hidden = true;
     $("#passport-panel").hidden = false;
     const usernameAuth = user.app_metadata?.auth_mode === "ochre_username_password";
@@ -524,7 +552,9 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     $("#display-name").value = profile.display_name || "";
     const passportName = profile.display_name || copy("Oyuncu", "Player");
     $("#passport-player-name").textContent = passportName;
-    $("#passport-player-avatar").textContent = initialsFor(passportName) || "O";
+    const passportAvatar = $("#passport-player-avatar");
+    if (passportAvatar && !passportAvatar.classList.contains("id-avatar-button")) passportAvatar.textContent = initialsFor(passportName) || "O";
+    document.dispatchEvent(new CustomEvent("ochre-profile-loaded"));
 
     const [gamesResult, savesResult, entitlementsResult, friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult, platformAccountsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
@@ -556,7 +586,26 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     renderGames(games, saves);
     renderSaves(saves, games);
     renderPlatformAccounts(platformAccountsResult.data || []);
-    await refreshMfaStatus();
+    const mfaTelemetry = await refreshMfaStatus();
+    const emailApplicable = !syntheticEmail && Boolean(user.email);
+    const emailVerified = emailApplicable && Boolean(user.email_confirmed_at || user.confirmed_at);
+    const baselineChecks = [];
+    if (mfaTelemetry.available) baselineChecks.push(mfaTelemetry.verifiedCount > 0);
+    if (emailApplicable) baselineChecks.push(emailVerified);
+    const checkedCount = baselineChecks.length;
+    const passedCount = baselineChecks.filter(Boolean).length;
+    document.dispatchEvent(new CustomEvent("ochre-security-telemetry", { detail: {
+      mfaAvailable: mfaTelemetry.available,
+      mfaEnabled: mfaTelemetry.verifiedCount > 0,
+      verifiedMfaFactors: mfaTelemetry.verifiedCount,
+      emailApplicable,
+      emailVerified,
+      assuranceLevel: assurance.data.currentLevel || null,
+      lastSignInAt: user.last_sign_in_at || null,
+      accountCreatedAt: user.created_at || null,
+      checkedCount,
+      passedCount,
+    }}));
     renderEntitlements(entitlementsResult.data || [], games);
     renderFriends(friends, friendProfiles, user.id);
     renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
@@ -759,11 +808,20 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   });
 
   $("#copy-player-id").addEventListener("click", async () => {
+    const button = $("#copy-player-id");
     const playerId = $("#player-id").textContent.trim();
     if (!playerId || playerId === "OCH-") return;
     try {
       await navigator.clipboard.writeText(playerId);
-      $("#copy-player-id").textContent = copy("Kopyalandı", "Copied");
+      button.dataset.copied = "true";
+      button.setAttribute("aria-label", copy("Kopyalandı", "Copied"));
+      button.title = copy("Kopyalandı", "Copied");
+      setStatus("#dashboard-status", "Kopyalandı", "Copied");
+      window.setTimeout(() => {
+        delete button.dataset.copied;
+        button.setAttribute("aria-label", copy("Ochre ID kimliğini kopyala", "Copy Ochre ID"));
+        button.title = copy("Ochre ID kimliğini kopyala", "Copy Ochre ID");
+      }, 1400);
     } catch (_) {
       setStatus("#dashboard-status", "Oyuncu ID'si kopyalanamadı. Kimliği seçerek kopyalayabilirsin.", "Could not copy the player ID. Select it and copy manually.");
     }
@@ -908,8 +966,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     const passportName = displayName || copy("Oyuncu", "Player");
     $("#passport-player-name").textContent = passportName;
-    $("#passport-player-avatar").textContent = initialsFor(passportName) || "O";
+    const avatarTarget = $("#passport-player-avatar");
+    if (avatarTarget && !avatarTarget.classList.contains("id-avatar-button")) avatarTarget.textContent = initialsFor(passportName) || "O";
     setStatus("#profile-status", "Profilin güncellendi.", "Your profile has been updated.");
+    document.dispatchEvent(new CustomEvent("ochre-profile-saved", { detail: { displayName } }));
   });
 
   const passwordInput = $("#game-password");
@@ -1071,40 +1131,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     $("#game-password-form").reset();
     updatePasswordStrength();
     setStatus("#password-status", "Ochre ID parolan ayarlandı. Aynı giriş bilgileri ortak hesap sistemini kullanan oyunlarda geçerli olacak.", "Your Ochre ID password is set. The same credentials will work in games connected to the shared account system.");
-  });
-
-  $("#friend-search-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!currentUser) return showSignedOut();
-    const playerId = $("#friend-player-id").value.trim().toUpperCase();
-    if (!/^OCH-[A-F0-9]{10}$/.test(playerId)) {
-      setStatus("#friend-status", "Geçerli bir OCH- oyuncu kimliği gir.", "Enter a valid OCH- player ID.");
-      return;
-    }
-    setStatus("#friend-status", "Oyuncu aranıyor…", "Searching for player…");
-    const { data: target, error: searchError } = await client.from("ochre_profiles")
-      .select("user_id,player_id,display_name").eq("player_id", playerId).maybeSingle();
-    if (searchError || !target) {
-      setStatus("#friend-status", "Bu oyuncu kimliği bulunamadı.", "This player ID was not found.");
-      return;
-    }
-    if (target.user_id === currentUser.id) {
-      setStatus("#friend-status", "Kendini arkadaş olarak ekleyemezsin.", "You cannot add yourself as a friend.");
-      return;
-    }
-    const { error } = await client.from("ochre_friends").insert({ requester_id: currentUser.id, addressee_id: target.user_id });
-    if (error) {
-      setStatus("#friend-status", /duplicate|unique/i.test(error.message || "")
-        ? "Bu oyuncuyla zaten bekleyen veya kabul edilmiş bir bağlantın var."
-        : "Arkadaş isteği gönderilemedi. Lütfen tekrar dene.",
-        /duplicate|unique/i.test(error.message || "")
-        ? "A pending or accepted connection with this player already exists."
-        : "The friend request could not be sent. Please try again.");
-      return;
-    }
-    $("#friend-search-form").reset();
-    setStatus("#friend-status", "Arkadaş isteği gönderildi.", "Friend request sent.");
-    await refreshPassport();
   });
 
   $("#friends-list").addEventListener("click", async (event) => {

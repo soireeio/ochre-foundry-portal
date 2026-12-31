@@ -248,18 +248,29 @@ test("Ochre ID browser QA covers desktop, 390px mobile and real confirmation int
 });
 
 
-test("Ochre ID profile meta stays grouped and the legacy save button cannot bypass confirmation", async () => {
+test("Ochre ID profile follows the supplied PDF hierarchy and actions", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
   const css = await read("../site/assets/ochre-id-redesign.css");
-  assert.match(ui, /countrySelect=make\("select","id-country-select"\)/);
-  assert.match(ui, /countrySelect\.id="id-country-select"/);
-  assert.match(ui, /countryLabel\.htmlFor="id-country-select"/);
-  assert.match(ui, /mobile\.id="id-mobile-nav"/);
-  assert.match(ui, /identityCopy\.prepend\(meta\)/);
-  assert.match(css, /\.id-profile-edit-form \.id-hidden-save\{display:none!important\}/);
-  assert.match(css, /\.id-country-line\{display:flex;flex-wrap:wrap/);
+  assert.match(ui, /make\("div","id-profile-banner"\)/);
+  assert.match(ui, /identityCopy\.replaceChildren\(playerName,usernameNode,countryNode\)/);
+  assert.match(ui, /\["#stat-playtime","OYNAMA","PLAY TIME"\]/);
+  assert.match(ui, /\[null,"ÖLÜM","DEATHS"\]/);
+  assert.match(ui, /make\("section","id-level-section"\)/);
+  assert.match(ui, /makeRow\("avatar","Avatarı Değiştir"/);
+  assert.match(ui, /makeRow\("name","Görünen Ad"/);
+  assert.match(ui, /makeRow\("country","Ülke"/);
+  assert.match(ui, /makeRow\("ochre-id","Ochre ID"/);
+  assert.match(ui, /makeRow\("ochre-play","Ochre Play"/);
+  assert.match(ui, /makeRow\("ochre-cloud","Ochre Cloud"/);
+  assert.match(ui, /showConfirm\("Ülke değişikliği kaydedilsin\?"/);
+  assert.match(ui, /showConfirm\("Görünen ad değişikliği kaydedilsin\?"/);
+  assert.match(ui, /ochre-profile-saved/);
+  assert.match(ui, /ochre-profile-loaded/);
+  assert.match(ui, /oldSteps\?\.remove\(\)/);
+  assert.match(css, /#profile-panel \.id-profile-banner/);
+  assert.match(css, /#profile-panel \.id-avatar-button\{[^}]*position:absolute/);
+  assert.match(css, /#profile-panel \.id-profile-row\{[^}]*border-bottom:1px solid/);
 });
-
 
 test("Ochre ID game library renders a horizontal recent-played shelf and honest cover panels", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
@@ -284,13 +295,11 @@ test("Ochre ID country selector includes a full ISO country list with localized 
 });
 
 
-test("Ochre ID handoff precision pass keeps the workspace high and aligns every tab", async () => {
+test("Ochre ID profile uses a 16px single-column page gutter and clears the bottom navigation", async () => {
   const css = await read("../site/assets/ochre-id-redesign.css");
-  assert.ok(css.includes(".account-layout{padding:10px 0 110px}"));
-  assert.ok(css.includes(".id-workspace-shell{grid-template-columns:176px minmax(0,1fr);gap:28px}"));
-  assert.ok(css.includes(".id-tab-button{justify-content:flex-start;min-height:48px"));
-  assert.ok(css.includes(".id-mobile-tab{min-height:52px"));
-  assert.ok(css.includes(".id-profile-cover:after{"));
+  assert.match(css, /account-layout:has\(#profile-panel\.is-active\)\{[^}]*width:min\(760px,calc\(100% - 32px\)\)/);
+  assert.match(css, /#profile-panel\{[^}]*var\(--profile-nav-clearance\)/);
+  assert.match(css, /\.id-mobile-tab\{[^}]*min-height:52px/);
 });
 
 
@@ -304,12 +313,69 @@ test("Ochre ID desktop tabs follow the PDF handoff with a horizontal top rail, n
 });
 
 
-test("Ochre ID handoff hides the global account title and uses rounded horizontal category pills", async () => {
+test("Ochre ID profile heading and sign-out stay aligned in the top row", async () => {
   const css = await read("../site/assets/ochre-id-redesign.css");
   const ui = await read("../site/assets/ochre-id-redesign.js");
-  assert.match(css, /\.passport-top\s+\.card-kicker,\.passport-top\s+h2\s*\{[^}]*display:\s*none/);
-  assert.match(css, /\.passport-top\s+h2\s*\{[^}]*display:\s*none/);
+  assert.match(ui, /passportTitle\.textContent=document\.documentElement\.lang===\"en\"\?\"Profile\":\"Profil\"/);
+  assert.match(css, /passport-top #sign-out\{[^}]*min-height:48px[^}]*border-radius:999px/);
+  assert.match(css, /passport-top \.card-kicker\{display:none/);
   assert.match(css, /\.id-tab-button\s*\{[^}]*border-radius:\s*999px/);
   assert.match(css, /\.id-mobile-nav\s*\{[^}]*border-radius:\s*999px/);
-  assert.match(ui, /const hd=make\("div","id-panel-heading"\)/);
+});
+
+
+test("Ochre ID profile keeps truthful empty states and removes the old stepper", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const auth = await read("../site/assets/ochre-id.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  assert.match(auth, /user_metadata\?\.username/);
+  assert.match(auth, /dataset\.available = "false"/);
+  assert.match(auth, /dataset\.available = String\(stats\?/);
+  assert.match(ui, /warningRow\.hidden=Boolean\(profileUser\)/);
+  assert.match(ui, /oldSteps\?\.remove\(\)/);
+  assert.match(ui, /value\.textContent="—"/);
+  assert.match(ui, /levelValue\.textContent=levelAvailable/);
+  assert.doesNotMatch(ui, /id-profile-bio|id-stat-capsule|id-profile-status-dot|id-profile-completion/);
+  assert.match(css, /#profile-panel \.id-xp-track::before,[\s\S]*?content:none!important/);
+  assert.match(css, /#profile-panel \.id-profile-banner/);
+});
+
+test("Ochre ID profile uses the PDF's open rows, banner and separated level track", async () => {
+  const ui = await read("../site/assets/ochre-id-redesign.js");
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  const html = await read("../site/account/index.html");
+  const auth = await read("../site/assets/ochre-id.js");
+  assert.equal((css.match(/\.id-profile-hero\s*\{/g) || []).length, 1);
+  assert.doesNotMatch(css, /id-stat-capsule|id-profile-edit-form|id-profile-bio-input/);
+  assert.match(css, /#profile-panel \.id-profile-banner\{[^}]*height:clamp\(76px,9vw,86px\)/);
+  assert.match(css, /#profile-panel \.id-avatar-button\{[^}]*border-radius:50%/);
+  assert.match(css, /#profile-panel \.id-player-id-row\{[^}]*border-radius:0/);
+  assert.match(css, /#profile-panel \.id-xp-track\{[^}]*overflow:hidden/);
+  assert.match(css, /#profile-panel \.id-xp-track::before,[\s\S]*?display:none!important/);
+  assert.match(css, /#profile-panel \.id-profile-row\{[^}]*border-bottom:1px solid/);
+  assert.match(css, /#profile-panel \.id-profile-inline-editor\[hidden\]\{display:none!important\}/);
+  assert.match(css, /#profile-panel \.id-profile-inline-save\{[^}]*min-height:48px/);
+  assert.match(css, /#profile-panel #copy-player-id\{[^}]*min-height:48px/);
+  assert.match(css, /#profile-panel \.id-username-verify\{[^}]*min-height:48px/);
+  assert.match(css, /#profile-panel\{[^}]*safe-area-inset-bottom/);
+  assert.match(auth, /if \(avatarTarget && !avatarTarget\.classList\.contains\("id-avatar-button"\)\)/);
+  assert.match(auth, /ochre-profile-loaded/);
+  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-9/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-9/);
+  assert.match(html, /ochre-id\.js\?v=20261231-profile-9/);
+});
+
+test("Ochre ID profile cache and responsive constraints match the current handoff implementation", async () => {
+  const css = await read("../site/assets/ochre-id-redesign.css");
+  const html = await read("../site/account/index.html");
+  assert.equal((css.match(/\.id-profile-hero\s*\{/g) || []).length, 1);
+  assert.equal((css.match(/\.id-profile-banner\s*\{/g) || []).length, 1);
+  assert.equal((css.match(/\.id-xp-track\s*\{/g) || []).length, 1);
+  assert.match(css, /@media\(max-width:767px\)[\s\S]*?\.id-mobile-tab\{min-height:52px/);
+  assert.match(css, /#passport-panel\[data-active-tab="profile"\] \.passport-top #sign-out\{[^}]*min-height:48px/);
+  assert.match(css, /#profile-panel \.id-profile-row-trigger/);
+  assert.doesNotMatch(css, /width:min\(100%,230px\)|id-stat-capsule/);
+  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-9/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-9/);
+  assert.match(html, /ochre-id\.js\?v=20261231-profile-9/);
 });
