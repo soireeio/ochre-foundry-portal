@@ -949,3 +949,13 @@ Updated: 2026-12-29
 
 - Regresyon düzeltmesi: mevcut `onPassport()` çağrısının uyumluluğu için `refreshShowcase` alias'ı korundu; arkadaş metriği yalnız kabul edilmiş arkadaş satırlarını sayıyor. JS asset cache anahtarı Step 1 sürümüne yükseltildi.
 - Son responsive doğrulama düzeltmesi: masaüstü üst navigasyonu statik kaldı; yalnız mobilde beşli alt navigasyon sabit. Gerçek XP değeri 0 XP ise de aynen gösterilir; doğrulanmamış yüzde barı doldurulmaz.
+
+## 2026-12-31 — Ochre ID profile shell correction
+- Kullanıcı geri bildirimi: girişli hesap görünümünde üstteki Ayarlar, Hesap ve açık/koyu tema kontrolleri kaybolmuş; gereksiz Profil başlığı ve dikey boşluklar vardı. Avatar banner altında sola alınmalı, Ochre ID oyuncu adının sağında aynı satırda görünmeli.
+- site/assets/ochre-id-aaa.css: passport görünümündeyken #of-site-header üzerindeki gizleme kaldırıldı; ortak üst çubuk geri getirildi ve z-index/konumlandırma tanımlandı. Gereksiz üst başlık alanı 44px'e indirildi; profil banner'ı 96px ve 16px yuvarlak köşeli; avatar sola hizalandı. Kimlik satırı oyuncu adıyla aynı flex satırına taşındı ve tam ID metninin kırılmasına izin verildi.
+- site/assets/ochre-id-redesign.js: Ochre ID öğesi oyuncu adı satırına alındı; kullanıcı adı alt satırda kaldı.
+- site/assets/shared-layout.js: yalnız /account/ rotasında ortak üst çubuktaki hesap bağlantısı yeniden Hesap olarak gösteriliyor ve hesap rotasında kalıyor. Diğer site rotalarının header davranışı değiştirilmedi.
+- site/account/index.html: yalnızca ilgili CSS/JS cache anahtarları yenilendi.
+- tests/ochre-id-handoff-layout.test.mjs: ortak header'ın görünür kalması ve Ochre ID'nin isim satırında olması için regresyon sözleşmesi eklendi.
+- Commitler: test 162434e9528c94256e13f6f34ae84474df88b42e; profil JS 7cf3c0fb6ab6546a409bd3f1daa50e8231f4909a; header e925705cbbf34bf5d983268fea49347779236368; CSS 1ef7f3ae21c0f195aa602af9d560863d92244b14 ve follow-up 0c5f3e2a1fb7dd215427c4d97a4d3aa87b2632e2; HTML cache 38a7ae3223b10830b779d8b509879696405ec292.
+- Bu aşamada Güvenlik, Oyunlar, Arkadaşlar ve Bulut panellerinin içerikleri, Auth/Supabase ve backend değiştirilmedi. main ve production değiştirilmedi. Gerçek oturumlu tarayıcı screenshot QA ve tam Node test paketi henüz çalıştırılmadı.
