@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const read = path => readFile(resolve(root, path), "utf8");
+
+test("profile hero is a clean, full-width positioning context", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*display:block/);
+  assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*box-sizing:border-box/);
+  assert.match(css, /#profile-panel \.id-profile-hero\s*\{[^}]*padding:0/);
+  assert.match(css, /#profile-panel \.id-avatar-button\s*\{[^}]*position:absolute/);
+  assert.match(css, /#profile-panel \.identity-copy\s*\{[^}]*position:absolute/);
+});
+
+test("profile identity, OCH-ID, statistics, XP and edit rows have explicit aligned layouts", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(css, /#profile-panel \.id-player-id-row\s*\{[^}]*display:flex/);
+  assert.match(css, /#profile-panel \.id-player-id-row\s*\{[^}]*flex-wrap:nowrap/);
+  assert.match(css, /#profile-panel \.id-stat-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /#profile-panel \.id-xp-track\s*\{[^}]*width:100%/);
+  assert.match(css, /#profile-panel \.id-profile-row-trigger\s*\{[^}]*display:flex/);
+});
+
+test("desktop tabs follow the handoff: horizontal and not sticky", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(css, /@media\s*\(min-width:\s*761px\)[\s\S]*?\.id-tab-nav\s*\{[^}]*flex-direction:row/);
+  assert.match(css, /@media\s*\(min-width:\s*761px\)[\s\S]*?\.id-tab-nav\s*\{[^}]*position:static/);
+  assert.doesNotMatch(css, /\.id-tab-nav\s*\{[^}]*position:sticky/);
+});
+
+test("all five screens keep their own headings and only Profile contains the profile hero", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  for (const id of ["profile-panel","security-panel","games-panel","friends-panel","cloud-panel"]) {
+    assert.ok(css.includes("#" + id), "Missing screen styling: " + id);
+  }
+  assert.match(css, /#profile-panel>\.id-panel-heading\s*\{[^}]*display:none/);
+  assert.match(css, /#security-panel \.id-panel-heading/);
+  assert.match(css, /#games-panel \.id-panel-heading/);
+  assert.match(css, /#friends-panel \.id-panel-heading/);
+  assert.match(css, /#cloud-panel \.id-panel-heading/);
+});
+
+test("mobile 390px layout prevents overflow and leaves room above the fixed five-tab bar", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(css, /\*\s*\{[^}]*box-sizing:border-box/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
+  assert.match(css, /\.id-mobile-nav\s*\{[^}]*position:fixed/);
+  assert.match(css, /\.id-mobile-nav\s*\{[^}]*grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.id-tab-content\s*\{[^}]*padding-bottom:[^;}]*safe-area-inset-bottom/);
+  assert.match(css, /@media\s*\(max-width:\s*420px\)/);
+});
+
+test("avatar selection is a separate responsive sheet with a centered four-column grid", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(css, /\.id-avatar-modal\s*\{[^}]*position:fixed/);
+  assert.match(css, /\.id-avatar-grid\s*\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.id-avatar-option\s*\{[^}]*align-items:center/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.id-avatar-sheet\s*\{[^}]*height:100dvh/);
+});
+
+test("motion is short, compositor-friendly, and respects reduced-motion", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(css, /@keyframes\s+idContentReveal/);
+  assert.match(css, /animation:[^;]*\.28s/);
+  assert.doesNotMatch(css, /animation:[^;]*infinite/i);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /animation:\s*none\s*!important/);
+});
