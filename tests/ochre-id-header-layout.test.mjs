@@ -22,7 +22,7 @@ test("profile toolbar opens editing and the existing settings drawer from one co
   const js = await read("site/assets/ochre-id-redesign.js");
   const shared = await read("site/assets/shared-layout.js");
   assert.match(js, /id-profile-edit-button/);
-  assert.match(js, /data-open-settings/);
+  assert.match(js, /profileSettingsButton\.dataset\.openSettings/);
   assert.match(js, /profileEditButton\.addEventListener\("click",openProfileSheet\)/);
   assert.match(shared, /closest\("\[data-open-settings\]"\)/);
   assert.match(shared, /activeSettingsTrigger\.setAttribute\("aria-expanded","false"\)/);
@@ -38,7 +38,7 @@ test("selected profile avatar is reflected in the top-bar player shortcut", asyn
 test("recent activity empty state does not reserve a second metadata row", async () => {
   const js = await read("site/assets/ochre-id-redesign.js");
   const css = await read("site/assets/ochre-id-aaa.css");
-  assert.doesNotMatch(js, /id-profile-activity-empty-preview/);
+  assert.doesNotMatch(js, /id-profile-activity-empty-preview/);\n  assert.doesNotMatch(css, /id-profile-activity-empty-preview/);
   assert.match(css, /\.id-profile-activity-empty\s*\{[^}]*min-height:0/);
   assert.match(css, /\.id-profile-activity-empty\s*\{[^}]*grid-template-columns:25px minmax\(0,1fr\)/);
 });
