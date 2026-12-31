@@ -540,3 +540,102 @@
   .of-account-page #security-panel .id-security-overview{grid-template-columns:78px minmax(0,1fr);gap:13px}
   .of-account-page #security-panel .id-security-ring{width:72px;height:72px;font-size:1.2rem}
 }
+
+
+/* Motion pass: short, one-shot compositor animations; no scroll listeners or perpetual loops. */
+@keyframes idContentReveal{
+  from{opacity:0;transform:translate3d(0,9px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes idAccentReveal{
+  from{opacity:0;transform:translate3d(-7px,0,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.of-account-page #passport-panel .id-tab-button{
+  position:relative;transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.of-account-page #passport-panel .id-tab-button:active{transform:translateX(2px)}
+.of-account-page #passport-panel .id-tab-button[aria-selected=true]::after{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;
+  background:var(--id-copper-bright);transform-origin:center;animation:idAccentReveal .2s ease both;
+}
+.of-account-page #passport-panel .id-tab-panel:not([hidden])>.id-panel-heading,
+.of-account-page #profile-panel .id-profile-hero,
+.of-account-page #profile-panel .id-player-id-row,
+.of-account-page #profile-panel .id-profile-data,
+.of-account-page #profile-panel .id-level-section,
+.of-account-page #profile-panel .id-profile-rows,
+.of-account-page #security-panel .passport-section,
+.of-account-page #games-panel #games-section,
+.of-account-page #games-panel #purchases-section,
+.of-account-page #games-panel #achievements-section,
+.of-account-page #games-panel #history-section,
+.of-account-page #friends-panel #friends-section,
+.of-account-page #cloud-panel #cloud-section,
+.of-account-page #cloud-panel #connections-section{
+  animation:idContentReveal .3s cubic-bezier(.2,.7,.2,1) both;
+}
+.of-account-page #profile-panel .id-profile-hero{animation-delay:25ms}
+.of-account-page #profile-panel .id-player-id-row{animation-delay:65ms}
+.of-account-page #profile-panel .id-profile-data{animation-delay:100ms}
+.of-account-page #profile-panel .id-level-section{animation-delay:135ms}
+.of-account-page #profile-panel .id-profile-rows{animation-delay:170ms}
+.of-account-page #security-panel .passport-section:nth-of-type(2),
+.of-account-page #games-panel #purchases-section,
+.of-account-page #friends-panel .id-friend-group:nth-child(2),
+.of-account-page #cloud-panel #connections-section{animation-delay:70ms}
+.of-account-page #profile-panel .id-avatar-button{
+  transition:transform .2s ease,border-color .2s ease;
+}
+.of-account-page #profile-panel .id-avatar-button:hover{transform:translateY(-3px);border-color:#f0c99f}
+.of-account-page #profile-panel .id-profile-row-trigger,
+.of-account-page #profile-panel .id-profile-row-static,
+.of-account-page #friends-panel .friend-row,
+.of-account-page #games-panel .game-card,
+.of-account-page #games-panel .license-card,
+.of-account-page #cloud-panel .save-card{
+  transition:background-color .18s ease,transform .18s ease,border-color .18s ease;
+}
+.of-account-page #profile-panel .id-profile-row-trigger:hover,
+.of-account-page #friends-panel .friend-row:hover,
+.of-account-page #games-panel .game-card:hover,
+.of-account-page #games-panel .license-card:hover,
+.of-account-page #cloud-panel .save-card:hover{
+  transform:translateX(3px);background-color:rgba(255,255,255,.018);
+}
+.of-account-page #passport-panel .passport-section .button,
+.of-account-page #passport-panel .account-data-tools .button,
+.of-account-page #friends-panel .friend-actions button,
+.of-account-page #games-panel .id-game-open,
+.of-account-page .id-game-modal-action{
+  transition:color .16s ease,background-color .16s ease,border-color .16s ease,transform .16s ease;
+}
+.of-account-page #passport-panel .passport-section .button:active,
+.of-account-page #passport-panel .account-data-tools .button:active,
+.of-account-page #friends-panel .friend-actions button:active,
+.of-account-page #games-panel .id-game-open:active,
+.of-account-page .id-game-modal-action:active{transform:translateY(1px)}
+.of-account-page .id-mobile-nav{
+  background:rgba(13,14,16,.985);
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 -4px 16px rgba(0,0,0,.18);
+}
+.of-account-page .id-mobile-tab{
+  transition:color .16s ease,transform .16s ease,background-color .16s ease;
+}
+.of-account-page .id-mobile-tab.is-active svg{animation:idAccentReveal .2s ease both}
+.of-account-page .id-game-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.of-account-page .id-game-sheet{transition:transform .2s ease,opacity .2s ease}
+@media(prefers-reduced-motion:reduce){
+  .of-account-page #passport-panel .id-tab-panel,
+  .of-account-page #passport-panel .id-tab-panel *,
+  .of-account-page .id-mobile-nav *,
+  .of-account-page .id-game-sheet,
+  .of-account-page .id-avatar-sheet,
+  .of-account-page .id-confirm-bar{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important;
+  }
+  .of-account-page #passport-panel .id-tab-panel,
+  .of-account-page #passport-panel .id-tab-panel *,
+  .of-account-page .id-mobile-nav *{transform:none!important}
+}
