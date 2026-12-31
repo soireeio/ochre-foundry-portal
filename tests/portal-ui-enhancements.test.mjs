@@ -359,9 +359,9 @@ test("Ochre ID profile has one capsule hierarchy, one save control and 48px touc
   assert.match(auth, /ochre-profile-saved/);
   assert.match(auth, /button\.dataset\.copied = "true"/);
   assert.doesNotMatch(base, /\.identity-panel\{|\.player-stats\{|\.profile-form\{|\.copy-player-id\{/);
-  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-6/);
-  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-6/);
-  assert.match(html, /ochre-id\.js\?v=20261231-profile-6/);
+  assert.match(html, /ochre-id-redesign\.css\?v=20261231-profile-7/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20261231-profile-7/);
+  assert.match(html, /ochre-id\.js\?v=20261231-profile-7/);
 });
 
 
