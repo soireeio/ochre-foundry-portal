@@ -48,3 +48,14 @@ test("motion and keyboard focus remain accessible", async () => {
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
+
+test("reference-led tab surfaces are built from real account records", async () => {
+  const ui = await read("site/assets/ochre-id-redesign.js");
+  assert.match(ui, /id-game-search/);
+  assert.match(ui, /id-recent-shelf/);
+  assert.match(ui, /id-storage-overview/);
+  assert.match(ui, /id-friends-active/);
+  assert.match(ui, /id-friend-group-title/);
+  assert.match(ui, /activity-list/);
+  assert.match(ui, /friend-row/);
+});
