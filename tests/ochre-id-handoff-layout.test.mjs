@@ -168,26 +168,25 @@ test("Discord-inspired profile identity opens one profile editor from the avatar
 });
 
 
-test("player showcase presents achievements, featured games, real recent activity and friends in a fixed hierarchy", async () => {
+test("player showcase presents achievements, featured games and real recent activity without a friends section", async () => {
   const js = await read("site/assets/ochre-id-redesign.js");
   assert.match(js, /makeShowcase\("achievements","Başarımlar"/);
   assert.match(js, /makeShowcase\("games","Öne Çıkan Oyun"/);
   assert.match(js, /makeShowcase\("activity","Son Aktivite"/);
+  assert.doesNotMatch(js, /makeShowcase\("friends"/);
+  assert.match(js, /achievementSource/);
+  assert.match(js, /gameSource/);
   assert.match(js, /activitySource\?Array\.from/);
-  assert.match(js, /id-profile-activity-item/);
-  assert.match(js, /Henüz kaydedilmiş oyun aktivitesi yok/);
-  assert.match(js, /\[achievementSource,activitySource,gameSource,friendSource\]/);
+  assert.match(js, /\[achievementSource,activitySource,gameSource\]/);
 });
 
-test("showcase content uses equal columns and consistent responsive alignment", async () => {
+test("showcase rows have aligned achievement, game and activity details", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
-  assert.match(css, /\.id-showcase-achievements \.id-showcase-content\s*\{[^}]*display:grid/);
-  assert.match(css, /\.id-showcase-achievements \.id-showcase-content\s*\{[^}]*grid-template-columns:repeat\\(4,minmax\\(0,1fr\\)\\)/);
-  assert.match(css, /\.id-showcase-activity \.id-showcase-content\s*\{[^}]*display:grid/);
-  assert.match(css, /\.id-profile-activity-item\s*\{[^}]*grid-template-columns:minmax\(0,1fr\) auto/);
-  assert.match(css, /\.id-profile-game-card\s*\{[^}]*display:grid/);
+  assert.match(css, /\.id-profile-achievement-row\s*\{[^}]*grid-template-columns:32px minmax\(0,1fr\) auto/);
+  assert.match(css, /\.id-profile-game-feature\s*\{[^}]*display:grid/);
+  assert.match(css, /\.id-profile-activity-item\s*\{[^}]*grid-template-columns:22px minmax\(0,1fr\) auto/);
+  assert.match(css, /\.id-profile-showcase::before\s*\{[^}]*width:84px/);
 });
-
 
 test("profile removes the friends showcase and uses one centered separator below level statistics", async () => {
   const js = await read("site/assets/ochre-id-redesign.js");
