@@ -1393,3 +1393,339 @@ body.of-account-page .of-setting-toggle{
 .of-account-page #profile-panel .id-showcase-activity .id-profile-activity-empty{
  min-height:0!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;
 }
+
+
+/* AAA profile pass — stronger player identity, progression and editorial showcase. */
+.of-account-page #passport-panel .id-tab-content{scroll-behavior:smooth}
+.of-account-page #profile-panel{
+ width:min(100%,1040px);max-width:1040px;margin:0 auto;
+}
+.of-account-page #profile-panel .id-profile-header{
+ width:100%;min-width:0;padding:0 clamp(12px,2.4vw,24px);
+}
+.of-account-page #profile-panel .id-profile-hero{
+ position:relative;height:218px;min-height:218px;margin:0 0 16px;overflow:visible;
+}
+.of-account-page #profile-panel .id-profile-banner{
+ position:absolute;inset:0 auto auto 0;width:100%;height:142px;overflow:hidden;
+ border:1px solid rgba(217,164,65,.2);border-radius:12px;
+ background:
+  linear-gradient(90deg,rgba(13,14,18,.96) 0%,rgba(13,14,18,.76) 42%,rgba(13,14,18,.2) 100%),
+  linear-gradient(0deg,rgba(13,14,18,.72),transparent 70%),
+  url('/assets/kokvara-hero-background.png') center 43%/cover,
+  #17181d;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.of-account-page #profile-panel .id-profile-banner:before{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 82% 25%,rgba(217,164,65,.2),transparent 40%);
+}
+.of-account-page #profile-panel .id-profile-banner:after{
+ content:"";position:absolute;top:4px;right:clamp(18px,7vw,76px);width:170px;height:132px;
+ background:url('/assets/ulukayin-nine-branches.svg') center/contain no-repeat;
+ opacity:.24;filter:sepia(.7) saturate(.75);pointer-events:none;
+}
+.of-account-page #profile-panel .id-avatar-button{
+ left:22px;top:82px;width:108px;height:108px;min-width:108px;min-height:108px;
+ border:5px solid #111216;outline:1px solid rgba(217,164,65,.85);
+ background:linear-gradient(145deg,#282a30,#17181d);color:#e1b45f;
+ box-shadow:0 10px 28px rgba(0,0,0,.38);
+ transition:transform .22s ease,outline-color .22s ease,box-shadow .22s ease;
+}
+.of-account-page #profile-panel .id-avatar-button>svg{width:44px;height:44px}
+.of-account-page #profile-panel .id-avatar-button:hover{
+ transform:translateY(-2px);outline-color:#f0c66f;box-shadow:0 14px 32px rgba(0,0,0,.48);
+}
+.of-account-page #profile-panel .identity-copy{
+ left:154px;right:18px;top:158px;bottom:auto;gap:5px;min-width:0;
+}
+.of-account-page #profile-panel .id-profile-name-row{
+ display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;width:100%;
+}
+.of-account-page #profile-panel #passport-player-name{
+ color:#f2eee5;font-size:clamp(21px,2.8vw,27px);font-weight:750;
+ line-height:1.08;letter-spacing:-.035em;text-shadow:0 2px 12px #0008;
+}
+.of-account-page #profile-panel .id-player-id-pill{
+ display:inline-flex;align-items:center;gap:5px;max-width:100%;min-width:0;
+ padding:3px 5px 3px 9px;border:1px solid rgba(255,255,255,.13);
+ border-radius:4px;background:rgba(12,13,16,.72);backdrop-filter:blur(8px);
+}
+.of-account-page #profile-panel .id-player-id-pill #player-id{
+ color:#c0bdba;font:600 10px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;
+ letter-spacing:.025em;overflow-wrap:anywhere;
+}
+.of-account-page #profile-panel .id-profile-username{
+ color:#a5a3a0;font-size:12px;font-weight:550;letter-spacing:.025em;
+}
+.of-account-page #profile-panel .id-profile-level{
+ margin:0 clamp(12px,2.4vw,24px) 20px;padding:0 0 18px;
+ border-bottom:1px solid #34353b;
+}
+.of-account-page #profile-panel .id-profile-level-head{
+ display:flex;align-items:baseline;gap:9px;margin:0 0 10px;
+ color:#a6a4a0;font-size:11px;letter-spacing:.09em;
+}
+.of-account-page #profile-panel .id-profile-level-head strong{
+ color:#e8e4dc;font-size:12px;font-weight:700;letter-spacing:.08em;
+}
+.of-account-page #profile-panel .id-profile-level-head .id-profile-level-value{
+ color:#e2b65f;font-size:16px;font-weight:800;letter-spacing:0;
+}
+.of-account-page #profile-panel .id-profile-xp-value{
+ margin-left:auto;color:#a6a4a0;font:600 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;
+ letter-spacing:.02em;
+}
+.of-account-page #profile-panel .id-profile-xp-track{
+ height:7px;border:1px solid #383940;border-radius:99px;background:#1a1b20;
+ box-shadow:inset 0 1px 2px #0008;
+}
+.of-account-page #profile-panel .id-profile-xp-fill{
+ border-radius:99px;background:linear-gradient(90deg,#9e7134,#e0b45c 72%,#f0d18a);
+ box-shadow:0 0 12px rgba(217,164,65,.24);
+}
+.of-account-page #profile-panel .id-profile-stats{
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+ margin:0 clamp(12px,2.4vw,24px) 22px;padding:0 0 19px;
+ border-bottom:1px solid #34353b!important;
+}
+.of-account-page #profile-panel .id-profile-stat{
+ min-height:62px;gap:7px;padding:0 12px;justify-content:center;
+}
+.of-account-page #profile-panel .id-profile-stat:not(:last-child){border-right:1px solid #34353b}
+.of-account-page #profile-panel .id-profile-stat-value{
+ color:#f0ece4;font-size:clamp(20px,2.6vw,25px);font-weight:750;line-height:1.05;
+ letter-spacing:-.035em;
+}
+.of-account-page #profile-panel .id-profile-stat-label{
+ color:#96969e;font-size:9px;font-weight:700;line-height:1.25;
+ letter-spacing:.1em;text-transform:uppercase;
+}
+.of-account-page #profile-panel .id-profile-showcase{
+ display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;
+ padding:0 clamp(12px,2.4vw,24px);
+}
+.of-account-page #profile-panel .id-showcase-section{
+ min-width:0;margin:0;padding:22px 0 23px;
+ border:0;border-bottom:1px solid #34353b;background:transparent;
+}
+.of-account-page #profile-panel .id-showcase-section:last-child{
+ padding-bottom:0;border-bottom:0;
+}
+.of-account-page #profile-panel .id-showcase-heading{
+ display:flex;align-items:center;gap:11px;min-height:28px;margin:0 0 14px;
+}
+.of-account-page #profile-panel .id-showcase-glyph{
+ display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;
+ border:1px solid rgba(217,164,65,.3);border-radius:6px;
+ background:rgba(217,164,65,.07);color:#e2b65f;font-size:16px;
+}
+.of-account-page #profile-panel .id-showcase-heading h3{
+ color:#eeeae2;font-size:16px;font-weight:700;line-height:1.2;letter-spacing:-.015em;
+}
+.of-account-page #profile-panel .id-showcase-achievements .id-showcase-content{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:100%;max-width:none;
+}
+.of-account-page #profile-panel .id-profile-achievement-summary{
+ display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+ margin:0 0 10px;padding:0;
+}
+.of-account-page #profile-panel .id-profile-achievement-summary strong{
+ color:#f0ece4;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums;
+}
+.of-account-page #profile-panel .id-profile-achievement-summary span{
+ color:#a09e99;font-size:10px;
+}
+.of-account-page #profile-panel .id-profile-achievement-progress{
+ height:5px;margin:0 0 9px;border:0;border-radius:99px;background:#24252b;
+}
+.of-account-page #profile-panel .id-profile-achievement-progress>span{
+ border-radius:99px;background:linear-gradient(90deg,#9e7134,#e0b45c);
+}
+.of-account-page #profile-panel .id-profile-achievement-row{
+ grid-template-columns:40px minmax(0,1fr) auto;gap:13px;
+ min-height:68px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.075);
+}
+.of-account-page #profile-panel .id-profile-achievement-row:last-child{border-bottom:0}
+.of-account-page #profile-panel .id-profile-achievement-symbol{
+ width:38px;height:38px;border:1px solid #45434a;border-radius:8px;
+ background:linear-gradient(145deg,#222329,#17181d);color:#85858d;font-size:17px;
+}
+.of-account-page #profile-panel .id-profile-achievement-row.earned .id-profile-achievement-symbol{
+ border-color:rgba(217,164,65,.55);background:rgba(217,164,65,.09);color:#e5b85f;
+}
+.of-account-page #profile-panel .id-profile-achievement-copy{gap:4px}
+.of-account-page #profile-panel .id-profile-achievement-copy strong{
+ color:#eeeae2;font-size:13px;font-weight:700;line-height:1.3;
+}
+.of-account-page #profile-panel .id-profile-achievement-copy span{
+ color:#a3a19c;font-size:11px;line-height:1.45;
+}
+.of-account-page #profile-panel .id-profile-achievement-copy small{
+ color:#777982;font-size:9px;letter-spacing:.025em;
+}
+.of-account-page #profile-panel .id-profile-achievement-status{
+ color:#aaa7a0;font-size:9px;font-weight:750;letter-spacing:.08em;
+}
+.of-account-page #profile-panel .id-profile-achievement-row.earned .id-profile-achievement-status{color:#e2b65f}
+.of-account-page #profile-panel .id-profile-game-feature{
+ grid-template-columns:104px minmax(0,1fr);gap:19px;padding:2px 0 16px;
+}
+.of-account-page #profile-panel .id-profile-game-art{
+ width:104px;height:122px;border:1px solid rgba(217,164,65,.34);border-radius:8px;
+ background:
+  radial-gradient(ellipse at 70% 18%,rgba(224,180,92,.3),transparent 42%),
+  linear-gradient(145deg,#3b3021 0%,#202127 58%,#121318 100%);
+ color:#e7bd6a;font-size:29px;letter-spacing:.12em;
+ box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+.of-account-page #profile-panel .id-profile-game-art:after{inset:9px;border-color:rgba(224,180,92,.3)}
+.of-account-page #profile-panel .id-profile-game-copy{gap:7px}
+.of-account-page #profile-panel .id-profile-game-eyebrow{
+ color:#dcb365;font-size:9px;font-weight:800;letter-spacing:.14em;
+}
+.of-account-page #profile-panel .id-profile-game-copy strong{
+ color:#f0ece4;font-size:18px;font-weight:750;line-height:1.2;letter-spacing:-.02em;
+}
+.of-account-page #profile-panel .id-profile-game-copy>span:not(.id-profile-game-eyebrow){
+ color:#aaa7a0;font-size:11px;line-height:1.45;
+}
+.of-account-page #profile-panel .id-profile-game-state{
+ color:#e2b65f;font-size:9px;font-weight:750;letter-spacing:.1em;
+}
+.of-account-page #profile-panel .id-profile-game-cloud{color:#88878c;font-size:10px;line-height:1.45}
+.of-account-page #profile-panel .id-profile-game-footer{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding-top:12px;border-top:1px solid rgba(255,255,255,.09);
+}
+.of-account-page #profile-panel .id-profile-game-footer>span{color:#9a9893;font-size:10px}
+.of-account-page #profile-panel .id-profile-open-games{
+ min-height:36px;padding:0 15px;border:1px solid rgba(217,164,65,.5);border-radius:4px;
+ background:rgba(217,164,65,.07);color:#e3b75f;font-size:10px;font-weight:700;
+ transition:background .2s ease,border-color .2s ease;
+}
+.of-account-page #profile-panel .id-profile-open-games:hover{
+ border-color:#e5bd70;background:rgba(217,164,65,.14);
+}
+.of-account-page #profile-panel .id-profile-activity-item{
+ grid-template-columns:28px minmax(0,1fr) auto;gap:13px;min-height:66px;padding:12px 0;
+ border-bottom:1px solid rgba(255,255,255,.075);
+}
+.of-account-page #profile-panel .id-profile-activity-mark{
+ width:27px;height:27px;border:1px solid rgba(217,164,65,.34);border-radius:50%;
+ background:rgba(217,164,65,.06);color:#dfb45e;font-size:12px;
+}
+.of-account-page #profile-panel .id-profile-activity-copy{gap:5px}
+.of-account-page #profile-panel .id-profile-activity-copy strong{
+ color:#eeeae2;font-size:13px;font-weight:700;
+}
+.of-account-page #profile-panel .id-profile-activity-copy span{
+ color:#a09e99;font-size:10px;line-height:1.35;
+}
+.of-account-page #profile-panel .id-profile-activity-item>small{
+ color:#aaa7a0;font-size:10px;font-variant-numeric:tabular-nums;
+}
+.of-account-page #profile-panel .id-profile-activity-empty{
+ min-height:0!important;padding:5px 0!important;border:0!important;
+}
+.of-account-page #profile-panel .id-profile-empty-glyph{
+ width:28px;height:28px;border-color:rgba(217,164,65,.3);
+ background:rgba(217,164,65,.06);color:#dfb45e;
+}
+.of-account-page #profile-panel .id-profile-empty-copy strong{
+ color:#eeeae2;font-size:13px;font-weight:700;
+}
+.of-account-page #profile-panel .id-profile-empty-copy span{
+ color:#a09e99;font-size:11px;line-height:1.5;
+}
+.of-account-page #passport-panel #id-profile-edit-button{
+ min-height:38px;padding:0 14px;border:1px solid #45434a;border-radius:4px;
+ background:rgba(255,255,255,.025);color:#e9e5dc;font-size:11px;font-weight:700;
+}
+.of-account-page #passport-panel #id-profile-settings-button{
+ width:38px;height:38px;min-height:38px;flex-basis:38px;border:1px solid #45434a;
+ border-radius:4px;background:rgba(255,255,255,.025);color:#dfb45e;
+}
+.of-account-page #passport-panel #id-profile-edit-button:hover,
+.of-account-page #passport-panel #id-profile-settings-button:hover{
+ border-color:#d9a441;background:rgba(217,164,65,.08);
+}
+.of-account-page #profile-panel button:focus-visible,
+.of-account-page #profile-panel a:focus-visible{
+ outline:2px solid #e6ba62;outline-offset:3px;
+}
+@media(min-width:900px){
+ .of-account-page #profile-panel .id-profile-showcase{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(30px,5vw,64px);
+ }
+ .of-account-page #profile-panel .id-showcase-section{padding:24px 0}
+ .of-account-page #profile-panel .id-showcase-achievements{grid-column:1;grid-row:1}
+ .of-account-page #profile-panel .id-showcase-games{grid-column:2;grid-row:1}
+ .of-account-page #profile-panel .id-showcase-activity{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:760px){
+ .of-account-page #passport-panel .id-tab-content{width:100%;max-width:none;padding:18px 14px calc(110px + env(safe-area-inset-bottom,0px))}
+ .of-account-page #passport-panel .id-tab-panel{width:100%;max-width:none}
+ .of-account-page #profile-panel .id-profile-header{padding:0 2px}
+ .of-account-page #profile-panel .id-profile-hero{height:196px;min-height:196px;margin-bottom:12px}
+ .of-account-page #profile-panel .id-profile-banner{height:124px;border-radius:10px}
+ .of-account-page #profile-panel .id-profile-banner:after{right:12px;width:130px;height:116px}
+ .of-account-page #profile-panel .id-avatar-button{left:10px;top:73px;width:94px;height:94px;min-width:94px;min-height:94px}
+ .of-account-page #profile-panel .id-avatar-button>svg{width:38px;height:38px}
+ .of-account-page #profile-panel .identity-copy{left:119px;right:5px;top:137px;gap:4px}
+ .of-account-page #profile-panel #passport-player-name{font-size:clamp(18px,5vw,22px)}
+ .of-account-page #profile-panel .id-profile-level{margin:0 2px 17px;padding-bottom:15px}
+ .of-account-page #profile-panel .id-profile-stats{margin:0 2px 16px;padding-bottom:15px}
+ .of-account-page #profile-panel .id-profile-stat{min-height:54px;padding:0 6px}
+ .of-account-page #profile-panel .id-profile-stat-value{font-size:20px}
+ .of-account-page #profile-panel .id-profile-stat-label{font-size:8px;letter-spacing:.07em}
+ .of-account-page #profile-panel .id-profile-showcase{padding:0 2px}
+ .of-account-page #profile-panel .id-showcase-section{padding:18px 0}
+ .of-account-page #profile-panel .id-showcase-heading{margin-bottom:11px}
+ .of-account-page #profile-panel .id-profile-game-feature{grid-template-columns:84px minmax(0,1fr);gap:14px}
+ .of-account-page #profile-panel .id-profile-game-art{width:84px;height:102px}
+ .of-account-page #profile-panel .id-profile-game-copy strong{font-size:16px}
+}
+@media(max-width:390px){
+ .of-account-page #profile-panel .id-profile-hero{height:188px;min-height:188px}
+ .of-account-page #profile-panel .id-profile-banner{height:116px}
+ .of-account-page #profile-panel .id-avatar-button{left:7px;top:69px;width:88px;height:88px;min-width:88px;min-height:88px}
+ .of-account-page #profile-panel .identity-copy{left:106px;top:130px;right:2px}
+ .of-account-page #profile-panel #passport-player-name{font-size:18px}
+ .of-account-page #profile-panel .id-player-id-pill #player-id{font-size:9px}
+ .of-account-page #profile-panel .id-profile-stat-value{font-size:18px}
+ .of-account-page #profile-panel .id-profile-stat-label{font-size:7px}
+ .of-account-page #profile-panel .id-profile-achievement-row{grid-template-columns:34px minmax(0,1fr);gap:9px}
+ .of-account-page #profile-panel .id-profile-achievement-status{grid-column:2;text-align:left}
+ .of-account-page #profile-panel .id-profile-activity-item{grid-template-columns:25px minmax(0,1fr);gap:9px}
+ .of-account-page #profile-panel .id-profile-activity-item>small{grid-column:2;text-align:left}
+}
+body.of-theme-light.of-account-page #profile-panel .id-profile-level,
+body.of-theme-light.of-account-page #profile-panel .id-profile-stats,
+body.of-theme-light.of-account-page #profile-panel .id-showcase-section{border-color:rgba(20,21,24,.18)!important}
+body.of-theme-light.of-account-page #profile-panel .id-profile-level-head,
+body.of-theme-light.of-account-page #profile-panel .id-profile-xp-value,
+body.of-theme-light.of-account-page #profile-panel .id-profile-stat-label,
+body.of-theme-light.of-account-page #profile-panel .id-profile-achievement-summary span,
+body.of-theme-light.of-account-page #profile-panel .id-profile-achievement-copy span,
+body.of-theme-light.of-account-page #profile-panel .id-profile-achievement-copy small,
+body.of-theme-light.of-account-page #profile-panel .id-profile-activity-copy span,
+body.of-theme-light.of-account-page #profile-panel .id-profile-activity-item>small,
+body.of-theme-light.of-account-page #profile-panel .id-profile-empty-copy span{color:#66676b}
+body.of-theme-light.of-account-page #profile-panel .id-profile-level-head strong,
+body.of-theme-light.of-account-page #profile-panel .id-profile-stat-value,
+body.of-theme-light.of-account-page #profile-panel .id-showcase-heading h3,
+body.of-theme-light.of-account-page #profile-panel .id-profile-achievement-copy strong,
+body.of-theme-light.of-account-page #profile-panel .id-profile-activity-copy strong,
+body.of-theme-light.of-account-page #profile-panel .id-profile-empty-copy strong{color:#17181b}
+body.of-theme-light.of-account-page #profile-panel .id-profile-xp-track,
+body.of-theme-light.of-account-page #profile-panel .id-profile-achievement-progress{background:#deded9}
+body.of-theme-light.of-account-page #profile-panel .id-profile-achievement-row,
+body.of-theme-light.of-account-page #profile-panel .id-profile-activity-item{border-color:rgba(20,21,24,.12)}
+body.of-theme-light.of-account-page #profile-panel .id-profile-achievement-symbol{background:#f0efeb;border-color:#c9c7c0}
+body.of-theme-light.of-account-page #profile-panel .id-profile-game-art{box-shadow:0 10px 25px rgba(0,0,0,.12)}
+@media(prefers-reduced-motion:reduce){
+ .of-account-page #profile-panel .id-avatar-button,
+ .of-account-page #profile-panel .id-profile-game-art,
+ .of-account-page #profile-panel .id-profile-open-games{transition:none!important}
+}

@@ -1035,3 +1035,13 @@ Updated: 2026-12-29
 - `site/account/index.html`: refreshed shared header assets and profile CSS cache keys.
 - `tests/ochre-id-header-layout.test.mjs`: added source contracts for the menu Settings action, contained tree ornament, profile dividers, and compact Recent Activity ending.
 - Scope remains account header/menu and Profile showcase spacing only. No Auth, Supabase, backend, other tabs, main branch or production changes. Browser screenshot QA and fresh Cloudflare deployment status remain pending.
+
+
+## 2026-12-31 — Ochre ID Profile AAA visual pass
+- User approved expanding the entire Profile tab before moving to other account areas. Scope: Profile identity/cover/avatar, level and XP presentation, player metrics, achievements, featured game, recent activity, and the profile editor controls only.
+- Read `SITE_MEMORY.md` and the latest feature-branch history before editing. Branch head before this task: `9ed7dbc015bfa4f7f89722ca58205ce507dfc6a4`.
+- `site/assets/ochre-id-aaa.css`: added a consolidated final visual layer for a cinematic cover using existing Kokvara artwork and the existing Ulukayin nine-branch emblem; strengthened avatar/name/Ochre ID hierarchy; refined level/XP and three metric columns; upgraded achievement, featured-game and activity typography/spacing; added desktop two-column showcase composition, mobile breakpoints down to 320px, light-theme contrast, keyboard focus and reduced-motion behavior. No synthetic player metrics or progress percentages were introduced.
+- `site/account/index.html`: refreshed only the Profile CSS cache key to `20261231-profile-aaa-1`.
+- `tests/ochre-id-handoff-layout.test.mjs`: added source contracts for existing artwork use, identity/progression/showcase layout, desktop/mobile breakpoints, light theme and cache key.
+- No JavaScript, Auth, Supabase, database, backend, security, Games, Friends, Cloud, Store, account header/menu, main branch or production changes.
+- Browser screenshot QA and fresh Cloudflare preview deployment status remain unverified. No Actions workflow or production deployment was started.

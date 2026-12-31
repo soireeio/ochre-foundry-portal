@@ -222,3 +222,20 @@ test("friends tab removes player search while retaining a full-width friends lis
   assert.match(css, /#friends-panel \.friend-list\s*\{[^}]*width:100%/);
   assert.match(css, /#friends-panel \.friend-list \.id-friends-empty/);
 });
+
+
+test("AAA profile pass strengthens the player hero, progression, showcase and responsive themes", async () => {
+  const css = await read("site/assets/ochre-id-aaa.css");
+  const html = await read("site/account/index.html");
+  assert.match(css, /id-profile-banner[\\s\\S]*kokvara-hero-background\\.png/);
+  assert.match(css, /id-profile-banner:after[\\s\\S]*ulukayin-nine-branches\\.svg/);
+  assert.match(css, /id-profile-level-head/);
+  assert.match(css, /id-profile-stats/);
+  assert.match(css, /id-profile-achievement-row/);
+  assert.match(css, /id-profile-game-feature/);
+  assert.match(css, /id-profile-activity-item/);
+  assert.match(css, /@media\\(min-width:900px\\)/);
+  assert.match(css, /@media\\(max-width:390px\\)/);
+  assert.match(css, /body\\.of-theme-light\\.of-account-page #profile-panel/);
+  assert.match(html, /ochre-id-aaa\\.css\\?v=20261231-profile-aaa-1/);
+});
