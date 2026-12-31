@@ -20,7 +20,7 @@ test("profile identity, OCH-ID, statistics, XP and edit rows have explicit align
   const css = await read("site/assets/ochre-id-aaa.css");
   assert.match(css, /#profile-panel \.id-player-id-row\s*\{[^}]*display:flex/);
   assert.match(css, /#profile-panel \.id-player-id-row\s*\{[^}]*flex-wrap:nowrap/);
-  assert.match(css, /#profile-panel \.id-stat-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.id-showcase-achievements \.id-showcase-content\s*\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(css, /#profile-panel \.id-xp-track\s*\{[^}]*width:100%/);
   assert.match(css, /#profile-panel \.id-profile-row-trigger\s*\{[^}]*display:flex/);
 });
@@ -173,7 +173,7 @@ test("player showcase presents achievements, featured games, real recent activit
   assert.match(js, /makeShowcase\("achievements","Başarımlar"/);
   assert.match(js, /makeShowcase\("games","Öne Çıkan Oyun"/);
   assert.match(js, /makeShowcase\("activity","Son Aktivite"/);
-  assert.match(js, /activitySource\\?Array\\.from/);
+  assert.match(js, /activitySource\?Array\.from/);
   assert.match(js, /id-profile-activity-item/);
   assert.match(js, /Henüz kaydedilmiş oyun aktivitesi yok/);
   assert.match(js, /\[achievementSource,activitySource,gameSource,friendSource\]/);
