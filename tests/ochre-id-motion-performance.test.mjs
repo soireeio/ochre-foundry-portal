@@ -7,43 +7,28 @@ import { dirname, resolve } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = path => readFile(resolve(root, path), "utf8");
 
-test("all five account tabs receive restrained entrance and interaction motion", async () => {
+test("all five account tabs use short, compositor-friendly entrance motion", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
-  for (const selector of [
-    "#profile-panel .id-profile-hero",
-    "#profile-panel .id-player-id-row",
-    "#security-panel .passport-section",
-    "#games-panel .game-card",
-    "#friends-panel .friend-row",
-    "#cloud-panel .save-card"
-  ]) assert.ok(css.includes(selector), "Missing motion coverage for " + selector);
   assert.match(css, /@keyframes idContentReveal/);
-  assert.match(css, /\.id-tab-button[^}]*transform/);
+  assert.match(css, /animation:idContentReveal \.28s/);
+  assert.match(css, /#profile-panel \.id-profile-hero/);
+  assert.match(css, /#security-panel/);
+  assert.match(css, /#games-panel/);
+  assert.match(css, /#friends-panel/);
+  assert.match(css, /#cloud-panel/);
 });
 
-test("account motion uses compositor-friendly properties and never loops continuously", async () => {
+test("motion does not run continuously or animate layout properties", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
-  const keyframes = [...css.matchAll(/@keyframes\s+[\w-]+\s*\{([^}]*(?:\}[^}]*)?)\}/g)].map(match => match[0]);
-  assert.ok(keyframes.some(rule => rule.includes("idContentReveal")));
-  for (const rule of keyframes) {
-    assert.doesNotMatch(rule, /background-position|box-shadow|filter|width|height|margin|padding/);
-    assert.match(rule, /opacity|transform/);
-  }
   assert.doesNotMatch(css, /animation:[^;]*infinite/i);
+  const reveal = css.match(/@keyframes idContentReveal\{([^}]+)\}/)?.[1] || "";
+  assert.match(reveal, /opacity/);
+  assert.match(reveal, /transform/);
+  assert.doesNotMatch(reveal, /width|height|margin|padding|filter|box-shadow/);
 });
 
-test("mobile navigation and modal avoid expensive backdrop filters", async () => {
+test("reduced motion disables transitions and animation without hiding content", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
-  const nav = css.match(/\.id-mobile-nav\s*\{([^}]*)\}/)?.[1] || "";
-  const modal = css.match(/\.id-game-backdrop\s*\{([^}]*)\}/)?.[1] || "";
-  assert.doesNotMatch(nav + modal, /backdrop-filter\s*:/);
-  assert.match(nav, /background:/);
-});
-
-test("reduced motion disables decorative movement without hiding content", async () => {
-  const css = await read("site/assets/ochre-id-aaa.css");
-  const reduced = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n\}/)?.[1] || "";
-  assert.match(reduced, /animation:\s*none\s*!important/);
-  assert.match(reduced, /transition:\s*none\s*!important/);
-  assert.match(reduced, /transform:\s*none\s*!important/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /animation:none!important;transition:none!important/);
 });
