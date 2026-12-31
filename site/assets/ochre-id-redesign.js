@@ -376,7 +376,7 @@ const syncProfileEditorPreview=()=>{
  const readOnlyHandle=$("#id-profile-edit-username",profileSheet);
  if(readOnlyHandle)readOnlyHandle.textContent=handle;
 };
-function renderAvatar(key){if(!avatarButton)return;avatarButton.dataset.avatarKey=key;avatarButton.innerHTML=icon(key);avatarButton.setAttribute("aria-label","Avatarı değiştir: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));}
+function renderAvatar(key){if(!avatarButton)return;avatarButton.dataset.avatarKey=key;avatarButton.innerHTML=icon(key);avatarButton.setAttribute("aria-label","Profili düzenle. Mevcut avatar: "+(avatars.find(x=>x[0]===key)?.[1]||"Avatar"));}
 function showConfirm(label,yes,no){pending={yes,no};$("#id-confirm-label",confirm).textContent=label;confirm.hidden=false;confirm.classList.add("is-visible");}
 function hideConfirm(){confirm.hidden=true;confirm.classList.remove("is-visible");pending=null;}
 function closeAvatar(){selectedAvatar=currentAvatar;renderAvatar(currentAvatar);modal.classList.remove("is-open");modal.hidden=true;hideConfirm();if(returnToProfileSheet){returnToProfileSheet=false;openProfileSheet();}}
