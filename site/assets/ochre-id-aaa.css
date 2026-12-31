@@ -678,10 +678,6 @@
  position:relative;display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
  border:1px solid rgba(255,255,255,.12);border-radius:50%;background:#20232a;color:#d9d9dd;font-size:13px;font-weight:650;
 }
-.of-account-page #profile-panel .id-showcase-friend-status{
- position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border:2px solid #101014;border-radius:50%;background:#777982;
-}
-
 .of-account-page #passport-panel #id-profile-edit-button[hidden]{display:none!important}
 .of-account-page #profile-panel .id-showcase-achievements .achievement-row .achievement-copy,
 .of-account-page #profile-panel .id-showcase-achievements .achievement-row .achievement-status,
@@ -799,11 +795,6 @@
 .of-account-page #profile-panel .id-profile-game-copy{display:flex;min-width:0;flex-direction:column;gap:5px}
 .of-account-page #profile-panel .id-profile-game-copy strong{color:#EDEDEF;font-size:15px}
 .of-account-page #profile-panel .id-profile-game-copy span{color:#96969E;font-size:12px}
-.of-account-page #profile-panel .id-profile-invite{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;padding:16px;border-radius:16px;background:#18181C}
-.of-account-page #profile-panel .id-profile-invite-copy{display:flex;min-width:0;flex-direction:column;gap:4px}
-.of-account-page #profile-panel .id-profile-invite-copy strong{font-size:14px}
-.of-account-page #profile-panel .id-profile-invite-copy span{color:#96969E;font-size:11px}
-.of-account-page #profile-panel #id-profile-invite-button{flex:0 0 auto;border:0;border-radius:999px;padding:9px 16px;background:#D9A441;color:#141008;font-weight:700}
 .of-account-page #passport-panel #id-profile-edit-button{min-height:34px;padding:0 13px;border:0;border-radius:999px;background:#20232A;color:#EDEDEF;font-size:12px}
 .of-account-page #passport-panel #id-profile-edit-button svg{width:18px;height:18px;stroke:#D9A441}
 .of-account-page #passport-panel #id-profile-edit-button span{white-space:nowrap}
@@ -1047,24 +1038,6 @@
 .of-account-page #profile-panel .id-showcase-activity .id-showcase-empty{
  display:flex;align-items:center;min-height:38px;margin:0;padding:0;
  color:#96969E;font-size:11px;line-height:1.45;
-}
-.of-account-page #profile-panel .id-profile-invite{
- display:flex;align-items:center;justify-content:space-between;gap:14px;
- width:100%;min-width:0;padding:12px 0;border:0;border-top:1px solid #2E313A;
- border-radius:0;background:transparent;
-}
-.of-account-page #profile-panel .id-profile-invite-copy{
- display:flex;min-width:0;flex-direction:column;gap:4px;
-}
-.of-account-page #profile-panel .id-profile-invite-copy strong{
- color:#EDEDEF;font-size:12px;font-weight:650;
-}
-.of-account-page #profile-panel .id-profile-invite-copy span{
- color:#96969E;font-size:10px;line-height:1.4;
-}
-.of-account-page #profile-panel #id-profile-invite-button{
- flex:0 0 auto;min-height:36px;padding:0 15px;border:1px solid #D9A441;
- border-radius:999px;background:transparent;color:#D9A441;font-size:11px;font-weight:700;
 }
 @media(max-width:420px){
  .of-account-page #profile-panel .id-profile-stats{margin-bottom:8px}
