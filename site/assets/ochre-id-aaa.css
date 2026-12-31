@@ -1244,7 +1244,7 @@
  display:grid;flex:1 1 auto;align-content:start;grid-template-columns:minmax(0,1fr);
  gap:0;width:100%;max-width:none;min-width:0;margin:0;padding:0;
 }
-.of-account-page #friends-panel .id-friends-empty{
+.of-account-page #friends-panel .friend-list .id-friends-empty{
  display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;
  gap:16px;width:100%;min-height:clamp(170px,28vh,260px);margin:0;padding:22px 10px;
  border-top:1px solid #2E313A;background:transparent;
