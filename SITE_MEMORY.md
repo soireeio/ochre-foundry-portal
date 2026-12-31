@@ -802,3 +802,11 @@ Updated: 2026-12-29
 - Asset cache key 20261231-profile-7 olarak yenilendi. Regresyon testine canonical CSS, mobil alan sarımı, ülke genişliği ve eski daraltma kuralının yokluğu için yeni kontroller eklendi.
 - Commitler: CSS 55e4d6206b0dc5b87a05284a4489379ea9e091cb, HTML cache e9a578735cd84d34bc53fadf7dced7d62b27117e, CSS ölçü uyumu 2c4ca06605140db0348a3a1804dca868bacafdb5, test 9f91b4440919930295d98f43c16ef6afecb84ac7.
 - Durum: kaynak düzeyinde düzeltme yapıldı; tarayıcıda gerçek masaüstü/mobil görsel QA ve Cloudflare preview erişimi henüz doğrulanmadı. main/production deploy/merge yapılmadı.
+
+
+## 2026-12-31 — Profil CSS etkinleştirme ve kök neden düzeltmesi
+- İkinci kaynak denetiminde kritik kök neden bulundu: eski CSS içinde `/* PDF reference finish: category-first screens, pill navigation` satırı kapanmayan bir yorum başlatıyordu. Bu nedenle sonraki profil kuralları tarayıcı tarafından yorum metni sayılıyor ve uygulanmıyordu. Önceki statik test yalnızca süslü parantez sayısını kontrol ettiği için bu hatayı yakalayamamıştı.
+- Kapanmayan yorum satırı kaldırıldı. CSS yorum sayıları artık 5/5 kapanıyor; açma/kapatma süslü parantezleri 409/409. Profilin ana hero ve istatistik kapsülü kuralları artık tekil: her biri bir ana tanım. Mobil ölçüler clamp() ile ana tanıma taşındı; tekrarlı media selector'ları temizlendi.
+- Profil asset cache key 20261231-profile-7 olarak kaldı. Regresyon testlerindeki eski profile-6 cache beklentileri profile-7 ile eşitlendi. Yeni test, kapanmayan yorum kaynaklı stil kaybını, tekil ana kuralları, ülke alanının tam genişliğini ve mobil form meta sarımını koruyor.
+- İlgili commitler: CSS `84f19749247fe1caac17d927ea7498b93b6e7ab3`, test `c3aa26457c85d937be6d6afb414a4a21a46f5f7d`, cache test eşitleme `af318e90e829027cfaef7b2b1c5dbf2115e896b4`.
+- Görsel tarayıcı QA ve Cloudflare preview deployment hâlâ doğrulanmadı. Bu düzeltme, kaynakta gerçekten etkin CSS'i sağladı; ekranda doğru göründüğü anlamına gelmez. main, production ve diğer sekmeler değişmedi.
