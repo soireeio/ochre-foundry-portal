@@ -1069,3 +1069,13 @@ Updated: 2026-12-29
 - No Auth handlers, Supabase, database schema/data, security actions, Profile, Games, Friends, Cloud, Store, main, or production changes. Browser screenshot QA and Cloudflare preview deployment remain unverified.
 
 - Follow-up source inspection found an older duplicate Security overview block later in the same redesign script; it injected a decorative empty shield/ring (—) in addition to the newer overview. Removed that duplicate block and all obsolete ring styling, which was the main source of the artificial-looking security graphic.
+
+
+## 2027-01-01 — Ochre ID Security telemetry dashboard
+- User requested a more convincing cybersecurity control-center atmosphere with statistics and ratios, emphasizing that the data must be real and reliable.
+- Read the current feature-branch SITE_MEMORY.md, account HTML, redesign JS/CSS, Auth JS and the Security regression test before editing. Research references: OWASP Session Management and Authentication guidance, OWASP MFA guidance, and NIST SP 800-63B-4 (2025).
+- Added a data-bound Security Operations dashboard. Its baseline-control ratio is calculated only from readable verified TOTP MFA status and, when the account actually uses email, email-verification status. The UI explicitly scopes the percentage and says it is not an overall security score or threat-detection result.
+- Added read-only telemetry from the authenticated Supabase Auth user/session: verified TOTP factor count, email applicability/verification, current AAL assurance level, last successful sign-in timestamp, and account creation timestamp. No access token, refresh token, IP address, geolocation, or secret is exposed to the UI.
+- Unknown or unavailable MFA state remains unknown and is excluded from the checked-control denominator; email-less username accounts show email as not applicable. No active-device count, threat events, login-location history, password strength score, or recovery-code inventory is fabricated because those data sources are not exposed to this client.
+- Existing MFA enrollment/removal, password, recovery-code, email-change, session-revocation and export handlers are preserved. No Supabase schema, Edge Function, RLS, Auth configuration, main branch, production deployment or unrelated account tab was changed.
+- Visual QA and live Cloudflare preview deployment remain pending. Source-level checks and test execution status will be recorded after validation.
