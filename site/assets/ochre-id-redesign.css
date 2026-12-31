@@ -339,11 +339,11 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 .of-account-page #profile-panel>.id-panel-heading{display:none}
 .of-account-page #profile-panel .id-profile-hero{
-  position:relative;display:block;width:100%;min-width:0;min-height:150px;
+  position:relative;display:block;width:100%;min-width:0;min-height:clamp(138px,16vw,150px);
   margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;
 }
 .of-account-page #profile-panel .id-profile-banner{
-  position:absolute;z-index:0;top:0;left:0;right:0;height:86px;
+  position:absolute;z-index:0;top:0;left:0;right:0;height:clamp(76px,9vw,86px);
   overflow:hidden;border:1px solid rgba(255,255,255,.07);border-radius:12px;
   background:
     radial-gradient(ellipse at 82% 18%,rgba(217,164,65,.12),transparent 35%),
@@ -355,8 +355,8 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
   background:linear-gradient(120deg,transparent 15%,rgba(255,255,255,.035) 48%,transparent 78%);
 }
 .of-account-page #profile-panel .id-avatar-button{
-  position:absolute;z-index:2;top:48px;left:14px;
-  display:grid;place-items:center;width:68px;height:68px;margin:0;padding:0;
+  position:absolute;z-index:2;top:clamp(42px,5.5vw,48px);left:clamp(10px,1.8vw,14px);
+  display:grid;place-items:center;width:clamp(58px,7vw,68px);height:clamp(58px,7vw,68px);margin:0;padding:0;
   border:2px solid var(--id-ochre);border-radius:50%;
   outline:3px solid #101014;background:linear-gradient(145deg,#30323a,#17181d);
   color:#e7c17d;box-shadow:0 5px 16px rgba(0,0,0,.32);cursor:pointer;
@@ -369,7 +369,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 }
 .of-account-page #profile-panel .identity-copy{
   position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;
-  gap:3px;min-width:0;min-height:62px;margin:91px 0 0 88px;padding:0 4px 7px 0;
+  gap:3px;min-width:0;min-height:clamp(56px,8vw,62px);margin:clamp(83px,11vw,91px) 0 0 clamp(72px,12vw,88px);padding:0 4px 7px 0;
 }
 .of-account-page #profile-panel .identity-copy strong{
   display:block;max-width:100%;margin:0;color:var(--id-text);
@@ -541,10 +541,6 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
   .of-account-page .id-tab-nav{display:none}
   .of-account-page .id-workspace-shell{gap:0}
   .of-account-page #profile-panel{padding-bottom:calc(22px + var(--profile-nav-clearance) + env(safe-area-inset-bottom))}
-  .of-account-page #profile-panel .id-profile-hero{min-height:140px}
-  .of-account-page #profile-panel .id-profile-banner{height:76px}
-  .of-account-page #profile-panel .id-avatar-button{top:42px;left:12px;width:62px;height:62px}
-  .of-account-page #profile-panel .identity-copy{margin:83px 0 0 78px;min-height:56px;padding-bottom:6px}
   .of-account-page #profile-panel .identity-copy strong{font-size:.92rem}
   .of-account-page #profile-panel .id-profile-username,.of-account-page #profile-panel .id-profile-country{font-size:.59rem}
   .of-account-page #profile-panel .id-player-id-row{gap:6px;min-height:39px}
@@ -573,9 +569,6 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
   .of-account-page .id-confirm-bar{bottom:calc(68px + env(safe-area-inset-bottom));border-radius:18px}
 }
 @media(max-width:380px){
-  .of-account-page #profile-panel .id-profile-hero{min-height:138px}
-  .of-account-page #profile-panel .id-avatar-button{left:10px;width:58px;height:58px}
-  .of-account-page #profile-panel .identity-copy{margin-left:72px}
   .of-account-page #profile-panel .id-profile-row-title{font-size:.7rem}
   .of-account-page #profile-panel .id-profile-row-subtitle{font-size:.56rem}
 }
