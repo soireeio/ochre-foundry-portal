@@ -250,6 +250,7 @@ test("Security tab uses a restrained, truthful account-settings layout", async (
   assert.match(js, /data-security-action/);
   assert.match(js, /Two-factor authentication is enabled/);
   assert.doesNotMatch(js, /id-security-ring|security-score|securityScore/);
+  assert.doesNotMatch(css, /id-security-ring/);
   assert.match(css, /#security-panel #id-security-copy/);
   assert.match(css, /body\.of-theme-light\.of-account-page #security-panel/);
   assert.match(css, /@media\(max-width:700px\)/);
