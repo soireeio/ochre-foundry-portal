@@ -1286,7 +1286,6 @@
  .of-account-page #id-profile-edit-modal{align-items:center;padding:14px}
  .of-account-page .id-profile-edit-sheet{width:min(560px,100%);max-height:88dvh;border-radius:16px}
  .of-account-page #profile-panel .id-showcase-achievements .id-profile-achievement-row{grid-template-columns:30px minmax(0,1fr) auto;gap:9px}
- .of-account-page #profile-panel .id-profile-activity-empty-preview{gap:7px}
 }
 
 
@@ -1326,7 +1325,6 @@
 }
 .of-account-page #profile-panel .id-profile-activity-empty .id-profile-empty-copy strong{color:var(--id-text);font-size:12px;line-height:1.35}
 .of-account-page #profile-panel .id-profile-activity-empty .id-profile-empty-copy span{color:var(--id-muted);font-size:10px;line-height:1.5}
-.of-account-page #profile-panel .id-profile-activity-empty-preview{grid-column:2;grid-row:2}
 
 
 /* Compact profile action row: edit and settings live together inside Profile. */
