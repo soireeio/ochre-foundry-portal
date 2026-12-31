@@ -22,7 +22,7 @@ test("profile identity, OCH-ID, statistics, XP and edit rows have explicit align
   assert.match(css, /#profile-panel \.id-player-id-row\s*\{[^}]*flex-wrap:nowrap/);
   assert.match(css, /\.id-showcase-achievements \.id-showcase-content\s*\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(css, /#profile-panel \.id-xp-track\s*\{[^}]*width:100%/);
-  assert.match(css, /#profile-panel \.id-profile-row-trigger\s*\{[^}]*display:flex/);
+  assert.match(css, /#profile-panel \.id-profile-name-row\s*\{[^}]*display:flex/);
 });
 
 test("desktop tabs follow the handoff: horizontal and not sticky", async () => {
@@ -126,7 +126,7 @@ test("Profile revision removes legacy stats and uses compact controls with expli
   assert.match(js, /width="18" height="18"/);
   assert.match(js, /setAttribute\("width","24"\)/);
   assert.match(js, /setAttribute\("height","24"\)/);
-  assert.match(js, /id-profile-edit-button[\s\S]*?width="18" height="18"/);
+  assert.match(js, /avatarButton\?\.addEventListener\("click",openProfileSheet\)/);
   assert.match(js, /M12 12a4 4 0 1 0 0-8/);
   assert.match(css, /#profile-panel \\.id-avatar-button[^}]*border-radius:50%/);
   assert.match(css, /\.id-showcase-heading h3[^}]*font-size:17px/);
@@ -220,5 +220,5 @@ test("friends tab removes player search while retaining a full-width friends lis
   assert.match(html, /id="friends-list"/);
   assert.match(js, /Henüz arkadaş bağlantısı yok/);
   assert.match(css, /#friends-panel \.friend-list\s*\{[^}]*width:100%/);
-  assert.match(css, /#friends-panel \.friend-list \.empty-state/);
+  assert.match(css, /#friends-panel \.friend-list \.id-friends-empty/);
 });
