@@ -1080,3 +1080,12 @@ Updated: 2026-12-29
 - Existing MFA enrollment/removal, password, recovery-code, email-change, session-revocation and export handlers are preserved. No Supabase schema, Edge Function, RLS, Auth configuration, main branch, production deployment or unrelated account tab was changed.
 - Cache keys updated to `20270101-security-telemetry-1` for the account redesign JS and AAA CSS.
 - Source-level checks passed after follow-up cleanup; the Node test runner and real-browser screenshot QA were not run. Cloudflare preview deployment remains unverified.
+
+
+## 2027-01-01 — Ochre ID Security dashboard visual redesign
+- User approved adapting the Security tab to the visual language of the Behance Trellix AI-Powered Network Security Dashboard reference.
+- Reworked only the Security dashboard presentation: deep navy operations-console palette, blue/cyan telemetry accents, command header, verified-control coverage gauge, authentication signal matrix, and responsive readout layout.
+- The coverage ring is bound to the existing verified baseline-control ratio; it does not introduce a new security score. Existing real Supabase Auth values (MFA/TOTP, email applicability/verification, AAL assurance, last sign-in, account creation) remain the only dashboard data sources.
+- No synthetic network traffic, threat alerts, IP/geolocation, device inventory, attack map, or login-failure metrics were added. Existing security actions and handlers are preserved.
+- Modified only `site/account/index.html`, `site/assets/ochre-id-redesign.js`, `site/assets/ochre-id-aaa.css`, and the Security regression test, plus this memory file. No Auth/backend/Supabase schema, other account tab, main branch, or production deployment changes.
+- Source-level checks are included in `tests/ochre-id-handoff-layout.test.mjs`. Browser screenshot QA and Cloudflare preview deployment are still pending until deployment/browser verification is available.

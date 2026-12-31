@@ -266,3 +266,19 @@ test("Security command center renders only authenticated telemetry and clearly s
   assert.ok(html.includes("ochre-id-redesign.js?v=20270101-security-telemetry-1"));
   assert.ok(html.includes("ochre-id-aaa.css?v=20270101-security-telemetry-1"));
 });
+
+
+test("Trellix-inspired security dashboard uses only real account telemetry", async () => {
+  const html = await read("site/account/index.html");
+  const js = await read("site/assets/ochre-id-redesign.js");
+  const css = await read("site/assets/ochre-id-aaa.css");
+  assert.match(html, /id-security-gauge/);
+  assert.match(html, /IDENTITY AUTHENTICATION SIGNALS/);
+  assert.match(js, /gauge\.style\.setProperty\("--coverage"/);
+  assert.match(js, /id-security-coverage-percent/);
+  assert.match(css, /\.id-security-gauge\s*\{/);
+  assert.match(css, /grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:620px\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(js, /activeDeviceCount|threatCount|failedLoginCount|ipAddress|attackMap/i);
+});

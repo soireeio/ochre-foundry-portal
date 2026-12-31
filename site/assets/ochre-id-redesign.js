@@ -104,6 +104,8 @@ if(sec){
   $("#id-security-coverage-percent",sec).textContent=percent===null?"—":percent+"%";
   const fill=$("#id-security-coverage-fill",sec),progress=$("#id-security-coverage-progress",sec);
   if(fill)fill.style.width=(percent===null?0:percent)+"%";
+  const gauge=$("#id-security-gauge",sec);
+  if(gauge)gauge.style.setProperty("--coverage",(percent===null?0:percent)+"%");
   if(progress)progress.setAttribute("aria-valuenow",String(percent===null?0:percent));
   const state=$("#id-security-overall-state",sec);
   if(state){

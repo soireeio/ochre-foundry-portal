@@ -135,13 +135,19 @@
           </div>
         </header>
         <div class="id-security-coverage">
-          <div class="id-security-coverage-label">
-            <span data-tr="Kontrol edilen temel önlemler" data-en="Verified baseline controls">Kontrol edilen temel önlemler</span>
-            <strong id="id-security-coverage-count">— / —</strong>
+          <div class="id-security-coverage-main">
+            <div class="id-security-coverage-label">
+              <span data-tr="DOĞRULANMIŞ TEMEL KONTROLLER" data-en="VERIFIED BASELINE CONTROLS">DOĞRULANMIŞ TEMEL KONTROLLER</span>
+              <strong id="id-security-coverage-count">— / —</strong>
+            </div>
+            <div class="id-security-coverage-track" role="progressbar" aria-label="Temel güvenlik kontrolleri" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="id-security-coverage-progress"><span id="id-security-coverage-fill"></span></div>
+            <p data-tr="Yalnızca okunabilen MFA ve uygulanabilir e-posta kontrolleri." data-en="Only readable MFA and applicable email controls.">Yalnızca okunabilen MFA ve uygulanabilir e-posta kontrolleri.</p>
           </div>
-          <div class="id-security-coverage-track" role="progressbar" aria-label="Temel güvenlik kontrolleri" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="id-security-coverage-progress"><span id="id-security-coverage-fill"></span></div>
-          <strong class="id-security-coverage-percent" id="id-security-coverage-percent">—</strong>
+          <div class="id-security-gauge" id="id-security-gauge" role="img" aria-label="Temel kontrol kapsamı">
+            <div class="id-security-gauge-inner"><strong class="id-security-coverage-percent" id="id-security-coverage-percent">—</strong><span data-tr="KAPSAM" data-en="COVERAGE">KAPSAM</span></div>
+          </div>
         </div>
+        <div class="id-security-readout-heading"><span data-tr="KİMLİK DOĞRULAMA SİNYALLERİ" data-en="IDENTITY AUTHENTICATION SIGNALS">KİMLİK DOĞRULAMA SİNYALLERİ</span><small>AUTH / 03 SIGNALS + 02 TIMESTAMPS</small></div>
         <div class="id-security-readouts">
           <div class="id-security-readout"><span>MFA / TOTP</span><strong id="id-security-mfa-value">—</strong><small id="id-security-mfa-detail" data-tr="Doğrulama bekleniyor" data-en="Waiting for verification">Doğrulama bekleniyor</small></div>
           <div class="id-security-readout"><span>EMAIL / IDENTITY</span><strong id="id-security-email-value">—</strong><small id="id-security-email-detail" data-tr="Hesap durumu okunuyor" data-en="Reading account state">Hesap durumu okunuyor</small></div>
