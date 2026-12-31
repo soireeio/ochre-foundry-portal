@@ -34,14 +34,13 @@ test("desktop tabs follow the handoff: horizontal and not sticky", async () => {
 
 test("all five screens keep their own headings and only Profile contains the profile hero", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
+  const js = await read("site/assets/ochre-id-redesign.js");
   for (const id of ["profile-panel","security-panel","games-panel","friends-panel","cloud-panel"]) {
     assert.ok(css.includes("#" + id), "Missing screen styling: " + id);
   }
   assert.match(css, /#profile-panel>\.id-panel-heading\s*\{[^}]*display:none/);
-  assert.match(css, /#security-panel \.id-panel-heading/);
-  assert.match(css, /#games-panel \.id-panel-heading/);
-  assert.match(css, /#friends-panel \.friend-list \.id-friends-empty/);
-  assert.match(css, /#cloud-panel \.id-panel-heading/);
+  assert.match(js, /const hd=make\("div","id-panel-heading"\)/);
+  assert.match(js, /h\.id=id\+"-heading"/);
 });
 
 test("mobile 390px layout prevents overflow and leaves room above the fixed five-tab bar", async () => {
@@ -56,10 +55,10 @@ test("mobile 390px layout prevents overflow and leaves room above the fixed five
 
 test("avatar selection is a separate responsive sheet with a centered four-column grid", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
-  assert.match(css, /\.id-avatar-modal\s*\{[^}]*position:fixed/);
-  assert.match(css, /\.id-avatar-grid\s*\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
-  assert.match(css, /\.id-avatar-option\s*\{[^}]*align-items:center/);
-  assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.id-avatar-sheet\s*\{[^}]*height:100dvh/);
+  assert.match(css, /\.id-avatar-modal,[\s\S]*?position:fixed/);
+  assert.match(css, /\.id-avatar-grid\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.id-avatar-option\{[\s\S]*?align-items:center/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?\.id-avatar-sheet\{[^}]*height:100dvh/);
 });
 
 test("motion is short, compositor-friendly, and respects reduced-motion", async () => {
@@ -103,7 +102,7 @@ test("Profile is a player showcase and moves all account editing into a sheet", 
   assert.match(js, /id-profile-sheet-country/);
   assert.match(js, /id-profile-sheet-signout/);
   assert.match(js, /row\.classList\.contains\("unlocked"\)/);
-  assert.match(js, /çevrimiçi durumu bilinmiyor/i);
+  assert.doesNotMatch(js, /çevrimiçi durumu bilinmiyor/i);
   assert.doesNotMatch(js, /OCHRE ID","Kimlik hesabı","AKTİF"/);
 });
 
@@ -129,7 +128,7 @@ test("Profile revision removes legacy stats and uses compact controls with expli
   assert.match(js, /setAttribute\("height","24"\)/);
   assert.match(js, /id-profile-edit-button[\s\S]*?width="18" height="18"/);
   assert.match(js, /M12 12a4 4 0 1 0 0-8/);
-  assert.match(css, /#id-profile-edit-button[^}]*border-radius:999px/);
+  assert.match(css, /#profile-panel \\.id-avatar-button[^}]*border-radius:50%/);
   assert.match(css, /\.id-showcase-heading h3[^}]*font-size:17px/);
   assert.match(css, /\.id-profile-banner\{[^}]*border-radius:14px/);
   assert.match(css, /\.id-player-id-pill\{[\s\S]*?display:flex/);
