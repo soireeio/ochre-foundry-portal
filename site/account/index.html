@@ -11,14 +11,14 @@
 <link rel="stylesheet" href="../assets/ochre-account.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
-<script type="module" src="../assets/ochre-id.js?v=20270101-friends-loading-2"></script>
+<script type="module" src="../assets/ochre-id.js?v=20270101-friends-tools-1"></script>
 <script type="module" src="../assets/ochre-id-redesign.js?v=20270101-friends-preview-1"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
 <link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-1">
-<link rel="stylesheet" href="../assets/ochre-id-friends.css?v=20270101-friends-preview-1">
+<link rel="stylesheet" href="../assets/ochre-id-friends.css?v=20270101-friends-tools-1">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -279,6 +279,13 @@
     </div>
 
     <div class="passport-section" id="friends-section">
+      <div class="id-panel-heading">
+        <div class="id-friends-heading-copy">
+          <h2 data-tr="Arkadaşların" data-en="Your friends">Arkadaşların</h2>
+          <p class="id-friends-subtitle" data-tr="Ochre ID oyuncu ağındaki bağlantıların." data-en="Your connections across the Ochre ID network.">Ochre ID oyuncu ağındaki bağlantıların.</p>
+        </div>
+        <span class="id-friends-count" id="friends-count" aria-live="polite">0 arkadaş</span>
+      </div>
       <div class="id-friends-segments" role="group" aria-label="Arkadaş görünümleri">
         <span class="is-active" aria-current="true">Tümü</span>
         <span>Mesajlar</span>
@@ -286,6 +293,25 @@
         <span>Davet Et</span>
       </div>
       <div class="friend-list" id="friends-list"><p class="loading-copy">Arkadaşlar yükleniyor…</p></div>
+      <div class="friends-tools">
+        <form class="friends-add-form" id="friends-add-form" novalidate>
+          <h3 data-tr="Arkadaş Ekle" data-en="Add a friend">Arkadaş Ekle</h3>
+          <div class="friends-add-row">
+            <input id="friend-player-id" name="player_id" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" maxlength="15" placeholder="OCHRE-XXXX-XXXX" aria-label="Ochre ID" aria-describedby="friends-id-note friends-add-status">
+            <button type="submit" id="friends-add-submit" data-tr="Ekle" data-en="Add">Ekle</button>
+          </div>
+          <p class="friends-id-note" id="friends-id-note" data-tr="ID'yi Profil sekmesinde bulabilirsin." data-en="You can find your ID in the Profile tab.">ID'yi Profil sekmesinde bulabilirsin.</p>
+          <p class="friends-add-status" id="friends-add-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="friends-invite-row">
+          <div class="friends-invite-avatars" aria-hidden="true"><span></span><span></span><span></span><i>+</i></div>
+          <div class="friends-invite-content">
+            <strong data-tr="Davet bağlantını paylaş" data-en="Share your invite link">Davet bağlantını paylaş</strong>
+            <button type="button" id="friends-copy-invite" data-tr="Bağlantıyı Kopyala" data-en="Copy invite link">Bağlantıyı Kopyala</button>
+          </div>
+        </div>
+        <p class="friends-invite-status" id="friends-invite-status" role="status" aria-live="polite"></p>
+      </div>
     </div>
     <div class="passport-section" id="achievements-section">
       <div class="section-heading"><span>08 / OCHRE ACHIEVEMENTS</span><h3 data-tr="Başarımların." data-en="Your achievements.">Başarımların.</h3></div>
