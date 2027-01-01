@@ -11,6 +11,7 @@ const read = path => readFile(new URL(path, import.meta.url), "utf8").catch(asyn
 test("Friends tab uses the requested compact heading and four segment pills", async () => {
   const html = await read("../site/account/index.html");
   assert.match(html, /id="friends-section"/);
+  assert.match(html, /ochre-id-friends\.css\?v=20270101-friends-preview-1/);
   assert.match(html, /id="id-friends-count"/);
   assert.match(html, /Ochre ID ile arkadaşlarını bul\./);
   for (const label of ["Tümü", "Mesajlar", "İstekler", "Davet Et"]) assert.ok(html.includes(label), "Missing segment: " + label);
@@ -22,6 +23,7 @@ test("Friends presentation removes the obsolete active-now block and group heade
   assert.doesNotMatch(js, /id-friends-active|AKTİF ŞİMDİ|id-friend-group-title/);
   assert.match(js, /id-friends-count/);
   assert.match(js, /friend-state/);
+  assert.match(js, /total\s*\+\s*" friends"|total\s*\+\s*" arkadaş"/);
 });
 
 test("Friends-only stylesheet uses the requested Ochre palette, 20px gutters and sans typography", async () => {
