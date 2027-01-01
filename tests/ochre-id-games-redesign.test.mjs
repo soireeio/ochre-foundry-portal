@@ -41,10 +41,10 @@ test("Kokvara Oath remains visible when the catalog is empty or unavailable",asy
  assert.match(html,/PC · Android/);
  assert.match(html,/Geliştirme Aşamasında/);
  assert.doesNotMatch(html,/Oyunlar yükleniyor/);
- assert.match(core,/title:.*Kokvara Oath/);
- assert.match(core,/platforms:\s*\[["']pc["'],\s*["']android["']\]/);
- assert.match(core,/Geliştirme Aşamasında/);
- assert.match(core,/renderGames\(\[\],\s*\[\]\)/);
+ assert.match(core,/title: "Kokvara Oath"/);
+ assert.match(core,/platforms: \["pc", "android"\]/);
+ assert.match(core,/status: "in_development"/);
+ assert.match(core,/const catalogueGames = games\.length \? games :/);
 });
 
 test("Games achievements always render four rows and default to 0/4",async()=>{
@@ -55,9 +55,12 @@ test("Games achievements always render four rows and default to 0/4",async()=>{
  assert.match(js,/String\(value\)\+"\/"+maximum/);
  assert.match(js,/createDefaultAchievementRows/);
  assert.match(js,/for\(let index=existing\+1;index<=4;index\+\+\)/);
- assert.match(js,/achievement-row locked/);
- assert.match(core,/catalogue\.slice\(0, 4\)\.forEach/);
- assert.match(core,/status\.textContent = !unlock \? copy\("Kilitli", "Locked"\) : "✓"/);
+ assert.match(js,/Gizli Başarım/);
+ assert.match(js,/Kokvara Oath ile açılacak\./);
+ assert.doesNotMatch(js,/Başarım \+index|Başarım kataloğu henüz yüklenmedi/);
+ assert.match(core,/for \(let index = 0; index < 4; index \+= 1\)/);
+ assert.match(core,/Gizli Başarım/);
+ assert.match(core,/Kokvara Oath ile açılacak\./);
 });
 
 test("Games tab uses the supplied palette, dimensions and unboxed compact layout",async()=>{
@@ -67,8 +70,11 @@ test("Games tab uses the supplied palette, dimensions and unboxed compact layout
  assert.match(css,/id-recent-cover[^}]*aspect-ratio:16\/9/);
  assert.match(css,/id-game-cover[^}]*aspect-ratio:4\/3/);
  assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
- assert.match(css,/achievement-row\{[^}]*min-height:64px/);
- assert.match(css,/achievement-symbol\{[^}]*width:44px;height:44px/);
+ assert.match(css,/achievement-row\{[^}]*min-height:56px/);
+ assert.match(css,/achievement-symbol\{[^}]*width:40px;height:40px;flex:0 0 40px/);
+ assert.match(css,/achievement-status\{display:block;flex:none/);
+ assert.match(css,/id-game-filters/);
+ assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(css,/game-state\.id-game-status\{display:block!important/);
 });
 
@@ -80,6 +86,38 @@ test("Games view reads existing data and keeps unsupported metrics empty",async(
  assert.match(js,/Henüz oturum kaydedilmedi/);
  assert.match(core,/Henüz oyun geçmişi yok\./);
  assert.match(core,/badge\.textContent = isUnlocked \? "✓" : ""/);
+});
+
+test("Games cards use compact cover overlays and filter chips",async()=>{
+ const html=await read("site/account/index.html");
+ const js=await read("site/assets/ochre-id-redesign.js");
+ const css=await read("site/assets/ochre-id-aaa.css");
+ assert.match(html,/data-game-filter="all"/);
+ assert.match(html,/data-game-filter="pc"/);
+ assert.match(html,/data-game-filter="android"/);
+ assert.match(html,/data-game-filter="soon"/);
+ assert.match(js,/data-game-filter/);
+ assert.match(js,/id-gamepad-icon/);
+ assert.match(js,/platformMatch/);
+ assert.match(css,/aspect-ratio:4\/3/);
+ assert.match(css,/border-radius:16px;background:linear-gradient\(135deg,#20232A 0%,#3A2E18 100%\)/);
+ assert.match(css,/\.game-card h4[^}]*white-space:nowrap/);
+});
+test("Empty recent shelf renders the Kokvara Oath 16:9 feature card",async()=>{
+ const js=await read("site/assets/ochre-id-redesign.js");
+ const css=await read("site/assets/ochre-id-aaa.css");
+ assert.match(js,/const title=row\?\.querySelector\("strong"\)\?\.textContent\?\.trim\(\)\|\|"Kokvara Oath"/);
+ assert.match(js,/row\?\("Yakında"\)/);
+ assert.match(js,/id-recent-gamepad/);
+ assert.match(css,/aspect-ratio:16\/9/);
+ assert.match(css,/id-recent-overlay/);
+});
+test("Account header uses the small round avatar and no default star avatar",async()=>{
+ const js=await read("site/assets/ochre-id-redesign.js");
+ const css=await read("site/assets/ochre-id-aaa.css");
+ assert.match(js,/safeGet\("ochre-id-avatar","fox"\)/);
+ assert.match(css,/\.of-account-link \.of-account-symbol[^}]*border-radius:50%/);
+ assert.match(css,/\.of-account-link \.of-account-label\{display:none!important\}/);
 });
 
 test("Account boot handles missing Supabase and bounds session and passport loading",async()=>{
