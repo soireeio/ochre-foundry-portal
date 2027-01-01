@@ -1296,3 +1296,5 @@ Updated: 2026-12-29
 - Chromium desktop screenshot confirmed the tab navigation and profile content render; all five desktop tabs activate correctly. It also exposed that the profile country summary node was dropped when the identity row was rebuilt. The country node is now retained alongside the name and username, with a regression test and refreshed JS cache key. The 1040px desktop width override is in place; mobile bottom navigation still needs a successful end-to-end pass.
 
 - The profile country summary intentionally displays a flag glyph rather than a textual country name. Browser QA now asserts that the selected country updates the flag instead of expecting the literal label Türkiye.
+
+- The browser QA's old display-name test expected a confirmation bar on every keystroke, but the current profile design edits names inside a dedicated profile editor form. Replaced that stale assertion with direct open/close verification of the profile editor; this is test-fixture alignment, not an application behavior change.
