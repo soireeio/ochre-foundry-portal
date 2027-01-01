@@ -642,6 +642,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       const message = error?.message === "passport_load_timeout"
         ? copy("Hesap verileri zamanında yanıt vermedi. Bağlantını kontrol edip yeniden yükle.", "Account data did not respond in time. Check your connection and reload.")
         : copy("Hesap verileri yüklenirken beklenmeyen bir hata oluştu.", "An unexpected error occurred while loading account data.");
+      setStatus("#auth-status", message, message);
       setStatus("#dashboard-status", message, message);
       finishAccountLoading();
     }
