@@ -245,14 +245,13 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   function renderGames(games, saves) {
     const list = $("#games-list");
     list.replaceChildren();
-    if (!games.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = copy("Henüz kataloğa eklenmiş oyun yok.", "No games have been added to the catalogue yet.");
-      list.append(empty);
-      return;
-    }
-    games.forEach((game) => {
+    const catalogue = games.length ? games : [{
+      game_id: "kokvara-oath",
+      title: "Kokvara Oath",
+      status: "in_development",
+      platforms: ["pc", "android"]
+    }];
+    catalogue.forEach((game) => {
       const row = document.createElement("article");
       row.className = "game-card";
       const title = document.createElement("h4");
@@ -305,38 +304,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     });
   }
 
-  function renderEntitlements(entitlements, games) {
-    const list = $("#licenses-list");
-    list.replaceChildren();
-    if (!entitlements.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = copy(
-        "Bu Ochre ID hesabına henüz platform lisansı bağlanmamış. Mağaza satın alımları doğrulanıp hesapla eşleştirildiğinde burada görünür.",
-        "No platform license is linked to this Ochre ID yet. Store purchases will appear here after verification and account linking."
-      );
-      list.append(empty);
-      return;
-    }
-    entitlements.forEach((entitlement) => {
-      const game = games.find((entry) => entry.game_id === entitlement.game_id);
-      const row = document.createElement("article");
-      row.className = "license-card";
-      const title = document.createElement("h4");
-      title.textContent = game ? game.title : entitlement.game_id;
-      const platform = document.createElement("p");
-      platform.textContent = entitlement.platform === "steam" ? "PC · Steam" : "Android · Google Play";
-      const state = document.createElement("span");
-      state.className = entitlement.status === "active" ? "license-state active" : "license-state revoked";
-      state.textContent = entitlement.status === "active" ? copy("ÖMÜR BOYU LİSANS", "LIFETIME LICENSE") : copy("GERİ ALINMIŞ", "REVOKED");
-      const term = document.createElement("p");
-      term.textContent = entitlement.expires_at
-        ? copy("Bitiş: ", "Expires: ") + formatDate(entitlement.expires_at)
-        : copy("Tek seferlik satın alma · Süresiz erişim", "One-time purchase · Lifetime access");
-      row.append(title, platform, state, term);
-      list.append(row);
-    });
-  }
 
 
   function renderPlatformAccounts(accounts) {
@@ -557,10 +524,9 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (passportAvatar && !passportAvatar.classList.contains("id-avatar-button")) passportAvatar.textContent = initialsFor(passportName) || "O";
     document.dispatchEvent(new CustomEvent("ochre-profile-loaded"));
 
-    const [gamesResult, savesResult, entitlementsResult, friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult, platformAccountsResult] = await Promise.all([
+    const [gamesResult, savesResult, friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult, platformAccountsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
       client.from("ochre_cloud_saves").select("id,game_id,slot_key,revision,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
-      client.from("ochre_entitlements").select("game_id,platform,status,granted_at,expires_at").eq("user_id", user.id).order("granted_at", { ascending: false }),
       client.from("ochre_friends").select("id,requester_id,addressee_id,status,created_at").or("requester_id.eq." + user.id + ",addressee_id.eq." + user.id).order("created_at", { ascending: false }),
       client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(10),
       client.from("ochre_achievements").select("game_id,achievement_key,title,description,title_en,description_en,points,is_secret,is_active").eq("is_active", true).order("game_id"),
@@ -568,7 +534,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked,reported_xp,reported_level").eq("user_id", user.id).maybeSingle(),
       client.from("ochre_platform_accounts").select("platform,platform_account_id,linked_at,last_verified_at").eq("user_id", user.id).order("linked_at", { ascending: false })
     ]);
-    if ([gamesResult,savesResult,entitlementsResult,friendsResult,sessionsResult,catalogueResult,unlocksResult,statsResult,platformAccountsResult].some((result) => result.error)) {
+    if ([gamesResult,savesResult,friendsResult,sessionsResult,catalogueResult,unlocksResult,statsResult,platformAccountsResult].some((result) => result.error)) {
+      renderGames([], []);
+      renderAchievements([], [], []);
+      renderActivity([], [], null);
       setStatus("#dashboard-status", "Oyuncu ağı verileri alınamadı. Veritabanı izinlerini kontrol etmek gerekiyor.", "Could not load player-network data. Database permissions need to be checked.");
       finishAccountLoading();
       return;
@@ -607,7 +576,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       checkedCount,
       passedCount,
     }}));
-    renderEntitlements(entitlementsResult.data || [], games);
     renderFriends(friends, friendProfiles, user.id);
     renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
     renderActivity(sessionsResult.data || [], games, statsResult.data || null);
