@@ -166,3 +166,8 @@ test("Desktop profile tab expands to the full AAA content width",async()=>{
  assert.match(css,/\.of-account-page #passport-panel \.id-tab-panel\{width:100%;max-width:none;\}/);
  assert.match(css,/\.of-account-page #profile-panel\{width:min\(100%,1040px\);max-width:1040px;margin:0 auto;/);
 });
+
+test("Profile identity retains the country summary after the name row is assembled",async()=>{
+ const js=await read("site/assets/ochre-id-redesign.js");
+ assert.match(js,/identityCopy\.replaceChildren\(nameRow,usernameNode,countryNode\)/);
+});
