@@ -116,6 +116,6 @@ test("Account form is visible immediately without waiting for JavaScript startup
  const skeleton=html.match(/<div class="of-account-skeleton"[^>]*>/)?.[0] || "";
  const auth=html.match(/<section class="account-card" id="auth-panel"[^>]*>/)?.[0] || "";
  assert.match(main,/aria-busy="false"/);
- assert.match(skeleton,/\\bhidden\\b/);
- assert.doesNotMatch(auth,/\\bhidden\\b/);
+ assert.match(skeleton,/\bhidden\b/);
+ assert.doesNotMatch(auth,/\bhidden\b/);
 });
