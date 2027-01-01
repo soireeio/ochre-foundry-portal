@@ -1177,3 +1177,11 @@ Updated: 2026-12-29
 - Removed the duplicate disabled-login note; the only messaging availability note remains under the empty-state copy. Replaced the placeholder glyph with a 56px dashed circular message-bubble icon.
 - Reduced the Friends panel/content minimum sizing and bottom padding locally to remove the excess blank area below the statistics strip. The CSS uses a Friends-panel-scoped `:has()` selector to override the shared tab-content minimum height only while Friends is selected.
 - Changed only `site/account/index.html`, `site/assets/ochre-id-friends.css`, and this memory file. Updated Friends asset cache keys. Screenshot/browser verification and live Cloudflare preview availability still require independent confirmation; no CI success is claimed.
+
+
+## 2027-01-02 — Friends invite spacing, centered chat preview and loading state
+- Continued only on `friends-preview-20270101`; no changes to `main` or production deployment.
+- Rebuilt the invite avatar cluster as a bounded 68px positioning area with explicit circle coordinates. The invite label and copy action now wrap when the viewport is too narrow instead of sliding beneath the avatar circles.
+- Reworked the conversation preview from a bottom-anchored full-width sheet into a centered modal with a full-viewport dimmer, compact DM header, centered empty conversation area and bottom composer. The layout borrows the clear recipient header and persistent composer pattern common to Instagram DMs, plus Discord's more spacious mobile chat-bar treatment; no messaging capability or fake conversation content was added.
+- Replaced the raw “Arkadaşlar yükleniyor” line with an accessible status row, amber circular progress indicator and “Arkadaş listen hazırlanıyor…” copy. Existing timeout and real-data rendering behavior remains unchanged.
+- Updated the Friends regression test with invite-cluster boundaries, centered modal and loading-state assertions. Test execution and screenshot/browser verification remain pending in this environment; no CI or deployment success is claimed.
