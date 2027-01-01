@@ -111,6 +111,7 @@ try {
   assert.equal(firstPaint.authVisible, true, "The signed-out account form must be visible before async startup.");
   assert.equal(firstPaint.busy, "false", "The initial HTML must not block the account surface while session lookup runs.");
   await waitFor('document.documentElement.dataset.ochreIdRedesign === "ready"', "Ochre ID redesign initialization");
+  await waitFor('document.body.classList.contains("of-account-ready")', "account startup completion");
   await evaluate('document.querySelector("#auth-panel").hidden = true; document.querySelector("#passport-panel").hidden = false; document.querySelector("#of-account-skeleton")?.remove();');
   await delay(350);
   const initState = await evaluate('(() => { const avatar=document.querySelector("#passport-player-avatar"); const save=document.querySelector(".id-hidden-save"); return {active:document.querySelector("#passport-panel").dataset.activeTab,avatarHasSvg:!!avatar?.querySelector("svg"),playerId:document.querySelector("#player-id")?.textContent,playtime:document.querySelector("#id-profile-stat-playtime")?.textContent,achievements:document.querySelector("#id-profile-stat-achievements")?.textContent,legacySaveDisplay:save?getComputedStyle(save).display:"none"}; })()');
