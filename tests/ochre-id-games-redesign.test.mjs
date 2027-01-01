@@ -108,3 +108,14 @@ test("Account HTML has a module-independent startup recovery path",async()=>{
  assert.match(html,/of-account-boot-error/);
  assert.match(html,/Hesap başlatılamadı/);
 });
+
+
+test("Account form is visible immediately without waiting for JavaScript startup",async()=>{
+ const html=await read("site/account/index.html");
+ const main=html.match(/<main class="account-layout"[^>]*>/)?.[0] || "";
+ const skeleton=html.match(/<div class="of-account-skeleton"[^>]*>/)?.[0] || "";
+ const auth=html.match(/<section class="account-card" id="auth-panel"[^>]*>/)?.[0] || "";
+ assert.match(main,/aria-busy="false"/);
+ assert.match(skeleton,/\\bhidden\\b/);
+ assert.doesNotMatch(auth,/\\bhidden\\b/);
+});
