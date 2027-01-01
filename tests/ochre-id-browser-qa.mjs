@@ -170,7 +170,7 @@ try {
   await evaluate('document.querySelector("#id-country-select").value = "TR"; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
   await evaluate('document.querySelector(".id-confirm-yes").click()');
   assert.equal(await evaluate('document.querySelector("#id-country-select").value'), "TR", "Country Evet must save the selected local preference.");
-  assert.ok((await evaluate('document.querySelector("#id-country-value").textContent')).includes("Türkiye"));
+  assert.ok((await evaluate('document.querySelector("#id-profile-country").textContent')).includes("Türkiye"));
   await evaluate('document.querySelector("#id-country-select").value = ""; document.querySelector("#id-country-select").dispatchEvent(new Event("change", { bubbles: true }));');
   await evaluate('document.querySelector(".id-confirm-yes").click()');
 
