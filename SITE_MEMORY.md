@@ -1191,3 +1191,10 @@ Updated: 2026-12-29
 - Bu ikinci düzeltme için Cloudflare Preview ve gerçek Android tarayıcı testi bekleniyor. Ekran görüntüsü veya gerçek cihaz doğrulaması yapılmadan sorunun çözüldüğü iddia edilmeyecek.
 
 - Ek önbellek incelemesinde `ochre-id.js` içeriği değişmesine rağmen HTML script URL'sindeki `v=20261231-profile-fix-2` parametresinin aynı kaldığı doğrulandı. Mobil tarayıcının eski modülü kullanma olasılığını kaldırmak için URL `v=20270101-account-boot-3` olarak yenilendi; buna yönelik regresyon kontrolü eklendi.
+
+## 2027-01-01 — Hesap açılışında parser-blocking CDN kök neden düzeltmesi
+- Kullanıcı, ikinci düzeltmeye rağmen hesap ekranının hâlâ açılmadığını doğruladı. Önceki sürümde Supabase CDN etiketi parser-blocking olarak `<head>` içinde çalışıyordu. Üçüncü taraf CDN yanıt vermediğinde HTML ayrıştırıcısı bu etikette bekliyor; böylece sayfanın geri kalanı ve en alttaki 12 saniyelik bağımsız watchdog henüz parse edilmediği için hiç kaydolamıyordu. Bu, önceki bağımsız watchdog varsayımını geçersiz kılan somut başlangıç zinciri hatasıdır.
+- Supabase CDN etiketi HTML'den kaldırıldı. `ochre-id.js` artık async IIFE içinde Supabase UMD dosyasını dinamik olarak yükler; `async` script için 10 saniyelik sınır, `onerror` ve global API doğrulaması vardır. CDN başarısızsa kullanıcıya açık hata gösterilir ve skeleton temizlenir.
+- Aynı-origin `shared-layout.js` etiketi `defer` yapıldı; hesap belgesi ortak script yüklenirken parse işlemini durdurmaz. Modül URL önbellek anahtarı `20270101-account-boot-4` olarak yenilendi.
+- Bu kök neden için regresyon testi eklendi: parser-blocking Supabase etiketi olmaması, shared-layout defer, async IIFE, async CDN loader ve timeout/error yolları.
+- Değişiklikler yalnızca mevcut PR dalında; `main`, production ve Supabase backend değiştirilmedi. Node testleri ve gerçek Android tarayıcı doğrulaması henüz çalıştırılmadı; preview deploy sonucu bekleniyor.
