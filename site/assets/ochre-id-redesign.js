@@ -477,7 +477,6 @@ if(friendList&&friendSec){
  friendTabButtons.forEach((button,key)=>button.addEventListener("click",()=>{currentFriendsView=key;applyFriendsView();}));
  document.addEventListener("ochre-language-change",()=>{
   friendsTitle.textContent=locale()?"Friends":"Arkadaşlar";
-  friendsTitle.textContent=locale()?"Arkadaşlar":"Friends";
   friendsIntro.textContent=locale()?"Find your friends with Ochre ID.":"Ochre ID ile arkadaşlarını bul.";
   friendTabButtons.forEach((button,key)=>{
    const view=friendViews.find(item=>item[0]===key);button.textContent=locale()?view[2]:view[1];
