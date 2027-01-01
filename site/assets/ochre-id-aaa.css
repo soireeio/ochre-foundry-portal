@@ -2368,3 +2368,45 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #security-panel .security-device-labels strong{font-size:12px;font-weight:600;color:var(--security-text)}
 .of-account-page #security-panel .security-data-note{margin:9px 0 0;color:var(--security-muted);font-size:11px;line-height:1.45}
 .of-account-page #security-panel #security-login-activity[hidden],.of-account-page #security-panel #security-device-distribution[hidden],.of-account-page #security-panel #security-alert-summary[hidden]{display:block!important}
+
+
+/* Security dashboard — editorial next-step hierarchy and live posture states. */
+.of-account-page #security-panel .security-protected-pill{gap:7px}
+.of-account-page #security-panel .security-protected-pill[data-status="attention"]{border-color:rgba(217,164,65,.4);background:rgba(217,164,65,.08);color:var(--security-accent)}
+.of-account-page #security-panel .security-protected-pill[data-status="unknown"]{border-color:rgba(150,150,158,.28);background:transparent;color:var(--security-muted)}
+.of-account-page #security-panel .security-protected-pill[data-status="attention"] i{background:var(--security-accent);box-shadow:0 0 0 3px rgba(217,164,65,.12)}
+.of-account-page #security-panel .security-protected-pill[data-status="unknown"] i{background:var(--security-muted);box-shadow:0 0 0 3px rgba(150,150,158,.1)}
+.of-account-page #security-panel .security-next-step{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;
+ margin:0;padding:17px 0 18px;border-bottom:1px solid rgba(150,150,158,.2);
+}
+.of-account-page #security-panel .security-next-step-copy{position:relative;min-width:0;padding-left:13px}
+.of-account-page #security-panel .security-next-step-copy:before{
+ content:"";position:absolute;top:2px;bottom:2px;left:0;width:2px;background:var(--security-accent);
+}
+.of-account-page #security-panel .security-next-step-kicker{
+ display:block;margin:0 0 6px;color:var(--security-accent);
+ font:650 8px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em;
+}
+.of-account-page #security-panel .security-next-step h5{margin:0 0 4px;color:var(--security-text);font-size:12px;font-weight:650;line-height:1.35}
+.of-account-page #security-panel .security-next-step p{margin:0;color:var(--security-muted);font-size:10px;line-height:1.55}
+.of-account-page #security-panel .security-next-step-action{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:34px;
+ padding:0 13px;border:1px solid rgba(217,164,65,.48);border-radius:999px;
+ background:transparent;color:var(--security-accent);font-size:9px;font-weight:650;white-space:nowrap;
+ transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.of-account-page #security-panel .security-next-step-action:hover{border-color:var(--security-accent);background:rgba(217,164,65,.09)}
+.of-account-page #security-panel .security-next-step-action:active{transform:translateY(1px)}
+.of-account-page #security-panel .security-next-step-action[hidden]{display:none!important}
+.of-account-page #security-panel .security-next-step[data-state="active"] .security-next-step-copy:before{background:var(--security-green)}
+.of-account-page #security-panel .security-next-step[data-state="unknown"] .security-next-step-copy:before{background:var(--security-muted)}
+.of-account-page #security-panel .security-next-step[data-state="active"] .security-next-step-kicker{color:var(--security-green)}
+.of-account-page #security-panel .security-next-step[data-state="unknown"] .security-next-step-kicker{color:var(--security-muted)}
+@media(max-width:620px){
+ .of-account-page #security-panel .security-next-step{grid-template-columns:minmax(0,1fr);gap:12px}
+ .of-account-page #security-panel .security-next-step-action{width:100%;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ .of-account-page #security-panel .security-next-step-action{transition:none}
+}
