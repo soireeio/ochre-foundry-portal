@@ -15,7 +15,7 @@ test("Security tab follows the supplied compact Ochre palette and dashboard hier
   assert.match(html, /id="security-score-value"/);
   assert.match(html, /Korunuyor/);
   assert.match(html, /Aktif Oturum/);
-  assert.match(html, /Küçük Sayılar/);
+  assert.match(html, /Küçük Sayılar/);\n  assert.match(html, /security-protection-summary/);\n  assert.match(html, /id="security-protection-count">—\\/5/);
   const panelOrder = ["security-breakdown-section", "security-login-activity", "security-protection-coverage", "security-device-distribution", "security-small-metrics", "security-alert-summary", "security-controls-title", "security-sessions-title", "security-recent-title", "security-connected-title"];
   const panelPositions = panelOrder.map(token => html.indexOf(token));
   assert.ok(panelPositions.every((position, index) => position >= 0 && (index === 0 || position > panelPositions[index - 1])), "Security panels must follow the supplied order");
