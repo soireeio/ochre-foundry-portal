@@ -1340,3 +1340,9 @@ Updated: 2026-12-29
 - 390px Chromium QA: yatay taşma yok; bir Kokvara Oath kartı, 4:3 kapak, tek satır başlık, kapak altında metin, görünür Geliştirme Aşamasında hapı, tam genişlik Detaylar, dört başarım satırı, sağa taşmayan Kilitli metni, 16:9 Son Oynanan kartı ve 24px bölüm aralıkları doğrulandı. Başarım ekran görüntüsü de görsel olarak incelendi; satırlar ve 0/4 ilerleme çubuğu çakışmıyor. 1440px masaüstünde de yatay taşma yok; beş sekme masaüstü ve mobilde açılıyor.
 - Oyunlar kapsamındaki regresyon kontrolleri (35–42 ve 50 numaralı testler) geçti. Tam depo test paketi 134 testten 110 geçti / 24 başarısız; kalanlar eski Profil, Güvenlik, Arkadaşlar, üst bar ve bazı önceki elden teslim beklentileri. Bu nedenle tam test paketi yeşil değil; kalan kapsam dışı testler bu görevde düzeltilmedi.
 - PR #29 açık ve merge edilmedi. `main` ve production deploy değişmedi. Oyunlar sekmesi görevi tamamlandı; sonraki komut bekleniyor.
+
+
+## 2027-01-01 — Son küçük düzeltme: geliştirme etiketi
+- 390px tarayıcı QA'sında geliştirme durumu rozetinin eski grid yerleşiminden sağa kaydığı ve başlığının büyük harf/ellipsis ile kesildiği saptandı. Eski grid-column/grid-row/justify-self etkileri kaldırıldı; rozet kapak sol üstüne sabitlendi, 11px tek satır ve tam `Geliştirme Aşamasında` metni olacak şekilde düzeltildi. Son ekran görüntüsünde tam etiket okunuyor.
+- Son kaynak commit'i: `d89cc036bc046fd5b9d5dcb94bfc76cfd0fd445f`. Cloudflare Preview başarılı. 390px QA: overflow=false; 4:3 kapak; başlık tek satır; rozet 11px, tam metin, kapak içinde; Detaylar tam genişlik; dört başarı satırı; 16:9 Son Oynanan; bölüm aralıkları 24px. Masaüstü 1440px overflow=false; tüm beş sekme açılıyor.
+- Oyunlar'a özel testler 35–42 ve 50 geçti. Genel depo testi 110/134 geçti; kalan 24 başarısız eski Profil/Güvenlik/Arkadaşlar ve kapsam dışı yerleşim beklentileridir. Bu görevde bu sekmelerin koduna dokunulmadı. `main` ve production deploy değişmedi.
