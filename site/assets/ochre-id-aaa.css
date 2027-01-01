@@ -2795,3 +2795,10 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
   min-width:0;
   white-space:nowrap;
 }
+
+/* Keep the measured end clearance exact after the taller split action row. */
+@media(max-width:760px){
+  .of-account-page #passport-panel .id-tab-content:has(#games-panel.is-active){
+    padding-bottom:calc(111px + 24px + env(safe-area-inset-bottom))!important;
+  }
+}
