@@ -73,7 +73,7 @@ test("Security layout stays unboxed, responsive, accessible and aligned to the O
   assert.match(css, /security-action-pill/);
   assert.match(css, /security-danger-row/);
   assert.match(css, /security-next-step/);
-  assert.match(css, /security-posture-status/);
+  assert.match(css, /security-protected-pill\\[data-status/);
   assert.match(css, /padding-inline:20px/);
   assert.match(css, /border-radius:999px/);
   assert.match(css, /\.of-account-page \.id-mobile-nav\{[\s\S]*?position:fixed/);
