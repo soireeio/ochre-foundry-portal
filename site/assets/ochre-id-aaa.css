@@ -2506,7 +2506,7 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #games-panel #games-section .id-games-history h4{margin:0 0 12px!important;font-size:17px}
 .of-account-page #games-panel #games-section #id-recent-track{display:block;width:100%;min-width:0;overflow:visible;padding:0}
 .of-account-page #games-panel #games-section .id-recent-feature{display:block;position:relative;width:100%;min-width:0}
-.of-account-page #games-panel #games-section .id-recent-cover{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;box-sizing:border-box;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#3a2e18 0%,#20232A 70%,#17191f 100%)}
+.of-account-page #games-panel #games-section .id-recent-cover{position:relative;display:grid;place-items:center;width:100%;height:auto!important;min-height:0;aspect-ratio:16/9;box-sizing:border-box;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#3a2e18 0%,#20232A 70%,#17191f 100%)}
 .of-account-page #games-panel #games-section #id-recent-gamepad{color:#D9A441}
 .of-account-page #games-panel #games-section .id-recent-gamepad{color:#D9A441;opacity:.92}
 .of-account-page #games-panel #games-section .id-recent-overlay{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-width:0;padding:34px 14px 13px;background:linear-gradient(180deg,transparent,rgba(8,9,11,.88));box-sizing:border-box}
