@@ -1424,3 +1424,5 @@ Updated: 2026-12-29
 - Palet yalnızca #friends-panel kapsamında #101014, #18181C, #D9A441, #EDEDEF ve #96969E olarak sınırlandı; yatay boşluk 20px ve tipografi system-ui sans-serif.
 - Tümü ve İstekler mevcut arkadaş kayıtlarını filtreler. Mesajlar ve davet görünümü, ilgili servis işlevleri henüz mevcut olmadığından açık ve doğru durum mesajları gösterir; sahte mesaj veya davet verisi üretilmez.
 - Diğer sekmelerin HTML/CSS davranışları değiştirilmedi; yalnızca Arkadaşlar panelini oluşturan redesign JS bloğu ve onun cache anahtarı güncellendi.
+
+- Son boş durum cilasında eski OCHRE SOCIAL / OYUNCU LİSTESİ mikro etiketi de gizlendi; böylece eski sosyal bölüm başlığı görselde tekrar etmiyor.
