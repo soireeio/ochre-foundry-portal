@@ -1168,3 +1168,12 @@ Updated: 2026-12-29
 - Validation and screenshot QA are pending. No Actions workflow or Cloudflare deployment was started. The branch preview URL must not be described as deployed/reachable until independently checked.
 
 - Final branch revision for this pass: a9c9e813b680dd458f58a1158f880d0d4e76e64d (subsequently followed by Friends test-only commits); the delta from the previous Friends baseline contains only SITE_MEMORY.md, site/account/index.html, site/assets/ochre-id-friends.css, site/assets/ochre-id-redesign.js, site/assets/ochre-id.js, and the two Friends regression tests. The branch is 17 commits ahead of the recorded baseline. Combined status checks are empty; no CI pass is claimed. Local checkout/test execution could not start because the container could not resolve github.com. Cloudflare preview access and screenshot QA remain unverified.
+
+
+## 2027-01-02 — Friends tab visual polish
+- Continued only on `friends-preview-20270101`; no main commit or production deployment.
+- Invite row now uses a fixed avatar/+ cluster followed by a 12px gap and a single-line 13px invite label; copy action remains a compact pill beside it without overlap.
+- Kept Friends section headings at 16px, body copy at 13px, segments at 34px, message search at 40px, and changed the new-message control to a true 36px circle.
+- Removed the duplicate disabled-login note; the only messaging availability note remains under the empty-state copy. Replaced the placeholder glyph with a 56px dashed circular message-bubble icon.
+- Reduced the Friends panel/content minimum sizing and bottom padding locally to remove the excess blank area below the statistics strip. The CSS uses a Friends-panel-scoped `:has()` selector to override the shared tab-content minimum height only while Friends is selected.
+- Changed only `site/account/index.html`, `site/assets/ochre-id-friends.css`, and this memory file. Updated Friends asset cache keys. Screenshot/browser verification and live Cloudflare preview availability still require independent confirmation; no CI success is claimed.
