@@ -1133,3 +1133,9 @@ Updated: 2026-12-29
 - Updated asset cache versions and regression assertions. No other account tab, Supabase/Auth backend, main branch, production site or deployment configuration was changed. Preview deployment and screenshot QA remain pending after commit.
 
 - Follow-up layout correction: the protection coverage panel now leads with a large `active/5` readout and a 13px explanation, followed by the five-state checklist; removed the extra progress track because it was not part of the requested composition.
+
+
+## 2027-01-01 — Security statistics empty states
+- User reported that login activity, device distribution, and alert summary panels were absent. Root cause: each section was marked hidden and a legacy CSS rule also hid the login chart and device track.
+- Kept all three requested panels visible with explicit no-data messages. Login chart shows neutral baseline placeholders, device distribution shows unknown (—) shares, and the three alert rows show unknown (—) counts. No telemetry values are fabricated.
+- Removed hidden flags, overrode legacy display:none rules, and bumped asset versions. Only the Security tab, its regression test, and this memory file were changed on the isolated preview branch.
