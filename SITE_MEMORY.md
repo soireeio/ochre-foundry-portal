@@ -1203,3 +1203,7 @@ Updated: 2026-12-29
 - GitHub Actions workflow'u bu dalda çalışacak şekilde genişletildi; odaklı startup testleri, tam test paketi ve tam paket başarısız olsa da çalışan headless browser QA adımı ayrıldı.
 - Cloudflare Pages Preview, `1b247b6` commit'i için başarılı dağıtım bildirdi: `https://2078c872.ochre-foundry.pages.dev/account/`. `main` ve production deploy hedefi değiştirilmedi.
 - `53153399442` numaralı CI çalışmasında tam Node paketi 26 mevcut/eskimiş UI regresyon assertion'ı nedeniyle başarısız oldu; yeni async startup testinde hata kaydı yok. Browser QA adımı henüz tamamlanmadı; bu nedenle gerçek Chrome doğrulaması ve çözümün cihazda kesinliği beklemede.
+## 2027-01-01 — Önceki hesap açılış değişikliklerinin geri alınması
+- Kullanıcı, asenkron Supabase loader ve watchdog değişikliklerinden sonra hesabın hâlâ açılmadığını bildirdi. Bu değişiklikler kök nedeni kanıtlamadı ve yükleme davranışını daha karmaşık hâle getirdi.
+- Yalnızca bu oturumda eklenen hesap başlangıç değişiklikleri geri alındı: `ochre-id.js` güvenlik tabanındaki sürüme döndürüldü; Supabase UMD tekrar `defer` ile yükleniyor; shared-layout script'i önceki sırasına döndü; bağımsız watchdog kaldırıldı. HTML'deki Oyunlar tasarımı ve diğer sekme içerikleri korunuyor.
+- Bu geri alma, sorunun çözüldüğü anlamına gelmez. Önizleme ve gerçek tarayıcı doğrulaması bekleniyor. `main` ve production değiştirilmedi.
