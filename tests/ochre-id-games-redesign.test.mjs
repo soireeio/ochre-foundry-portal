@@ -92,3 +92,15 @@ test("Account startup does not race Supabase and never leaves the loading skelet
  assert.match(core,/Kimlik servisi yüklenemedi/);
  assert.match(core,/return;/);
 });
+
+test("Account boot has a watchdog and Supabase requests have a bounded timeout",async()=>{
+ const html=await read("site/account/index.html");
+ const core=await read("site/assets/ochre-id.js");
+ assert.match(html,/window\.setTimeout\(\(\)=>/);
+ assert.match(html,/12000/);
+ assert.match(html,/of-account-ready/);
+ assert.match(html,/of-account-skeleton/);
+ assert.match(core,/const fetchWithTimeout =/);
+ assert.match(core,/controller\.abort\(\)/);
+ assert.match(core,/global: \{ fetch: fetchWithTimeout \}/);
+});
