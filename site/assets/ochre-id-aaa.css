@@ -2494,7 +2494,7 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #games-panel #games-section .id-games-stats{gap:10px;margin-bottom:24px}
 .of-account-page #games-panel #games-section .id-game-search{margin-bottom:10px}
 .of-account-page #games-panel #games-section .id-game-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;min-width:0}
-.of-account-page #games-panel #games-section .id-game-filters button{min-height:30px;padding:0 12px;border:1px solid #34343A;border-radius:999px;background:#18181C;color:#96969E;font:500 12px/1 inherit;cursor:pointer}
+.of-account-page #games-panel #games-section .id-game-filters button{min-height:30px;padding:0 12px;border:1px solid #34343A;border-radius:999px;background:#18181C;color:#96969E;font:inherit;font-size:12px;line-height:1;cursor:pointer}
 .of-account-page #games-panel #games-section .id-game-filters button.is-active{border-color:#D9A441;background:rgba(217,164,65,.13);color:#D9A441}
 .of-account-page #games-panel #games-section .id-recent-shelf,
 .of-account-page #games-panel #games-section .id-games-library,
