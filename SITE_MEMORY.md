@@ -1175,3 +1175,10 @@ Updated: 2026-12-29
 - Başarım ve geçmiş listeleri tekil kimliklerle doğrudan Oyunlar sekmesinde tutulacak şekilde DOM sadeleştirildi. Eski gizli sarmalayıcılar kaldırıldı; Oyunlar düzenleyicisi bu listeleri artık yalnızca `games` paneli içinde arıyor ve DOM'da tekrar taşımıyor.
 - Auth istemcisi, oturum okuma, `showSignedOut` ve `finishAccountLoading` akışlarına dokunulmadı. Diğer sekme içerikleri, Supabase şeması, `main` ve production değiştirilmedi.
 - Regresyon testi eklendi: hesap HTML'indeki tüm ID'lerin benzersiz olması, eski gizli sarmalayıcıların bulunmaması ve tekil oyun geçmişi/başarım listeleri. Kaynak denetimleri ve iki JavaScript dosyasının parse kontrolü geçti. Gerçek tarayıcı oturumuyla giriş/hesap açılış testi bu ortamda henüz yapılamadı.
+
+## 2027-01-01 — Ochre ID hesap açılış donması için başlangıç güvenliği
+- Kullanıcı, ana sayfadan Hesap'a geçince hesap yükleme iskeletinin kalıcı kaldığını bildirdi. İncelemede `ochre-id.js` dosyasının ilk satırlarında doğrudan `window.supabase.createClient(...)` çağrısı yaptığı ve bu çağrıdan önce Supabase globalinin mevcut olduğunu doğrulamadığı; bu başlangıç hatasında `finishAccountLoading()` akışına hiç ulaşılamadığı doğrulandı.
+- Supabase CDN etiketi `defer` ile yükleniyordu. Script parser-blocking hâle getirildi; böylece sonraki module script çalışmadan önce Supabase UMD istemcisinin yüklenmesi beklenir.
+- İstemci globali yine de mevcut değilse hesap başlatması artık güvenli biçimde durur: kullanıcıya bağlantı/yenileme mesajı gösterilir, yükleme iskeleti kaldırılır ve `aria-busy` sıfırlanır. Böylece CDN yükleme hatası sonsuz skeleton olarak görünmez.
+- Bu davranış için regresyon testi eklendi. Kaynak değişiklikleri yalnızca `feat/ochre-id-games-redesign-20270101` dalında yapıldı; `main`, production, Supabase şeması ve diğer sayfalar değiştirilmedi.
+- Tarayıcıda gerçek CDN yükleme/oturum testi ve ekran görüntüsü QA henüz doğrulanmadı; preview deploy ve test çalıştırması sonucu bekleniyor.
