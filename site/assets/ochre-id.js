@@ -5,18 +5,77 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gwy2ro-7kdZH39egqA3EWg_oaW20wh8";
-  if (!window.supabase?.createClient) {
-    const status = document.querySelector("#auth-status");
-    if (status) status.textContent = "Hesap servisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.";
-    const skeleton = document.querySelector("#of-account-skeleton");
+  const $ = (selector) => document.querySelector(selector);
+  let locale = document.documentElement.lang === "en" ? "en" : "tr";
+  let accountLoadingFinished = false;
+  let recoveryCodes = [];
+
+  function finishAccountLoading() {
+    if (accountLoadingFinished) return;
+    accountLoadingFinished = true;
+    const skeleton = $("#of-account-skeleton");
     if (skeleton) skeleton.hidden = true;
     document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
     document.body.classList.add("of-account-ready");
-    return;
+    document.dispatchEvent(new Event("ochre-account-ready"));
   }
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const $ = (selector) => document.querySelector(selector);
-  let locale = document.documentElement.lang === "en" ? "en" : "tr";
+
+  async function loadSupabaseApi() {
+    if (typeof window.supabase?.createClient === "function") return window.supabase;
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      let settled = false;
+      const finish = (error) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (error) {
+          script.remove();
+          reject(error);
+        } else if (typeof window.supabase?.createClient === "function") {
+          resolve();
+        } else {
+          script.remove();
+          reject(new Error("supabase_cdn_unavailable"));
+        }
+      };
+      const timeout = window.setTimeout(() => finish(new Error("supabase_cdn_timeout")), 10000);
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0";
+      script.async = true;
+      script.onload = () => finish();
+      script.onerror = () => finish(new Error("supabase_cdn_unavailable"));
+      document.head.append(script);
+    });
+    return window.supabase;
+  }
+
+  const supabaseApi = await loadSupabaseApi().catch((error) => {
+    const status = $("#auth-status");
+    if (status) {
+      const message = error?.message === "supabase_cdn_timeout"
+        ? (locale === "en" ? "The identity service timed out while loading. Check your connection and refresh." : "Kimlik servisi 10 saniyede yüklenemedi. Bağlantını kontrol edip yenile.")
+        : (locale === "en" ? "The identity service could not be loaded. Check your connection and refresh the page." : "Kimlik servisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.");
+      status.textContent = message;
+      status.classList.add("error");
+    }
+    finishAccountLoading();
+    return null;
+  });
+  if (!supabaseApi) return;
+
+  const fetchWithTimeout = (input, init = {}) => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    if (init.signal) {
+      if (init.signal.aborted) controller.abort();
+      else init.signal.addEventListener("abort", () => controller.abort(), { once: true });
+    }
+    return window.fetch(input, { ...init, signal: controller.signal })
+      .finally(() => window.clearTimeout(timeout));
+  };
+  const client = supabaseApi.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    global: { fetch: fetchWithTimeout }
+  });
   let activeUserId = null;
   let currentUser = null;
   let authMode = "signup";
@@ -24,8 +83,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   let mfaEnrollFactorId = null;
   let loginChallengeFactorId = null;
   let loginChallengeId = null;
-  let accountLoadingFinished = false;
-  let recoveryCodes = [];
 
   function finishAccountLoading() {
     if (accountLoadingFinished) return;
@@ -1224,4 +1281,12 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   $("#year").textContent = String(new Date().getFullYear());
   setLanguage(locale);
-})();
+})().catch((error) => {
+  const status = document.querySelector("#auth-status");
+  if (status) status.textContent = "Hesap başlatılamadı. Sayfayı yenileyip tekrar dene.";
+  const skeleton = document.querySelector("#of-account-skeleton");
+  if (skeleton) skeleton.hidden = true;
+  document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
+  document.body.classList.add("of-account-ready");
+  console.error("Ochre ID startup failed:", error);
+});;
