@@ -1214,3 +1214,5 @@ Updated: 2026-12-29
 - Supabase globali yoksa görünür hata mesajı gösterilip iskelet kaldırılıyor. getSession için 10 saniye, Passport veri yüklemesinin tamamı için 18 saniye sınırı eklendi; zaman aşımında görünür hata ve terminal loading durumu üretiliyor.
 - Eski async-loader/watchdog test beklentileri kaldırıldı; mevcut CDN defer düzenine ve yeni hata/timeout davranışına göre regresyon testi eklendi.
 - Değişiklikler yalnızca feat/ochre-id-games-redesign-20270101 dalında. main ve production'a dokunulmadı. Cloudflare Preview ve gerçek cihaz doğrulaması bekleniyor.
+
+- Ek kontrol sırasında başlangıç timeout catch bloğunda hata parametresinin eksik bırakıldığı tespit edilip düzeltildi; regresyon testi catch parametresini de doğruluyor. Son kod commit'i be97abe öncesinde f7007f8.
