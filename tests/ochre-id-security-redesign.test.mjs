@@ -50,7 +50,7 @@ test("Security actions reuse existing handlers and keep unsupported destructive 
 
 test("Security layout uses separated rows, pill actions, fixed mobile navigation and compact spacing", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
-  assert.match(css, /#security-panel[^}]*--security-bg:#101014/);
+  assert.match(css, /#security-panel[^}]*--security-bg:#101014/i);
   assert.match(css, /security-control-row/);
   assert.match(css, /security-action-pill/);
   assert.match(css, /security-danger-row/);
