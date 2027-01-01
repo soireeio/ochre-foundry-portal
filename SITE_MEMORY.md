@@ -1414,3 +1414,5 @@ Updated: 2026-12-29
 - Öne çıkan Kokvara Oath kartında Aksiyon, RPG, Tek Oyuncu ve Türkçe etiketleri kullanılabilir yatay alan boyunca dengeli dağıtıldı; dar ekranlarda satır kırılması korunuyor.
 - Platform bilgisi ayrı satırda kaldı. İstek Listesi ve Detaylar artık aynı sağa yığılmış buton grubu değil; kartın tam genişliğinde eşit iki sütun olarak sol/sağ kenarlara yerleşiyor.
 - Değişiklik yalnızca Oyunlar öne çıkan kartının CSS'i ve hesap sayfasındaki ilgili CSS cache anahtarıdır. Diğer sekmeler, veri/etkileşim kodu, main ve production değiştirilmedi.
+
+- İlk görsel QA ekran görüntüsünde etiketlerin dört noktaya dengeli dağıldığı ve İstek Listesi/Detaylar düğmelerinin tam genişlikte sol/sağ hizalandığı görüldü. Yeni iki satırlı eylem yerleşimi sonrasında mobil alt boşluk ölçümü 109px çıktı; 1px düzeltme ile hedef 110px'e geri alındı. Tarayıcı QA yeniden çalıştırılıyor.
