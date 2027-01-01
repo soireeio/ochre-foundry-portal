@@ -1393,3 +1393,5 @@ Updated: 2026-12-29
 - `main` ve production deploy değişmedi. Preview doğrulaması yeni Cloudflare Pages build'i tamamlandıktan sonra yapılacak.
 
 - 390px Chromium QA, önceki cila commit'inde tüm hesaplanan ölçüleri doğruladı (20px gerçek yan boşluk, 40px üst kontroller, sans-serif alt başlıklar, 40/32/36/28px kontroller, tek satır metrikler, avatar şeridi, 6px bulut çubuğu ve 110px alt boşluk). Tarayıcı testi yalnızca metrik etiketinin beklenen metnindeki `Görünt`/`Görüntü` yazım farkında durdu; test beklentisi doğru görünen `Görüntü` metnine güncellendi. Diğer profil/güvenlik testlerindeki mevcut regresyonlar bu görev kapsamı dışındadır.
+
+- Browser QA 390px ölçümlerinde bütün Games boyut ve hizalama kontrolleri geçti. Son tek hata, testin `Görüntü` etiketini yanlışlıkla `Görünt` beklemesiydi; hem aranan hem beklenen değer `Görüntü` olacak şekilde düzeltildi. Testin yeniden çalışması bekleniyor.
