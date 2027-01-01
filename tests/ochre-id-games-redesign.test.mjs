@@ -107,7 +107,7 @@ test("Empty recent shelf renders the Kokvara Oath 16:9 feature card",async()=>{
  const js=await read("site/assets/ochre-id-redesign.js");
  const css=await read("site/assets/ochre-id-aaa.css");
  assert.match(js,/const title=row\?\.querySelector\("strong"\)\?\.textContent\?\.trim\(\)\|\|"Kokvara Oath"/);
- assert.match(js,/row\?\("Yakında"\)/);
+ assert.match(js,/:"Yakında"/);
  assert.match(js,/id-recent-gamepad/);
  assert.match(css,/aspect-ratio:16\/9/);
  assert.match(css,/id-recent-overlay/);
