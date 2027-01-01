@@ -1383,3 +1383,11 @@ Updated: 2026-12-29
 - main değişmedi; production deploy ve Actions workflow başlatılmadı. Özellik dalı preview ve 390px Chromium görsel doğrulaması ayrıca kontrol edilecek.
 
 - Son cila commit'i `a2e13340663643971f26430a4ad2d1a226308014` özellik dalına işlendi. GitHub doğrulamasında `main` HEAD'i `120e6e937731da87b7d0b504553e2f3baee358b0` olarak değişmeden kaldı; PR #29 açık. Preview URL mevcut, ancak bu oturumun tarayıcı ortamı Cloudflare preview alan adına erişemediğinden gerçek 390px ekran görüntüsü doğrulaması yapılamadı. Browser QA betiği yeni ölçümleri kontrol edecek şekilde güncellendi; Actions workflow kullanıcı talebi dışında başlatılmadı.
+
+
+## 2027-01-01 — Oyunlar cila önizleme düzeltmesi
+- Önceki kaynak commit'lerinde `[skip ci]` kullanıldığı için Cloudflare Pages preview build'leri atlanmış; GitHub kaynak kodu güncel olsa da preview eski kalmış. Bu düzeltme normal commit ile branch preview build'ini tetikleyecek.
+- CSS cascade düzeltmesi: Oyunlar sekmesinde üst `id-tab-content` yan dolgusu sıfırlandı ve `games-section` tam 20px yan boşluğa sabitlendi; bölüm başlıkları ve alt başlıklar zorunlu system-ui sans-serif oldu. Arama 40px, filtre 32px, etiket 28px, eylemler 36px, istatistik sayıları 18px olarak sabitlendi.
+- Üst site çubuğundaki tema, hesap ve menü kontrollerinin flex-basis dahil 40px olması sağlandı. Hesap bağlantısında metin gizlenerek ikon ortalandı. Alt içerik boşluğu 110px, bulut çubuğu 6px ve açıklama tek satır.
+- Browser QA'da eksik `stats` ölçümü eklendi; 390px kontrolü artık gerçek yan boşluk, başlık fontları, arama/filtre/etiket ölçüleri ve üst kontrol boyutlarını da doğruluyor.
+- `main` ve production deploy değişmedi. Preview doğrulaması yeni Cloudflare Pages build'i tamamlandıktan sonra yapılacak.
