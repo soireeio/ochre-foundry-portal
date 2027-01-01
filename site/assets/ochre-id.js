@@ -904,7 +904,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       : "Other device sessions were revoked. This device remains signed in.");
   });
 
-  $("#copy-player-id").addEventListener("click", async () => {
+  $("#copy-player-id")?.addEventListener("click", async () => {
     const button = $("#copy-player-id");
     const playerId = $("#player-id").textContent.trim();
     if (!playerId || playerId === "OCH-") return;
