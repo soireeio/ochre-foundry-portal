@@ -342,25 +342,27 @@
 .of-account-page #friends-panel .friend-list{display:grid;gap:0;min-height:0;flex:0 0 auto}
 .of-account-page #friends-panel .friend-row{min-height:48px;padding:7px 0}
 .of-account-page #friends-panel .friend-identity strong{font-size:13px!important}
-.of-account-page #friends-panel .friends-message-sheet[hidden]{display:none!important}
-.of-account-page #friends-panel .friends-message-sheet{position:fixed;inset:0 0 calc(66px + env(safe-area-inset-bottom)) 0;z-index:10050;display:flex;align-items:flex-end}
+.of-account-page .friends-message-sheet[hidden]{display:none!important}
+.of-account-page .friends-message-sheet{position:fixed;inset:0 0 calc(66px + env(safe-area-inset-bottom)) 0;z-index:10050;display:flex;align-items:flex-end}
 .of-account-page #friends-panel .friends-message-backdrop{position:absolute;inset:0;border:0;background:rgba(0,0,0,.62)}
-.of-account-page #friends-panel .friends-message-sheet-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;min-height:58vh;max-height:78vh;padding:18px 20px 12px;border:1px solid rgba(217,164,65,.18);border-bottom:0;border-radius:22px 22px 0 0;background:#18181C;box-shadow:0 -16px 50px rgba(0,0,0,.35)}
-.of-account-page #friends-panel .friends-message-sheet-panel>header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(150,150,158,.16)}
-.of-account-page #friends-panel .friends-message-sheet-panel>header button{width:32px;height:32px;border:0;background:transparent;color:#EDEDEF;font-size:22px!important}
+.of-account-page .friends-message-sheet-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;min-height:58vh;max-height:78vh;padding:18px 20px 12px;border:1px solid rgba(217,164,65,.18);border-bottom:0;border-radius:22px 22px 0 0;background:#18181C;box-shadow:0 -16px 50px rgba(0,0,0,.35)}
+.of-account-page .friends-message-sheet-panel>header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(150,150,158,.16)}
+.of-account-page .friends-message-sheet-panel>header button{width:32px;height:32px;border:0;background:transparent;color:#EDEDEF;font-size:22px!important}
 .of-account-page #friends-panel .friends-sheet-avatar{width:34px;height:34px;border:1px dashed rgba(217,164,65,.5);border-radius:50%}
-.of-account-page #friends-panel .friends-message-sheet-panel>header div{display:flex;flex-direction:column;gap:3px}
-.of-account-page #friends-panel .friends-message-sheet-panel>header strong{color:#EDEDEF;font-size:14px!important}
-.of-account-page #friends-panel .friends-message-sheet-panel>header small{color:#96969E;font-size:11px!important}
+.of-account-page .friends-message-sheet-panel>header div{display:flex;flex-direction:column;gap:3px}
+.of-account-page .friends-message-sheet-panel>header strong{color:#EDEDEF;font-size:14px!important}
+.of-account-page .friends-message-sheet-panel>header small{color:#96969E;font-size:11px!important}
 .of-account-page #friends-panel .friends-sheet-empty{display:grid;flex:1;place-items:center;color:#96969E;font-size:14px!important}
 .of-account-page #friends-panel .friends-sheet-compose{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;margin:0 0 8px}
 .of-account-page #friends-panel .friends-sheet-compose input{height:44px;min-width:0;padding:0 15px;border:1px solid rgba(150,150,158,.2);border-radius:999px;background:#101014;color:#96969E;font-size:13px!important}
 .of-account-page #friends-panel .friends-sheet-compose button{width:42px;height:42px;border:0;border-radius:50%;background:#D9A441;color:#101014;font-size:18px!important}
-.of-account-page #friends-panel .friends-message-sheet-panel>p{margin:0;color:#96969E;font-size:11px!important;text-align:center}
+.of-account-page .friends-message-sheet-panel>p{margin:0;color:#96969E;font-size:11px!important;text-align:center}
 body.friends-sheet-open{overflow:hidden}
 @media(max-width:390px){
  .of-account-page #friends-panel .friends-invite-row{grid-template-columns:52px minmax(0,1fr);gap:6px}
  .of-account-page #friends-panel .friends-invite-content strong{font-size:11px!important}
  .of-account-page #friends-panel .friends-invite-content button{padding-inline:7px;font-size:10px!important}
 }
-@media(prefers-reduced-motion:reduce){.of-account-page #friends-panel .friends-message-sheet-panel{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.of-account-page .friends-message-sheet-panel{scroll-behavior:auto}}
+
+@media(max-width:760px){.of-account-page #friends-panel>.id-panel-heading{width:calc(100% + 40px);margin-left:-20px!important}.of-account-page #friends-panel #friends-section{width:calc(100% + 40px);margin-left:-20px!important;padding-right:20px!important;padding-left:20px!important}}
