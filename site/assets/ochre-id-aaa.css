@@ -2174,6 +2174,7 @@ body.of-theme-light.of-account-page #security-panel #mfa-secret{color:#854a28;ba
 
 
 /* 2027-01-01 — Security tab rebuild: compact Ochre graphite / amber system. */
+.of-account-page #security-panel{background:#101014;color:#ededef;}
 .of-account-page #security-panel #security-section>.section-heading{display:none}
 .of-account-page #security-panel .id-security-command{
  --security-bg:#101014;--security-surface:#18181c;--security-accent:#d9a441;--security-text:#ededef;--security-muted:#96969e;--security-green:#35b350;--security-red:#f85149;
