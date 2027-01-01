@@ -1207,3 +1207,10 @@ Updated: 2026-12-29
 - Kullanıcı, asenkron Supabase loader ve watchdog değişikliklerinden sonra hesabın hâlâ açılmadığını bildirdi. Bu değişiklikler kök nedeni kanıtlamadı ve yükleme davranışını daha karmaşık hâle getirdi.
 - Yalnızca bu oturumda eklenen hesap başlangıç değişiklikleri geri alındı: `ochre-id.js` güvenlik tabanındaki sürüme döndürüldü; Supabase UMD tekrar `defer` ile yükleniyor; shared-layout script'i önceki sırasına döndü; bağımsız watchdog kaldırıldı. HTML'deki Oyunlar tasarımı ve diğer sekme içerikleri korunuyor.
 - Bu geri alma, sorunun çözüldüğü anlamına gelmez. Önizleme ve gerçek tarayıcı doğrulaması bekleniyor. `main` ve production değiştirilmedi.
+
+## 2027-01-01 — Ochre ID hesap ekranı sonsuz yükleme düzeltmesi
+- Kullanıcının mobil ekran görüntüsündeki kalıcı iskeletin iki somut kırılma noktası bulundu: Supabase CDN globali yoksa createClient() en üst seviyede istisna fırlatıp başlangıç akışını kesiyordu; oturum/Passport yüklemesindeki ağ çağrıları için toplam süre sınırı yoktu, dolayısıyla yanıtı bekleyen bir istek finishAccountLoading() çağrısına ulaşılmasını engelleyebiliyordu.
+- Oyunlar tasarımının kaldırdığı #licenses-list düğümüne eski renderEntitlements() fonksiyonu hâlâ erişiyordu; oturumlu hesapta null üzerinde replaceChildren() çalıştırma riski vardı. Renderer artık düğüm yoksa güvenli biçimde çıkar.
+- Supabase globali yoksa görünür hata mesajı gösterilip iskelet kaldırılıyor. getSession için 10 saniye, Passport veri yüklemesinin tamamı için 18 saniye sınırı eklendi; zaman aşımında görünür hata ve terminal loading durumu üretiliyor.
+- Eski async-loader/watchdog test beklentileri kaldırıldı; mevcut CDN defer düzenine ve yeni hata/timeout davranışına göre regresyon testi eklendi.
+- Değişiklikler yalnızca feat/ochre-id-games-redesign-20270101 dalında. main ve production'a dokunulmadı. Cloudflare Preview ve gerçek cihaz doğrulaması bekleniyor.
