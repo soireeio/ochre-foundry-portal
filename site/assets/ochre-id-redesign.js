@@ -180,11 +180,11 @@ if(sec){
    actionLabel=locale==="en"?"Review email":"E-postayı incele";
    nextStepHandler=()=>reveal(emailForm,emailForm?.querySelector("input"));
   }else if(level==="aal1"){
-   postureState="attention";postureText=locale==="en"?"Additional verification needed":"Ek doğrulama gerekli";
-   actionTitle=locale==="en"?"Review sign-in verification":"Giriş doğrulamasını gözden geçir";
-   actionDescription=locale==="en"?"Your current session reports the basic assurance level.":"Mevcut oturum temel güvence seviyesinde görünüyor.";
-   actionLabel=locale==="en"?"Review verification":"Doğrulamayı incele";
-   nextStepHandler=focusMfa;
+   postureState="attention";postureText=locale==="en"?"Session assurance is basic":"Oturum güvencesi temel seviyede";
+   actionTitle=locale==="en"?"Review your recovery options":"Kurtarma seçeneklerini gözden geçir";
+   actionDescription=locale==="en"?"MFA is enabled, but this session reports the basic assurance level.":"MFA etkin; ancak bu oturum temel güvence seviyesini bildiriyor.";
+   actionLabel=locale==="en"?"Review recovery options":"Kurtarma seçeneklerini incele";
+   nextStepHandler=()=>reveal(recoveryPanel,$("#recovery-codes-generate",sec));
   }else{
    actionTitle=locale==="en"?"Some protection details are unavailable":"Bazı koruma bilgileri doğrulanamıyor";
    actionDescription=locale==="en"?"We only show account signals that the current service can verify.":"Yalnızca mevcut hizmetin doğrulayabildiği hesap sinyallerini gösteriyoruz.";
