@@ -1139,3 +1139,14 @@ Updated: 2026-12-29
 - User reported that login activity, device distribution, and alert summary panels were absent. Root cause: each section was marked hidden and a legacy CSS rule also hid the login chart and device track.
 - Kept all three requested panels visible with explicit no-data messages. Login chart shows neutral baseline placeholders, device distribution shows unknown (—) shares, and the three alert rows show unknown (—) counts. No telemetry values are fabricated.
 - Removed hidden flags, overrode legacy display:none rules, and bumped asset versions. Only the Security tab, its regression test, and this memory file were changed on the isolated preview branch.
+
+
+## 2027-01-01 — Ochre ID Security dashboard expansion
+- User requested a consolidated high-quality improvement pass on the Security tab, informed by current account-security UI patterns. Reviewed security overview, MFA, backup methods, sign-in alert, recovery and responsive account settings patterns from public design references.
+- Added a live protection-posture indicator. Its state is derived only from currently verifiable Auth telemetry (MFA availability/enrollment, email applicability/verification and assurance level); it no longer always claims the account is protected.
+- Added an editorial recommended-next-step section with a contextual action: set up MFA, review email verification, or review recovery options. Actions reuse existing handlers and do not invent new backend capabilities.
+- Renamed the session summary metric to Bilinen Oturum to clarify that the current client can verify this session, not enumerate all account sessions.
+- Repaired malformed literal backslash-n sequences in the Security regression test and replaced stale hidden-chart expectations in the handoff test. Added assertions for dynamic posture, next-step controls, visible empty states and responsive presentation.
+- Refreshed Security asset cache keys to 20270101-security-redesign-5.
+- Scope remains limited to the Ochre ID Security presentation, related tests and this memory file on feat/ochre-id-security-redesign-20270101. No other account tabs, Supabase/Auth backend, main, production deployment or deployment settings were changed.
+- Verification status: source-level changes committed. Node test execution and live screenshot QA still need to be confirmed on the latest preview before calling the pass complete.
