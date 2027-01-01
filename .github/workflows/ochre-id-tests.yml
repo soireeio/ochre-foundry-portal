@@ -45,4 +45,5 @@ jobs:
       - name: Run repository tests
         run: node --test tests/*.test.mjs
       - name: Run read-only account browser QA and capture screenshots
+        if: always()
         run: node tests/ochre-id-browser-qa.mjs
