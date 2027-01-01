@@ -188,9 +188,12 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
   await delay(250);
-  const mobile = await evaluate('(() => { const nav=document.querySelector("#id-mobile-nav"); return {width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth,navDisplay:getComputedStyle(nav).display,profileActive:document.querySelector("#passport-panel").dataset.activeTab==="profile"}; })()');
+  const mobile = await evaluate('(() => { const nav=document.querySelector("#id-mobile-nav"); return {width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth,navDisplay:getComputedStyle(nav).display,profileActive:document.querySelector("#passport-panel").dataset.activeTab==="profile",bodyPosition:getComputedStyle(document.body).position,menuLocked:document.body.classList.contains("of-menu-open"),settingsLocked:document.body.classList.contains("of-settings-open")}; })()');
   assert.equal(mobile.width, 390, "Mobile QA must run at exactly 390 CSS pixels.");
   assert.equal(mobile.overflow, false, "390px mobile viewport must not overflow horizontally.");
+   assert.notEqual(mobile.bodyPosition, "fixed", "Account body must remain scrollable after page restore.");
+   assert.equal(mobile.menuLocked, false, "Closed mobile menu must not lock page scrolling.");
+   assert.equal(mobile.settingsLocked, false, "Closed settings panel must not lock page scrolling.");
   assert.equal(mobile.navDisplay, "grid", "Mobile bottom tabs must be visible.");
   assert.equal(mobile.profileActive, true, "Mobile Profile tab must activate.");
   const mobileTabs=[];
