@@ -1,5 +1,6 @@
 import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUsername, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs?v=20261230-8";
 import { loadFriendsData } from "./ochre-id-friends-data.mjs?v=20270101-friends-loading-1";
+import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-friends-tools-1";
 
 (() => {
   "use strict";
@@ -370,6 +371,9 @@ import { loadFriendsData } from "./ochre-id-friends-data.mjs?v=20270101-friends-
 
   function renderFriends(rows, profiles, userId) {
     const list = $("#friends-list");
+    const acceptedCount = rows.filter((relation) => relation.status === "accepted").length;
+    const count = $("#friends-count");
+    if (count) count.textContent = copy(acceptedCount + " arkadaş", acceptedCount + " friends");
     list.replaceChildren();
     if (!rows.length) {
       const empty = document.createElement("div");
@@ -548,6 +552,8 @@ import { loadFriendsData } from "./ochre-id-friends-data.mjs?v=20270101-friends-
 
     const profile = profileResult.data;
     $("#player-id").textContent = profile.player_id;
+    const invitePlayerId = new URLSearchParams(window.location.search).get("friend");
+    if (invitePlayerId && $("#friend-player-id")) $("#friend-player-id").value = invitePlayerId;
     $("#display-name").value = profile.display_name || "";
     const passportName = profile.display_name || copy("Oyuncu", "Player");
     $("#passport-player-name").textContent = passportName;
@@ -1124,6 +1130,83 @@ import { loadFriendsData } from "./ochre-id-friends-data.mjs?v=20270101-friends-
     $("#game-password-form").reset();
     updatePasswordStrength();
     setStatus("#password-status", "Ochre ID parolan ayarlandı. Aynı giriş bilgileri ortak hesap sistemini kullanan oyunlarda geçerli olacak.", "Your Ochre ID password is set. The same credentials will work in games connected to the shared account system.");
+  });
+
+  function setFriendsFeedback(state, tr, en) {
+    const status = $("#friends-add-status");
+    if (!status) return;
+    status.dataset.state = state || "";
+    status.textContent = tr || en ? copy(tr || "", en || "") : "";
+  }
+
+  $("#friend-player-id").addEventListener("input", () => {
+    $("#friend-player-id").removeAttribute("aria-invalid");
+    setFriendsFeedback("", "", "");
+  });
+
+  $("#friends-add-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentUser) return showSignedOut();
+    const input = $("#friend-player-id");
+    const validation = validateFriendId(input.value, $("#player-id").textContent);
+    if (!validation.ok) {
+      input.setAttribute("aria-invalid", "true");
+      const messages = {
+        empty: ["Önce bir Ochre ID yaz.", "Enter an Ochre ID first."],
+        format: ["ID formatı yanlış.", "The ID format is incorrect."],
+        self: ["Kendine arkadaşlık isteği gönderemezsin.", "You cannot send a friend request to yourself."]
+      };
+      const message = messages[validation.reason];
+      setFriendsFeedback("error", message[0], message[1]);
+      return;
+    }
+
+    const button = $("#friends-add-submit");
+    button.disabled = true;
+    input.removeAttribute("aria-invalid");
+    setFriendsFeedback("", "", "");
+    try {
+      const { data, error } = await client.rpc("ochre_send_friend_request", { p_player_id: validation.value });
+      if (error) throw error;
+      const code = typeof data === "string" ? data : data?.status;
+      const responses = {
+        sent: ["success", "Arkadaşlık isteği gönderildi.", "Friend request sent."],
+        already_friends: ["error", "Bu oyuncu zaten arkadaş listende.", "This player is already your friend."],
+        request_already_sent: ["error", "Bu oyuncuya zaten istek gönderdin.", "You already sent this player a request."],
+        incoming_request_exists: ["error", "Bu oyuncudan bekleyen bir isteğin var.", "You already have a pending request from this player."],
+        request_exists: ["error", "Bu oyuncuyla daha önce bir istek kaydı oluşturulmuş.", "A previous request already exists with this player."],
+        player_not_found: ["error", "Bu Ochre ID bulunamadı.", "This Ochre ID could not be found."],
+        cannot_add_self: ["error", "Kendine arkadaşlık isteği gönderemezsin.", "You cannot send a friend request to yourself."],
+        invalid_format: ["error", "ID formatı yanlış.", "The ID format is incorrect."],
+        session_required: ["error", "Oturumun sona ermiş. Yeniden giriş yap.", "Your session has expired. Sign in again."]
+      };
+      const response = responses[code] || ["error", "Arkadaşlık isteği gönderilemedi. Daha sonra tekrar dene.", "Could not send the friend request. Try again later."];
+      setFriendsFeedback(response[0], response[1], response[2]);
+      if (code === "sent") {
+        input.value = "";
+        await refreshPassport();
+      }
+    } catch (_) {
+      setFriendsFeedback("error", "Arkadaşlık isteği gönderilemedi. Daha sonra tekrar dene.", "Could not send the friend request. Try again later.");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("#friends-copy-invite").addEventListener("click", async () => {
+    const playerId = $("#player-id").textContent.trim();
+    if (!playerId || playerId === "OCHRE-" || playerId === "OCH-") {
+      $("#friends-invite-status").textContent = copy("Oyuncu ID'n henüz yüklenmedi.", "Your player ID has not loaded yet.");
+      return;
+    }
+    const inviteUrl = new URL("/account/", window.location.origin);
+    inviteUrl.searchParams.set("friend", playerId);
+    try {
+      await navigator.clipboard.writeText(inviteUrl.toString());
+      $("#friends-invite-status").textContent = copy("Davet bağlantısı kopyalandı.", "Invite link copied.");
+    } catch (_) {
+      $("#friends-invite-status").textContent = copy("Bağlantı kopyalanamadı. Tarayıcı izinlerini kontrol et.", "Could not copy the link. Check browser permissions.");
+    }
   });
 
   $("#friends-list").addEventListener("click", async (event) => {
