@@ -5,7 +5,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gwy2ro-7kdZH39egqA3EWg_oaW20wh8";
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = (selector) => document.querySelector(selector);
   let locale = document.documentElement.lang === "en" ? "en" : "tr";
   let activeUserId = null;
@@ -26,6 +25,18 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
     document.body.classList.add("of-account-ready");
   }
+
+  const supabaseApi = window.supabase;
+  if (typeof supabaseApi?.createClient !== "function") {
+    const status = $("#auth-status");
+    if (status) {
+      status.textContent = locale === "en" ? "The identity service could not be loaded. Check your connection and refresh the page." : "Kimlik servisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.";
+      status.classList.add("error");
+    }
+    finishAccountLoading();
+    return;
+  }
+  const client = supabaseApi.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
   const copy = (tr, en) => locale === "en" ? en : tr;
   function setAuthStep(step) {
