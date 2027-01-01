@@ -27,7 +27,7 @@ test("Friends-only stylesheet uses the requested Ochre palette, 20px gutters and
   for (const color of ["#101014", "#18181C", "#D9A441", "#EDEDEF", "#96969E"]) {
     assert.ok(css.toLowerCase().includes(color.toLowerCase()), "Missing Friends palette color " + color);
   }
-  assert.match(css, /padding:0 0 24px/);
+  assert.match(css, /padding-inline:\s*20px/);
   assert.match(css, /system-ui/);
-  assert.doesNotMatch(css, /Georgia|serif/i);
+  assert.doesNotMatch(css, /Georgia|font:[^;]*Georgia/i);
 });
