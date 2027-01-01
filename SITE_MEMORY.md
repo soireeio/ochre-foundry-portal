@@ -1280,3 +1280,5 @@ Updated: 2026-12-29
 - Mobile bottom-navigation assertions remain in the browser QA sequence and must complete successfully before the fix is considered fully verified. Full legacy repository test suite still reports unrelated selector/markup failures; do not describe the entire suite as passing.
 
 - Browser QA was updated to target the current profile metric DOM. Added stable IDs for the Games/Achievements/Playtime values so QA and future integrations do not depend on fragile nth-child selectors. The account HTML cache key was bumped again. Latest visual/mobile QA is still pending.
+
+- Browser QA additionally needed to wait for the real account-startup completion event before forcing its signed-in fixture; otherwise the asynchronous signed-out initialization could overwrite the test state and make the profile panel appear hidden. The QA fixture now waits for of-account-ready before simulating an authenticated session.
