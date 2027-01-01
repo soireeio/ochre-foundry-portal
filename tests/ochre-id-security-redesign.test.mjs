@@ -15,6 +15,10 @@ test("Security tab follows the supplied compact Ochre palette and dashboard hier
   assert.match(html, /id="security-score-value"/);
   assert.match(html, /Korunuyor/);
   assert.match(html, /Aktif Oturum/);
+  assert.match(html, /Küçük Sayılar/);
+  const panelOrder = ["security-breakdown-section", "security-login-activity", "security-protection-coverage", "security-device-distribution", "security-small-metrics", "security-alert-summary", "security-controls-title", "security-sessions-title", "security-recent-title", "security-connected-title"];
+  const panelPositions = panelOrder.map(token => html.indexOf(token));
+  assert.ok(panelPositions.every((position, index) => position >= 0 && (index === 0 || position > panelPositions[index - 1])), "Security panels must follow the supplied order");
   assert.match(html, /Son Giriş/);
   assert.match(html, /Uyarı/);
   for (const color of ["#101014", "#18181C", "#D9A441", "#EDEDEF", "#96969E", "#35B350", "#F85149"]) {
@@ -55,6 +59,6 @@ test("Security layout uses separated rows, pill actions, fixed mobile navigation
   assert.match(css, /security-action-pill/);
   assert.match(css, /security-danger-row/);
   assert.match(css, /padding-inline:20px/);
-  assert.match(css, /border-radius:999px/);
+  assert.match(css, /border-radius:999px/);\n  assert.match(css, /security-protection-item/);\n  assert.match(css, /security-login-chart/);\n  assert.match(css, /grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)/);
   assert.match(css, /\.of-account-page \.id-mobile-nav\{[\s\S]*?position:fixed/);
 });
