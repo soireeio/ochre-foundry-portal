@@ -1131,3 +1131,11 @@ Updated: 2026-12-29
 - Replaced the Friends section with a compact 24px sans-serif heading, a live accepted-friend count pill, muted Ochre ID subtitle, and four compact segment pills (Tümü, Mesajlar, İstekler, Davet Et). The count is derived from actual accepted friend rows; pending requests are not counted as friends.
 - Added an isolated `ochre-id-friends.css` layer using #101014, #18181C, #D9A441, #EDEDEF and #96969E, 20px mobile gutters, and system sans typography. Other tabs' markup and styling were not intentionally changed.
 - Added focused source-contract tests. Local test execution and real-browser screenshot verification were unavailable in this environment; Cloudflare Pages preview deployment and URL remain unverified.
+
+
+## 2027-01-01 — Friends loading and exact mobile scale correction
+- User requested only Friends tab fixes; continued on `friends-preview-20270101`, never changed `main` and did not start deployment/workflows.
+- Root cause: `ochre_friends` relation query was included in the same dashboard `Promise.all` as eight unrelated data requests, and the Friends renderer ran only after that aggregate and MFA telemetry completed. A pending or rejected request could therefore prevent the Friends loading placeholder from ever being replaced.
+- Moved friend relations and profile lookup into isolated `loadFriendsData`, with a shared 8-second deadline, explicit timeout/error fallback, and immediate asynchronous rendering independent of the dashboard aggregate. Empty/error/timeout responses render the existing empty state; profile lookup failures preserve friend rows with fallback labels.
+- Friends-only CSS now explicitly pins heading to 24px, subtitle to one 13px line, and segment pills to 36px height / 13px text, with `!important` overrides against inherited root font scaling. Existing 20px gutters retained.
+- Added focused unit tests for rejected, stalled, empty, and partial profile responses plus isolation and exact CSS sizing. Browser computed-style and console verification remain unconfirmed in this environment.
