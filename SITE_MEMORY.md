@@ -1131,3 +1131,5 @@ Updated: 2026-12-29
 - Refined unboxed panel spacing and typography; added the five-row protection checklist driven by the existing authenticated telemetry and known server-side password/breach policy capabilities. Unknown states remain muted rather than being marked active.
 - Login-history chart, device distribution and alert summary remain hidden unless trustworthy event feeds are provided. Password age, breach scan time, failed-login and blocked-attempt values remain em dashes because those metrics are not available from current Auth telemetry. No synthetic counts or chart bars are generated.
 - Updated asset cache versions and regression assertions. No other account tab, Supabase/Auth backend, main branch, production site or deployment configuration was changed. Preview deployment and screenshot QA remain pending after commit.
+
+- Follow-up layout correction: the protection coverage panel now leads with a large `active/5` readout and a 13px explanation, followed by the five-state checklist; removed the extra progress track because it was not part of the requested composition.
