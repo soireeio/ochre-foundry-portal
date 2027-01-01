@@ -47,6 +47,18 @@ test("a profile lookup failure keeps friend rows and uses fallback profile label
   assert.ok(result.error);
 });
 
+
+test("a stalled profile lookup preserves relation rows and still finishes", async () => {
+  const rows = [{ id: "f2", requester_id: "user-1", addressee_id: "user-3", status: "accepted" }];
+  const client = { from: table => table === "ochre_friends"
+    ? query({ data: rows, error: null })
+    : query(new Promise(() => {})) };
+  const result = await loadFriendsData(client, "user-1", 15);
+  assert.deepEqual(result.rows, rows);
+  assert.deepEqual(result.profiles, []);
+  assert.ok(result.error);
+});
+
 test("the friends request is independent from the account dashboard Promise.all", async () => {
   const source = await (await import("node:fs/promises")).readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
   assert.match(source, /void loadFriendsData\(client, user\.id, 8000\)/);
