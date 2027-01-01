@@ -342,22 +342,7 @@
 .of-account-page #friends-panel .friend-list{display:grid;gap:0;min-height:0;flex:0 0 auto}
 .of-account-page #friends-panel .friend-row{min-height:48px;padding:7px 0}
 .of-account-page #friends-panel .friend-identity strong{font-size:13px!important}
-.of-account-page .friends-message-sheet[hidden]{display:none!important}
-.of-account-page .friends-message-sheet{position:fixed;inset:0 0 calc(66px + env(safe-area-inset-bottom)) 0;z-index:10050;display:flex;align-items:flex-end}
-.of-account-page #friends-panel .friends-message-backdrop{position:absolute;inset:0;border:0;background:rgba(0,0,0,.62)}
-.of-account-page .friends-message-sheet-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;min-height:58vh;max-height:78vh;padding:18px 20px 12px;border:1px solid rgba(217,164,65,.18);border-bottom:0;border-radius:22px 22px 0 0;background:#18181C;box-shadow:0 -16px 50px rgba(0,0,0,.35)}
-.of-account-page .friends-message-sheet-panel>header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(150,150,158,.16)}
-.of-account-page .friends-message-sheet-panel>header button{width:32px;height:32px;border:0;background:transparent;color:#EDEDEF;font-size:22px!important}
-.of-account-page #friends-panel .friends-sheet-avatar{width:34px;height:34px;border:1px dashed rgba(217,164,65,.5);border-radius:50%}
-.of-account-page .friends-message-sheet-panel>header div{display:flex;flex-direction:column;gap:3px}
-.of-account-page .friends-message-sheet-panel>header strong{color:#EDEDEF;font-size:14px!important}
-.of-account-page .friends-message-sheet-panel>header small{color:#96969E;font-size:11px!important}
-.of-account-page #friends-panel .friends-sheet-empty{display:grid;flex:1;place-items:center;color:#96969E;font-size:14px!important}
-.of-account-page #friends-panel .friends-sheet-compose{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;margin:0 0 8px}
-.of-account-page #friends-panel .friends-sheet-compose input{height:44px;min-width:0;padding:0 15px;border:1px solid rgba(150,150,158,.2);border-radius:999px;background:#101014;color:#96969E;font-size:13px!important}
-.of-account-page #friends-panel .friends-sheet-compose button{width:42px;height:42px;border:0;border-radius:50%;background:#D9A441;color:#101014;font-size:18px!important}
-.of-account-page .friends-message-sheet-panel>p{margin:0;color:#96969E;font-size:11px!important;text-align:center}
-body.friends-sheet-open{overflow:hidden}
+
 @media(max-width:390px){
  .of-account-page #friends-panel .friends-invite-row{grid-template-columns:52px minmax(0,1fr);gap:6px}
  .of-account-page #friends-panel .friends-invite-content strong{font-size:11px!important}
@@ -460,120 +445,6 @@ body.friends-sheet-open{overflow:hidden}
   white-space:nowrap!important;
 }
 
-/* Full-screen dimmer with a genuinely centered conversation window. */
-.of-account-page .friends-message-sheet{
-  position:fixed!important;
-  inset:0!important;
-  z-index:10050!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))!important;
-  box-sizing:border-box!important;
-}
-.of-account-page .friends-message-sheet-panel{
-  position:relative!important;
-  display:flex!important;
-  flex:0 1 560px!important;
-  flex-direction:column!important;
-  width:min(100%,560px)!important;
-  min-width:0!important;
-  min-height:min(440px,66dvh)!important;
-  height:min(680px,78dvh)!important;
-  max-height:82dvh!important;
-  margin:0 auto!important;
-  padding:18px 18px max(14px,env(safe-area-inset-bottom))!important;
-  overflow:hidden!important;
-  border:1px solid rgba(217,164,65,.2)!important;
-  border-radius:24px!important;
-  background:#18181C!important;
-  box-shadow:0 24px 80px rgba(0,0,0,.48)!important;
-}
-.of-account-page .friends-message-sheet-panel>header{
-  flex:0 0 auto!important;
-  min-width:0!important;
-  gap:12px!important;
-  padding:0 0 15px!important;
-}
-.of-account-page .friends-message-sheet-panel>header button{
-  display:grid!important;
-  flex:0 0 36px!important;
-  width:36px!important;
-  height:36px!important;
-  place-items:center!important;
-  border:1px solid rgba(150,150,158,.18)!important;
-  border-radius:12px!important;
-  background:#101014!important;
-  font-size:20px!important;
-}
-.of-account-page .friends-message-sheet-panel>header .friends-sheet-avatar{
-  flex:0 0 40px!important;
-  width:40px!important;
-  height:40px!important;
-  border:1px solid rgba(217,164,65,.42)!important;
-  background:rgba(217,164,65,.08)!important;
-}
-.of-account-page .friends-message-sheet-panel>header div{min-width:0!important}
-.of-account-page .friends-message-sheet-panel>header strong{
-  font-size:14px!important;
-  line-height:19px!important;
-}
-.of-account-page .friends-message-sheet-panel>header small{
-  font-size:11px!important;
-  line-height:15px!important;
-}
-.of-account-page #friends-panel .friends-sheet-empty{
-  display:flex!important;
-  flex:1 1 auto!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:9px!important;
-  min-height:0!important;
-  padding:24px 12px!important;
-  color:#EDEDEF!important;
-  font-size:14px!important;
-  text-align:center!important;
-}
-.of-account-page #friends-panel .friends-sheet-empty::before{
-  display:grid;
-  width:54px;
-  height:54px;
-  margin-bottom:3px;
-  place-items:center;
-  border:1px solid rgba(217,164,65,.24);
-  border-radius:18px;
-  background:rgba(217,164,65,.07);
-  color:#D9A441;
-  content:"✉";
-  font-size:22px;
-}
-.of-account-page #friends-panel .friends-sheet-compose{
-  flex:0 0 auto!important;
-  grid-template-columns:minmax(0,1fr) 42px!important;
-  gap:9px!important;
-  margin:0 0 9px!important;
-  padding:9px!important;
-  border:1px solid rgba(150,150,158,.18)!important;
-  border-radius:18px!important;
-  background:#101014!important;
-}
-.of-account-page #friends-panel .friends-sheet-compose input{
-  height:42px!important;
-  min-height:42px!important;
-  border:0!important;
-  background:transparent!important;
-}
-.of-account-page #friends-panel .friends-sheet-compose button{
-  width:42px!important;
-  height:42px!important;
-  opacity:.55!important;
-}
-.of-account-page .friends-message-sheet-panel>p{
-  flex:0 0 auto!important;
-  font-size:11px!important;
-  line-height:16px!important;
-}
 .of-account-page #friends-panel .friends-loading{
   display:flex!important;
   align-items:center!important;
@@ -609,3 +480,147 @@ body.friends-sheet-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .of-account-page #friends-panel .friends-loading-indicator::after{animation:none}
 }
+
+
+/* Friends conversation: full-viewport app surface, not a modal card. */
+.of-account-page .friends-message-sheet[hidden]{display:none!important}
+.of-account-page .friends-message-sheet{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483000!important;
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#101014!important;
+  color:#EDEDEF!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+  overscroll-behavior:contain!important;
+}
+.of-account-page .friends-message-sheet *,
+.of-account-page .friends-message-sheet *::before,
+.of-account-page .friends-message-sheet *::after{box-sizing:border-box!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.of-account-page .friends-chat-topbar{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  gap:10px!important;
+  width:100%!important;
+  min-height:64px!important;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px!important;
+  border-bottom:1px solid rgba(150,150,158,.18)!important;
+  background:#101014!important;
+}
+.of-account-page .friends-chat-back{
+  display:grid!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  height:36px!important;
+  padding:0!important;
+  place-items:center!important;
+  border:0!important;
+  background:transparent!important;
+  color:#96969E!important;
+}
+.of-account-page .friends-chat-back svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.of-account-page .friends-chat-avatar{
+  display:block!important;
+  flex-shrink:0!important;
+  border:1.5px dashed rgba(217,164,65,.62)!important;
+  border-radius:50%!important;
+  background:rgba(217,164,65,.045)!important;
+}
+.of-account-page .friends-chat-avatar-small{width:36px!important;height:36px!important;flex-basis:36px!important}
+.of-account-page .friends-chat-recipient{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;min-width:0!important}
+.of-account-page .friends-chat-recipient strong{overflow:hidden!important;color:#EDEDEF!important;font-size:15px!important;font-weight:700!important;line-height:19px!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.of-account-page .friends-chat-recipient small{overflow:hidden!important;color:#96969E!important;font-size:12px!important;font-weight:400!important;line-height:16px!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.of-account-page .friends-chat-actions{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:3px!important;margin-left:auto!important}
+.of-account-page .friends-chat-actions button{display:grid!important;width:32px!important;height:36px!important;padding:0!important;place-items:center!important;border:0!important;background:transparent!important;color:#96969E!important;opacity:.78!important}
+.of-account-page .friends-chat-actions button:disabled{cursor:default!important}
+.of-account-page .friends-chat-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.of-account-page .friends-chat-body{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  width:100%!important;
+  min-height:0!important;
+  padding:28px 16px calc(env(safe-area-inset-bottom) + 22px)!important;
+  overflow-y:auto!important;
+  background:#101014!important;
+  overscroll-behavior:contain!important;
+}
+.of-account-page .friends-chat-profile{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100%,360px)!important;
+  margin:auto 0 0!important;
+  padding:0 12px 26px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+.of-account-page .friends-chat-avatar-large{width:72px!important;height:72px!important;flex-basis:72px!important;margin:0 0 15px!important;border-width:1.7px!important}
+.of-account-page .friends-chat-profile>strong{margin:0 0 5px!important;color:#EDEDEF!important;font-size:17px!important;font-weight:650!important;line-height:23px!important}
+.of-account-page .friends-chat-id{color:#96969E!important;font-size:12px!important;font-weight:500!important;letter-spacing:.055em!important;line-height:17px!important}
+.of-account-page .friends-chat-added{margin:10px 0 0!important;padding:5px 10px!important;border:1px solid rgba(150,150,158,.2)!important;border-radius:999px!important;background:#18181C!important;color:#96969E!important;font-size:11px!important;font-weight:500!important;line-height:15px!important}
+.of-account-page .friends-chat-profile p{margin:13px 0 0!important;color:#96969E!important;font-size:12px!important;font-weight:400!important;line-height:18px!important}
+.of-account-page .friends-chat-date{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;width:100%!important;padding:0 0 20px!important}
+.of-account-page .friends-chat-date span{display:inline-flex!important;min-height:24px!important;align-items:center!important;padding:3px 10px!important;border:1px solid rgba(150,150,158,.15)!important;border-radius:999px!important;background:#18181C!important;color:#96969E!important;font-size:10px!important;font-weight:550!important;line-height:16px!important}
+.of-account-page .friends-chat-suggestions{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  max-width:560px!important;
+  margin:0 auto!important;
+  padding:0 0 4px!important;
+  overflow-x:auto!important;
+  scrollbar-width:none!important;
+}
+.of-account-page .friends-chat-suggestions::-webkit-scrollbar{display:none!important}
+.of-account-page .friends-chat-suggestions button{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  min-height:34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0 12px!important;
+  border:1px solid rgba(150,150,158,.17)!important;
+  border-radius:999px!important;
+  background:#18181C!important;
+  color:#96969E!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  line-height:16px!important;
+  white-space:nowrap!important;
+  opacity:.72!important;
+}
+.of-account-page .friends-chat-suggestions button:disabled{cursor:default!important}
+body.friends-sheet-open{position:fixed!important;inset:0!important;width:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+@media(max-width:420px){
+ .of-account-page .friends-chat-topbar{gap:8px!important;padding-right:12px!important;padding-left:12px!important}
+ .of-account-page .friends-chat-actions{gap:0!important}
+ .of-account-page .friends-chat-actions button{width:29px!important}
+ .of-account-page .friends-chat-body{padding-right:12px!important;padding-left:12px!important}
+ .of-account-page .friends-chat-suggestions{justify-content:flex-start!important}
+}
+@media(prefers-reduced-motion:reduce){.of-account-page .friends-message-sheet *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
