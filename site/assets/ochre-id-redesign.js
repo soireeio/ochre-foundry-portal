@@ -48,7 +48,8 @@ const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading"
 });
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
-const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),purchases=$("#purchases-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
+const gamesPanelHeading=games.querySelector(".id-panel-heading");if(gamesPanelHeading)gamesPanelHeading.remove();games.setAttribute("aria-labelledby","id-games-heading-title");
+const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
 if(identity)profile.append(identity);if(stats){stats.hidden=true;stats.classList.add("id-profile-data-source");}if(profileForm)profile.append(profileForm);
 if(sec){
  security.append(sec);
@@ -244,7 +245,7 @@ if(sec){
 }
 
 if(exportTools)security.append(exportTools);
-if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)achievements.hidden=true;if(history)history.hidden=true;
+if(gameSec)games.append(gameSec);if(achievements)achievements.hidden=true;if(history)history.hidden=true;
 if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
 
 const gameList=$("#games-list",games),activityList=$("#activity-list",passport);
@@ -287,13 +288,25 @@ if(gameSec&&gameList){
  if(achievementList&&achievementSection)achievementSection.append(achievementList);
  if(activityList&&historySection)historySection.append(activityList);
  const rows=()=>Array.from(activityList?.querySelectorAll(".activity-row")||[]);
+ function createDefaultAchievementRows(){
+  if(!achievementList||achievementList.querySelector(".achievement-row"))return;
+  achievementList.replaceChildren();
+  for(let index=1;index<=4;index++){
+   const row=make("article","achievement-row locked");
+   const badge=make("span","achievement-symbol");badge.setAttribute("aria-hidden","true");
+   const copy=make("div","achievement-copy"),title=make("strong","","Başarım "+index),description=make("p","","Başarım kataloğu henüz yüklenmedi."),gameName=make("small","","Kokvara Oath");
+   copy.append(title,description,gameName);
+   const status=make("span","achievement-status","Kilitli");row.append(badge,copy,status);achievementList.append(row);
+  }
+ }
  function syncGamesView(){
+  createDefaultAchievementRows();
   const cards=Array.from(gameList.querySelectorAll(".game-card"));
   count.textContent=cards.length+" oyun";statCount.textContent=String(cards.length);
   const totalTime=$("#stat-playtime",document),achievementValue=$("#stat-achievements",document);
   statTime.textContent=totalTime?.dataset.available==="true"?totalTime.textContent:"—";
   const earned=achievementValue?.dataset.available==="true"?Number(achievementValue.textContent):null;
-  const total=achievementList?.querySelectorAll(".achievement-row").length||4;
+  const total=4;
   statAchievements.textContent=earned===null?"—":String(earned);
   const sessionRows=rows();statLast.textContent=sessionRows[0]?.querySelector("span")?.textContent?.split(" · ").pop()||"—";
   cards.forEach(card=>{
@@ -310,7 +323,7 @@ if(gameSec&&gameList){
   cards.forEach(card=>{const show=!query||card.textContent.toLocaleLowerCase().includes(query);card.hidden=!show;if(show)visible++;});
   let noResults=$("#id-game-no-results",gameSec);if(!noResults){noResults=make("p","id-game-no-results","Aramana uygun oyun bulunamadı.");gameList.after(noResults);}noResults.hidden=!query||visible>0;
   const progress=$(".id-achievements-progress",gameSec),fill=$("#id-achievements-progress-fill",gameSec),achCount=$("#id-achievements-count",gameSec);
-  if(achCount){const value=earned===null?0:earned,maximum=total||4;achCount.textContent=(earned===null?"—":String(value))+"/"+maximum;if(progress){progress.setAttribute("aria-valuemax",String(maximum));progress.setAttribute("aria-valuenow",String(value));}if(fill)fill.style.width=(maximum?Math.min(100,value/maximum*100):0)+"%";}
+  if(achCount){const value=earned===null?0:Math.min(4,earned),maximum=total;achCount.textContent=String(value)+"/"+maximum;if(progress){progress.setAttribute("aria-valuemax",String(maximum));progress.setAttribute("aria-valuenow",String(value));}if(fill)fill.style.width=(maximum?Math.min(100,value/maximum*100):0)+"%";}
  }
  function syncRecentShelf(){
   const recent=rows();track.replaceChildren();
