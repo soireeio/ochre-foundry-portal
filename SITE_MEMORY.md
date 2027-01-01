@@ -1225,3 +1225,5 @@ Updated: 2026-12-29
 - Supabase CDN etiketi HTML'den çıkarıldı. Ochre ID modülü artık async IIFE içinden UMD dosyasını asenkron yükler; 10 saniyelik CDN timeout/error yolu var. Supabase istemci fetch istekleri için 12 saniyelik abort sınırı eklendi. Beklenmeyen modül başlangıç hatasında skeleton temizlenip görünür hata yazılır.
 - Script cache anahtarı `20270101-account-boot-6` olarak yenilendi. Regresyon testi statik/defer CDN etiketinin olmadığını ve dinamik async yükleyiciyi doğrular.
 - Değişiklikler yalnızca `feat/ochre-id-games-redesign-20270101` dalında; `main` ve production değiştirilmedi. Preview ve gerçek cihaz doğrulaması bekleniyor.
+
+- Uygulama sonrası kaynak doğrulaması, async loader eklenirken IIFE açılışının senkron kaldığını gösterdi; bu `await` kullanımını sözdizimi hatasına dönüştürüyordu. IIFE `(async () => {` olarak düzeltildi ve başlangıç regresyon testine async IIFE assertion eklendi. Düzeltme commit'i `7ab1371`.
