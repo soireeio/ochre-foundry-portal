@@ -1189,3 +1189,5 @@ Updated: 2026-12-29
 - Supabase istemcisinin özel `global.fetch` uygulamasına 12 saniyelik abort sınırı eklendi. HTML tarafına, modül başlatması başarısız olsa dahi çalışacak 12 saniyelik bağımsız açılış koruması eklendi; bu koruma skeleton'ı kaldırır, `aria-busy` durumunu temizler ve kullanıcıya hata/yenileme bilgisi verir.
 - Hesap yükleme koruması için regresyon testi eklendi. Değişiklikler yalnızca `feat/ochre-id-games-redesign-20270101` dalında; `main` ve production değiştirilmedi.
 - Bu ikinci düzeltme için Cloudflare Preview ve gerçek Android tarayıcı testi bekleniyor. Ekran görüntüsü veya gerçek cihaz doğrulaması yapılmadan sorunun çözüldüğü iddia edilmeyecek.
+
+- Ek önbellek incelemesinde `ochre-id.js` içeriği değişmesine rağmen HTML script URL'sindeki `v=20261231-profile-fix-2` parametresinin aynı kaldığı doğrulandı. Mobil tarayıcının eski modülü kullanma olasılığını kaldırmak için URL `v=20270101-account-boot-3` olarak yenilendi; buna yönelik regresyon kontrolü eklendi.
