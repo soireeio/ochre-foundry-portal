@@ -16,7 +16,7 @@
   justify-content:space-between;
   gap:14px;
   margin:0 0 20px;
-  padding-inline:0;
+  padding-inline:20px;
 }
 .of-account-page #friends-panel .id-friends-heading-copy{min-width:0}
 .of-account-page #friends-panel .id-panel-heading h2{
@@ -48,7 +48,7 @@
   width:100%;
   min-width:0;
   margin:0;
-  padding:0 0 24px;
+  padding:0 20px 24px;
   border:0;
   background:transparent;
 }
@@ -167,10 +167,10 @@
 }
 .of-account-page #friends-panel :is(button,a):focus-visible{outline:2px solid var(--friends-accent);outline-offset:3px}
 @media(max-width:620px){
-  .of-account-page #friends-panel .id-panel-heading{padding-inline:0;gap:10px}
+  .of-account-page #friends-panel .id-panel-heading{padding-inline:20px;gap:10px}
   .of-account-page #friends-panel .id-panel-heading h2{font-size:24px}
   .of-account-page #friends-panel .id-friends-subtitle{font-size:13px}
-  .of-account-page #friends-panel #friends-section{padding-inline:0}
+  .of-account-page #friends-panel #friends-section{padding-inline:20px}
   .of-account-page #friends-panel .id-friends-segments{gap:6px}
   .of-account-page #friends-panel .id-friends-segments span{min-height:34px;padding-inline:12px;font-size:12px}
   .of-account-page #friends-panel .friend-row{gap:9px}
