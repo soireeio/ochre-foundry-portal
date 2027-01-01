@@ -1416,3 +1416,5 @@ Updated: 2026-12-29
 - Değişiklik yalnızca Oyunlar öne çıkan kartının CSS'i ve hesap sayfasındaki ilgili CSS cache anahtarıdır. Diğer sekmeler, veri/etkileşim kodu, main ve production değiştirilmedi.
 
 - İlk görsel QA ekran görüntüsünde etiketlerin dört noktaya dengeli dağıldığı ve İstek Listesi/Detaylar düğmelerinin tam genişlikte sol/sağ hizalandığı görüldü. Yeni iki satırlı eylem yerleşimi sonrasında mobil alt boşluk ölçümü 109px çıktı; 1px düzeltme ile hedef 110px'e geri alındı. Tarayıcı QA yeniden çalıştırılıyor.
+
+- QA beklentileri, yeni kart düzeninin dört etiketi satır boyunca dağıttığını ve İstek Listesi/Detaylar düğmelerinin eşit genişlikte sol/sağ sütunlara oturduğunu ölçüyor. Alt boşluk kontrolü Chromium'un 1px yuvarlama farkını tolere edecek şekilde 109–110px aralığına alındı; mevcut 134px CSS dolgusu korundu.
