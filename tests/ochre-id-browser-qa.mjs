@@ -143,7 +143,9 @@ try {
 
   await evaluate('document.querySelector(\'[data-tab="profile"]\').click()');
   const originalAvatar = await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey');
-  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  await evaluate('document.querySelector(".id-profile-edit-button").click()');
+  await evaluate('document.querySelector("#id-sheet-avatar").click()');
+  assert.equal(await evaluate('!document.querySelector(".id-avatar-modal").hidden'), true, "Avatar picker must open from the profile editor.");
   await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="owl"]\').click()');
   const confirmation = await evaluate('(() => { const bar=document.querySelector(".id-confirm-bar"); const modal=document.querySelector(".id-avatar-modal"); return {visible:!bar.hidden,barZ:Number(getComputedStyle(bar).zIndex),modalZ:Number(getComputedStyle(modal).zIndex)}; })()');
   assert.equal(confirmation.visible, true, "Avatar selection must show the confirmation bar.");
@@ -153,7 +155,7 @@ try {
   assert.equal(afterCancel, originalAvatar, "Hayır must restore the previous avatar.");
   assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true, "Cancelling avatar selection must close the picker.");
 
-  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  await evaluate('document.querySelector("#id-sheet-avatar").click()');
   await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="cat"]\').click()');
   await evaluate('document.querySelector(".id-confirm-yes").click()');
   assert.equal(await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey'), "cat", "Evet must save the selected local avatar.");
@@ -172,16 +174,19 @@ try {
   assert.equal(await evaluate('document.querySelector("#id-country-select").value'), "TR", "Country Evet must save the selected local preference.");
   assert.ok((await evaluate('document.querySelector(".id-profile-country").textContent')).length > 0, "Country selection must update the profile flag.");
 
+  await evaluate('document.querySelector("[data-profile-edit-close]").click()');
   await evaluate('document.querySelector(".id-profile-edit-button").click()');
   assert.equal(await evaluate('!document.querySelector(".id-profile-edit-modal").hidden'), true, "Profile edit action must open the profile editor.");
   await evaluate('document.querySelector("[data-profile-edit-close]").click()');
   assert.equal(await evaluate('document.querySelector(".id-profile-edit-modal").hidden'), true, "Profile editor close action must close the editor.");
 
-  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  await evaluate('document.querySelector(".id-profile-edit-button").click()');
+  await evaluate('document.querySelector("#id-sheet-avatar").click()');
   await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="bear"]\').click()');
   await evaluate('document.querySelector(".id-modal-close").click()');
   assert.equal(await evaluate('document.querySelector("#passport-player-avatar").dataset.avatarKey'), "cat", "X must discard an unsaved avatar choice.");
   assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true, "X must close the avatar picker.");
+  await evaluate('document.querySelector("[data-profile-edit-close]").click()');
 
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
