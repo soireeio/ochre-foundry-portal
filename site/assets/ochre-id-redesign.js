@@ -153,10 +153,8 @@ if(sec){
   if(emailDetail)emailDetail.textContent=!data.emailApplicable?"Bu hesap e-posta kullanmıyor":data.emailVerified?"Kayıtlı e-posta doğrulandı":"Kayıtlı e-posta doğrulanmadı";
   setStatus("security-breach-status","active","Aktif","Active");
   const activeCount=2+(mfaActive?1:0)+(data.emailApplicable&&data.emailVerified?1:0);
-  const count=$("#security-protection-count",sec),fill=$("#security-protection-fill",sec),bar=$("#security-protection-coverage",sec)?.querySelector('[role="progressbar"]');
-  if(count)count.textContent=activeCount+" / 5 aktif";
-  if(fill)fill.style.width=(activeCount/5*100)+"%";
-  if(bar){bar.setAttribute("aria-valuenow",String(activeCount));bar.setAttribute("aria-valuetext",activeCount+" / 5 aktif koruma");}
+  const count=$("#security-protection-count",sec);
+  if(count)count.textContent=activeCount+"/5";
   const protectionList=$("#security-protection-list",sec);
   if(protectionList){
    const controls=[
