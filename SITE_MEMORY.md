@@ -1308,3 +1308,5 @@ Updated: 2026-12-29
 - Chromium QA now passes desktop profile rendering, all five desktop tabs, country flag, editor open/close, and all five 390px mobile tab activations with no horizontal overflow. It then reaches the mobile avatar picker; its full-height assertion needs a measured screenshot before deciding whether the app or the threshold is wrong. The QA now captures the mobile viewport and logs the measured sheet height before that assertion.
 
 - QA revealed the avatar picker is intentionally opened from the Profile Editor's dedicated avatar action (#id-sheet-avatar), not by clicking the profile avatar itself. Updated desktop/mobile browser tests to follow that real interaction path and verify the modal is actually visible before measuring it.
+
+- The first mobile-avatar QA adjustment missed one remaining direct avatar-button click in the fixture; that path opens the profile editor, not the avatar picker. Replaced it with the editor's avatar action and an explicit modal-visible assertion before measuring the sheet.
