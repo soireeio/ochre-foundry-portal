@@ -76,6 +76,9 @@ if(sec){
  const focusMfa=()=>{
   reveal(mfaPanel,$("#mfa-enroll",sec)?.hidden?$("#mfa-remove",sec):$("#mfa-enroll",sec));
  };
+ const nextStepAction=$("#security-next-step-action",sec);
+ let nextStepHandler=null;
+ nextStepAction?.addEventListener("click",()=>nextStepHandler?.());
  $("#security-manage-mfa",sec)?.addEventListener("click",focusMfa);
  $("#id-security-focus-mfa",sec)?.addEventListener("click",focusMfa);
  $("#security-manage-recovery",sec)?.addEventListener("click",()=>{
@@ -150,7 +153,48 @@ if(sec){
   const emailState=!data.emailApplicable?"na":data.emailVerified?"active":"ready";
   setStatus("security-email-status",emailState,!data.emailApplicable?"Kullanılmıyor":data.emailVerified?"Aktif":"Altyapı hazır",!data.emailApplicable?"Not used":data.emailVerified?"Active":"Ready");
   const emailDetail=$("#security-email-detail",sec);
-  if(emailDetail)emailDetail.textContent=!data.emailApplicable?"Bu hesap e-posta kullanmıyor":data.emailVerified?"Kayıtlı e-posta doğrulandı":"Kayıtlı e-posta doğrulanmadı";
+  if(emailDetail)emailDetail.textContent=!data.emailApplicable?(locale==="en"?"This account does not use email":"Bu hesap e-posta kullanmıyor"):data.emailVerified?(locale==="en"?"Registered email verified":"Kayıtlı e-posta doğrulandı"):(locale==="en"?"Registered email is not verified":"Kayıtlı e-posta doğrulanmadı");
+  const posture=$("#security-posture-status",sec);
+  const nextStep=$("#security-next-step",sec);
+  const nextTitle=$("#security-next-step-title",sec);
+  const nextDescription=$("#security-next-step-description",sec);
+  nextStepHandler=null;
+  let postureState="unknown",postureText=locale==="en"?"Partially verified":"Kısmen doğrulandı";
+  let actionTitle="",actionDescription="",actionLabel="";
+  if(mfaActive&&(!data.emailApplicable||data.emailVerified)&&level==="aal2"){
+   postureState="active";postureText=locale==="en"?"Protected":"Korunuyor";
+   actionTitle=locale==="en"?"Your key protections are active":"Temel korumaların etkin";
+   actionDescription=locale==="en"?"Review your recovery options periodically and keep this device secure.":"Kurtarma seçeneklerini düzenli aralıklarla gözden geçir ve bu cihazı güvende tut.";
+   actionLabel=locale==="en"?"Review recovery options":"Kurtarma seçeneklerini incele";
+   nextStepHandler=()=>reveal(recoveryPanel,$("#recovery-codes-generate",sec));
+  }else if(data.mfaAvailable&&!mfaActive){
+   postureState="attention";postureText=locale==="en"?"Protection incomplete":"Koruma eksik";
+   actionTitle=locale==="en"?"Turn on two-step verification":"İki adımlı doğrulamayı etkinleştir";
+   actionDescription=locale==="en"?"An authenticator app adds a second check when someone signs in.":"Kimlik doğrulama uygulaması, giriş sırasında ikinci bir doğrulama katmanı ekler.";
+   actionLabel=locale==="en"?"Set up now":"Şimdi etkinleştir";
+   nextStepHandler=focusMfa;
+  }else if(data.emailApplicable&&!data.emailVerified){
+   postureState="attention";postureText=locale==="en"?"Action recommended":"İşlem öneriliyor";
+   actionTitle=locale==="en"?"Verify your account email":"Hesap e-postanı doğrula";
+   actionDescription=locale==="en"?"A verified email helps with account notices and recovery.":"Doğrulanmış e-posta, hesap bildirimleri ve kurtarma işlemlerinde yardımcı olur.";
+   actionLabel=locale==="en"?"Review email":"E-postayı incele";
+   nextStepHandler=()=>reveal(emailForm,emailForm?.querySelector("input"));
+  }else if(level==="aal1"){
+   postureState="attention";postureText=locale==="en"?"Additional verification needed":"Ek doğrulama gerekli";
+   actionTitle=locale==="en"?"Review sign-in verification":"Giriş doğrulamasını gözden geçir";
+   actionDescription=locale==="en"?"Your current session reports the basic assurance level.":"Mevcut oturum temel güvence seviyesinde görünüyor.";
+   actionLabel=locale==="en"?"Review verification":"Doğrulamayı incele";
+   nextStepHandler=focusMfa;
+  }else{
+   actionTitle=locale==="en"?"Some protection details are unavailable":"Bazı koruma bilgileri doğrulanamıyor";
+   actionDescription=locale==="en"?"We only show account signals that the current service can verify.":"Yalnızca mevcut hizmetin doğrulayabildiği hesap sinyallerini gösteriyoruz.";
+   actionLabel="";
+  }
+  if(posture){posture.dataset.status=postureState;const label=posture.querySelector("span");if(label)label.textContent=postureText;posture.setAttribute("aria-label",postureText);}
+  if(nextTitle)nextTitle.textContent=actionTitle;
+  if(nextDescription)nextDescription.textContent=actionDescription;
+  if(nextStepAction){nextStepAction.hidden=!nextStepHandler;nextStepAction.innerHTML=(actionLabel?actionLabel:"")+ ' <span aria-hidden="true">↗</span>';}
+  if(nextStep)nextStep.dataset.state=postureState;
   setStatus("security-breach-status","active","Aktif","Active");
   const activeCount=2+(mfaActive?1:0)+(data.emailApplicable&&data.emailVerified?1:0);
   const count=$("#security-protection-count",sec);
