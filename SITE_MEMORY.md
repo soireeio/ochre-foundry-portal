@@ -1240,3 +1240,10 @@ Updated: 2026-12-29
 - Hesap HTML'i cache anahtarı `20270101-account-boot-7` olarak yenilendi. Bu yol için regresyon testi eklendi.
 - PR #29'un gerçek hedef dalı `feat/ochre-id-security-redesign-20270101` workflow pull_request filtresine eklendi; böylece PR testleri hedef dalında tetiklenebilir.
 - Bu değişiklikler hesap ekranının açılışını korur ve hatayı görünür kılar; tek başına gerçek cihazda hesabın tüm işlevlerinin çalıştığını kanıtlamaz. Preview, Node tam test paketi ve browser QA sonuçları bekleniyor. `main` ve production değiştirilmedi.
+
+
+## 2027-01-01 — Hesap ekranında JavaScript beklenmeden ilk görünüm
+- Kullanıcı, Hesap rotasında yükleme iskeletinin hâlâ ekranı kapattığını bildirdi. Kaynakta iskeletin `.account-layout` üzerinde `position:absolute; z-index:30; inset:0` ile tüm hesap formunun üstüne yerleştiği ve yalnızca JavaScript başlangıcı tamamlandığında gizlendiği doğrulandı.
+- Bu yaklaşım, modül importu/CDN/oturum başlangıcı geciktiğinde kullanıcıya gerçek giriş formunu göstermeyerek sayfayı donmuş gibi gösteriyordu. İlk HTML artık `#of-account-skeleton` öğesini `hidden` başlatır ve `.account-layout` için `aria-busy="false"` kullanır; giriş formu JS ve ağ işlemlerinden bağımsız ilk boyamada görünür. Supabase oturum kontrolü arka planda sürer; oturum varsa Passport görünümüne geçiş mevcut kodda yapılır.
+- JS önbellek anahtarı `20270101-account-boot-8` olarak yenilendi. Bu davranış için test eklendi: ilk HTML'de iskelet gizli, giriş paneli görünür ve ana bölge meşgul değil.
+- Bu değişiklik, ilk görünümdeki sonsuz iskelet örtüsünü kaldırır; kimlik doğrulama servisinin kendisinin çalıştığını kanıtlamaz. Yeni CI ve Preview sonucu bekleniyor. `main` ve production değiştirilmedi.
