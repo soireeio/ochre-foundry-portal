@@ -313,9 +313,9 @@ if(gameSec&&gameList){
    const activity=sessionRows.find(row=>row.querySelector("strong")?.textContent?.trim()===title);
    const duration=activity?.querySelector("small")?.textContent?.trim()||"—";
    if(!card.querySelector(".id-game-cover")){const cover=make("span","id-game-cover");cover.setAttribute("aria-hidden","true");card.prepend(cover);}
-   let meta=card.querySelector(".id-game-meta");if(!meta){meta=make("span","id-game-meta");card.append(meta);}meta.textContent=platform+" · "+duration;
+   let meta=card.querySelector(".id-game-meta");if(!meta){meta=make("span","id-game-meta");card.append(meta);}const metaText=platform+" · "+duration;if(meta.textContent!==metaText)meta.textContent=metaText;
    Array.from(card.querySelectorAll("p")).slice(1).forEach(p=>p.hidden=true);
-   const badge=card.querySelector(".game-state");if(badge){badge.textContent="Geliştirme Aşamasında";badge.classList.add("id-game-status");}
+   const badge=card.querySelector(".game-state");if(badge){if(badge.textContent!=="Geliştirme Aşamasında")badge.textContent="Geliştirme Aşamasında";if(!badge.classList.contains("id-game-status"))badge.classList.add("id-game-status");}
    if(!card.querySelector(".id-game-open")){const open=make("button","id-game-open","Detaylar");open.type="button";open.addEventListener("click",()=>openGameModal(card));card.append(open);}
   });
   const query=search.value.trim().toLocaleLowerCase();let visible=0;
@@ -337,7 +337,7 @@ if(gameSec&&gameList){
   const feature=make("article","id-recent-feature");feature.append(cover,copy,footer);track.append(feature);
  }
  search.addEventListener("input",syncGamesView);
- new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(gameList,{childList:true,subtree:true});
+ new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(gameList,{childList:true});
  if(activityList)new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(activityList,{childList:true,subtree:true});
  if(achievementList)new MutationObserver(syncGamesView).observe(achievementList,{childList:true,subtree:true});
  ["stat-playtime","stat-achievements"].forEach(id=>{const node=$("#"+id,document);if(node)new MutationObserver(syncGamesView).observe(node,{childList:true,subtree:true,characterData:true,attributes:true});});
