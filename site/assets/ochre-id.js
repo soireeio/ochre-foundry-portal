@@ -1220,6 +1220,25 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     await refreshPassport();
   });
 
+  let friendsChatScrollY = 0;
+  const openFriendsChat = () => {
+    const sheet = $("#friends-message-sheet");
+    if (!sheet || !sheet.hidden) return;
+    friendsChatScrollY = window.scrollY;
+    document.body.style.top = `-${friendsChatScrollY}px`;
+    sheet.hidden = false;
+    document.body.classList.add("friends-sheet-open");
+    sheet.querySelector("[data-close-message-sheet]")?.focus({ preventScroll: true });
+  };
+  const closeFriendsChat = () => {
+    const sheet = $("#friends-message-sheet");
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.classList.remove("friends-sheet-open");
+    document.body.style.top = "";
+    window.scrollTo(0, friendsChatScrollY);
+  };
+
   $("#friends-section").addEventListener("click", (event) => {
     const segment = event.target.closest("[data-friends-segment]");
     if (segment) {
@@ -1231,26 +1250,13 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       const targets = { all: "#friends-add-form", messages: ".friends-messages", requests: ".friends-requests", invite: ".friends-invite-row" };
       $(targets[segment.dataset.friendsSegment], $("#friends-section"))?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    if (event.target.closest("[data-open-message-sheet]")) {
-      const sheet = $("#friends-message-sheet");
-      if (sheet) { sheet.hidden = false; document.body.classList.add("friends-sheet-open"); }
-    }
-    if (event.target.closest("[data-close-message-sheet]")) {
-      const sheet = $("#friends-message-sheet");
-      if (sheet) { sheet.hidden = true; document.body.classList.remove("friends-sheet-open"); }
-    }
+    if (event.target.closest("[data-open-message-sheet]")) openFriendsChat();
   });
   document.addEventListener("click", (event) => {
-    if (event.target.closest("[data-close-message-sheet]")) {
-      const sheet = $("#friends-message-sheet");
-      if (sheet) { sheet.hidden = true; document.body.classList.remove("friends-sheet-open"); }
-    }
+    if (event.target.closest("[data-close-message-sheet]")) closeFriendsChat();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      const sheet = $("#friends-message-sheet");
-      if (sheet && !sheet.hidden) { sheet.hidden = true; document.body.classList.remove("friends-sheet-open"); }
-    }
+    if (event.key === "Escape") closeFriendsChat();
   });
 
   $("#sign-out").addEventListener("click", async () => {
