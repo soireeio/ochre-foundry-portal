@@ -1290,3 +1290,5 @@ Updated: 2026-12-29
 - Chromium QA progressed through desktop profile startup with no JS errors and then found an obsolete country-summary selector in the test fixture. It now targets the actual #id-profile-country node; the mobile bottom-nav interaction pass remains pending.
 
 - Chromium QA passed profile startup, player-ID/avatar presence, metric fallback and zero-runtime-error checks; the remaining failure was a redundant country-reset fixture step whose selector became unavailable after the test's confirmation transition. Removed that unnecessary second reset so the browser suite can proceed to the mobile navigation assertions.
+
+- Chromium screenshot inspection found a second visible regression: an older 430px max-width rule on the tab content and tab panel overrode the later 1040px AAA profile width, squeezing the desktop profile into a narrow column. Added a desktop-only final override to restore full-width content and the 1040px profile canvas, with a regression test and refreshed CSS cache key. The QA country summary selector was also corrected to its class.
