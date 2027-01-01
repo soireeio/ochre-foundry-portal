@@ -1251,3 +1251,10 @@ Updated: 2026-12-29
 - Browser QA güncellendi: harici CDN'nin `load` olayını geciktirmesi testin kendisini sonsuza kadar bekletmesin diye ilk doğrulama `DOMContentLoaded` aşamasına taşındı. Gerçek ilk görünümde skeleton gizliliği, auth panelinin görünürlüğü ve `aria-busy=false` kontrol ediliyor; ardından mevcut hesap modülü/tab testleri devam ediyor.
 
 - CI test altyapısında `tests/ochre-id-security-redesign.test.mjs` dosyasındaki `security-protected-pill` seçici regex'inin çift kaçış nedeniyle Node tarafından parse edilemediği düzeltildi. Bu, uygulama kodu hatası değil test dosyasının sözdizimi hatasıydı. Tam test paketindeki eski homepage beklentileri ayrıca başarısız durumda; bu hesap ilk görünüm düzeltmesinden bağımsızdır.
+
+
+## 2027-01-01 — Chrome yükleme göstergesi ve mobil kaydırma kilidi
+- Hesap modülünün Supabase UMD CDN dosyasını belge `load` olayı gerçekleşmeden dinamik eklediği doğrulandı. Dinamik harici script yüklemesi, CDN yavaş/yanıtsız olduğunda Chrome'un belge yükleniyor göstergesini açık tutabiliyordu. `loadSupabaseApi()` artık önce `document.readyState === "complete"` olmasını veya `window.load` olayını bekliyor; Supabase CDN isteği belge yükleme göstergesinden ayrıldı. Hesap formu ilk görünümde zaten açık kalıyor.
+- Ortak `shared-layout.js` içine `pageshow` sırasında menü/ayar panelinin gerçek açık durumuyla body scroll kilitlerini uzlaştıran kurtarma eklendi. Menü kapalıysa `of-menu-open` kaldırılır; ayarlar kapalıysa `of-settings-open` ve eski inline `position:fixed/top/left/right/width` stilleri temizlenir. Açık panelin kilidi korunur.
+- Hesap HTML'inde JS ve ortak layout cache anahtarları yenilendi. Node regresyon testleri CDN yüklemesinin `window.load` sonrasına bırakıldığını ve scroll-lock uzlaştırmasını doğruluyor; Chromium QA mobil viewportta body'nin fixed olmamasını ve kapalı menü/ayar kilitlerinin bulunmamasını kontrol ediyor.
+- Bu commitler özellik dalında. CI ve Cloudflare Preview sonucu bekleniyor; gerçek telefonda kullanıcı doğrulaması henüz yapılmadı. `main` ve production değiştirilmedi.
