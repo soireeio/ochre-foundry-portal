@@ -102,9 +102,14 @@ try {
   await send("Page.enable");
   await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
-  const pageLoaded = waitEvent("Page.loadEventFired");
+  const domReady = waitEvent("Page.domContentEventFired");
   await send("Page.navigate", { url: "http://127.0.0.1:4173/account/" });
-  await pageLoaded;
+  await domReady;
+  const firstPaint = await evaluate('(() => ({ skeletonHidden: document.querySelector("#of-account-skeleton")?.hidden === true, authVisible: document.querySelector("#auth-panel")?.hidden === false, busy: document.querySelector(".account-layout")?.getAttribute("aria-busy") }))()');
+  console.log("ACCOUNT_FIRST_PAINT=" + JSON.stringify(firstPaint));
+  assert.equal(firstPaint.skeletonHidden, true, "The loading skeleton must not cover the account form on first paint.");
+  assert.equal(firstPaint.authVisible, true, "The signed-out account form must be visible before async startup.");
+  assert.equal(firstPaint.busy, "false", "The initial HTML must not block the account surface while session lookup runs.");
   await waitFor('document.documentElement.dataset.ochreIdRedesign === "ready"', "Ochre ID redesign initialization");
   await evaluate('document.querySelector("#auth-panel").hidden = true; document.querySelector("#passport-panel").hidden = false; document.querySelector("#of-account-skeleton")?.remove();');
   await delay(350);
