@@ -1214,7 +1214,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     if (data.session?.user) await loadPassport(data.session.user);
     else showSignedOut();
-  }).catch(() => {
+  }).catch((error) => {
     const message = error?.message === "account_startup_timeout"
       ? copy("Oturum servisi zamanında yanıt vermedi. Bağlantını kontrol edip yeniden yükle.", "The session service did not respond in time. Check your connection and reload.")
       : copy("Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
