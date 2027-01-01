@@ -2177,7 +2177,7 @@ body.of-theme-light.of-account-page #security-panel #mfa-secret{color:#854a28;ba
 .of-account-page #security-panel #security-section>.section-heading{display:none}
 .of-account-page #security-panel .id-security-command{
  --security-bg:#101014;--security-surface:#18181c;--security-accent:#d9a441;--security-text:#ededef;--security-muted:#96969e;--security-green:#35b350;--security-red:#f85149;
- margin:0;padding:0 20px 30px;border:0;border-radius:0;background:var(--security-bg);color:var(--security-text);box-shadow:none;overflow:visible
+ margin:0;padding:0 20px 30px;padding-inline:20px;border:0;border-radius:0;background:var(--security-bg);color:var(--security-text);box-shadow:none;overflow:visible
 }
 .of-account-page #security-panel .id-security-command::before{display:none}
 .of-account-page #security-panel .security-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 0 16px;border-bottom:1px solid rgba(150,150,158,.2)}
