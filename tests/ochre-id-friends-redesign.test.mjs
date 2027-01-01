@@ -29,8 +29,8 @@ test("Friends tab renders its own heading, one-line subtitle and four compact se
   assert.match(css, /font-size:13px!important/);
   assert.match(css, /height:34px!important/);
   assert.match(css, /max-height:60px/);
-  assert.match(css, /friends-message-sheet-panel/);
-  assert.match(css, /66px/);
+  assert.match(css, /friends-chat-topbar/);
+  assert.match(css, /friends-chat-body/);
   assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(css, /#friends-panel/);
   assert.match(css, /#friends-panel>\.id-panel-heading/);
