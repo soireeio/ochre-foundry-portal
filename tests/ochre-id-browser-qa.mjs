@@ -198,7 +198,7 @@ try {
   for(const key of ["security","games","friends","cloud","profile"]){await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="' + key + '"]\').click()');mobileTabs.push(await evaluate('document.querySelector("#passport-panel").dataset.activeTab === "' + key + '" && !document.getElementById("' + key + '-panel").hidden && document.documentElement.scrollWidth <= innerWidth'));}
   assert.ok(mobileTabs.every(Boolean), "All mobile tabs must activate without horizontal overflow.");
   await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
-  assert.equal(await evaluate('!!document.querySelector("#games-section .id-recent-track")'), true, "Games tab must include the horizontal recent-played shelf.");
+  assert.equal(await evaluate('!!document.querySelector("#games-section #id-recent-track")'), true, "Games tab must include the horizontal recent-played shelf.");
 
   await evaluate('document.querySelector("#passport-player-avatar").click()');
   const sheetHeight = await evaluate('document.querySelector(".id-avatar-sheet").getBoundingClientRect().height');
