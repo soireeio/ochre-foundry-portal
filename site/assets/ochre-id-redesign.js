@@ -312,44 +312,28 @@ if(savesList&&cloudSec){
  syncStorageOverview();
 }
 if(friendList&&friendSec){
- const active=make("section","id-friends-active");
- const activeHeading=make("h3","","AKTİF ŞİMDİ");
- activeHeading.dataset.tr="AKTİF ŞİMDİ";activeHeading.dataset.en="ACTIVE NOW";
- const activeNote=make("p","","Çevrimiçi durumu henüz paylaşılmıyor.");
- activeNote.dataset.tr="Çevrimiçi durumu henüz paylaşılmıyor.";
- activeNote.dataset.en="Online presence is not available yet.";
- active.append(activeHeading,activeNote);friendSec.insertBefore(active,friendList);
- let grouping=false;
- function groupFriends(){
-  if(grouping)return;
-  const rows=Array.from(friendList.children).filter(node=>node.classList.contains("friend-row"));
-  if(!rows.length)return;
-  grouping=true;
-  const buckets=[
-   {key:"incoming",title:document.documentElement.lang==="en"?"INCOMING REQUESTS":"GELEN İSTEKLER",match:s=>s.includes("GELEN İSTEK")||s.includes("INCOMING REQUEST")},
-   {key:"accepted",title:document.documentElement.lang==="en"?"FRIENDS":"ARKADAŞLAR",match:s=>s==="ARKADAŞ"||s==="FRIEND"},
-   {key:"outgoing",title:document.documentElement.lang==="en"?"SENT REQUESTS":"GİDEN İSTEKLER",match:s=>s.includes("İSTEK GÖNDERİLDİ")||s.includes("REQUEST SENT")},
-   {key:"other",title:document.documentElement.lang==="en"?"OTHER":"DİĞER",match:s=>true}
-  ];
-  const assigned=new Set();
-  const groups=buckets.slice(0,3).map(bucket=>{
-   const matches=rows.filter(row=>bucket.match(row.querySelector(".friend-state")?.textContent?.trim()||""));
-   matches.forEach(row=>assigned.add(row));
-   return {bucket,rows:matches};
-  }).filter(group=>group.rows.length);
-  const otherRows=rows.filter(row=>!assigned.has(row));
-  if(otherRows.length)groups.push({bucket:buckets[3],rows:otherRows});
-  friendList.replaceChildren();
-  groups.forEach(({bucket,rows:items})=>{
-   const section=make("section","id-friend-group id-friend-group-"+bucket.key);
-   const title=make("h4","id-friend-group-title",bucket.title);
-   const list=make("div","id-friend-group-rows");
-   items.forEach(row=>list.append(row));section.append(title,list);friendList.append(section);
-  });
-  grouping=false;
+ const heading=friends.querySelector(".id-panel-heading");
+ const title=heading?.querySelector("h2");
+ if(heading&&title){
+  const headingCopy=make("div","id-friends-heading-copy");
+  const subtitle=make("p","id-friends-subtitle","Ochre ID ile arkadaşlarını bul.");
+  subtitle.dataset.tr="Ochre ID ile arkadaşlarını bul.";
+  subtitle.dataset.en="Find your friends with Ochre ID.";
+  const count=make("span","id-friends-count","0 arkadaş");
+  count.id="id-friends-count";
+  headingCopy.append(title,subtitle);
+  heading.replaceChildren(headingCopy,count);
+  const updateFriendCount=()=>{
+   const total=Array.from(friendList.querySelectorAll(".friend-row")).filter(row=>{
+    const status=row.querySelector(".friend-state")?.textContent?.trim().toLocaleUpperCase("tr-TR")||"";
+    return status==="ARKADAŞ"||status==="FRIEND";
+   }).length;
+   count.textContent=document.documentElement.lang==="en"?total+" friends":total+" arkadaş";
+  };
+  new MutationObserver(updateFriendCount).observe(friendList,{childList:true,subtree:true,characterData:true});
+  document.addEventListener("ochre-language-change",updateFriendCount);
+  updateFriendCount();
  }
- new MutationObserver(groupFriends).observe(friendList,{childList:true});
- groupFriends();
 }
 if(dash){dash.classList.add("id-status-toast");document.body.append(dash);let toastTimer;const toastObserver=new MutationObserver(()=>{dash.classList.toggle("is-visible",Boolean(dash.textContent.trim()));window.clearTimeout(toastTimer);if(dash.textContent.trim())toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);});toastObserver.observe(dash,{childList:true,characterData:true,subtree:true});if(dash.textContent.trim()){dash.classList.add("is-visible");toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);}}if(signOut&&top)top.append(signOut);
 const avatarNode=$("#passport-player-avatar"),playerName=$("#passport-player-name"),playerId=$("#player-id"),copyId=$("#copy-player-id");
