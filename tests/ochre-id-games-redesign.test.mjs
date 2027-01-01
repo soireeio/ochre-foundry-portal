@@ -112,10 +112,13 @@ test("Account HTML has a module-independent startup recovery path",async()=>{
 
 test("Account form is visible immediately without waiting for JavaScript startup",async()=>{
  const html=await read("site/account/index.html");
+ const qa=await read("tests/ochre-id-browser-qa.mjs");
  const main=html.match(/<main class="account-layout"[^>]*>/)?.[0] || "";
  const skeleton=html.match(/<div class="of-account-skeleton"[^>]*>/)?.[0] || "";
  const auth=html.match(/<section class="account-card" id="auth-panel"[^>]*>/)?.[0] || "";
  assert.match(main,/aria-busy="false"/);
  assert.match(skeleton,/\bhidden\b/);
  assert.doesNotMatch(auth,/\bhidden\b/);
+ assert.match(qa,/Page\.domContentEventFired/);
+ assert.match(qa,/ACCOUNT_FIRST_PAINT=/);
 });
