@@ -145,7 +145,9 @@ test("Games view observer ignores mutations made inside rendered game cards",asy
 
 test("Profile showcase reads game activity from the account DOM, not window.history",async()=>{
  const js=await read("site/assets/ochre-id-redesign.js");
+ assert.match(js,/const achievementSource=gameSec\?\.querySelector\("#achievements-list"\);/);
  assert.match(js,/const activitySource=activityList;/);
+ assert.match(js,/identityCopy\.append\(idRow\)/);
  assert.doesNotMatch(js,/const activitySource=history\?\.querySelector/);
  assert.match(js,/const mobile=make\("nav","id-mobile-nav"\)/);
  assert.match(js,/function onPassport\(\)\{mobile\.hidden=passport\.hidden/);
