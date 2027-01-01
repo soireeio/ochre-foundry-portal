@@ -2171,3 +2171,242 @@ body.of-theme-light.of-account-page #security-panel #mfa-secret{color:#854a28;ba
  .of-account-page #security-panel .id-security-command *, .of-account-page #security-panel .id-security-command *::before, .of-account-page #security-panel .id-security-command *::after{transition:none!important;animation:none!important}
 }
 .of-account-page #security-panel .security-signal-matrix .id-security-readout::before{content:none!important}
+
+
+/* 2027-01-01 — Security tab rebuild: compact Ochre graphite / amber system. */
+.of-account-page #security-panel{background:#101014;color:#ededef;}
+.of-account-page #security-panel #security-section>.section-heading{display:none}
+.of-account-page #security-panel .id-security-command{
+ --security-bg:#101014;--security-surface:#18181c;--security-accent:#d9a441;--security-text:#ededef;--security-muted:#96969e;--security-green:#35b350;--security-red:#f85149;
+ margin:0;padding:0 20px 30px;padding-inline:20px;border:0;border-radius:0;background:var(--security-bg);color:var(--security-text);box-shadow:none;overflow:visible
+}
+.of-account-page #security-panel .id-security-command::before{display:none}
+.of-account-page #security-panel .security-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 0 16px;border-bottom:1px solid rgba(150,150,158,.2)}
+.of-account-page #security-panel .security-eyebrow{display:block;margin-bottom:5px;color:var(--security-muted);font:600 9px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.13em}
+.of-account-page #security-panel .security-dashboard-head h4{margin:0;color:var(--security-text);font-size:23px;font-weight:650;letter-spacing:-.045em;line-height:1.15}
+.of-account-page #security-panel .security-protected-pill{display:inline-flex;align-items:center;gap:7px;min-height:29px;padding:0 12px;border:1px solid rgba(53,179,80,.38);border-radius:999px;background:rgba(53,179,80,.09);color:var(--security-green);font-size:10px;font-weight:650;white-space:nowrap}
+.of-account-page #security-panel .security-protected-pill i,.of-account-page #security-panel .security-session-current i{width:6px;height:6px;border-radius:50%;background:var(--security-green);box-shadow:0 0 0 3px rgba(53,179,80,.12)}
+.of-account-page #security-panel .security-score-area{display:grid;justify-items:center;gap:7px;padding:20px 0 19px;border-bottom:1px solid rgba(150,150,158,.2);text-align:center}
+.of-account-page #security-panel .security-score-ring{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--security-accent) calc(var(--security-score,0)*1%),rgba(150,150,158,.17) 0);position:relative}
+.of-account-page #security-panel .security-score-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--security-bg);border:1px solid rgba(150,150,158,.18)}
+.of-account-page #security-panel .security-score-ring>div{position:relative;z-index:1;display:grid;justify-items:center;gap:1px}
+.of-account-page #security-panel .security-score-ring strong{color:var(--security-text);font:650 37px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:-.08em}
+.of-account-page #security-panel .security-score-ring span{color:var(--security-muted);font:700 8px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.2em}
+.of-account-page #security-panel #security-recommendations{margin:2px 0 0;color:var(--security-text);font-size:12px;font-weight:600}
+.of-account-page #security-panel #security-score-coverage{color:var(--security-muted);font-size:9px;line-height:1.5}
+.of-account-page #security-panel .security-overview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:17px 0 18px;border-bottom:1px solid rgba(150,150,158,.2)}
+.of-account-page #security-panel .security-overview-stats>div{display:grid;gap:5px;min-width:0;padding:0 12px;border-right:1px solid rgba(150,150,158,.18)}
+.of-account-page #security-panel .security-overview-stats>div:first-child{padding-left:0}
+.of-account-page #security-panel .security-overview-stats>div:last-child{padding-right:0;border-right:0}
+.of-account-page #security-panel .security-overview-stats strong{overflow:hidden;color:var(--security-text);font:650 15px/1.3 ui-monospace,SFMono-Regular,monospace;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page #security-panel .security-overview-stats span{color:var(--security-muted);font-size:9px;line-height:1.35}
+.of-account-page #security-panel .security-dashboard-section{padding:17px 0 18px;border-bottom:1px solid rgba(150,150,158,.2)}
+.of-account-page #security-panel .security-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:13px}
+.of-account-page #security-panel .security-section-title h5{margin:0;color:var(--security-text);font-size:13px;font-weight:650;letter-spacing:-.015em}
+.of-account-page #security-panel .security-section-title>span,.of-account-page #security-panel .security-section-title>strong{color:var(--security-muted);font:600 9px/1.4 ui-monospace,SFMono-Regular,monospace}
+.of-account-page #security-panel .security-breakdown-list{display:grid;gap:13px}
+.of-account-page #security-panel .security-breakdown-row{display:grid;gap:6px}
+.of-account-page #security-panel .security-breakdown-row>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.of-account-page #security-panel .security-breakdown-row>div:first-child span{color:var(--security-muted);font-size:10px}
+.of-account-page #security-panel .security-breakdown-row>div:first-child strong{color:var(--security-text);font:600 10px/1.3 ui-monospace,SFMono-Regular,monospace}
+.of-account-page #security-panel .security-meter{height:6px;overflow:hidden;background:rgba(150,150,158,.16);border-radius:0}
+.of-account-page #security-panel .security-meter i{display:block;width:0;height:100%;background:var(--security-accent);transition:width .25s ease}
+.of-account-page #security-panel .security-breakdown-row[data-available="false"] .security-meter i{background:rgba(150,150,158,.28)}
+.of-account-page #security-panel .security-protection-track{height:6px;overflow:hidden;background:rgba(150,150,158,.16);border-radius:0}
+.of-account-page #security-panel .security-protection-track i{display:block;width:0;height:100%;background:var(--security-green);transition:width .25s ease}
+.of-account-page #security-panel .security-control-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:58px;padding:9px 0;border-bottom:1px solid rgba(150,150,158,.14)}
+.of-account-page #security-panel .security-control-row:last-child{border-bottom:0}
+.of-account-page #security-panel .security-control-icon{display:grid;place-items:center;width:25px;height:25px;color:var(--security-accent);font:600 13px/1 ui-monospace,SFMono-Regular,monospace}
+.of-account-page #security-panel .security-control-row>div{display:grid;gap:3px;min-width:0}
+.of-account-page #security-panel .security-control-row>div strong{color:var(--security-text);font-size:10px;font-weight:620;line-height:1.35}
+.of-account-page #security-panel .security-control-row>div small{color:var(--security-muted);font-size:9px;line-height:1.35}
+.of-account-page #security-panel .security-status-pill{display:inline-flex;align-items:center;justify-content:center;min-height:23px;padding:0 9px;border:1px solid rgba(150,150,158,.2);border-radius:999px;color:var(--security-muted);font-size:8px;font-weight:650;white-space:nowrap}
+.of-account-page #security-panel .security-status-pill[data-status="active"]{border-color:rgba(53,179,80,.32);background:rgba(53,179,80,.08);color:var(--security-green)}
+.of-account-page #security-panel .security-status-pill[data-status="ready"]{border-color:rgba(217,164,65,.32);background:rgba(217,164,65,.08);color:var(--security-accent)}
+.of-account-page #security-panel .security-status-pill[data-status="planned"],.of-account-page #security-panel .security-status-pill[data-status="unknown"],.of-account-page #security-panel .security-status-pill[data-status="na"]{color:var(--security-muted)}
+.of-account-page #security-panel .security-action-pill{min-height:27px;padding:0 11px;border:1px solid rgba(217,164,65,.42);border-radius:999px;background:transparent;color:var(--security-accent);font-size:9px;font-weight:650;white-space:nowrap}
+.of-account-page #security-panel .security-action-pill:hover{background:rgba(217,164,65,.1)}
+.of-account-page #security-panel .security-session-row,.of-account-page #security-panel .security-recent-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:8px 0;border-bottom:1px solid rgba(150,150,158,.14)}
+.of-account-page #security-panel .security-device-icon,.of-account-page #security-panel .security-recent-mark{display:grid;place-items:center;width:25px;height:25px;color:var(--security-muted);font-size:14px}
+.of-account-page #security-panel .security-session-row>div,.of-account-page #security-panel .security-recent-row>div{display:grid;gap:3px}
+.of-account-page #security-panel .security-session-row strong,.of-account-page #security-panel .security-recent-row strong{color:var(--security-text);font-size:10px;font-weight:620}
+.of-account-page #security-panel .security-session-row small,.of-account-page #security-panel .security-recent-row small{color:var(--security-muted);font-size:9px}
+.of-account-page #security-panel .security-session-current{display:inline-flex;align-items:center;gap:7px;color:var(--security-green);font-size:8px;font-weight:650;white-space:nowrap}
+.of-account-page #security-panel #security-sessions-actions{padding-top:12px}
+.of-account-page #security-panel #security-sessions-actions .security-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0;padding:0;border:0;background:transparent}
+.of-account-page #security-panel #security-sessions-actions .security-actions>div{display:none}
+.of-account-page #security-panel #security-sessions-actions .button{min-height:34px;padding:0 15px;border:1px solid rgba(217,164,65,.42);border-radius:999px;background:transparent;color:var(--security-accent);font-size:9px}
+.of-account-page #security-panel .security-empty-data{margin:0;color:var(--security-muted);font-size:10px;line-height:1.6}
+.of-account-page #security-panel .security-small-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.of-account-page #security-panel .security-small-metrics>div{display:grid;gap:5px;min-width:0;padding:0 9px;border-right:1px solid rgba(150,150,158,.16)}
+.of-account-page #security-panel .security-small-metrics>div:first-child{padding-left:0}
+.of-account-page #security-panel .security-small-metrics>div:last-child{padding-right:0;border:0}
+.of-account-page #security-panel .security-small-metrics strong{color:var(--security-text);font:600 11px/1.3 ui-monospace,SFMono-Regular,monospace}
+.of-account-page #security-panel .security-small-metrics span{color:var(--security-muted);font-size:8px;line-height:1.4}
+.of-account-page #security-panel .security-danger-zone{padding:13px 0 2px}
+.of-account-page #security-panel .security-danger-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid rgba(248,81,73,.2)}
+.of-account-page #security-panel .security-danger-row:last-child{border-bottom:0}
+.of-account-page #security-panel .security-danger-row>div{display:grid;gap:3px}
+.of-account-page #security-panel .security-danger-row strong{color:var(--security-red);font-size:10px;font-weight:650}
+.of-account-page #security-panel .security-danger-row small{color:var(--security-muted);font-size:9px}
+.of-account-page #security-panel .security-control-details{padding-top:4px}
+.of-account-page #security-panel #security-mfa-details,#security-panel #security-recovery-details,#security-panel #security-password-details,#security-panel #security-email-details{scroll-margin-top:80px}
+.of-account-page #security-panel #security-mfa-details .mfa-security-panel,.of-account-page #security-panel #security-recovery-details #recovery-code-panel,.of-account-page #security-panel #security-password-details #game-password-form,.of-account-page #security-panel #security-email-details #email-change-form{margin:0;padding:18px 0;border:0;border-top:1px solid rgba(150,150,158,.16);border-radius:0;background:transparent;box-shadow:none}
+.of-account-page #security-panel :is(#security-mfa-details,#security-recovery-details,#security-password-details,#security-email-details) .section-heading{margin:0 0 12px}
+.of-account-page #security-panel :is(#security-mfa-details,#security-recovery-details,#security-password-details,#security-email-details) .section-heading h4,.of-account-page #security-panel .mfa-heading strong{color:var(--security-text);font-size:12px}
+.of-account-page #security-panel :is(#security-mfa-details,#security-recovery-details,#security-password-details,#security-email-details) .form-hint{color:var(--security-muted);font-size:9px;line-height:1.55}
+.of-account-page #security-panel :is(#security-mfa-details,#security-recovery-details,#security-password-details,#security-email-details) .button{min-height:34px;padding:0 14px;border-radius:999px}
+.of-account-page #security-panel .security-login-chart,.of-account-page #security-panel .security-device-track{display:none}
+.of-account-page #security-panel .security-protection-list{margin-top:10px}
+.of-account-page #security-panel .security-protection-list:empty{display:none}
+.of-account-page #security-panel :is(button,input,select):focus-visible{outline:2px solid var(--security-accent);outline-offset:3px}
+.of-account-page #security-panel .security-danger-row .security-status-pill{color:var(--security-muted)}
+.of-account-page #security-panel #security-login-activity[hidden],.of-account-page #security-panel #security-device-distribution[hidden],.of-account-page #security-panel #security-alert-summary[hidden]{display:none!important}
+body.of-theme-light.of-account-page #security-panel .id-security-command{--security-bg:#f5f4f1;--security-surface:#fff;--security-text:#202124;--security-muted:#696a72;--security-accent:#a87418;--security-green:#218a3b;--security-red:#c93632;background:var(--security-bg);color:var(--security-text)}
+body.of-theme-light.of-account-page #security-panel .security-score-ring::before{background:var(--security-bg)}
+body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,body.of-theme-light.of-account-page #security-panel .security-overview-stats strong,body.of-theme-light.of-account-page #security-panel .security-section-title h5,body.of-theme-light.of-account-page #security-panel .security-breakdown-row strong,body.of-theme-light.of-account-page #security-panel .security-control-row>div strong,body.of-theme-light.of-account-page #security-panel .security-session-row strong,body.of-theme-light.of-account-page #security-panel .security-recent-row strong,body.of-theme-light.of-account-page #security-panel .security-small-metrics strong{color:var(--security-text)}
+@media(max-width:620px){
+ .of-account-page #security-panel .id-security-command{padding:0 20px 96px}
+ .of-account-page #security-panel .security-dashboard-head{padding-top:15px}
+ .of-account-page #security-panel .security-overview-stats>div{padding-inline:8px}
+ .of-account-page #security-panel .security-control-row{grid-template-columns:25px minmax(0,1fr) auto;gap:8px;min-height:56px}
+ .of-account-page #security-panel .security-control-row .security-action-pill{grid-column:2/-1;justify-self:start;margin-top:-2px}
+ .of-account-page #security-panel .security-status-pill{font-size:7px;padding-inline:7px}
+ .of-account-page #security-panel .security-small-metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+ .of-account-page #security-panel .security-small-metrics>div:nth-child(2){border-right:0}
+ .of-account-page #security-panel .security-small-metrics>div:nth-child(3){padding-left:0}
+ .of-account-page #security-panel .security-session-row,.of-account-page #security-panel .security-recent-row{grid-template-columns:25px minmax(0,1fr) auto}
+ .of-account-page #security-panel #security-sessions-actions .security-actions{justify-content:flex-start}
+ .of-account-page #security-panel #security-sessions-actions .button{width:auto}
+}
+@media(max-width:360px){
+ .of-account-page #security-panel .security-overview-stats{gap:0}
+ .of-account-page #security-panel .security-overview-stats strong{font-size:12px}
+ .of-account-page #security-panel .security-overview-stats span{font-size:8px}
+ .of-account-page #security-panel .security-control-row{grid-template-columns:22px minmax(0,1fr) auto;gap:6px}
+ .of-account-page #security-panel .security-status-pill{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .of-account-page #security-panel .id-security-command *,.of-account-page #security-panel .id-security-command *::before,.of-account-page #security-panel .id-security-command *::after{animation:none!important;transition:none!important}
+}
+
+
+/* 2027-01-01 security statistics panels — open layout, real telemetry only. */
+.of-account-page #security-panel .id-security-command{
+ --security-bg:#101014;--security-surface:#18181c;--security-accent:#d9a441;--security-text:#ededef;--security-muted:#96969e;--security-green:#35b350;--security-red:#f85149;
+ margin:0;padding:0 20px 96px;border:0;border-radius:0;background:transparent;color:var(--security-text);box-shadow:none;overflow:visible
+}
+.of-account-page #security-panel .id-security-command::before{display:none}
+.of-account-page #security-panel .security-dashboard-head{min-height:0;padding:19px 0 16px;border-bottom:1px solid rgba(150,150,158,.2)}
+.of-account-page #security-panel .security-dashboard-head h4{font-size:23px}
+.of-account-page #security-panel .security-score-area{padding:20px 0 19px}
+.of-account-page #security-panel .security-overview-stats{padding:17px 0 18px}
+.of-account-page #security-panel .security-dashboard-section{margin:0 0 28px;padding:0 0 28px;border-bottom:1px solid rgba(150,150,158,.16)}
+.of-account-page #security-panel .security-section-title{margin:0 0 14px}
+.of-account-page #security-panel .security-section-title h5{font-size:17px;font-weight:620;letter-spacing:-.025em}
+.of-account-page #security-panel .security-section-title>span,.of-account-page #security-panel .security-section-title>strong{font-size:13px}
+.of-account-page #security-panel .security-breakdown-list{gap:14px}
+.of-account-page #security-panel .security-breakdown-row{gap:7px}
+.of-account-page #security-panel .security-breakdown-row>div:first-child span,.of-account-page #security-panel .security-breakdown-row>div:first-child strong{font-size:13px}
+.of-account-page #security-panel .security-meter{height:6px;border-radius:999px;background:#20232a}
+.of-account-page #security-panel .security-meter i{border-radius:999px;background:#d9a441}
+.of-account-page #security-panel .security-breakdown-row[data-available="false"] .security-meter i{background:rgba(150,150,158,.25)}
+.of-account-page #security-panel .security-protection-track{height:10px;border-radius:999px;background:#20232a}
+.of-account-page #security-panel .security-protection-track i{border-radius:999px;background:#35b350}
+.of-account-page #security-panel .security-protection-list{display:grid;gap:8px;margin-top:14px}
+.of-account-page #security-panel .security-protection-item{display:flex;align-items:center;gap:10px;min-height:20px;color:var(--security-muted);font-size:13px}
+.of-account-page #security-panel .security-protection-mark{display:grid;place-items:center;width:14px;height:14px;color:#686970;font-size:12px;font-weight:700}
+.of-account-page #security-panel .security-protection-item[data-state="active"]{color:var(--security-text)}
+.of-account-page #security-panel .security-protection-item[data-state="active"] .security-protection-mark{color:#35b350}
+.of-account-page #security-panel .security-protection-item[data-state="unknown"] .security-protection-mark{color:#55565e}
+.of-account-page #security-panel .security-login-chart{display:flex;align-items:flex-end;gap:4px;height:64px;width:100%;margin-top:5px}
+.of-account-page #security-panel .security-login-chart>div{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end}
+.of-account-page #security-panel .security-login-chart i{display:block;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:#d9a441}
+.of-account-page #security-panel .security-login-chart i[data-suspicious="true"]{background:#f85149}
+.of-account-page #security-panel .security-login-axis{display:flex;justify-content:space-between;margin-top:7px;color:var(--security-muted);font-size:10px}
+.of-account-page #security-panel .security-device-track{display:flex;overflow:hidden;height:10px;border-radius:999px;background:#20232a}
+.of-account-page #security-panel .security-device-track i{display:block;height:100%}
+.of-account-page #security-panel .security-device-track i:nth-child(1){background:#d9a441}
+.of-account-page #security-panel .security-device-track i:nth-child(2){background:#96969e}
+.of-account-page #security-panel .security-device-track i:nth-child(3){background:#55565e}
+.of-account-page #security-panel .security-device-labels{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:12px}
+.of-account-page #security-panel .security-device-labels>span{display:inline-flex;align-items:center;gap:6px;color:var(--security-muted);font-size:12px}
+.of-account-page #security-panel .security-device-labels i{width:7px;height:7px;border-radius:50%;background:#d9a441}
+.of-account-page #security-panel .security-device-labels>span:nth-child(2) i{background:#96969e}
+.of-account-page #security-panel .security-device-labels>span:nth-child(3) i{background:#55565e}
+.of-account-page #security-panel .security-small-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.of-account-page #security-panel .security-small-metrics>div{gap:5px;padding:0;border:0}
+.of-account-page #security-panel .security-small-metrics strong{font-size:19px;font-weight:620}
+.of-account-page #security-panel .security-small-metrics span{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.of-account-page #security-panel #security-alert-list{display:grid}
+.of-account-page #security-panel .security-alert-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid rgba(150,150,158,.14);color:var(--security-muted);font-size:13px}
+.of-account-page #security-panel .security-alert-row:last-child{border-bottom:0}
+.of-account-page #security-panel .security-alert-row strong{color:var(--security-text);font-size:13px;font-weight:600}
+.of-account-page #security-panel .security-alert-row>span:last-child{color:var(--security-text);font:600 13px/1 ui-monospace,SFMono-Regular,monospace}
+.of-account-page #security-panel .security-alert-icon{color:var(--security-muted);font-size:14px;text-align:center}
+.of-account-page #security-panel .security-control-row{min-height:54px}
+.of-account-page #security-panel .security-small-metrics span{color:var(--security-muted)}
+.of-account-page #security-panel .security-danger-zone{margin-top:0}
+body.of-theme-light.of-account-page #security-panel .id-security-command{background:transparent}
+@media(max-width:620px){
+ .of-account-page #security-panel .id-security-command{padding:0 20px 96px}
+ .of-account-page #security-panel .security-small-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .of-account-page #security-panel .security-dashboard-section{margin-bottom:28px;padding-bottom:24px}
+ .of-account-page #security-panel .security-dashboard-head{padding-top:15px}
+}
+@media(prefers-reduced-motion:reduce){.of-account-page #security-panel .security-meter i,.of-account-page #security-panel .security-protection-track i{transition:none}}
+
+.of-account-page #security-panel .security-protection-summary{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+.of-account-page #security-panel .security-protection-summary strong{color:var(--security-accent);font:650 30px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:-.07em}
+.of-account-page #security-panel .security-protection-summary span{color:var(--security-muted);font-size:13px}
+
+/* Keep requested security panels visible when telemetry is unavailable. */
+.of-account-page #security-panel .security-login-chart{display:flex!important;align-items:flex-end;gap:4px;height:64px;width:100%;margin-top:5px}
+.of-account-page #security-panel .security-login-chart.is-empty>i{display:block;flex:1 1 0;height:2px;border-radius:4px 4px 0 0;background:#55565e}
+.of-account-page #security-panel .security-device-track{display:flex!important;height:10px;border-radius:999px;background:#20232a}
+.of-account-page #security-panel .security-device-track.is-empty{background:#20232a}
+.of-account-page #security-panel .security-device-labels strong{font-size:12px;font-weight:600;color:var(--security-text)}
+.of-account-page #security-panel .security-data-note{margin:9px 0 0;color:var(--security-muted);font-size:11px;line-height:1.45}
+.of-account-page #security-panel #security-login-activity[hidden],.of-account-page #security-panel #security-device-distribution[hidden],.of-account-page #security-panel #security-alert-summary[hidden]{display:block!important}
+
+
+/* Security dashboard — editorial next-step hierarchy and live posture states. */
+.of-account-page #security-panel .security-protected-pill{gap:7px}
+.of-account-page #security-panel .security-protected-pill[data-status="attention"]{border-color:rgba(217,164,65,.4);background:rgba(217,164,65,.08);color:var(--security-accent)}
+.of-account-page #security-panel .security-protected-pill[data-status="unknown"]{border-color:rgba(150,150,158,.28);background:transparent;color:var(--security-muted)}
+.of-account-page #security-panel .security-protected-pill[data-status="attention"] i{background:var(--security-accent);box-shadow:0 0 0 3px rgba(217,164,65,.12)}
+.of-account-page #security-panel .security-protected-pill[data-status="unknown"] i{background:var(--security-muted);box-shadow:0 0 0 3px rgba(150,150,158,.1)}
+.of-account-page #security-panel .security-next-step{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;
+ margin:0;padding:17px 0 18px;border-bottom:1px solid rgba(150,150,158,.2);
+}
+.of-account-page #security-panel .security-next-step-copy{position:relative;min-width:0;padding-left:13px}
+.of-account-page #security-panel .security-next-step-copy:before{
+ content:"";position:absolute;top:2px;bottom:2px;left:0;width:2px;background:var(--security-accent);
+}
+.of-account-page #security-panel .security-next-step-kicker{
+ display:block;margin:0 0 6px;color:var(--security-accent);
+ font:650 8px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em;
+}
+.of-account-page #security-panel .security-next-step h5{margin:0 0 4px;color:var(--security-text);font-size:12px;font-weight:650;line-height:1.35}
+.of-account-page #security-panel .security-next-step p{margin:0;color:var(--security-muted);font-size:10px;line-height:1.55}
+.of-account-page #security-panel .security-next-step-action{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:34px;
+ padding:0 13px;border:1px solid rgba(217,164,65,.48);border-radius:999px;
+ background:transparent;color:var(--security-accent);font-size:9px;font-weight:650;white-space:nowrap;
+ transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.of-account-page #security-panel .security-next-step-action:hover{border-color:var(--security-accent);background:rgba(217,164,65,.09)}
+.of-account-page #security-panel .security-next-step-action:active{transform:translateY(1px)}
+.of-account-page #security-panel .security-next-step-action[hidden]{display:none!important}
+.of-account-page #security-panel .security-next-step[data-state="active"] .security-next-step-copy:before{background:var(--security-green)}
+.of-account-page #security-panel .security-next-step[data-state="unknown"] .security-next-step-copy:before{background:var(--security-muted)}
+.of-account-page #security-panel .security-next-step[data-state="active"] .security-next-step-kicker{color:var(--security-green)}
+.of-account-page #security-panel .security-next-step[data-state="unknown"] .security-next-step-kicker{color:var(--security-muted)}
+@media(max-width:620px){
+ .of-account-page #security-panel .security-next-step{grid-template-columns:minmax(0,1fr);gap:12px}
+ .of-account-page #security-panel .security-next-step-action{width:100%;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ .of-account-page #security-panel .security-next-step-action{transition:none}
+}

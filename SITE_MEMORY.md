@@ -1110,3 +1110,46 @@ Updated: 2026-12-29
 - Browser screenshot QA, Node test execution and Cloudflare preview deployment remain unverified; no deployment or Actions workflow was started.
 
 - Final palette check: aligned the dashboard's central charcoal stop directly to the shared site background token (#090a0b); the stylesheet cache key remains 20270101-security-aaa-3 for this unreleased revision.
+
+
+## 2027-01-01 — Ochre ID Security tab full rebuild
+- User supplied a three-part specification and explicitly limited the work to the Security tab; no other account tab, main branch, or production deployment was in scope.
+- Created isolated branch `feat/ochre-id-security-redesign-20270101` from `feat/ochre-id-profile-aaa`.
+- Rebuilt only the Security presentation in `site/account/index.html`, `site/assets/ochre-id-redesign.js`, and `site/assets/ochre-id-aaa.css`; added focused regression coverage in `tests/ochre-id-security-redesign.test.mjs` and updated the prior Security contracts in `tests/ochre-id-handoff-layout.test.mjs`.
+- Applied the supplied palette: #101014 background, #18181C surface, #D9A441 accent, #EDEDEF text, #96969E muted text, #35B350 active state, and #F85149 destructive state. Layout uses 20px side gutters, a 150px score ring, 6px breakdown bars, thin row dividers, pill actions, and the existing fixed mobile tab navigation.
+- The dashboard uses only the existing authenticated Supabase Auth telemetry: TOTP MFA availability/enrollment, email applicability/verification, current AAL assurance, last successful sign-in, and current authenticated device. The displayed score remains unavailable until all four requested score dimensions are measurable; password strength and per-account recovery-code inventory are not exposed by the current client data source.
+- Recovery-code status is shown as “Altyapı hazır” rather than “Aktif” because the account-specific remaining/active-code state cannot currently be verified. MFA is dynamic; password-policy and server-side breach screening are shown as active capabilities; email state reflects the actual account.
+- The 14-day login chart, device distribution, and alert summary remain hidden because no reliable event-history/device/alert feed is exposed. Failed-login, blocked-attempt, password-age, and last-breach-scan values remain dashes. The activity list uses only the real last successful sign-in timestamp. The current browser session is shown as the one known active session; the existing sign-out-others action is retained.
+- Steam and Google Play are labeled Planned. Account freeze/delete are displayed as planned and non-operational; no destructive handlers were invented. Existing MFA, recovery, password, email and session handlers are reused.
+- No Auth handler, Supabase schema/data, Edge Function, Profile, Games, Friends, Cloud, Store, account shell, `main`, or production deployment was modified. GitHub Actions were not started.
+- Regression tests were authored/updated but the full Node test runner and real-browser screenshot QA have not yet been executed. Cloudflare Pages preview deployment and preview URL remain unverified.
+
+
+## 2027-01-01 — Ochre ID Security statistics panels
+- User supplied the final four-part specification for the Security statistics layout and authorized implementation on the existing isolated preview branch only.
+- Reordered the dashboard panels to: heading/status, score ring, three summary values, score breakdown, login activity, protection coverage, device distribution, small metrics, alert summary, account protection, sessions, recent activity, connected accounts, and danger zone.
+- Refined unboxed panel spacing and typography; added the five-row protection checklist driven by the existing authenticated telemetry and known server-side password/breach policy capabilities. Unknown states remain muted rather than being marked active.
+- Login-history chart, device distribution and alert summary remain hidden unless trustworthy event feeds are provided. Password age, breach scan time, failed-login and blocked-attempt values remain em dashes because those metrics are not available from current Auth telemetry. No synthetic counts or chart bars are generated.
+- Updated asset cache versions and regression assertions. No other account tab, Supabase/Auth backend, main branch, production site or deployment configuration was changed. Preview deployment and screenshot QA remain pending after commit.
+
+- Follow-up layout correction: the protection coverage panel now leads with a large `active/5` readout and a 13px explanation, followed by the five-state checklist; removed the extra progress track because it was not part of the requested composition.
+
+
+## 2027-01-01 — Security statistics empty states
+- User reported that login activity, device distribution, and alert summary panels were absent. Root cause: each section was marked hidden and a legacy CSS rule also hid the login chart and device track.
+- Kept all three requested panels visible with explicit no-data messages. Login chart shows neutral baseline placeholders, device distribution shows unknown (—) shares, and the three alert rows show unknown (—) counts. No telemetry values are fabricated.
+- Removed hidden flags, overrode legacy display:none rules, and bumped asset versions. Only the Security tab, its regression test, and this memory file were changed on the isolated preview branch.
+
+
+## 2027-01-01 — Ochre ID Security dashboard expansion
+- User requested a consolidated high-quality improvement pass on the Security tab, informed by current account-security UI patterns. Reviewed security overview, MFA, backup methods, sign-in alert, recovery and responsive account settings patterns from public design references.
+- Added a live protection-posture indicator. Its state is derived only from currently verifiable Auth telemetry (MFA availability/enrollment, email applicability/verification and assurance level); it no longer always claims the account is protected.
+- Added an editorial recommended-next-step section with a contextual action: set up MFA, review email verification, or review recovery options. Actions reuse existing handlers and do not invent new backend capabilities.
+- Renamed the session summary metric to Bilinen Oturum to clarify that the current client can verify this session, not enumerate all account sessions.
+- Repaired malformed literal backslash-n sequences in the Security regression test and replaced stale hidden-chart expectations in the handoff test. Added assertions for dynamic posture, next-step controls, visible empty states and responsive presentation.
+- Refreshed Security asset cache keys to 20270101-security-redesign-6.
+- Scope remains limited to the Ochre ID Security presentation, related tests and this memory file on feat/ochre-id-security-redesign-20270101. No other account tabs, Supabase/Auth backend, main, production deployment or deployment settings were changed.
+- Verification status: source-level changes committed. Node test execution and live screenshot QA still need to be confirmed on the latest preview before calling the pass complete.
+
+- Accessibility follow-up: live posture and recommended-next-step changes are exposed through polite status announcements. The AAL1 recommendation now opens recovery options instead of focusing a potentially destructive MFA removal control when MFA is already enabled.
+- Local verification: regression test file passed `node --check`; GitHub source checks confirmed the three empty-state panels remain visible, the stale hidden-panel/cache assertions are removed, and the dynamic posture/action/CSS hooks are present. Full Node test execution and authenticated in-browser screenshot QA remain unverified.
