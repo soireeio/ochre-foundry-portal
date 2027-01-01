@@ -324,6 +324,7 @@ if(friendList&&friendSec){
   headingCopy.append(title,subtitle);
   heading.replaceChildren(headingCopy,count);
   const updateFriendCount=()=>{
+   subtitle.textContent=document.documentElement.lang==="en"?subtitle.dataset.en:subtitle.dataset.tr;
    const total=Array.from(friendList.querySelectorAll(".friend-row")).filter(row=>{
     const status=row.querySelector(".friend-state")?.textContent?.trim().toLocaleUpperCase("tr-TR")||"";
     return status==="ARKADAŞ"||status==="FRIEND";
