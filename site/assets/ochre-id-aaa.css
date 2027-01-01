@@ -2477,3 +2477,11 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #games-panel #games-section .activity-list>.empty-state,
 .of-account-page #games-panel #games-section .loading-copy{margin:0;color:#96969E;font-size:12px;line-height:1.4}
 .of-account-page #games-panel #games-section .id-games-heading{margin-bottom:14px}
+
+
+/* Final responsive profile width correction: remove legacy 430px tab constraints. */
+@media(min-width:761px){
+ .of-account-page #passport-panel .id-tab-content{width:100%;max-width:none}
+ .of-account-page #passport-panel .id-tab-panel{width:100%;max-width:none}
+ .of-account-page #profile-panel{width:min(100%,1040px);max-width:1040px;margin:0 auto}
+}
