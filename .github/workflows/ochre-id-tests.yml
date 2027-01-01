@@ -15,7 +15,6 @@ on:
   pull_request:
     branches:
       - ochre-foundry-portal
-      - feat/ochre-id-security-redesign-20270101
     paths:
       - "site/**"
       - "supabase/**"
