@@ -27,6 +27,12 @@ test("the Friends database function validates the authenticated caller and is in
   assert.match(sql, /revoke all .* from public, anon/is);
 });
 
+test("the RPC inserts only columns granted to authenticated and relies on the pending default", async () => {
+  const sql = await readFile(new URL("../supabase/migrations/20270101212500_fix_ochre_friend_request_insert_privilege.sql", import.meta.url), "utf8");
+  assert.match(sql, /insert into public\.ochre_friends \(requester_id, addressee_id\)/i);
+  assert.doesNotMatch(sql, /insert into public\.ochre_friends \([^)]*status/i);
+});
+
 test("Friends layout pins exact requested dimensions and fits all four segments", async () => {
   const css = await readFile(new URL("../site/assets/ochre-id-friends.css", import.meta.url), "utf8");
   assert.match(css, /font-size:\s*24px\s*!important/);
