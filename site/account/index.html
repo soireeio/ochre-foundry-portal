@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
 <script type="module" src="../assets/ochre-id.js?v=20261231-profile-fix-2"></script>
-<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-redesign-3"></script>
+<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-redesign-4"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
-<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-3">
+<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-4">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -148,19 +148,19 @@
             <div class="security-breakdown-row" data-security-metric="session"><div><span>Oturum Güvenliği</span><strong>—</strong></div><div class="security-meter"><i></i></div></div>
           </div>
         </section>
-        <section class="security-dashboard-section" id="security-login-activity" data-security-unavailable hidden aria-labelledby="security-login-activity-title">
+        <section class="security-dashboard-section" id="security-login-activity" aria-labelledby="security-login-activity-title">
           <div class="security-section-title"><h5 id="security-login-activity-title">Giriş etkinliği</h5><strong id="security-login-total">—</strong></div>
-          <div class="security-login-chart" id="security-login-chart" aria-label="Son 14 gün giriş etkinliği"></div>
+          <div class="security-login-chart is-empty" id="security-login-chart" aria-label="Son 14 gün giriş etkinliği"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><div class="security-login-axis"><span>1</span><span>7</span><span>14 gün</span></div><p class="security-data-note">Giriş geçmişi verisi henüz bulunmuyor.</p>
         </section>
         <section class="security-dashboard-section" id="security-protection-coverage" aria-labelledby="security-protection-title">
           <div class="security-section-title"><h5 id="security-protection-title">Koruma kapsamı</h5></div>
           <div class="security-protection-summary"><strong id="security-protection-count">—/5</strong><span>koruma etkin durumda</span></div>
           <div class="security-protection-list" id="security-protection-list"></div>
         </section>
-        <section class="security-dashboard-section" id="security-device-distribution" data-security-unavailable hidden aria-labelledby="security-device-title">
+        <section class="security-dashboard-section" id="security-device-distribution" aria-labelledby="security-device-title">
           <div class="security-section-title"><h5 id="security-device-title">Cihaz dağılımı</h5></div>
-          <div class="security-device-track" id="security-device-track"></div>
-          <div class="security-device-labels" id="security-device-labels"></div>
+          <div class="security-device-track is-empty" id="security-device-track" aria-label="Cihaz dağılımı verisi henüz yok"></div>
+          <div class="security-device-labels" id="security-device-labels"><span><i></i>Telefon <strong>—</strong></span><span><i></i>Bilgisayar <strong>—</strong></span><span><i></i>Konsol <strong>—</strong></span></div><p class="security-data-note">Cihaz geçmişi verisi henüz bulunmuyor.</p>
         </section>
         <section class="security-dashboard-section" aria-labelledby="security-small-metrics-title">
           <div class="security-section-title"><h5 id="security-small-metrics-title">Küçük Sayılar</h5></div>
@@ -171,9 +171,9 @@
             <div><strong id="security-blocked-attempts">—</strong><span>Engellenen Deneme</span></div>
           </div>
         </section>
-        <section class="security-dashboard-section" id="security-alert-summary" data-security-unavailable hidden aria-labelledby="security-alert-title">
+        <section class="security-dashboard-section" id="security-alert-summary" aria-labelledby="security-alert-title">
           <div class="security-section-title"><h5 id="security-alert-title">Uyarı özeti</h5></div>
-          <div id="security-alert-list"></div>
+          <div id="security-alert-list"><div class="security-alert-row"><span class="security-alert-icon" aria-hidden="true">⌁</span><span>Yeni cihaz</span><strong>—</strong></div><div class="security-alert-row"><span class="security-alert-icon" aria-hidden="true">⌖</span><span>Şüpheli konum</span><strong>—</strong></div><div class="security-alert-row"><span class="security-alert-icon" aria-hidden="true">!</span><span>Başarısız giriş</span><strong>—</strong></div></div><p class="security-data-note">Uyarı geçmişi verisi henüz bulunmuyor.</p>
         </section>
         <section class="security-dashboard-section" aria-labelledby="security-controls-title">
           <div class="security-section-title"><h5 id="security-controls-title">Hesap Koruması</h5></div>
