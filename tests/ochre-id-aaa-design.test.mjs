@@ -12,7 +12,7 @@ test("handoff stylesheet is loaded after the account structure and uses a fresh 
   const redesignIndex = html.indexOf("ochre-id-redesign.css");
   const aaaIndex = html.indexOf("ochre-id-aaa.css");
   assert.ok(redesignIndex >= 0 && aaaIndex > redesignIndex);
-  assert.match(html, /ochre-id-aaa\.css\?v=20270101-games-rebuild-1/);
+  assert.match(html, /ochre-id-aaa\.css\?v=20270101-games-rebuild-2/);
 });
 
 test("desktop account tabs are horizontal, non-sticky and centered", async () => {

@@ -1366,3 +1366,5 @@ Updated: 2026-12-29
 - Tarayıcı QA: BROWSER_ERRORS=[]; beş masaüstü ve beş mobil sekme geçişi, avatar/ülke onay ve iptal akışları geçti. Games ölçümleri: 16:9 öne çıkan, 4:3 kütüphane, 36px Detaylar, 8 metrik, 4 başarım kilidi, 6 bilgi satırı, 3 konsept görsel, 4 yol haritası adımı.
 - Node tam depo paketi halen başarısız; kalan 20 başarısız beklenti Profil, Güvenlik, hesap başlığı ve önceki arayüz iterasyonlarına ait. Bu alanların uygulama dosyaları bu görevde değiştirilmedi. Yeni Games regresyon testleri ve Games tarayıcı QA kontrolleri geçti.
 - Son kaynak commit'i ve PR başlığı sonrasında ayrıca güncellenecek. PR #29 açık; main ve production deploy değişmedi.
+
+- 390px ekran görüntüsünde ikinci metrik satırındaki Ekran Görüntüsü etiketinin kırpılmaması için mobil istatistik etiketleri kontrollü biçimde iki satıra izin verecek şekilde düzeltildi; diğer kartlar ve sayfa taşma sınırı değişmedi. CSS cache anahtarı yenilendi.

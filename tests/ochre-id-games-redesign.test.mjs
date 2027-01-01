@@ -49,6 +49,6 @@ test("Search and platform filters remain wired without observing self-generated 
 });
 test("Cache busting changes only the account presentation assets while other tab sections remain",async()=>{
  const html=await read("site/account/index.html");
- assert.match(html,/ochre-id-redesign\.js\?v=20270101-games-rebuild-1/);assert.match(html,/ochre-id-aaa\.css\?v=20270101-games-rebuild-1/);
+ assert.match(html,/ochre-id-redesign\.js\?v=20270101-games-rebuild-2/);assert.match(html,/ochre-id-aaa\.css\?v=20270101-games-rebuild-2/);
  assert.match(html,/id="security-section"/);assert.match(html,/id="friends-section"/);assert.match(html,/id="cloud-section"/);
 });
