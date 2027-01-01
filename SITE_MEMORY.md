@@ -1123,3 +1123,11 @@ Updated: 2026-12-29
 - Steam and Google Play are labeled Planned. Account freeze/delete are displayed as planned and non-operational; no destructive handlers were invented. Existing MFA, recovery, password, email and session handlers are reused.
 - No Auth handler, Supabase schema/data, Edge Function, Profile, Games, Friends, Cloud, Store, account shell, `main`, or production deployment was modified. GitHub Actions were not started.
 - Regression tests were authored/updated but the full Node test runner and real-browser screenshot QA have not yet been executed. Cloudflare Pages preview deployment and preview URL remain unverified.
+
+
+## 2027-01-01 — Ochre ID Security statistics panels
+- User supplied the final four-part specification for the Security statistics layout and authorized implementation on the existing isolated preview branch only.
+- Reordered the dashboard panels to: heading/status, score ring, three summary values, score breakdown, login activity, protection coverage, device distribution, small metrics, alert summary, account protection, sessions, recent activity, connected accounts, and danger zone.
+- Refined unboxed panel spacing and typography; added the five-row protection checklist driven by the existing authenticated telemetry and known server-side password/breach policy capabilities. Unknown states remain muted rather than being marked active.
+- Login-history chart, device distribution and alert summary remain hidden unless trustworthy event feeds are provided. Password age, breach scan time, failed-login and blocked-attempt values remain em dashes because those metrics are not available from current Auth telemetry. No synthetic counts or chart bars are generated.
+- Updated asset cache versions and regression assertions. No other account tab, Supabase/Auth backend, main branch, production site or deployment configuration was changed. Preview deployment and screenshot QA remain pending after commit.
