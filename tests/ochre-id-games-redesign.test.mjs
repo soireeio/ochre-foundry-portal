@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const read=path=>readFile(resolve(root,path),"utf8");
 
-test("Games tab follows the requested section order and removes repeated headings",async()=>{
+test("Games tab contains one heading and no legacy purchase-license section",async()=>{
  const html=await read("site/account/index.html");
  const start=html.indexOf('id="games-section"'),end=html.indexOf('id="connections-section"',start);
  const games=html.slice(start,end);
@@ -15,6 +15,31 @@ test("Games tab follows the requested section order and removes repeated heading
  assert.ok(games.indexOf("id-library-title")<games.indexOf("id-achievements-title"));
  assert.ok(games.indexOf("id-achievements-title")<games.indexOf("id-history-title"));
  assert.doesNotMatch(games,/04 \/ OCHRE PLAY|Oyun kütüphanen\./);
+ assert.doesNotMatch(html,/id="purchases-section"|id="licenses-list"|Satın aldığın oyunlar\.|Lisanslar yükleniyor/);
+});
+
+test("Games panel removes its generated duplicate title and labels the actual Games heading",async()=>{
+ const html=await read("site/account/index.html");
+ const js=await read("site/assets/ochre-id-redesign.js");
+ assert.match(html,/id="id-games-heading-title"/);
+ assert.match(js,/games\.querySelector\("\.id-panel-heading"\)\?\.remove\(\)/);
+ assert.match(js,/games\.setAttribute\("aria-labelledby","id-games-heading-title"\)/);
+});
+
+test("Kokvara Oath remains visible when the catalog is empty or unavailable",async()=>{
+ const core=await read("site/assets/ochre-id.js");
+ assert.match(core,/title:\s*["']Kokvara Oath["']/);
+ assert.match(core,/platforms:\s*\[["']pc["'],\s*["']android["']\]/);
+ assert.match(core,/Geliştirme Aşamasında/);
+ assert.match(core,/renderGames\(\[\],\s*\[\]\)/);
+});
+
+test("Games achievements always render four locked rows and default to 0/4",async()=>{
+ const js=await read("site/assets/ochre-id-redesign.js");
+ assert.match(js,/id-achievements-count/);
+ assert.match(js,/0\/4/);
+ assert.match(js,/createDefaultAchievementRows/);
+ assert.match(js,/achievement-row locked/);
 });
 
 test("Games tab uses the supplied palette, dimensions and unboxed compact layout",async()=>{
@@ -26,6 +51,7 @@ test("Games tab uses the supplied palette, dimensions and unboxed compact layout
  assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(css,/achievement-row\{[^}]*min-height:64px/);
  assert.match(css,/achievement-symbol\{[^}]*width:44px;height:44px/);
+ assert.match(css,/game-card \.id-game-status\{[^}]*display:block/);
 });
 
 test("Games view reads existing data and keeps unsupported metrics empty",async()=>{
