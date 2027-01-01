@@ -119,8 +119,8 @@ try {
   assert.equal(initState.active, "profile", "The Profile tab must initialize as active.");
   assert.equal(initState.avatarHasSvg, true, "The default avatar icon must render.");
   assert.equal(initState.legacySaveDisplay, "none", "The old direct-save button must be hidden behind confirmation.");
-  assert.equal(initState.playtime, "-", "Missing playtime must display a dash.");
-  assert.equal(initState.achievements, "-", "Missing achievement data must display a dash.");
+  assert.equal(initState.playtime, "—", "Missing playtime must display an em dash.");
+  assert.equal(initState.achievements, "—", "Missing achievement data must display an em dash.");
   assert.equal(browserErrors.filter(message => message.includes("ochre-id-redesign.js")).length, 0, "The redesign script must not throw runtime errors.");
 
   const desktop = await evaluate('(() => { const panel=document.querySelector("#passport-panel"); const identity=document.querySelector("#identity-section"); const stats=document.querySelector(".id-stat-grid"); return {width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth,panelVisible:!!panel&&!panel.hidden,profileOwnsIdentity:identity?.closest("[data-panel]")?.dataset.panel==="profile",profileOwnsStats:stats?.closest("[data-panel]")?.dataset.panel==="profile",headerPosition:getComputedStyle(document.querySelector("#of-site-header")).position}; })()');
