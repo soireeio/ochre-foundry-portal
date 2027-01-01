@@ -23,12 +23,19 @@
   margin:0;
   color:var(--friends-text);
   font:600 24px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:24px!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
   letter-spacing:-.035em;
 }
 .of-account-page #friends-panel .id-friends-subtitle{
   margin:6px 0 0;
   color:var(--friends-muted);
   font:400 13px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:13px!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .of-account-page #friends-panel .id-friends-count{
   display:inline-flex;
@@ -70,13 +77,18 @@
   flex:0 0 auto;
   align-items:center;
   justify-content:center;
-  min-height:34px;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px;
+  box-sizing:border-box;
   padding:0 14px;
   border:1px solid rgba(150,150,158,.2);
   border-radius:999px;
   background:transparent;
   color:var(--friends-muted);
-  font:550 12px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font:550 13px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:13px!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
   white-space:nowrap;
 }
 .of-account-page #friends-panel .id-friends-segments .is-active{
@@ -168,11 +180,11 @@
 .of-account-page #friends-panel :is(button,a):focus-visible{outline:2px solid var(--friends-accent);outline-offset:3px}
 @media(max-width:620px){
   .of-account-page #friends-panel .id-panel-heading{padding-inline:20px;gap:10px}
-  .of-account-page #friends-panel .id-panel-heading h2{font-size:24px}
-  .of-account-page #friends-panel .id-friends-subtitle{font-size:13px}
+  .of-account-page #friends-panel .id-panel-heading h2{font-size:24px!important}
+  .of-account-page #friends-panel .id-friends-subtitle{font-size:13px!important}
   .of-account-page #friends-panel #friends-section{padding-inline:20px}
   .of-account-page #friends-panel .id-friends-segments{gap:6px}
-  .of-account-page #friends-panel .id-friends-segments span{min-height:34px;padding-inline:12px;font-size:12px}
+  .of-account-page #friends-panel .id-friends-segments span{height:36px!important;min-height:36px!important;max-height:36px;padding-inline:12px;font-size:13px!important}
   .of-account-page #friends-panel .friend-row{gap:9px}
   .of-account-page #friends-panel .friend-actions button{min-height:34px;padding-inline:9px}
 }
