@@ -2355,3 +2355,7 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
  .of-account-page #security-panel .security-dashboard-head{padding-top:15px}
 }
 @media(prefers-reduced-motion:reduce){.of-account-page #security-panel .security-meter i,.of-account-page #security-panel .security-protection-track i{transition:none}}
+
+.of-account-page #security-panel .security-protection-summary{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+.of-account-page #security-panel .security-protection-summary strong{color:var(--security-accent);font:650 30px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:-.07em}
+.of-account-page #security-panel .security-protection-summary span{color:var(--security-muted);font-size:13px}
