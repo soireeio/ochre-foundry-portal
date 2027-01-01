@@ -205,7 +205,9 @@ try {
   await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
   assert.equal(await evaluate('!!document.querySelector("#games-section #id-recent-track")'), true, "Games tab must include the horizontal recent-played shelf.");
 
-  await evaluate('document.querySelector("#passport-player-avatar").click()');
+  await evaluate('document.querySelector(".id-profile-edit-button").click()');
+  await evaluate('document.querySelector("#id-sheet-avatar").click()');
+  assert.equal(await evaluate('!document.querySelector(".id-avatar-modal").hidden'), true, "Mobile avatar picker must open from the profile editor.");
   const sheetHeight = await evaluate('document.querySelector(".id-avatar-sheet").getBoundingClientRect().height');
   console.log("MOBILE_AVATAR_SHEET_HEIGHT="+sheetHeight);
   await capture("MOBILE_390");
