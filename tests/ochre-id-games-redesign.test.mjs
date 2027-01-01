@@ -159,3 +159,10 @@ test("Profile showcase leaves unavailable player metrics as dashes",async()=>{
  assert.match(js,/value\.id="id-profile-stat-"\+key/);
  assert.match(js,/item\.value\.textContent=available\?/);
 });
+
+test("Desktop profile tab expands to the full AAA content width",async()=>{
+ const css=await read("site/assets/ochre-id-aaa.css");
+ assert.match(css,/\.of-account-page #passport-panel \.id-tab-content\{width:100%;max-width:none;\}/);
+ assert.match(css,/\.of-account-page #passport-panel \.id-tab-panel\{width:100%;max-width:none;\}/);
+ assert.match(css,/\.of-account-page #profile-panel\{width:min\(100%,1040px\);max-width:1040px;margin:0 auto;/);
+});
