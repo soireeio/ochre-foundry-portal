@@ -1233,3 +1233,10 @@ Updated: 2026-12-29
 - Kullanıcının paylaştığı deploy logunda `site/_redirects` dosyasındaki 21 kuralın tamamının `301!` durum kodu nedeniyle reddedildiği görüldü. Cloudflare Pages yalnızca `200, 301, 302, 303, 307, 308` kodlarını kabul eder; sondaki `!` geçersizdir.
 - `site/_redirects` içindeki tüm `301!` ifadeleri `301` olarak düzeltildi. Değişiklik commit'i `a42eba1`. Bu hata redirect kurallarını geçersiz kılıyordu; tek başına Ochre ID sonsuz yükleme sorununun kaynağı olduğu kanıtlanmış değildir.
 - Yalnızca `feat/ochre-id-games-redesign-20270101` dalı değişti. `main` ve production'a dokunulmadı. Yeni Preview deploy sonucu bekleniyor.
+
+
+## 2027-01-01 — Hesap başlangıcı için modülden bağımsız kurtarma ve CI hedefi
+- Hesap açılışındaki JS modülü yüklenemediğinde/parse-import aşamasında hata verdiğinde modül içindeki temizleme kodu çalışamayabilir. HTML başlığına, modül başlangıcından bağımsız 30 saniyelik bir son-kurtarma yolu eklendi; normal açılışta `ochre-account-ready` olayı bunu etkisiz bırakır. Süre aşılırsa sonsuz iskelet kaldırılır ve kullanıcıya yenileme mesajı gösterilir.
+- Hesap HTML'i cache anahtarı `20270101-account-boot-7` olarak yenilendi. Bu yol için regresyon testi eklendi.
+- PR #29'un gerçek hedef dalı `feat/ochre-id-security-redesign-20270101` workflow pull_request filtresine eklendi; böylece PR testleri hedef dalında tetiklenebilir.
+- Bu değişiklikler hesap ekranının açılışını korur ve hatayı görünür kılar; tek başına gerçek cihazda hesabın tüm işlevlerinin çalıştığını kanıtlamaz. Preview, Node tam test paketi ve browser QA sonuçları bekleniyor. `main` ve production değiştirilmedi.
