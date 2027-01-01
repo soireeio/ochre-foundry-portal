@@ -2795,3 +2795,138 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
   min-width:0;
   white-space:nowrap;
 }
+
+/* Friends tab — isolated visual system; no styles leak into other tabs. */
+.of-account-page #friends-panel{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  padding:0!important;
+  background:#101014;
+  color:#EDEDEF;
+  --friends-bg:#101014;
+  --friends-surface:#18181C;
+  --friends-accent:#D9A441;
+  --friends-text:#EDEDEF;
+  --friends-muted:#96969E;
+}
+.of-account-page #friends-panel #friends-section{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0 20px 28px!important;
+  border:0;
+  background:#101014;
+  color:#EDEDEF;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.of-account-page #friends-panel #id-friends-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+.of-account-page #friends-panel #id-friends-title{
+  margin:0;
+  color:#EDEDEF;
+  font:650 24px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:-.035em;
+}
+.of-account-page #friends-panel #id-friends-count{
+  flex:0 0 auto;
+  padding:6px 11px;
+  border:1px solid #34343A;
+  border-radius:999px;
+  background:#18181C;
+  color:#96969E;
+  font:500 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+  white-space:nowrap;
+}
+.of-account-page #friends-panel #id-friends-intro{
+  margin:8px 0 18px;
+  color:#96969E;
+  font:400 13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.of-account-page #friends-panel #id-friends-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  width:100%;
+  min-width:0;
+  margin:0 0 18px;
+  padding:0;
+}
+.of-account-page #friends-panel .id-friends-tab{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:36px;
+  padding:0 6px;
+  border:1px solid #303036;
+  border-radius:999px;
+  background:#18181C;
+  color:#96969E;
+  font:550 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.of-account-page #friends-panel .id-friends-tab[aria-pressed="true"]{
+  border-color:#D9A441;
+  background:rgba(217,164,65,.13);
+  color:#D9A441;
+}
+.of-account-page #friends-panel .id-friends-tab:focus-visible{
+  outline:2px solid #D9A441;
+  outline-offset:2px;
+}
+.of-account-page #friends-panel #friends-list{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  width:100%;
+  min-width:0;
+  color:#EDEDEF;
+  font:400 13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.of-account-page #friends-panel #friends-list[hidden],
+.of-account-page #friends-panel #id-friends-view-empty[hidden]{display:none!important}
+.of-account-page #friends-panel #id-friends-view-empty{
+  display:grid;
+  gap:7px;
+  width:100%;
+  min-height:150px;
+  align-content:center;
+  padding:20px 0;
+  border-top:1px solid #29292F;
+  color:#EDEDEF;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.of-account-page #friends-panel #id-friends-view-title{font-size:14px;font-weight:650}
+.of-account-page #friends-panel #id-friends-view-copy{margin:0;color:#96969E;font-size:13px;line-height:1.5}
+.of-account-page #friends-panel .id-friends-empty{
+  min-height:150px;
+  padding:22px 0;
+  border-top:1px solid #29292F;
+  background:transparent;
+}
+.of-account-page #friends-panel .id-friends-empty-copy strong{color:#EDEDEF;font-size:14px}
+.of-account-page #friends-panel .id-friends-empty-copy p{margin:0;color:#96969E;font-size:13px;line-height:1.5}
+.of-account-page #friends-panel .id-friends-empty-copy small{color:#96969E;font-size:10px}
+.of-account-page #friends-panel .id-friend-group-title{color:#96969E;font:650 10px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1em}
+.of-account-page #friends-panel .friend-row,
+.of-account-page #friends-panel .friend-card{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.of-account-page #friends-panel .friend-identity strong{color:#EDEDEF;font-size:13px}
+.of-account-page #friends-panel .friend-identity small,
+.of-account-page #friends-panel .friend-identity span,
+.of-account-page #friends-panel .friend-state{color:#96969E;font-size:11px}
+@media(max-width:380px){
+  .of-account-page #friends-panel #id-friends-tabs{gap:5px}
+  .of-account-page #friends-panel .id-friends-tab{font-size:11px;padding:0 3px}
+}
