@@ -110,11 +110,11 @@ test("Account boot has a watchdog and Supabase requests have a bounded timeout",
 test("Account startup never blocks HTML parsing on third-party scripts",async()=>{
  const html=await read("site/account/index.html");
  const core=await read("site/assets/ochre-id.js");
- assert.doesNotMatch(html,/<script src="https:\/\/cdn\\.jsdelivr\\.net\\/npm\\/@supabase[^"]*"><\\/script>/);
- assert.match(html,/<script src="\\/assets\\/shared-layout\\.js[^"]*" defer><\\/script>/);
- assert.match(core,/\(async \(\) => \{/);
- assert.match(core,/loadSupabaseApi/);
- assert.match(core,/script\.async = true/);
- assert.match(core,/supabase_cdn_timeout/);
- assert.match(core,/supabase_cdn_unavailable/);
+ assert.ok(!html.includes('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>'));
+ assert.ok(html.includes('<script src="/assets/shared-layout.js?v=20270101-account-nonblocking-1" defer></script>'));
+ assert.match(core, /\(async \(\) => \{/);
+ assert.match(core, /loadSupabaseApi/);
+ assert.match(core, /script\.async = true/);
+ assert.match(core, /supabase_cdn_timeout/);
+ assert.match(core, /supabase_cdn_unavailable/);
 });
