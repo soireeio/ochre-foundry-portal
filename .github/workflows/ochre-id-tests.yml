@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - ochre-foundry-portal
+      - feat/ochre-id-games-redesign-20270101
     paths:
       - "site/**"
       - "supabase/**"
