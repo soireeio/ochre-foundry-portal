@@ -106,6 +106,12 @@ try {
   await send("Page.navigate", { url: "http://127.0.0.1:4173/account/" });
   await pageLoaded;
   await waitFor('document.documentElement.dataset.ochreIdRedesign === "ready"', "Ochre ID redesign initialization");
+  await waitFor('document.body.classList.contains("of-account-ready")', "account startup completion");
+  const bootState = await evaluate('({ready:document.body.classList.contains("of-account-ready"),skeletonHidden:document.querySelector("#of-account-skeleton")?.hidden===true,busy:document.querySelector(".account-layout")?.getAttribute("aria-busy"),authMessage:document.querySelector("#auth-status")?.textContent||""})');
+  console.log("ACCOUNT_BOOT_STATE=" + JSON.stringify(bootState));
+  assert.equal(bootState.ready, true, "Account startup must always reach a terminal ready state.");
+  assert.equal(bootState.skeletonHidden, true, "Account startup must clear its loading skeleton.");
+  assert.equal(bootState.busy, "false", "Account layout must leave its busy state.");
   await evaluate('document.querySelector("#auth-panel").hidden = true; document.querySelector("#passport-panel").hidden = false; document.querySelector("#of-account-skeleton")?.remove();');
   await delay(350);
   const initState = await evaluate('(() => { const avatar=document.querySelector("#passport-player-avatar"); const save=document.querySelector(".id-hidden-save"); return {active:document.querySelector("#passport-panel").dataset.activeTab,avatarHasSvg:!!avatar?.querySelector("svg"),playerId:document.querySelector("#player-id")?.textContent,playtime:document.querySelector("#id-value-stat-playtime")?.textContent,achievements:document.querySelector("#id-value-stat-achievements")?.textContent,legacySaveDisplay:save?getComputedStyle(save).display:"missing"}; })()');
