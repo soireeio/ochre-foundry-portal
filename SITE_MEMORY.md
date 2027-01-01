@@ -1216,3 +1216,5 @@ Updated: 2026-12-29
 - Değişiklikler yalnızca feat/ochre-id-games-redesign-20270101 dalında. main ve production'a dokunulmadı. Cloudflare Preview ve gerçek cihaz doğrulaması bekleniyor.
 
 - Ek kontrol sırasında başlangıç timeout catch bloğunda hata parametresinin eksik bırakıldığı tespit edilip düzeltildi; regresyon testi catch parametresini de doğruluyor. Son kod commit'i be97abe öncesinde f7007f8.
+
+- Mobilde ilk düzeltme görünmedi. Sebep: `site/account/index.html`, güncellenen `ochre-id.js` için eski `?v=20270101-account-rollback-1` URL'sini kullanmaya devam ediyordu. Böylece istemci/CDN önbelleği eski JS'i sunabiliyordu. URL `?v=20270101-account-boot-5` olarak değiştirildi; bu cache-bust değişikliği `2669e7f` commit'inde. Yeni Cloudflare Preview dağıtımı ve cihaz doğrulaması bekleniyor.
