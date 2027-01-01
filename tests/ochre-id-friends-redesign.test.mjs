@@ -21,7 +21,7 @@ test("Friends tab renders its own heading, one-line subtitle and four compact se
   const redesign = await read("../site/assets/ochre-id-redesign.js");
   assert.match(redesign, /\["friends","Arkadaşlar","friends-panel"/);
   assert.match(redesign, /id-friends-count/);
-  assert.match(redesign, /document.body.append\\(friendsMessageSheet\\)/);
+  assert.ok(redesign.includes("document.body.append(friendsMessageSheet)"));
   assert.match(js, /const accepted = rows.filter/);
   assert.match(js, /friends-message-sheet/);
   assert.doesNotMatch(html, /class="id-panel-heading"/, "The dynamic Friends panel must remain the only heading.");
