@@ -1161,3 +1161,11 @@ Updated: 2026-12-29
 - Oyun sayısı, toplam süre ve kazanılmış başarım sayısı mevcut katalog/istatistik verilerinden alınır; veri yoksa çizgi gösterilir. Son oynanan alanı yalnızca gerçek oturum varsa oluşturulur. Katalogda kapak görseli alanı bulunmadığından uydurma oyun resmi eklenmedi; oranı koruyan düşük kontrastlı tema yüzeyi kullanıldı.
 - Başarımlar ve geçmiş Oyunlar sekmesi içinde sunulur. Güvenlik, Profil, Arkadaşlar, Bulut, Mağaza ve diğer hesap sekmelerinin içerik/işlevlerine dokunulmadı.
 - Değişiklikler feat/ochre-id-games-redesign-20270101 dalında tutulur; main'e commit/merge ve production deploy yapılmaz. Preview ve görsel QA doğrulaması bekleniyor.
+
+## 2027-01-01 — Oyunlar sekmesi üst üste binme düzeltmesi
+- Kullanıcı, Oyunlar sekmesinde yeni arayüzün eski içerikle üst üste geldiğini bildirdi. Kök neden kaynakta doğrulandı: çalışma alanı oluşturucusu ayrı `purchases-section` bölümünü de Oyunlar paneline taşıyordu; ayrıca dinamik panel başlığı ile sekme içi 22px başlık aynı anda görünüyordu.
+- Eski satın alınan oyunlar/lisans bölümünün HTML'i ve bu bölümü Oyunlar paneline taşıyan JS bağlantısı kaldırıldı. Oyunlar panelindeki otomatik tekrar başlık kaldırıldı; erişilebilir panel etiketi tek 22px başlığa bağlandı.
+- Kütüphane için statik ve dinamik Kokvara Oath yedeği eklendi (PC · Android, Geliştirme Aşamasında); katalog sorgusu boş veya hatalı olduğunda da oyun kartı kalır. Lisans sorgusu artık oyun kütüphanesinin yüklenmesini engellemez.
+- Başarımlar kataloğu yüklenmediğinde dört kilitli yer tutucu satır ve `0/4` gösterilir. Gerçek katalog satırları geldiyse ilk dört kayıt kullanılır; kazanım sayısı doğrulanmış veriye bağlıdır.
+- Yalnızca Oyunlar sekmesinin HTML/JS/CSS'i, oyun kataloğu görüntüleme akışı ve bu sekmenin regresyon testi değiştirildi. Diğer sekmelerin içerikleri/işlevleri, `main`, production ve backend şeması değiştirilmedi.
+- Kaynak düzeyi doğrulama: 11/11 hedef kontrol geçti. Gerçek Node test çalıştırması ve tarayıcı ekran görüntüsü QA henüz doğrulanmadı; Cloudflare preview'ın son commit için tamamlanması bekleniyor.
