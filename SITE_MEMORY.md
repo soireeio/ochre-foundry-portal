@@ -1314,3 +1314,13 @@ Updated: 2026-12-29
 - Latest browser QA run succeeds end-to-end: desktop profile and all five tabs; 390px mobile with no horizontal overflow; bottom navigation visible (display:grid); all five mobile tabs switch; avatar picker sheet measured 844px high; confirmation bar clears the bottom nav; avatar cancel/save/X, country cancel/save, and profile editor open/close all pass. Browser console errors are empty. Added a dedicated mobile-profile screenshot capture before opening the avatar sheet for visual inspection.
 
 - Final verification at commit 587d8fd: focused account startup regression test passed; Chromium browser QA passed at desktop 1440px and mobile 390px. Results: all five desktop and mobile tabs activate; mobile nav display is grid; no horizontal overflow or browser JS errors; avatar picker sheet is 844px high; avatar save/cancel/X, country save/cancel, editor open/close, and confirmation-bar clearance all pass. The full legacy repository test command remains red at 102/131 (29 failures), mainly stale markup/style expectations from earlier profile/security redesign iterations; do not report the whole repository suite as passing. PR #29 remains open and mergeable. No main-branch change or Cloudflare production deployment was made.
+
+
+
+## 2027-01-01 — Ochre ID Oyunlar sekmesi mobil düzenlemesi
+- Yalnızca Ochre ID içindeki Oyunlar sekmesi güncellendi. Kütüphane iki sütunlu 4:3 kapak kartlarına, altın oyun kolu ikonuna, kapak sol üstünde durum hapına, tek satır oyun adına, platform satırına ve kartın altına tam genişlik Detaylar düğmesine geçirildi. Arama alanının altına Tümü / PC / Android / Yakında filtreleri eklendi.
+- Başarım kataloğu boşken sahte isim veya numara üretilmiyor; dört satırda Gizli Başarım / Kokvara Oath ile açılacak. / Kilitli gösteriliyor. Satırlar 56px hedef yüksekliğinde; kilit ikonu 40px ve metin/status kolonları dar ekranda taşmayı önleyecek şekilde sınırlandı. İlerleme 0/4 ve 6px çubukla sunuluyor.
+- Son Oynanan bölümü oturum yokken de 16:9 Kokvara Oath görsel kartını gösteriyor; oturum geldiğinde son oturuma dönüşüyor. Boş Oyun Geçmişi bölümü 13px sessiz metin dışında alan kaplamıyor.
+- Hesap üst çubuğundaki varsayılan yıldız avatarı tilki ikonuna alındı; hesap düğmesi küçük yuvarlak avatar olarak gösteriliyor.
+- Kütüphane fallback'i yalnızca Kokvara Oath / PC · Android / Geliştirme Aşamasında bilgisini kullanıyor; başarı kataloğu veya oturum verisi uydurulmuyor. Mevcut hesap başlatma, kimlik doğrulama, diğer sekmeler ve alt navigasyon dosyalarına kapsam dışı değişiklik yapılmadı.
+- Kaynak dalı: `feat/ochre-id-games-redesign-20270101`. `main` değişmedi; production deploy başlatılmadı. Cloudflare Pages PR preview build kontrolü ve 390px tarayıcı görsel QA sonucu ayrıca kaydedilecek.
