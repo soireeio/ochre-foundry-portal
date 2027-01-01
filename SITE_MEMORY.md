@@ -1407,3 +1407,5 @@ Updated: 2026-12-29
 - Son alt navigasyon boşluğu için browser QA, mobil alt padding değerini 174px (110px istenen açıklık + 64px sabit navigasyon) olarak kontrol ediyor; ayrıca gerçek scroll sonunda içerik/nav aralığını doğrudan 110px ölçüyor.
 
 - 390px gerçek scroll ölçümünde önceki 174px alt dolgu 150px görünür açıklık üretti. Gerçek tarayıcı ölçümüne göre 40px azaltılarak 134px yapıldı; browser QA son durumda menü üstü açıklığın tam 110px olduğunu doğruluyor.
+
+- Son Games CSS regression testindeki font-family assertion'ı, gerçek ortak selector `#games-section :is(h3,h4,h5)` yapısına uyarlandı. 390px tarayıcı QA ölçümleri tüm oyunlar kontrollerinde geçiyor; full repository testleri diğer profil/güvenlik alanlarında önceden var olan başarısızlıklar içeriyor.

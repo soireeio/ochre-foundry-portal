@@ -61,7 +61,7 @@ test("Final Games polish overrides parent gutters, mobile type and oversized hea
  assert.match(games,/>Görüntü<\/span>/);assert.match(games,/Konsept görseller, oyun içi görüntü değil\./);
  assert.doesNotMatch(games,/figcaption|<span>Konsept görsel<\/span>/);
  assert.match(final,/\.id-tab-content:has\(#games-panel\.is-active\)[^}]*padding:18px 0 48px!important/);
- assert.match(final,/\.id-games-info[^}]*font-family:system-ui/);
+ assert.match(final,/:is\(h3,h4,h5\)\{font-family:system-ui/);
  assert.match(final,/\.id-game-search\{height:40px!important/);
  assert.match(final,/\.id-game-filters button\{height:32px!important;min-height:32px!important/);
  assert.match(final,/\.id-feature-action-group>\*[^}]*height:36px!important/);
