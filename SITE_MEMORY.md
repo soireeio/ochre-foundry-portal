@@ -1409,3 +1409,8 @@ Updated: 2026-12-29
 - 390px gerçek scroll ölçümünde önceki 174px alt dolgu 150px görünür açıklık üretti. Gerçek tarayıcı ölçümüne göre 40px azaltılarak 134px yapıldı; browser QA son durumda menü üstü açıklığın tam 110px olduğunu doğruluyor.
 
 - Son Games CSS regression testindeki font-family assertion'ı, gerçek ortak selector `#games-section :is(h3,h4,h5)` yapısına uyarlandı. 390px tarayıcı QA ölçümleri tüm oyunlar kontrollerinde geçiyor; full repository testleri diğer profil/güvenlik alanlarında önceden var olan başarısızlıklar içeriyor.
+
+## 2027-01-01 — Oyunlar öne çıkan etiket ve eylem hizası
+- Öne çıkan Kokvara Oath kartında Aksiyon, RPG, Tek Oyuncu ve Türkçe etiketleri kullanılabilir yatay alan boyunca dengeli dağıtıldı; dar ekranlarda satır kırılması korunuyor.
+- Platform bilgisi ayrı satırda kaldı. İstek Listesi ve Detaylar artık aynı sağa yığılmış buton grubu değil; kartın tam genişliğinde eşit iki sütun olarak sol/sağ kenarlara yerleşiyor.
+- Değişiklik yalnızca Oyunlar öne çıkan kartının CSS'i ve hesap sayfasındaki ilgili CSS cache anahtarıdır. Diğer sekmeler, veri/etkileşim kodu, main ve production değiştirilmedi.
