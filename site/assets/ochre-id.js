@@ -383,9 +383,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       title.textContent = copy("Henüz arkadaş bağlantısı yok", "No player connections yet");
       const detail = document.createElement("p");
       detail.textContent = copy("Gelen ve giden arkadaş isteklerin ile kabul ettiğin bağlantılar burada listelenecek.", "Incoming and outgoing requests, along with accepted connections, will appear here.");
-      const meta = document.createElement("small");
-      meta.textContent = "OCHRE SOCIAL / OYUNCU LİSTESİ";
-      copyBlock.append(title, detail, meta);
+      copyBlock.append(title, detail);
       empty.append(mark, copyBlock);
       list.append(empty);
       return;
