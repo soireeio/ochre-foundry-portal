@@ -45,6 +45,7 @@ test("Games achievements always render four rows and default to 0/4",async()=>{
  const html=await read("site/account/index.html");
  assert.match(html,/id="id-achievements-count">0\/4</);
  assert.match(js,/String\(value\)\+"\/"+maximum/);
+ assert.match(js,/createDefaultAchievementRows/);
  assert.match(js,/for\(let index=existing\+1;index<=4;index\+\+\)/);
  assert.match(js,/achievement-row locked/);
  assert.match(core,/catalogue\.slice\(0, 4\)\.forEach/);
