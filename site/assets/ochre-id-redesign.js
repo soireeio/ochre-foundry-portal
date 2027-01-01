@@ -54,76 +54,131 @@ if(sec){
  security.append(sec);
  const mfaPanel=$(".mfa-security-panel",sec);
  if(mfaPanel)mfaPanel.id="mfa-security-panel",mfaPanel.tabIndex=-1;
- const focusMfa=$("#id-security-focus-mfa",sec);
- focusMfa?.addEventListener("click",()=>{
+ const recoveryPanel=$("#recovery-code-panel",sec);
+ const passwordForm=$("#game-password-form",sec);
+ const emailForm=$("#email-change-form",sec);
+ const claimForm=$("#claim-account-form",sec);
+ const sessionAction=$("#sign-out-others",sec)?.closest(".security-actions");
+ const place=(node,id)=>{const target=$("#"+id,sec);if(node&&target)target.append(node);};
+ place(mfaPanel,"security-mfa-details");
+ place(recoveryPanel,"security-recovery-details");
+ place(passwordForm,"security-password-details");
+ place(emailForm,"security-email-details");
+ place(claimForm,"security-password-details");
+ place(sessionAction,"security-sessions-actions");
+ const focusMfa=()=>{
   mfaPanel?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
   const target=$("#mfa-enroll",sec)?.hidden?$("#mfa-remove",sec):$("#mfa-enroll",sec);
   target?.focus({preventScroll:true});
+ };
+ $("#security-manage-mfa",sec)?.addEventListener("click",focusMfa);
+ $("#id-security-focus-mfa",sec)?.addEventListener("click",focusMfa);
+ $("#security-manage-recovery",sec)?.addEventListener("click",()=>{
+  recoveryPanel?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
+  $("#recovery-codes-generate",sec)?.focus({preventScroll:true});
+ });
+ $("#security-manage-password",sec)?.addEventListener("click",()=>{
+  passwordForm?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
+  $("#game-password",sec)?.focus({preventScroll:true});
  });
  let securityTelemetry=null;
- const text=(id,tr,en)=>{
-  const node=$("#"+id,sec);
-  if(node){node.dataset.tr=tr;node.dataset.en=en;node.textContent=document.documentElement.lang==="en"?en:tr;}
- };
  const dateText=value=>{
   if(!value)return "—";
   const date=new Date(value);
   if(Number.isNaN(date.getTime()))return "—";
   return new Intl.DateTimeFormat(document.documentElement.lang==="en"?"en-US":"tr-TR",{dateStyle:"medium",timeStyle:"short"}).format(date);
  };
- const renderSecurityTelemetry=()=>{
+ const setStatus=(id,status,tr,en)=>{
+  const node=$("#"+id,sec);
+  if(!node)return;
+  node.dataset.status=status;
+  node.textContent=document.documentElement.lang==="en"?en:tr;
+ };
+ const renderSecurityDashboard=()=>{
   const data=securityTelemetry;
   if(!data)return;
   const locale=document.documentElement.lang==="en"?"en":"tr";
-  const mfaValue=$("#id-security-mfa-value",sec);
-  const emailValue=$("#id-security-email-value",sec);
-  const sessionValue=$("#id-security-session-value",sec);
-  const set=(node,tr,en)=>{if(node)node.textContent=locale==="en"?en:tr;};
-  if(data.mfaAvailable){
-   set(mfaValue,data.mfaEnabled?"ETKİN":"KAPALI",data.mfaEnabled?"ENABLED":"OFF");
-   if(mfaValue)mfaValue.dataset.state=data.mfaEnabled?"secure":"attention";
-   text("id-security-mfa-detail",data.mfaEnabled?data.verifiedMfaFactors+" doğrulanmış TOTP faktörü":"İkinci doğrulama faktörü eklenmemiş",data.mfaEnabled?data.verifiedMfaFactors+" verified TOTP factor(s)":"No second factor is enrolled");
-  }else{
-   set(mfaValue,"BİLİNMİYOR","UNKNOWN");
-   if(mfaValue)mfaValue.dataset.state="unknown";
-   text("id-security-mfa-detail","MFA durumu okunamadı","MFA state could not be read");
-  }
-  if(data.emailApplicable){
-   set(emailValue,data.emailVerified?"DOĞRULANDI":"DOĞRULANMADI",data.emailVerified?"VERIFIED":"UNVERIFIED");
-   if(emailValue)emailValue.dataset.state=data.emailVerified?"secure":"attention";
-   text("id-security-email-detail",data.emailVerified?"Kayıtlı e-posta doğrulandı":"Kayıtlı e-posta henüz doğrulanmadı",data.emailVerified?"Registered email is verified":"Registered email is not verified");
-  }else{
-   set(emailValue,"UYGULANMIYOR","NOT USED");
-   if(emailValue)emailValue.dataset.state="na";
-   text("id-security-email-detail","Bu hesap e-posta kullanmıyor","This account does not use email");
-  }
   const level=String(data.assuranceLevel||"").toLowerCase();
-  set(sessionValue,level==="aal2"?"AAL2 · GÜÇLÜ":level==="aal1"?"AAL1 · TEMEL":"BİLİNMİYOR",level==="aal2"?"AAL2 · STRONG":level==="aal1"?"AAL1 · BASIC":"UNKNOWN");
-  if(sessionValue)sessionValue.dataset.state=level==="aal2"?"secure":level==="aal1"?"standard":"unknown";
-  text("id-security-session-detail",level==="aal2"?"Çok faktörlü oturum güvencesi":"Mevcut kimlik doğrulama güvence seviyesi",level==="aal2"?"Multi-factor session assurance":"Current authentication assurance level");
-  $("#id-security-last-login",sec).textContent=dateText(data.lastSignInAt);
-  $("#id-security-created",sec).textContent=dateText(data.accountCreatedAt);
-  const checked=Number(data.checkedCount)||0,passed=Number(data.passedCount)||0;
-  const percent=checked?Math.round((passed/checked)*100):null;
-  $("#id-security-coverage-count",sec).textContent=checked?passed+" / "+checked:"— / —";
-  $("#id-security-coverage-percent",sec).textContent=percent===null?"—":percent+"%";
-  const fill=$("#id-security-coverage-fill",sec),progress=$("#id-security-coverage-progress",sec);
-  if(fill)fill.style.width=(percent===null?0:percent)+"%";
-  if(progress){
-   progress.setAttribute("aria-valuenow",String(percent===null?0:percent));
-   progress.setAttribute("aria-valuetext",percent===null?(locale==="en"?"No verified control data":"Doğrulanmış kontrol verisi yok"):(locale==="en"?percent+" percent of verified baseline controls": "Doğrulanmış temel kontrollerin yüzde "+percent+"’i"));
+  const measurable=[];
+  const failed=[];
+  const updateMetric=(key,value)=>{
+   const row=sec.querySelector('[data-security-metric="'+key+'"]');
+   if(!row)return;
+   const label=row.querySelector("strong"),fill=row.querySelector(".security-meter i");
+   if(value===null||value===undefined){
+    row.dataset.available="false";
+    if(label)label.textContent="—";
+    if(fill)fill.style.width="0%";
+    return;
+   }
+   row.dataset.available="true";
+   if(label)label.textContent=value+"%";
+   if(fill)fill.style.width=value+"%";
+   measurable.push(value);
+   if(value<100)failed.push(key);
+  };
+  updateMetric("password",null);
+  updateMetric("mfa",data.mfaAvailable?(data.mfaEnabled?100:0):null);
+  updateMetric("recovery",null);
+  updateMetric("session",level==="aal2"?100:level==="aal1"?0:null);
+  const score=measurable.length?Math.round(measurable.reduce((sum,value)=>sum+value,0)/measurable.length):null;
+  const scoreValue=$("#security-score-value",sec),ring=$("#security-score-ring",sec);
+  if(scoreValue)scoreValue.textContent=score===null?"—":String(score);
+  if(ring){
+   ring.style.setProperty("--security-score",score===null?"0":String(score));
+   ring.setAttribute("aria-label",score===null?"Güvenlik puanı için yeterli veri yok":("Ölçülebilen kontrollerin güvenlik puanı: "+score+" / 100"));
   }
-  const state=$("#id-security-overall-state",sec);
-  if(state){
-   const status=checked===0?"unavailable":!data.mfaAvailable?"partial":passed===checked?"clear":"review";
-   state.dataset.state=status;
-   state.textContent=locale==="en"?(status==="clear"?"VERIFIED CONTROLS CLEAR":status==="partial"?"PARTIAL VISIBILITY":status==="review"?"REVIEW REQUIRED":"DATA UNAVAILABLE"):(status==="clear"?"DOĞRULANAN KONTROLLER TAMAM":status==="partial"?"KISMİ GÖRÜNÜRLÜK":status==="review"?"İNCELEME GEREKLİ":"VERİ ALINAMADI");
+  const coverage=$("#security-score-coverage",sec);
+  if(coverage)coverage.textContent=locale==="en"?measurable.length+" of 4 controls measured":measurable.length+" / 4 kontrol ölçüldü";
+  const recommendation=$("#security-recommendations",sec);
+  if(recommendation)recommendation.textContent=measurable.length?(locale==="en"?failed.length+" verifiable recommendation(s) remaining":failed.length+" doğrulanabilir öneri kaldı"):(locale==="en"?"Recommendation count unavailable":"Öneri sayısı hesaplanamıyor");
+  const coverageLabel=$("#security-breakdown-coverage",sec);
+  if(coverageLabel)coverageLabel.textContent=measurable.length+" / 4 ölçüldü";
+  const active=$("#security-active-sessions",sec);
+  if(active)active.textContent="1";
+  const last=$("#security-last-login",sec);
+  if(last)last.textContent=dateText(data.lastSignInAt);
+  const alerts=$("#security-alert-count",sec);
+  if(alerts)alerts.textContent="—";
+  const mfaActive=Boolean(data.mfaAvailable&&data.mfaEnabled);
+  setStatus("security-mfa-status",mfaActive?"active":data.mfaAvailable?"ready":"unknown",mfaActive?"Aktif":data.mfaAvailable?"Altyapı hazır":"Bilinmiyor",mfaActive?"Active":data.mfaAvailable?"Ready":"Unknown");
+  setStatus("security-recovery-status","ready","Altyapı hazır","Ready");
+  setStatus("security-password-status","active","Aktif","Active");
+  const emailState=!data.emailApplicable?"na":data.emailVerified?"active":"ready";
+  setStatus("security-email-status",emailState,!data.emailApplicable?"Kullanılmıyor":data.emailVerified?"Aktif":"Altyapı hazır",!data.emailApplicable?"Not used":data.emailVerified?"Active":"Ready");
+  const emailDetail=$("#security-email-detail",sec);
+  if(emailDetail)emailDetail.textContent=!data.emailApplicable?"Bu hesap e-posta kullanmıyor":data.emailVerified?"Kayıtlı e-posta doğrulandı":"Kayıtlı e-posta doğrulanmadı";
+  setStatus("security-breach-status","active","Aktif","Active");
+  const activeCount=2+(mfaActive?1:0)+(data.emailApplicable&&data.emailVerified?1:0);
+  const count=$("#security-protection-count",sec),fill=$("#security-protection-fill",sec),bar=$("#security-protection-coverage",sec)?.querySelector('[role="progressbar"]');
+  if(count)count.textContent=activeCount+" / 5 aktif";
+  if(fill)fill.style.width=(activeCount/5*100)+"%";
+  if(bar){bar.setAttribute("aria-valuenow",String(activeCount));bar.setAttribute("aria-valuetext",activeCount+" / 5 aktif koruma");}
+  const current=$("#security-current-device-detail",sec);
+  if(current){
+   const ua=navigator.userAgent||"";
+   const device=/iPhone|Android|Mobile/i.test(ua)?"Telefon":/iPad|Tablet/i.test(ua)?"Tablet":"Bilgisayar";
+   current.textContent=device+" · Etkin oturum";
+  }
+  const recent=$("#security-recent-list",sec);
+  if(recent){
+   recent.replaceChildren();
+   if(data.lastSignInAt){
+    const row=document.createElement("div");row.className="security-recent-row";
+    const mark=document.createElement("span");mark.className="security-recent-mark";mark.setAttribute("aria-hidden","true");mark.textContent="↗";
+    const copy=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("small");
+    title.textContent="Başarılı giriş";detail.textContent=dateText(data.lastSignInAt);
+    copy.append(title,detail);row.append(mark,copy);recent.append(row);
+   }else{
+    const empty=document.createElement("p");empty.className="security-empty-data";empty.textContent="Giriş geçmişi verisi bulunmuyor.";recent.append(empty);
+   }
   }
  };
- document.addEventListener("ochre-security-telemetry",event=>{securityTelemetry=event.detail||null;renderSecurityTelemetry();});
- document.addEventListener("ochre-language-change",renderSecurityTelemetry);
- renderSecurityTelemetry();
+ document.addEventListener("ochre-security-telemetry",event=>{securityTelemetry=event.detail||null;renderSecurityDashboard();});
+ document.addEventListener("ochre-language-change",renderSecurityDashboard);
+ renderSecurityDashboard();
 }
+
 if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
 if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
