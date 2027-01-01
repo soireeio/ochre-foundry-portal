@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
 <script type="module" src="../assets/ochre-id.js?v=20261231-profile-fix-2"></script>
-<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-redesign-1"></script>
+<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-redesign-2"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
-<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-1">
+<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-2">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -148,14 +148,14 @@
             <div class="security-breakdown-row" data-security-metric="session"><div><span>Oturum Güvenliği</span><strong>—</strong></div><div class="security-meter"><i></i></div></div>
           </div>
         </section>
+        <section class="security-dashboard-section" id="security-login-activity" data-security-unavailable hidden aria-labelledby="security-login-activity-title">
+          <div class="security-section-title"><h5 id="security-login-activity-title">Giriş etkinliği</h5><strong id="security-login-total">—</strong></div>
+          <div class="security-login-chart" id="security-login-chart" aria-label="Son 14 gün giriş etkinliği"></div>
+        </section>
         <section class="security-dashboard-section" id="security-protection-coverage" aria-labelledby="security-protection-title">
           <div class="security-section-title"><h5 id="security-protection-title">Koruma kapsamı</h5><strong id="security-protection-count">— / 5 aktif</strong></div>
           <div class="security-protection-track" role="progressbar" aria-label="Aktif koruma sayısı" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="security-protection-fill"></i></div>
           <div class="security-protection-list" id="security-protection-list"></div>
-        </section>
-        <section class="security-dashboard-section" id="security-login-activity" data-security-unavailable hidden aria-labelledby="security-login-activity-title">
-          <div class="security-section-title"><h5 id="security-login-activity-title">Giriş etkinliği</h5><strong id="security-login-total">—</strong></div>
-          <div class="security-login-chart" id="security-login-chart" aria-label="Son 14 gün giriş etkinliği"></div>
         </section>
         <section class="security-dashboard-section" id="security-device-distribution" data-security-unavailable hidden aria-labelledby="security-device-title">
           <div class="security-section-title"><h5 id="security-device-title">Cihaz dağılımı</h5></div>
@@ -163,7 +163,7 @@
           <div class="security-device-labels" id="security-device-labels"></div>
         </section>
         <section class="security-dashboard-section" aria-labelledby="security-small-metrics-title">
-          <div class="security-section-title"><h5 id="security-small-metrics-title">Hesap göstergeleri</h5></div>
+          <div class="security-section-title"><h5 id="security-small-metrics-title">Küçük Sayılar</h5></div>
           <div class="security-small-metrics">
             <div><strong id="security-password-age">—</strong><span>Parola Yaşı</span></div>
             <div><strong id="security-last-breach-scan">—</strong><span>Son İhlal Taraması</span></div>
@@ -174,6 +174,14 @@
         <section class="security-dashboard-section" id="security-alert-summary" data-security-unavailable hidden aria-labelledby="security-alert-title">
           <div class="security-section-title"><h5 id="security-alert-title">Uyarı özeti</h5></div>
           <div id="security-alert-list"></div>
+        </section>
+        <section class="security-dashboard-section" aria-labelledby="security-controls-title">
+          <div class="security-section-title"><h5 id="security-controls-title">Hesap Koruması</h5></div>
+          <div class="security-control-row" data-security-control="mfa"><span class="security-control-icon" aria-hidden="true">⌑</span><div><strong>İki Adımlı Doğrulama</strong><small>Kimlik doğrulama uygulaması</small></div><span class="security-status-pill" id="security-mfa-status" data-status="ready">Altyapı hazır</span><button type="button" class="security-action-pill" id="security-manage-mfa">Yönet</button></div>
+          <div class="security-control-row" data-security-control="recovery"><span class="security-control-icon" aria-hidden="true">◇</span><div><strong>Kurtarma Kodları</strong><small>Tek kullanımlık hesap kurtarma</small></div><span class="security-status-pill" id="security-recovery-status" data-status="ready">Altyapı hazır</span><button type="button" class="security-action-pill" id="security-manage-recovery">Yönet</button></div>
+          <div class="security-control-row" data-security-control="password"><span class="security-control-icon" aria-hidden="true">⌘</span><div><strong>Parola</strong><small>Güçlü parola politikası</small></div><span class="security-status-pill" id="security-password-status" data-status="active">Aktif</span><button type="button" class="security-action-pill" id="security-manage-password">Değiştir</button></div>
+          <div class="security-control-row" data-security-control="email"><span class="security-control-icon" aria-hidden="true">@</span><div><strong>E-posta Doğrulama</strong><small id="security-email-detail">Hesap e-posta durumu</small></div><span class="security-status-pill" id="security-email-status" data-status="planned">Kontrol ediliyor</span></div>
+          <div class="security-control-row" data-security-control="breach"><span class="security-control-icon" aria-hidden="true">◎</span><div><strong>İhlal Kontrolü</strong><small>Parola oluşturma ve değiştirme sırasında sunucu denetimi</small></div><span class="security-status-pill" id="security-breach-status" data-status="active">Aktif</span></div>
         </section>
         <section class="security-dashboard-section" aria-labelledby="security-sessions-title">
           <div class="security-section-title"><h5 id="security-sessions-title">Oturumlar</h5></div>
@@ -190,14 +198,6 @@
           <div class="security-section-title"><h5 id="security-connected-title">Bağlı Hesaplar</h5></div>
           <div class="security-control-row"><span class="security-control-icon" aria-hidden="true">S</span><div><strong>Steam</strong><small>Platform bağlantısı</small></div><span class="security-status-pill" data-status="planned">Planlanan</span></div>
           <div class="security-control-row"><span class="security-control-icon" aria-hidden="true">G</span><div><strong>Google Play</strong><small>Platform bağlantısı</small></div><span class="security-status-pill" data-status="planned">Planlanan</span></div>
-        </section>
-        <section class="security-dashboard-section" aria-labelledby="security-controls-title">
-          <div class="security-section-title"><h5 id="security-controls-title">Hesap Koruması</h5></div>
-          <div class="security-control-row" data-security-control="mfa"><span class="security-control-icon" aria-hidden="true">⌑</span><div><strong>İki Adımlı Doğrulama</strong><small>Kimlik doğrulama uygulaması</small></div><span class="security-status-pill" id="security-mfa-status" data-status="ready">Altyapı hazır</span><button type="button" class="security-action-pill" id="security-manage-mfa">Yönet</button></div>
-          <div class="security-control-row" data-security-control="recovery"><span class="security-control-icon" aria-hidden="true">◇</span><div><strong>Kurtarma Kodları</strong><small>Tek kullanımlık hesap kurtarma</small></div><span class="security-status-pill" id="security-recovery-status" data-status="ready">Altyapı hazır</span><button type="button" class="security-action-pill" id="security-manage-recovery">Yönet</button></div>
-          <div class="security-control-row" data-security-control="password"><span class="security-control-icon" aria-hidden="true">⌘</span><div><strong>Parola</strong><small>Güçlü parola politikası</small></div><span class="security-status-pill" id="security-password-status" data-status="active">Aktif</span><button type="button" class="security-action-pill" id="security-manage-password">Değiştir</button></div>
-          <div class="security-control-row" data-security-control="email"><span class="security-control-icon" aria-hidden="true">@</span><div><strong>E-posta Doğrulama</strong><small id="security-email-detail">Hesap e-posta durumu</small></div><span class="security-status-pill" id="security-email-status" data-status="planned">Kontrol ediliyor</span></div>
-          <div class="security-control-row" data-security-control="breach"><span class="security-control-icon" aria-hidden="true">◎</span><div><strong>İhlal Kontrolü</strong><small>Parola oluşturma ve değiştirme sırasında sunucu denetimi</small></div><span class="security-status-pill" id="security-breach-status" data-status="active">Aktif</span></div>
         </section>
         <div class="security-danger-zone" aria-label="Tehlikeli hesap işlemleri">
           <div class="security-danger-row"><div><strong>Hesabı Dondur</strong><small>Bu işlem henüz kullanıma açık değil.</small></div><span class="security-status-pill" data-status="planned">Planlanan</span></div>
