@@ -411,16 +411,16 @@ if(savesList&&cloudSec){
 if(friendList&&friendSec){
  const oldHeading=friendSec.querySelector(".section-heading");
  oldHeading?.remove();
- const friendsHeader=make("header","id-friends-header");
- const friendsTitle=make("h2","id-friends-title","Arkadaşlar");
+ const friendsHeader=make("header","id-friends-header");friendsHeader.id="id-friends-header";
+ const friendsTitle=make("h2","id-friends-title","Arkadaşlar");friendsTitle.id="id-friends-title";
  friendsTitle.dataset.tr="Arkadaşlar";friendsTitle.dataset.en="Friends";
- const friendsCount=make("span","id-friends-count","0 arkadaş");
+ const friendsCount=make("span","id-friends-count","0 arkadaş");friendsCount.id="id-friends-count";
  friendsCount.dataset.tr="0 arkadaş";friendsCount.dataset.en="0 friends";
  friendsHeader.append(friendsTitle,friendsCount);
- const friendsIntro=make("p","id-friends-intro","Ochre ID ile arkadaşlarını bul.");
+ const friendsIntro=make("p","id-friends-intro","Ochre ID ile arkadaşlarını bul.");friendsIntro.id="id-friends-intro";
  friendsIntro.dataset.tr="Ochre ID ile arkadaşlarını bul.";
  friendsIntro.dataset.en="Find your friends with Ochre ID.";
- const friendsTabs=make("nav","id-friends-tabs");
+ const friendsTabs=make("nav","id-friends-tabs");friendsTabs.id="id-friends-tabs";
  friendsTabs.setAttribute("aria-label","Arkadaş görünümü");
  friendsTabs.setAttribute("role","tablist");
  const friendViews=[
@@ -435,10 +435,10 @@ if(friendList&&friendSec){
   button.setAttribute("role","tab");button.setAttribute("aria-pressed",String(index===0));
   friendTabButtons.set(key,button);friendsTabs.append(button);
  });
- const friendsViewEmpty=make("div","id-friends-view-empty");
+ const friendsViewEmpty=make("div","id-friends-view-empty");friendsViewEmpty.id="id-friends-view-empty";
  friendsViewEmpty.hidden=true;
- const friendsViewTitle=make("strong","id-friends-view-title","");
- const friendsViewCopy=make("p","id-friends-view-copy","");
+ const friendsViewTitle=make("strong","id-friends-view-title","");friendsViewTitle.id="id-friends-view-title";
+ const friendsViewCopy=make("p","id-friends-view-copy","");friendsViewCopy.id="id-friends-view-copy";
  friendsViewEmpty.append(friendsViewTitle,friendsViewCopy);
  friendSec.prepend(friendsHeader,friendsIntro,friendsTabs);
  friendList.before(friendsViewEmpty);
