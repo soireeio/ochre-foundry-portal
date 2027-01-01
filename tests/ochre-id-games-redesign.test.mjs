@@ -14,9 +14,10 @@ test("Games tab follows the approved section order and contains one heading",asy
 });
 test("Featured and library cards use truthful Kokvara data and clear concept placeholders",async()=>{
  const html=await read("site/account/index.html"),games=html.slice(html.indexOf('id="games-section"'),html.indexOf('id="connections-section"'));
- for(const value of ["KOKVARA OATH","Göktürk destanı","Geliştirme Aşamasında","PC · Android","Yeni oyun yakında","Ekran görüntüsü değil"])assert.ok(games.includes(value));
+ for(const value of ["KOKVARA OATH","Göktürk destanı","Geliştirme Aşamasında","PC · Android","Yeni oyun yakında","Konsept görseller, oyun içi görüntü değil."])assert.ok(games.includes(value));
+ assert.match(games,/id-library-cover-art/);assert.match(games,/id-library-wordmark/);assert.doesNotMatch(games,/id-library-cover-mark|>KO</);assert.doesNotMatch(games,/id-game-card-actions|figcaption|Konsept görsel</);
  assert.equal((games.match(/class="id-screenshot-art/g)||[]).length,3);
- assert.match(games,/konsept yer tutuculardır/);
+ assert.match(games,/Konsept görseller, oyun içi görüntü değil\./);assert.doesNotMatch(games,/figcaption|Konsept görsel</);
 });
 test("Library metrics are unboxed and arranged as two rows of four",async()=>{
  const html=await read("site/account/index.html"),css=await read("site/assets/ochre-id-aaa.css"),games=html.slice(html.indexOf('id="games-section"'),html.indexOf('id="connections-section"'));
@@ -36,7 +37,7 @@ test("Game information, gallery and roadmap have the required facts and honest s
 test("Social, cloud and activity views read existing account sources",async()=>{
  const html=await read("site/account/index.html"),js=await read("site/assets/ochre-id-redesign.js"),games=html.slice(html.indexOf('id="games-section"'),html.indexOf('id="connections-section"'));
  for(const value of ["id-social-avatar-rail","Arkadaşlarını davet et","Bulut kayıtları oyun çıkışında aktif olacak","id-event-list"])assert.ok(games.includes(value));
- assert.match(js,/friendRows\(\)/);assert.match(js,/saveRows\(\)/);assert.match(js,/rows\(\)/);assert.match(js,/Henüz oyun etkinliği yok\./);
+ assert.match(js,/friendRows\(\)/);assert.match(js,/saveRows\(\)/);assert.match(js,/rows\(\)/);assert.match(js,/id-social-avatar-empty/);assert.match(js,/id-social-avatar-invite/);assert.match(js,/Henüz oyun etkinliği yok\./);
 });
 test("Games CSS is scoped and supports mobile overflow containment and horizontal gallery scrolling",async()=>{
  const css=await read("site/assets/ochre-id-aaa.css"),start=css.lastIndexOf("/* 2027-01-01 Games tab rebuild"),games=css.slice(start);
@@ -49,6 +50,6 @@ test("Search and platform filters remain wired without observing self-generated 
 });
 test("Cache busting changes only the account presentation assets while other tab sections remain",async()=>{
  const html=await read("site/account/index.html");
- assert.match(html,/ochre-id-redesign\.js\?v=20270101-games-rebuild-1/);assert.match(html,/ochre-id-aaa\.css\?v=20270101-games-rebuild-2/);
+ assert.match(html,/ochre-id-redesign\.js\?v=20270101-games-final-3/);assert.match(html,/ochre-id-aaa\.css\?v=20270101-games-final-3/);
  assert.match(html,/id="security-section"/);assert.match(html,/id="friends-section"/);assert.match(html,/id="cloud-section"/);
 });

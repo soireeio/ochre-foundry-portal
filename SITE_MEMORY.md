@@ -1372,3 +1372,12 @@ Updated: 2026-12-29
 
 - Son uygulama commit'i c91d110564527a2ef266a0db800d779dbbf863cd için Chromium QA tekrarlandı: 390px taşma yok; tam metrik etiketleri kırpılmıyor; BROWSER_ERRORS=[]; Games ölçümleri ve 1440px masaüstü kontrolü geçti. Browser QA tüm beş desktop/mobile sekme geçişini de geçti.
 - Son test güncellemesi, yalnızca AAA CSS cache anahtarı yenilendiği için JS ve redesign CSS'in önceki cache anahtarlarını koruduğunu test beklentisine yansıtır. Games'e özel testler yeşil; tam depo paketi halen eski profil/güvenlik/başlık testleri nedeniyle kırmızı.
+
+
+## 2027-01-01 — Oyunlar sekmesi son cila
+- Yalnızca Oyunlar sekmesinin ölçüleri ve boşlukları sıkılaştırıldı; bölüm sırası ve içerik yapısı korundu. Kütüphane kartından yinelenen İstek Listesi/Detaylar eylemleri kaldırıldı; ikinci yuva 4:3 kapak yüksekliğine sabitlendi.
+- Kütüphane kapağı KO harfleri yerine Öne Çıkan kapakla aynı dağ silüeti ve KOKVARA OATH kelime işaretini kullanıyor. İstatistik etiketi Görüntü oldu; tüm metrik etiketleri tek satır.
+- Ekran görüntüsü şeridindeki konsept rozetleri ve figcaption tekrarları kaldırıldı; tek satır açıklama: “Konsept görseller, oyun içi görüntü değil.”
+- Arkadaş şeridi gerçek arkadaş avatarlarını en fazla üç öğe olarak gösteriyor; kalan yuvalar boş dairelerle tamamlanıyor ve dördüncü daire davet eylemi. Açıklama ve davet hapı korunuyor. Bulut notu tek satır, depolama çubuğu 6px.
+- Oyunlar paneli yatay iç boşluğu 20px, üst bar düğmeleri 40px ve oyunlar alt boşluğu 110px olarak ayarlandı. Diğer sekmelerin görsel stilleri değiştirilmedi.
+- main değişmedi; production deploy ve Actions workflow başlatılmadı. Özellik dalı preview ve 390px Chromium görsel doğrulaması ayrıca kontrol edilecek.

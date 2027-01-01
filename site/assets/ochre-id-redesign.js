@@ -314,13 +314,21 @@ if(gameSec&&gameList){
  }
  function syncSocial(){
   const avatarRail=$("#id-social-avatar-rail",gameSec),friends=friendRows();
-  if(avatarRail){avatarRail.replaceChildren();friends.slice(0,12).forEach(row=>{
-   const source=row.querySelector(".friend-avatar"),avatar=make("span","id-social-avatar");
-   const img=source?.querySelector("img");
-   if(img)avatar.append(img.cloneNode(true));else avatar.textContent=(row.querySelector("strong")?.textContent?.trim()||"O").slice(0,1).toUpperCase();
-   avatar.title=row.querySelector("strong")?.textContent?.trim()||"Arkadaş";avatarRail.append(avatar);
-  });}
-  const empty=$("#id-social-friends-empty",gameSec);if(empty)empty.hidden=friends.length>0;
+  if(avatarRail){
+   avatarRail.replaceChildren();
+   friends.slice(0,3).forEach(row=>{
+    const source=row.querySelector(".friend-avatar"),avatar=make("span","id-social-avatar");
+    const img=source?.querySelector("img");
+    if(img)avatar.append(img.cloneNode(true));else avatar.textContent=(row.querySelector("strong")?.textContent?.trim()||"O").slice(0,1).toUpperCase();
+    avatar.title=row.querySelector("strong")?.textContent?.trim()||"Arkadaş";avatarRail.append(avatar);
+   });
+   while(avatarRail.children.length<3){const placeholder=make("span","id-social-avatar id-social-avatar-empty");placeholder.setAttribute("aria-hidden","true");avatarRail.append(placeholder);}
+   const inviteAvatar=make("button","id-social-avatar id-social-avatar-invite","＋");
+   inviteAvatar.type="button";inviteAvatar.setAttribute("aria-label","Arkadaşlarını davet et");
+   inviteAvatar.addEventListener("click",()=>buttons.get("friends")?.click());avatarRail.append(inviteAvatar);
+  }
+  const empty=$("#id-social-friends-empty",gameSec);
+  if(empty){empty.hidden=false;empty.textContent=friends.length?"Arkadaşların burada listelenir.":"Arkadaşların burada görünecek.";}
   if(statFriends)statFriends.textContent=String(friends.length);
   const saves=saveRows();if(statCloud)statCloud.textContent=String(saves.length);
   const cloudStatus=$("#id-social-cloud-status",gameSec);if(cloudStatus)cloudStatus.textContent=saves.length?saves.length+" bulut kaydı":"Henüz bulut kaydı yok.";
