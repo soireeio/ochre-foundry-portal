@@ -371,28 +371,27 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
 
   function renderFriends(rows, profiles, userId) {
     const list = $("#friends-list");
+    const requests = $("#friends-requests-list");
+    if (!list || !requests) return;
     list.replaceChildren();
-    if (!rows.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty-state id-friends-empty";
-      const mark = document.createElement("span");
-      mark.className = "id-friends-empty-mark";
-      mark.setAttribute("aria-hidden", "true");
-      mark.textContent = "♧";
-      const copyBlock = document.createElement("div");
-      copyBlock.className = "id-friends-empty-copy";
-      const title = document.createElement("strong");
-      title.textContent = copy("Henüz arkadaş bağlantısı yok", "No player connections yet");
-      const detail = document.createElement("p");
-      detail.textContent = copy("Gelen ve giden arkadaş isteklerin ile kabul ettiğin bağlantılar burada listelenecek.", "Incoming and outgoing requests, along with accepted connections, will appear here.");
-      copyBlock.append(title, detail);
-      empty.append(mark, copyBlock);
-      list.append(empty);
-      return;
-    }
+    requests.replaceChildren();
     const byId = new Map(profiles.map((profile) => [profile.user_id, profile]));
-    rows.forEach((relation) => {
-      const incoming = relation.addressee_id === userId && relation.status === "pending";
+    const incoming = rows.filter((row) => row.status === "pending" && row.addressee_id === userId);
+    const accepted = rows.filter((row) => row.status === "accepted");
+    const pending = rows.filter((row) => row.status === "pending");
+    const count = (selector, value) => { const node = $(selector); if (node) node.textContent = String(value); };
+    count("#friends-request-count", incoming.length);
+    count("#friends-accepted-count", accepted.length);
+    count("#friends-stat-friends", accepted.length);
+    count("#friends-stat-requests", pending.length);
+    count("#friends-stat-invites", 0);
+    const headingCount = $("#friends-panel .id-friends-count");
+    if (headingCount) headingCount.textContent = accepted.length + (locale === "en" ? (accepted.length === 1 ? " friend" : " friends") : " arkadaş");
+    const acceptedEmpty = $("#friends-accepted-empty");
+    const avatarEmpty = $(".friends-empty-avatars");
+    if (acceptedEmpty) acceptedEmpty.hidden = accepted.length > 0;
+    if (avatarEmpty) avatarEmpty.hidden = accepted.length > 0;
+    const appendFriendRow = (target, relation, isIncoming) => {
       const otherId = relation.requester_id === userId ? relation.addressee_id : relation.requester_id;
       const profile = byId.get(otherId);
       const row = document.createElement("article");
@@ -404,26 +403,19 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       const id = document.createElement("small");
       id.textContent = profile?.player_id || "OCH-";
       identity.append(name, id);
-      const state = document.createElement("span");
-      state.className = "friend-state";
-      state.textContent = relation.status === "accepted"
-        ? copy("ARKADAŞ", "FRIEND")
-        : incoming ? copy("GELEN İSTEK", "INCOMING REQUEST")
-          : relation.status === "declined" ? copy("REDDEDİLDİ", "DECLINED")
-            : copy("İSTEK GÖNDERİLDİ", "REQUEST SENT");
       const actions = document.createElement("div");
       actions.className = "friend-actions";
-      if (incoming) {
-        actions.append(
-          makeActionButton("accept", relation.id, copy("Kabul et", "Accept")),
-          makeActionButton("decline", relation.id, copy("Reddet", "Decline"))
-        );
-      } else if (relation.status === "accepted") {
-        actions.append(makeActionButton("remove", relation.id, copy("Kaldır", "Remove")));
-      }
-      row.append(identity, state, actions);
-      list.append(row);
-    });
+      if (isIncoming) actions.append(makeActionButton("accept", relation.id, copy("Kabul et", "Accept")), makeActionButton("decline", relation.id, copy("Reddet", "Decline")));
+      else actions.append(makeActionButton("remove", relation.id, copy("Kaldır", "Remove")));
+      row.append(identity, actions);
+      target.append(row);
+    };
+    if (incoming.length) incoming.forEach((relation) => appendFriendRow(requests, relation, true));
+    else requests.append(Object.assign(document.createElement("p"), { className: "friends-inline-empty", textContent: copy("Bekleyen istek yok.", "No pending requests.") }));
+    if (accepted.length) accepted.forEach((relation) => appendFriendRow(list, relation, false));
+    const loading = $("#friends-section .friends-loading");
+    if (loading) loading.remove();
+    document.dispatchEvent(new CustomEvent("ochre-friends-rendered", { detail: { friends: accepted.length, requests: pending.length } }));
   }
 
   function makeActionButton(action, id, label) {
@@ -558,9 +550,11 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     if (passportAvatar && !passportAvatar.classList.contains("id-avatar-button")) passportAvatar.textContent = initialsFor(passportName) || "O";
     document.dispatchEvent(new CustomEvent("ochre-profile-loaded"));
 
+    const friendsLoadingFallback = window.setTimeout(() => renderFriends([], [], user.id), 4000);
     void loadFriendsData(client, user.id, 8000)
       .then(({ rows, profiles }) => renderFriends(rows, profiles, user.id))
-      .catch(() => renderFriends([], [], user.id));
+      .catch(() => renderFriends([], [], user.id))
+      .finally(() => window.clearTimeout(friendsLoadingFallback));
 
     const [gamesResult, savesResult, entitlementsResult, sessionsResult, catalogueResult, unlocksResult, statsResult, platformAccountsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
@@ -1206,7 +1200,7 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     }
   });
 
-  $("#friends-list").addEventListener("click", async (event) => {
+  $("#friends-section").addEventListener("click", async (event) => {
     const button = event.target.closest("[data-friend-action]");
     if (!button || !currentUser) return;
     const action = button.dataset.friendAction;
@@ -1224,6 +1218,33 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       return;
     }
     await refreshPassport();
+  });
+
+  $("#friends-section").addEventListener("click", (event) => {
+    const segment = event.target.closest("[data-friends-segment]");
+    if (segment) {
+      $("#friends-section").querySelectorAll("[data-friends-segment]").forEach((button) => {
+        const active = button === segment;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      const targets = { all: "#friends-add-form", messages: ".friends-messages", requests: ".friends-requests", invite: ".friends-invite-row" };
+      $(targets[segment.dataset.friendsSegment], $("#friends-section"))?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    if (event.target.closest("[data-open-message-sheet]")) {
+      const sheet = $("#friends-message-sheet");
+      if (sheet) { sheet.hidden = false; document.body.classList.add("friends-sheet-open"); }
+    }
+    if (event.target.closest("[data-close-message-sheet]")) {
+      const sheet = $("#friends-message-sheet");
+      if (sheet) { sheet.hidden = true; document.body.classList.remove("friends-sheet-open"); }
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      const sheet = $("#friends-message-sheet");
+      if (sheet && !sheet.hidden) { sheet.hidden = true; document.body.classList.remove("friends-sheet-open"); }
+    }
   });
 
   $("#sign-out").addEventListener("click", async () => {
