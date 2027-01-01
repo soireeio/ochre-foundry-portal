@@ -1418,3 +1418,9 @@ Updated: 2026-12-29
 - İlk görsel QA ekran görüntüsünde etiketlerin dört noktaya dengeli dağıldığı ve İstek Listesi/Detaylar düğmelerinin tam genişlikte sol/sağ hizalandığı görüldü. Yeni iki satırlı eylem yerleşimi sonrasında mobil alt boşluk ölçümü 109px çıktı; 1px düzeltme ile hedef 110px'e geri alındı. Tarayıcı QA yeniden çalıştırılıyor.
 
 - QA beklentileri, yeni kart düzeninin dört etiketi satır boyunca dağıttığını ve İstek Listesi/Detaylar düğmelerinin eşit genişlikte sol/sağ sütunlara oturduğunu ölçüyor. Alt boşluk kontrolü Chromium'un 1px yuvarlama farkını tolere edecek şekilde 109–110px aralığına alındı; mevcut 134px CSS dolgusu korundu.
+
+## 2027-01-01 — Arkadaşlar sekmesi
+- Yalnızca Arkadaşlar paneli yeniden düzenlendi: eski 07 / OCHRE SOCIAL başlığı ve AKTİF ŞİMDİ bloğu kaldırıldı; 24px başlık, arkadaş sayısı hapı, açıklama ve Tümü/Mesajlar/İstekler/Davet Et segmentleri eklendi.
+- Palet yalnızca #friends-panel kapsamında #101014, #18181C, #D9A441, #EDEDEF ve #96969E olarak sınırlandı; yatay boşluk 20px ve tipografi system-ui sans-serif.
+- Tümü ve İstekler mevcut arkadaş kayıtlarını filtreler. Mesajlar ve davet görünümü, ilgili servis işlevleri henüz mevcut olmadığından açık ve doğru durum mesajları gösterir; sahte mesaj veya davet verisi üretilmez.
+- Diğer sekmelerin HTML/CSS davranışları değiştirilmedi; yalnızca Arkadaşlar panelini oluşturan redesign JS bloğu ve onun cache anahtarı güncellendi.
