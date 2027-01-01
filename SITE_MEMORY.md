@@ -1282,3 +1282,5 @@ Updated: 2026-12-29
 - Browser QA was updated to target the current profile metric DOM. Added stable IDs for the Games/Achievements/Playtime values so QA and future integrations do not depend on fragile nth-child selectors. The account HTML cache key was bumped again. Latest visual/mobile QA is still pending.
 
 - Browser QA additionally needed to wait for the real account-startup completion event before forcing its signed-in fixture; otherwise the asynchronous signed-out initialization could overwrite the test state and make the profile panel appear hidden. The QA fixture now waits for of-account-ready before simulating an authenticated session.
+
+- The browser QA fixture now waits for auth initialization, and its profile-stat selectors were aligned with the actual dynamically generated profile markup. Latest run confirmed profile active, avatar SVG rendered, player ID row retained, unavailable stats shown as em dashes, and zero browser runtime errors; the next assertion exposed one remaining stale selector for the profile statistics container.
