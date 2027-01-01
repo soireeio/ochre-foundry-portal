@@ -280,75 +280,53 @@ $("#id-game-modal-action",gameModal).addEventListener("click",()=>{
  window.setTimeout(()=>target?.classList.remove("is-highlighted"),1400);
 });
 if(gameSec&&gameList){
- const search=make("label","id-game-search");
- const searchTitle=make("span","","OYUN ARA");
- searchTitle.dataset.tr="OYUN ARA";searchTitle.dataset.en="SEARCH GAMES";
- gameSearchInput=make("input");gameSearchInput.type="search";gameSearchInput.id="id-game-search-input";
- gameSearchInput.autocomplete="off";gameSearchInput.placeholder=document.documentElement.lang==="en"?"Search your library":"Kütüphanende ara";
- gameSearchInput.setAttribute("aria-label","Oyun ara");
- search.append(searchTitle,gameSearchInput);
- const shelf=make("section","id-recent-shelf");
- const shelfHead=make("div","id-recent-heading");
- const shelfTitle=make("h3","","SON OYNANAN");
- shelfTitle.dataset.tr="SON OYNANAN";shelfTitle.dataset.en="RECENTLY PLAYED";
- const shelfMeta=make("span","id-recent-count","—");
- const track=make("div","id-recent-track");
- shelfHead.append(shelfTitle,shelfMeta);shelf.append(shelfHead,track);
- gameSec.insertBefore(search,gameList);gameSec.insertBefore(shelf,gameList);
- function applyGameFilter(){
-  const query=gameSearchInput?.value?.trim().toLocaleLowerCase()||"";
+ const search=$("#id-game-search-input",gameSec),track=$("#id-recent-track",gameSec);
+ const count=$("#id-games-count",gameSec),statCount=$("#id-games-stat-count",gameSec),statTime=$("#id-games-stat-time",gameSec),statAchievements=$("#id-games-stat-achievements",gameSec),statLast=$("#id-games-stat-last",gameSec);
+ const achievementList=$("#achievements-list",games);
+ const rows=()=>Array.from(activityList?.querySelectorAll(".activity-row")||[]);
+ function syncGamesView(){
   const cards=Array.from(gameList.querySelectorAll(".game-card"));
-  let visible=0;
+  count.textContent=cards.length+" oyun";statCount.textContent=String(cards.length);
+  const totalTime=$("#stat-playtime",document),achievementValue=$("#stat-achievements",document);
+  statTime.textContent=totalTime?.dataset.available==="true"?totalTime.textContent:"—";
+  const earned=achievementValue?.dataset.available==="true"?Number(achievementValue.textContent):null;
+  const total=achievementList?.querySelectorAll(".achievement-row").length||4;
+  statAchievements.textContent=earned===null?"—":String(earned);
+  const sessionRows=rows();statLast.textContent=sessionRows[0]?.querySelector("span")?.textContent?.split(" · ").pop()||"—";
   cards.forEach(card=>{
-   if(!card.querySelector(".id-game-open")){
-    const open=make("button","id-game-open",document.documentElement.lang==="en"?"DETAILS":"DETAYLAR");
-    open.type="button";open.addEventListener("click",()=>openGameModal(card));card.append(open);
-   }
-   const cover=card.querySelector(".id-game-cover");
-   if(!cover){const visual=make("span","id-game-cover");visual.setAttribute("aria-hidden","true");card.prepend(visual);}
-   const show=!query||card.textContent.toLocaleLowerCase().includes(query);
-   card.hidden=!show;if(show)visible++;
+   const title=card.querySelector("h4")?.textContent?.trim()||"Oyun",platform=card.querySelector("p")?.textContent?.trim()||"—";
+   const activity=sessionRows.find(row=>row.querySelector("strong")?.textContent?.trim()===title);
+   const duration=activity?.querySelector("small")?.textContent?.trim()||"—";
+   if(!card.querySelector(".id-game-cover")){const cover=make("span","id-game-cover");cover.setAttribute("aria-hidden","true");card.prepend(cover);}
+   let meta=card.querySelector(".id-game-meta");if(!meta){meta=make("span","id-game-meta");card.append(meta);}meta.textContent=platform+" · "+duration;
+   Array.from(card.querySelectorAll("p")).slice(1).forEach(p=>p.hidden=true);
+   const badge=card.querySelector(".game-state");if(badge){badge.textContent="Geliştirme Aşamasında";badge.classList.add("id-game-status");}
+   if(!card.querySelector(".id-game-open")){const open=make("button","id-game-open","Detaylar");open.type="button";open.addEventListener("click",()=>openGameModal(card));card.append(open);}
   });
-  let empty=gameSec.querySelector(".id-game-no-results");
-  if(!empty){empty=make("p","id-game-no-results","Aramana uygun oyun bulunamadı.");empty.dataset.tr="Aramana uygun oyun bulunamadı.";empty.dataset.en="No games match your search.";gameSec.insertBefore(empty,gameList);}
-  empty.hidden=!query||visible>0;
-  shelfMeta.textContent=String(track.querySelectorAll(".id-recent-card").length);
+  const query=search.value.trim().toLocaleLowerCase();let visible=0;
+  cards.forEach(card=>{const show=!query||card.textContent.toLocaleLowerCase().includes(query);card.hidden=!show;if(show)visible++;});
+  let noResults=$("#id-game-no-results",gameSec);if(!noResults){noResults=make("p","id-game-no-results","Aramana uygun oyun bulunamadı.");gameList.after(noResults);}noResults.hidden=!query||visible>0;
+  const progress=$("#.id-achievements-progress",gameSec),fill=$("#id-achievements-progress-fill",gameSec),achCount=$("#id-achievements-count",gameSec);
+  if(achCount){const value=earned===null?0:earned,maximum=total||4;achCount.textContent=(earned===null?"—":String(value))+"/"+maximum;if(progress){progress.setAttribute("aria-valuemax",String(maximum));progress.setAttribute("aria-valuenow",String(value));}if(fill)fill.style.width=(maximum?Math.min(100,value/maximum*100):0)+"%";}
  }
  function syncRecentShelf(){
-  const rows=Array.from(activityList?.querySelectorAll(".activity-row")||[]);
-  const seen=new Set(),recent=[];
-  rows.forEach(row=>{
-   const title=row.querySelector("strong")?.textContent?.trim()||"";
-   if(title&&!seen.has(title)){seen.add(title);recent.push(row);}
-  });
-  track.replaceChildren();
-  if(!recent.length){
-   const empty=make("p","id-recent-empty","Oyun oturumu kaydedildiğinde son oynadıkların burada görünecek.");
-   empty.dataset.tr="Oyun oturumu kaydedildiğinde son oynadıkların burada görünecek.";
-   empty.dataset.en="Your recently played games will appear here when a session is recorded.";
-   track.append(empty);
-  }else{
-   recent.slice(0,6).forEach(row=>{
-    const title=row.querySelector("strong")?.textContent?.trim()||"";
-    const meta=row.querySelector("span")?.textContent?.trim()||"—";
-    const duration=row.querySelector("small")?.textContent?.trim()||"—";
-    const card=make("button","id-recent-card");card.type="button";
-    const visual=make("span","id-recent-cover");visual.setAttribute("aria-hidden","true");
-    const copy=make("span","id-recent-copy"),name=make("strong","",title),detail=make("span","",meta),time=make("small","",duration);
-    copy.append(name,detail,time);card.append(visual,copy);
-    card.addEventListener("click",()=>{
-     const target=Array.from(gameList.querySelectorAll(".game-card")).find(item=>item.querySelector("h4")?.textContent?.trim()===title);
-     if(target)openGameModal(target);
-    });
-    track.append(card);
-   });
-  }
-  shelfMeta.textContent=String(recent.length);
+  const recent=rows();track.replaceChildren();
+  if(!recent.length){track.append(make("p","id-recent-empty","Henüz oturum kaydedilmedi."));return;}
+  const row=recent[0],title=row.querySelector("strong")?.textContent?.trim()||"Oyun";
+  const game=Array.from(gameList.querySelectorAll(".game-card")).find(card=>card.querySelector("h4")?.textContent?.trim()===title);
+  const cover=make("div","id-recent-cover");cover.setAttribute("aria-hidden","true");
+  const name=make("strong","id-recent-name",title),status=make("span","id-recent-status",game?.querySelector(".game-state")?.textContent?.trim()||"Geliştirme Aşamasında");
+  const platform=make("span","id-recent-platform",row.querySelector("span")?.textContent?.split(" · ")[0]||"—");
+  const details=make("button","id-recent-details","Detaylar");details.type="button";details.addEventListener("click",()=>game&&openGameModal(game));
+  const copy=make("div","id-recent-copy");copy.append(name,status);const footer=make("div","id-recent-footer");footer.append(platform,details);
+  const feature=make("article","id-recent-feature");feature.append(cover,copy,footer);track.append(feature);
  }
- gameSearchInput.addEventListener("input",applyGameFilter);
- new MutationObserver(applyGameFilter).observe(gameList,{childList:true,subtree:true});
- if(activityList)new MutationObserver(syncRecentShelf).observe(activityList,{childList:true,subtree:true});
- applyGameFilter();syncRecentShelf();
+ search.addEventListener("input",syncGamesView);
+ new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(gameList,{childList:true,subtree:true});
+ if(activityList)new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(activityList,{childList:true,subtree:true});
+ if(achievementList)new MutationObserver(syncGamesView).observe(achievementList,{childList:true,subtree:true});
+ ["stat-playtime","stat-achievements"].forEach(id=>{const node=$("#"+id,document);if(node)new MutationObserver(syncGamesView).observe(node,{childList:true,subtree:true,characterData:true,attributes:true});});
+ syncGamesView();syncRecentShelf();
 }
 if(savesList&&cloudSec){
  const overview=make("section","id-storage-overview");
