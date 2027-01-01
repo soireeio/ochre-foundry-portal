@@ -48,7 +48,7 @@ const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading"
 });
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
-const gamesPanelHeading=games.querySelector(".id-panel-heading");if(gamesPanelHeading)gamesPanelHeading.remove();games.setAttribute("aria-labelledby","id-games-heading-title");
+games.querySelector(".id-panel-heading")?.remove();games.setAttribute("aria-labelledby","id-games-heading-title");
 const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
 if(identity)profile.append(identity);if(stats){stats.hidden=true;stats.classList.add("id-profile-data-source");}if(profileForm)profile.append(profileForm);
 if(sec){
