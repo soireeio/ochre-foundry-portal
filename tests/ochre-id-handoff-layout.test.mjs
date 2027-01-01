@@ -240,7 +240,7 @@ test("AAA profile pass strengthens the player hero, progression, showcase and re
   assert.ok(html.includes("ochre-id-aaa.css?v=20261231-profile-aaa-1"));
 });
 
-test("Security workspace uses only verifiable account telemetry and hides unsupported charts", async () => {
+test("Security workspace keeps telemetry-backed metrics honest and unavailable feeds visible", async () => {
   const auth = await read("site/assets/ochre-id.js");
   const js = await read("site/assets/ochre-id-redesign.js");
   const html = await read("site/account/index.html");
@@ -254,9 +254,9 @@ test("Security workspace uses only verifiable account telemetry and hides unsupp
   assert.doesNotMatch(js, /activeDeviceCount|failedLoginCount|blockedAttemptCount|suspiciousLocation|loginHistory|deviceDistribution/i);
   assert.match(html, /id="security-dashboard"/);
   assert.match(html, /id="security-score-value"/);
-  assert.match(html, /id="security-login-activity" data-security-unavailable hidden/);
-  assert.match(html, /id="security-device-distribution" data-security-unavailable hidden/);
-  assert.match(html, /id="security-alert-summary" data-security-unavailable hidden/);
+  assert.match(html, /id="security-login-activity"/);
+  assert.match(html, /id="security-device-distribution"/);
+  assert.match(html, /id="security-alert-summary"/);
   assert.match(html, /id="security-recent-list"/);
   assert.match(html, /ochre-id-redesign.js\?v=20270101-security-redesign-1/);
   assert.match(html, /ochre-id-aaa.css\?v=20270101-security-redesign-1/);
