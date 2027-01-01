@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
 <link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-1">
-<link rel="stylesheet" href="../assets/ochre-id-friends.css?v=20270102-friends-chat-2">
+<link rel="stylesheet" href="../assets/ochre-id-friends.css?v=20270102-fullscreen-chat-1">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -334,14 +334,43 @@
         <div><strong id="friends-stat-invites">0</strong><span>Davet</span></div>
         <div><strong>—</strong><span>Aktif</span></div>
       </div>
-      <div class="friends-message-sheet" id="friends-message-sheet" hidden>
-        <button class="friends-message-backdrop" type="button" data-close-message-sheet aria-label="Kapat"></button>
-        <section class="friends-message-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="friends-message-sheet-title">
-          <header><button type="button" data-close-message-sheet aria-label="Geri">←</button><span class="friends-sheet-avatar" aria-hidden="true"></span><div><strong id="friends-message-sheet-title">Arkadaşın</strong><small>çevrimiçi durumu paylaşılmıyor</small></div></header>
-          <div class="friends-sheet-empty">İlk mesajı gönder</div>
-          <form class="friends-sheet-compose"><input type="text" placeholder="Mesaj yaz..." aria-label="Mesaj yaz" disabled><button type="button" disabled aria-label="Gönder">↑</button></form>
-          <p>Mesajlaşma yakında aktif olacak.</p>
-        </section>
+      <div class="friends-message-sheet" id="friends-message-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="friends-message-sheet-title">
+        <header class="friends-chat-topbar">
+          <button class="friends-chat-back" type="button" data-close-message-sheet aria-label="Geri">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span class="friends-chat-avatar friends-chat-avatar-small" aria-hidden="true"></span>
+          <div class="friends-chat-recipient">
+            <strong id="friends-message-sheet-title">Arkadaşın</strong>
+            <small>çevrimiçi durumu paylaşılmıyor</small>
+          </div>
+          <div class="friends-chat-actions" aria-label="Sohbet seçenekleri">
+            <button type="button" disabled aria-label="Sesli arama">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8 9 3.3l2 4.8-1.8 1.5a14 14 0 0 0 5.2 5.2l1.5-1.8 4.8 2-.5 2.4a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 5.8a2 2 0 0 1 1.7-2Z"/></svg>
+            </button>
+            <button type="button" disabled aria-label="Görüntülü arama">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3z"/></svg>
+            </button>
+            <button type="button" disabled aria-label="Sohbet bilgisi">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+            </button>
+          </div>
+        </header>
+        <main class="friends-chat-body">
+          <section class="friends-chat-profile" aria-label="Arkadaş profili">
+            <span class="friends-chat-avatar friends-chat-avatar-large" aria-hidden="true"></span>
+            <strong>Arkadaşın</strong>
+            <span class="friends-chat-id">OCHRE-XXXX-XXXX</span>
+            <span class="friends-chat-added">Ochre ID ile eklendi</span>
+            <p>Bu, aranızdaki sohbetin başlangıcı.</p>
+          </section>
+          <div class="friends-chat-date"><span>Bugün</span></div>
+          <div class="friends-chat-suggestions" aria-label="Mesaj önerileri">
+            <button type="button" disabled>Selam!</button>
+            <button type="button" disabled>Oyuna girelim mi?</button>
+            <button type="button" disabled>Profiline baktım</button>
+          </div>
+        </main>
       </div>
     </div>
     <div class="passport-section" id="achievements-section">
