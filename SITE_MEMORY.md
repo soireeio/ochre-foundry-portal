@@ -1123,3 +1123,11 @@ Updated: 2026-12-29
 - Steam and Google Play are labeled Planned. Account freeze/delete are displayed as planned and non-operational; no destructive handlers were invented. Existing MFA, recovery, password, email and session handlers are reused.
 - No Auth handler, Supabase schema/data, Edge Function, Profile, Games, Friends, Cloud, Store, account shell, `main`, or production deployment was modified. GitHub Actions were not started.
 - Regression tests were authored/updated but the full Node test runner and real-browser screenshot QA have not yet been executed. Cloudflare Pages preview deployment and preview URL remain unverified.
+
+
+## 2027-01-01 — Ochre ID Friends tab visual rebuild
+- User limited the task to the Friends tab only and requested a preview-only change; the work is isolated on `friends-preview-20270101`, based on `security-preview-20270101`. No `main` commit, production deployment, or Actions workflow was started.
+- Removed the legacy `07 / OCHRE SOCIAL` section heading, the old player-friends subheading, the injected `AKTİF ŞİMDİ` block, and the legacy social metadata from the empty state.
+- Replaced the Friends section with a compact 24px sans-serif heading, a live accepted-friend count pill, muted Ochre ID subtitle, and four compact segment pills (Tümü, Mesajlar, İstekler, Davet Et). The count is derived from actual accepted friend rows; pending requests are not counted as friends.
+- Added an isolated `ochre-id-friends.css` layer using #101014, #18181C, #D9A441, #EDEDEF and #96969E, 20px mobile gutters, and system sans typography. Other tabs' markup and styling were not intentionally changed.
+- Added focused source-contract tests. Local test execution and real-browser screenshot verification were unavailable in this environment; Cloudflare Pages preview deployment and URL remain unverified.
