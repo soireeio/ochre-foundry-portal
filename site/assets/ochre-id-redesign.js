@@ -289,9 +289,11 @@ if(gameSec&&gameList){
  if(activityList&&historySection)historySection.append(activityList);
  const rows=()=>Array.from(activityList?.querySelectorAll(".activity-row")||[]);
  function createDefaultAchievementRows(){
-  if(!achievementList||achievementList.querySelector(".achievement-row"))return;
-  achievementList.replaceChildren();
-  for(let index=1;index<=4;index++){
+  if(!achievementList)return;
+  const existing=achievementList.querySelectorAll(".achievement-row").length;
+  if(existing>=4)return;
+  if(existing===0)achievementList.replaceChildren();
+  for(let index=existing+1;index<=4;index++){
    const row=make("article","achievement-row locked");
    const badge=make("span","achievement-symbol");badge.setAttribute("aria-hidden","true");
    const copy=make("div","achievement-copy"),title=make("strong","","Başarım "+index),description=make("p","","Başarım kataloğu henüz yüklenmedi."),gameName=make("small","","Kokvara Oath");
