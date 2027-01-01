@@ -152,3 +152,9 @@ test("Profile showcase reads game activity from the account DOM, not window.hist
  assert.match(js,/const mobile=make\("nav","id-mobile-nav"\)/);
  assert.match(js,/function onPassport\(\)\{mobile\.hidden=passport\.hidden/);
 });
+
+test("Profile showcase leaves unavailable player metrics as dashes",async()=>{
+ const js=await read("site/assets/ochre-id-redesign.js");
+ assert.match(js,/source\?\.dataset\.available==="true"/);
+ assert.match(js,/item\.value\.textContent=available\?/);
+});
