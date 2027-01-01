@@ -285,6 +285,7 @@ if(gameSec&&gameList){
  const count=$("#id-games-count",gameSec),statCount=$("#id-games-stat-count",gameSec),statTime=$("#id-games-stat-time",gameSec),statAchievements=$("#id-games-stat-achievements",gameSec),statLast=$("#id-games-stat-last",gameSec),statCloud=$("#id-games-stat-cloud",gameSec),statFriends=$("#id-games-stat-friends",gameSec);
  const achievementList=$("#achievements-list",games);
  const rows=()=>Array.from(activityList?.querySelectorAll(".activity-row")||[]);
+ const timeSource=$("#stat-playtime",document),achievementSource=$("#stat-achievements",document);
  const friendRows=()=>Array.from(friendList?.querySelectorAll(".friend-row")||[]);
  const saveRows=()=>Array.from(savesList?.querySelectorAll(".save-card")||[]);
  function createDefaultAchievementRows(){
@@ -333,7 +334,7 @@ if(gameSec&&gameList){
   createDefaultAchievementRows();
   const cards=Array.from(gameList.querySelectorAll(".game-card")),sessionRows=rows();
   count.textContent=cards.length+" oyun";if(statCount)statCount.textContent=String(cards.length);
-  const timeSource=$("#stat-playtime",document),achievementSource=$("#stat-achievements",document),reported=timeSource?.textContent?.trim()||"";
+  const reported=timeSource?.textContent?.trim()||"";
   if(statTime)statTime.textContent=timeSource?.dataset.available==="true"&&reported?reported:"0 sa";
   const earned=achievementSource?.dataset.available==="true"?Math.max(0,Number.parseInt(achievementSource.textContent,10)||0):0,total=4;
   if(statAchievements)statAchievements.textContent=earned+"/"+total;
