@@ -1300,3 +1300,5 @@ Updated: 2026-12-29
 - The browser QA's old display-name test expected a confirmation bar on every keystroke, but the current profile design edits names inside a dedicated profile editor form. Replaced that stale assertion with direct open/close verification of the profile editor; this is test-fixture alignment, not an application behavior change.
 
 - Chromium QA passed all five desktop tab switches and country-flag update; the profile editor test initially queried its CSS class as an ID. The fixture now targets .id-profile-edit-button. The screenshot confirmed the former narrow desktop profile; the new CSS width override is included in the next browser run.
+
+- The profile editor is created with the class id-profile-edit-modal, not an HTML id. Browser QA now queries that class for open/close state; no application change was needed for this fixture mismatch.
