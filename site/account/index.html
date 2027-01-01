@@ -153,11 +153,11 @@
           <div class="security-protection-track" role="progressbar" aria-label="Aktif koruma sayısı" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="security-protection-fill"></i></div>
           <div class="security-protection-list" id="security-protection-list"></div>
         </section>
-        <section class="security-dashboard-section" id="security-login-activity" hidden aria-labelledby="security-login-activity-title">
+        <section class="security-dashboard-section" id="security-login-activity" data-security-unavailable hidden aria-labelledby="security-login-activity-title">
           <div class="security-section-title"><h5 id="security-login-activity-title">Giriş etkinliği</h5><strong id="security-login-total">—</strong></div>
           <div class="security-login-chart" id="security-login-chart" aria-label="Son 14 gün giriş etkinliği"></div>
         </section>
-        <section class="security-dashboard-section" id="security-device-distribution" hidden aria-labelledby="security-device-title">
+        <section class="security-dashboard-section" id="security-device-distribution" data-security-unavailable hidden aria-labelledby="security-device-title">
           <div class="security-section-title"><h5 id="security-device-title">Cihaz dağılımı</h5></div>
           <div class="security-device-track" id="security-device-track"></div>
           <div class="security-device-labels" id="security-device-labels"></div>
@@ -171,7 +171,7 @@
             <div><strong id="security-blocked-attempts">—</strong><span>Engellenen Deneme</span></div>
           </div>
         </section>
-        <section class="security-dashboard-section" id="security-alert-summary" hidden aria-labelledby="security-alert-title">
+        <section class="security-dashboard-section" id="security-alert-summary" data-security-unavailable hidden aria-labelledby="security-alert-title">
           <div class="security-section-title"><h5 id="security-alert-title">Uyarı özeti</h5></div>
           <div id="security-alert-list"></div>
         </section>
@@ -204,6 +204,12 @@
           <div class="security-danger-row"><div><strong>Hesabı Sil</strong><small>Kalıcı silme akışı henüz kullanıma açık değil.</small></div><span class="security-status-pill" data-status="planned">Planlanan</span></div>
         </div>
       </section>
+      <div class="security-control-details" id="security-control-details">
+        <div id="security-mfa-details"></div>
+        <div id="security-recovery-details"></div>
+        <div id="security-password-details"></div>
+        <div id="security-email-details"></div>
+      </div>
       <form class="game-password-form" id="claim-account-form" hidden>
         <div class="section-heading"><span>OCHRE ID / LEGACY UPGRADE</span><h4 data-tr="Mevcut hesabını Ochre ID'ye bağla." data-en="Upgrade your existing account to Ochre ID.">Mevcut hesabını Ochre ID'ye bağla.</h4></div>
         <div class="password-field"><label for="claim-username" data-tr="Yeni Ochre kullanıcı adı" data-en="New Ochre username">Yeni Ochre kullanıcı adı</label><input id="claim-username" type="text" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required></div>
