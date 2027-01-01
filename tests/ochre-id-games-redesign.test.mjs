@@ -108,3 +108,13 @@ test("Account boot has a watchdog and Supabase requests have a bounded timeout",
 });
 
 
+
+
+test("Account startup always exits skeleton when session or passport requests stall",async()=>{
+ const core=await read("site/assets/ochre-id.js");
+ assert.match(core,/withAccountTimeout/);
+ assert.match(core,/account_startup_timeout/);
+ assert.match(core,/passport_load_timeout/);
+ assert.match(core,/finishAccountLoading\(\)/);
+ assert.match(core,/if \(!list\) return;/);
+});
