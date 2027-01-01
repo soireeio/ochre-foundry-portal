@@ -122,3 +122,16 @@ test("Account form is visible immediately without waiting for JavaScript startup
  assert.match(qa,/Page\.domContentEventFired/);
  assert.match(qa,/ACCOUNT_FIRST_PAINT=/);
 });
+
+
+test("Supabase CDN loading starts only after the document load event",async()=>{
+ const core=await read("site/assets/ochre-id.js");
+ assert.match(core,/function waitForDocumentLoad\(\)/);
+ assert.match(core,/await waitForDocumentLoad\(\);[\s\S]*?script\.src = "https:\/\/cdn\.jsdelivr\.net/);
+});
+test("Shared layout reconciles stale mobile scroll locks on page restore",async()=>{
+ const shared=await read("site/assets/shared-layout.js");
+ assert.match(shared,/function reconcileScrollLocks\(\)/);
+ assert.match(shared,/window\.addEventListener\("pageshow",reconcileScrollLocks\)/);
+ assert.match(shared,/if\(!settingsOpen\)\{document\.body\.style\.position=""/);
+});
