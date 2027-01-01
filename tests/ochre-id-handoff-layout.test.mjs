@@ -240,59 +240,41 @@ test("AAA profile pass strengthens the player hero, progression, showcase and re
   assert.ok(html.includes("ochre-id-aaa.css?v=20261231-profile-aaa-1"));
 });
 
-test("Security command center renders only authenticated telemetry and clearly scoped control coverage", async () => {
+test("Security workspace uses only verifiable account telemetry and hides unsupported charts", async () => {
   const auth = await read("site/assets/ochre-id.js");
   const js = await read("site/assets/ochre-id-redesign.js");
-  const css = await read("site/assets/ochre-id-aaa.css");
   const html = await read("site/account/index.html");
   assert.ok(auth.includes("ochre-security-telemetry"));
   assert.ok(auth.includes("mfaTelemetry.available"));
   assert.ok(auth.includes("user.last_sign_in_at"));
-  assert.ok(auth.includes("user.created_at"));
   assert.ok(auth.includes("assurance.data.currentLevel"));
-  assert.ok(js.includes("ochre-security-telemetry"));
-  assert.ok(js.includes("id-security-coverage-percent"));
-  assert.ok(js.includes("id-security-focus-mfa"));
-  assert.doesNotMatch(js, /securityScore|security-score|activeDeviceCount|ipAddress/);
-  assert.ok(html.includes("id-security-command"));
-  assert.ok(html.includes("id-security-coverage-progress"));
-  assert.ok(html.includes("id-security-last-login"));
-  assert.ok(html.includes("not an overall security score"));
-  assert.ok(css.includes("id-security-readouts"));
-  assert.ok(css.includes('data-state="review"'));
-  assert.ok(css.includes("@media(max-width:620px)"));
-  assert.ok(css.includes("@media(max-width:380px)"));
-  assert.ok(css.includes("prefers-reduced-motion:reduce"));
-  assert.ok(html.includes("ochre-id-redesign.js?v=20270101-security-aaa-2"));
-  assert.ok(html.includes("ochre-id-aaa.css?v=20270101-security-aaa-3"));
+  assert.ok(js.includes("data.mfaAvailable"));
+  assert.ok(js.includes("data.assuranceLevel"));
+  assert.ok(js.includes("data.lastSignInAt"));
+  assert.doesNotMatch(js, /activeDeviceCount|failedLoginCount|blockedAttemptCount|suspiciousLocation|loginHistory|deviceDistribution/i);
+  assert.match(html, /id="security-dashboard"/);
+  assert.match(html, /id="security-score-value"/);
+  assert.match(html, /id="security-login-activity" data-security-unavailable hidden/);
+  assert.match(html, /id="security-device-distribution" data-security-unavailable hidden/);
+  assert.match(html, /id="security-alert-summary" data-security-unavailable hidden/);
+  assert.match(html, /id="security-recent-list"/);
+  assert.match(html, /ochre-id-redesign.js\?v=20270101-security-redesign-1/);
+  assert.match(html, /ochre-id-aaa.css\?v=20270101-security-redesign-1/);
 });
 
-
-
-test("Ochre security dashboard uses warm brand styling, truthful telemetry and accessible responsive controls", async () => {
-  const html = await read("site/account/index.html");
-  const js = await read("site/assets/ochre-id-redesign.js");
+test("Security workspace uses the requested graphite palette, thin dividers and compact mobile rows", async () => {
   const css = await read("site/assets/ochre-id-aaa.css");
-  assert.doesNotMatch(html, /id-security-gauge/);
-  assert.match(html, /id-security-coverage-summary/);
-  assert.match(html, /SECURITY CONTROL MATRIX/);
-  assert.match(js, /mfaValue\.dataset\.state=data\.mfaEnabled\?"secure":"attention"/);
-  assert.match(js, /!data\.mfaAvailable\?"partial"/);
-  assert.match(css, /security-signal-matrix \.id-security-readout::before\{content:none!important\}/);
-  assert.match(js, /aria-valuetext/);
-  assert.match(js, /PARTIAL VISIBILITY/);
-  assert.match(css, /security-ochre-operations/);
-  assert.match(css, /#b86b35/);
-  assert.match(css, /#d98a4e/);
-  assert.match(css, /#090a0b/);
-  assert.match(css, /#eeeae2/);
-  assert.match(css, /security-signal-matrix/);
-  assert.match(css, /body\.of-theme-light\.of-account-page #security-panel/);
+  for (const color of ["#101014", "#18181c", "#d9a441", "#ededef", "#96969e", "#35b350", "#f85149"]) {
+    assert.ok(css.toLowerCase().includes(color), "Missing color " + color);
+  }
+  assert.match(css, /security-score-ring[^}]*width:150px/);
+  assert.match(css, /security-meter\{height:6px/);
+  assert.match(css, /security-control-row/);
+  assert.match(css, /security-action-pill/);
+  assert.match(css, /security-danger-row/);
+  assert.match(css, /border-radius:999px/);
+  assert.match(css, /padding-inline:20px/);
+  assert.match(css, /\.of-account-page \.id-mobile-nav\{[\s\S]*?position:fixed/);
   assert.match(css, /@media\(max-width:620px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.doesNotMatch(css.slice(css.lastIndexOf("security-ochre-operations")), /#(?:1677c8|39c2ee|39b9ee|57b9f4|c49a58|a9b59a|b4c09f)/i);
-  assert.match(css, /border-radius:0/);
-  assert.match(css, /radial-gradient\(ellipse at 4% 0%,rgba\(184,107,53/);
-  assert.match(css, /body\.of-theme-light\.of-account-page #security-panel/);
-  assert.doesNotMatch(js, /activeDeviceCount|threatCount|failedLoginCount|ipAddress|attackMap/i);
 });
