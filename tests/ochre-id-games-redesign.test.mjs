@@ -98,3 +98,13 @@ test("Account boot handles missing Supabase and bounds session and passport load
  assert.match(core,/if \(!list\) return;/);
  assert.match(core,/finishAccountLoading\(\)/);
 });
+
+
+test("Account HTML has a module-independent startup recovery path",async()=>{
+ const html=await read("site/account/index.html");
+ assert.match(html,/ochre-account-ready/);
+ assert.match(html,/setTimeout\(\(\) => \{/);
+ assert.match(html,/}, 30000\)/);
+ assert.match(html,/of-account-boot-error/);
+ assert.match(html,/Hesap başlatılamadı/);
+});
