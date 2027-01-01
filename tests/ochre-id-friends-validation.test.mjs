@@ -18,7 +18,7 @@ test("the Friends form calls the server-side RPC and exposes the requested feedb
 });
 
 test("the Friends database function validates the authenticated caller and is invoker-scoped", async () => {
-  const sql = await readFile(new URL("../supabase/migrations/20270101211500_ochre_friend_request_validation.sql", import.meta.url), "utf8");
+  const sql = await readFile(new URL("../supabase/migrations/20270101201421_ochre_friend_request_validation.sql", import.meta.url), "utf8");
   assert.match(sql, /security invoker/i);
   assert.match(sql, /auth\.uid\(\)/);
   assert.match(sql, /v_addressee_id = v_requester_id/);
@@ -28,7 +28,7 @@ test("the Friends database function validates the authenticated caller and is in
 });
 
 test("the RPC inserts only columns granted to authenticated and relies on the pending default", async () => {
-  const sql = await readFile(new URL("../supabase/migrations/20270101212500_fix_ochre_friend_request_insert_privilege.sql", import.meta.url), "utf8");
+  const sql = await readFile(new URL("../supabase/migrations/20270101201917_fix_ochre_friend_request_insert_privilege.sql", import.meta.url), "utf8");
   assert.match(sql, /insert into public\.ochre_friends \(requester_id, addressee_id\)/i);
   assert.doesNotMatch(sql, /insert into public\.ochre_friends \([^)]*status/i);
 });
