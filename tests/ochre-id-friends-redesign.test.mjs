@@ -12,13 +12,15 @@ test("Friends tab renders its own heading, one-line subtitle and four compact se
   assert.match(html, /ochre-id-friends\.css\?v=20270101-friends-tools-1/);
   assert.match(html, /ochre-id\.js\?v=20270101-friends-tools-1/);
   for (const label of ["Tümü", "Mesajlar", "İstekler", "Davet Et"]) assert.ok(html.includes(label), "Missing segment: " + label);
-  assert.match(html, /Arkadaşların/);
+  const redesign = await read("../site/assets/ochre-id-redesign.js");
+  assert.match(redesign, /\["friends","Arkadaşlar","friends-panel"/);
+  assert.match(redesign, /id-friends-count/);
   assert.match(css, /font-size:24px!important/);
   assert.match(css, /font-size:13px!important/);
   assert.match(css, /height:34px!important/);
   assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /#friends-panel/);
   assert.match(css, /#friends-section/);
-  assert.doesNotMatch(css, /#friends-panel/);
   assert.match(js, /const acceptedCount = rows\.filter/);
 });
 
