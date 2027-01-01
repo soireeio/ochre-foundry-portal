@@ -70,7 +70,7 @@ test("Friends typography and pills have exact pixel sizes and defeat inherited f
   const css = await (await import("node:fs/promises")).readFile(new URL("../site/assets/ochre-id-friends.css", import.meta.url), "utf8");
   assert.match(css, /font-size:\s*24px\s*!important/);
   assert.match(css, /font-size:\s*13px\s*!important/);
-  assert.match(css, /height:\s*36px\s*!important/);
-  assert.match(css, /min-height:\s*36px\s*!important/);
+  assert.match(css, /height:\s*34px\s*!important/);
+  assert.match(css, /min-height:\s*34px\s*!important/);
   assert.match(css, /font-size:\s*13px\s*!important/);
 });
