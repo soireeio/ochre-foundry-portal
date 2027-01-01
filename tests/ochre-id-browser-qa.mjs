@@ -172,11 +172,10 @@ try {
   assert.equal(await evaluate('document.querySelector("#id-country-select").value'), "TR", "Country Evet must save the selected local preference.");
   assert.ok((await evaluate('document.querySelector(".id-profile-country").textContent')).length > 0, "Country selection must update the profile flag.");
 
-  const displayName = await evaluate('document.querySelector("#display-name").value');
-  await evaluate('document.querySelector("#display-name").value = "QA Preview"; document.querySelector("#display-name").dispatchEvent(new Event("input", { bubbles: true }));');
-  assert.equal(await evaluate('!document.querySelector(".id-confirm-bar").hidden'), true, "Display name change must ask for confirmation.");
-  await evaluate('document.querySelector(".id-confirm-no").click()');
-  assert.equal(await evaluate('document.querySelector("#display-name").value'), displayName, "Display name Hayır must restore the previous value.");
+  await evaluate('document.querySelector("#id-profile-edit-button").click()');
+  assert.equal(await evaluate('!document.querySelector("#id-profile-edit-modal").hidden'), true, "Profile edit action must open the profile editor.");
+  await evaluate('document.querySelector("[data-profile-edit-close]").click()');
+  assert.equal(await evaluate('document.querySelector("#id-profile-edit-modal").hidden'), true, "Profile editor close action must close the editor.");
 
   await evaluate('document.querySelector("#passport-player-avatar").click()');
   await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="bear"]\').click()');
