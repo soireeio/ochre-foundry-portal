@@ -87,7 +87,7 @@ test("Account startup does not race Supabase and never leaves the loading skelet
  const core=await read("site/assets/ochre-id.js");
  assert.match(html,/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2\.121\.0"><\/script>/);
  assert.doesNotMatch(html,/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2\.121\.0" defer>/);
- assert.match(core,/typeof window\.supabase\?\.createClient !== "function"/);
+ assert.match(core,/typeof supabaseApi\?\.createClient !== "function"/);
  assert.match(core,/#of-account-skeleton/);
  assert.match(core,/Kimlik servisi yüklenemedi/);
  assert.match(core,/return;/);
