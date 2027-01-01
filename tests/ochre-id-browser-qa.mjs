@@ -202,6 +202,8 @@ try {
 
   await evaluate('document.querySelector("#passport-player-avatar").click()');
   const sheetHeight = await evaluate('document.querySelector(".id-avatar-sheet").getBoundingClientRect().height');
+  console.log("MOBILE_AVATAR_SHEET_HEIGHT="+sheetHeight);
+  await capture("MOBILE_390");
   assert.ok(sheetHeight >= 840, "Mobile avatar picker must be a full-height sheet.");
   await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="owl"]\').click()');
   const mobileBar = await evaluate('(() => { const bar=document.querySelector(".id-confirm-bar").getBoundingClientRect(); const nav=document.querySelector("#id-mobile-nav").getBoundingClientRect(); return {visible:!document.querySelector(".id-confirm-bar").hidden,clear:bar.bottom<=nav.top+1}; })()');
@@ -211,7 +213,6 @@ try {
   await evaluate('document.querySelector("[data-avatar-close]").click()');
   assert.equal(await evaluate('document.querySelector(".id-avatar-modal").hidden'), true);
 
-  await capture("MOBILE_390");
   console.log("BROWSER_QA_RESULT=" + JSON.stringify({ desktop, mobile, tabsPassed: tabResults.length, mobileTabsPassed: mobileTabs.length, avatarCancel: true, avatarSave: true, avatarXCancel: true, countryCancel: true, countrySave: true, displayNameCancel: true, mobileConfirmClear: mobileBar.clear }));
 } finally {
   try { socket?.close(); } catch {}
