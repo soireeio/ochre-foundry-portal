@@ -36,7 +36,19 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     finishAccountLoading();
     return;
   }
-  const client = supabaseApi.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const fetchWithTimeout = (input, init = {}) => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    if (init.signal) {
+      if (init.signal.aborted) controller.abort();
+      else init.signal.addEventListener("abort", () => controller.abort(), { once: true });
+    }
+    return window.fetch(input, { ...init, signal: controller.signal })
+      .finally(() => window.clearTimeout(timeout));
+  };
+  const client = supabaseApi.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    global: { fetch: fetchWithTimeout }
+  });
 
   const copy = (tr, en) => locale === "en" ? en : tr;
   function setAuthStep(step) {
