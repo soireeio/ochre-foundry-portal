@@ -318,14 +318,13 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   function renderGames(games, saves) {
     const list = $("#games-list");
     list.replaceChildren();
-    if (!games.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = copy("Henüz kataloğa eklenmiş oyun yok.", "No games have been added to the catalogue yet.");
-      list.append(empty);
-      return;
-    }
-    games.forEach((game) => {
+    const catalogueGames = games.length ? games : [{
+      game_id: "kokvara-oath",
+      title: "Kokvara Oath",
+      platforms: ["pc", "android"],
+      status: "in_development"
+    }];
+    catalogueGames.forEach((game) => {
       const row = document.createElement("article");
       row.className = "game-card";
       const title = document.createElement("h4");
@@ -514,12 +513,27 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const list = $("#achievements-list");
     list.replaceChildren();
     if (!catalogue.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = copy("Oyunlara ait resmî başarım kataloğu henüz yayımlanmadı.", "The official achievement catalogue has not been published yet.");
-      list.append(empty);
-      $("#stat-achievements").textContent = "—";
-      $("#stat-achievements").dataset.available = "false";
+      for (let index = 0; index < 4; index += 1) {
+        const row = document.createElement("article");
+        row.className = "achievement-row locked";
+        const badge = document.createElement("span");
+        badge.className = "achievement-symbol";
+        badge.setAttribute("aria-hidden", "true");
+        const text = document.createElement("div");
+        text.className = "achievement-copy";
+        const title = document.createElement("strong");
+        title.textContent = copy("Gizli Başarım", "Hidden Achievement");
+        const description = document.createElement("p");
+        description.textContent = copy("Kokvara Oath ile açılacak.", "Unlock by playing Kokvara Oath.");
+        text.append(title, description);
+        const status = document.createElement("span");
+        status.className = "achievement-status";
+        status.textContent = copy("Kilitli", "Locked");
+        row.append(badge, text, status);
+        list.append(row);
+      }
+      $("#stat-achievements").textContent = "0";
+      $("#stat-achievements").dataset.available = "true";
       return;
     }
     const unlocked = new Map(unlocks.map((item) => [item.game_id + ":" + item.achievement_key, item]));
