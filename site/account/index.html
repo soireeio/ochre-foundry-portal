@@ -10,13 +10,33 @@
 <link rel="icon" href="../assets/ochre-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/ochre-account.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
-<script type="module" src="../assets/ochre-id.js?v=20270101-account-boot-6"></script>
+<script type="module" src="../assets/ochre-id.js?v=20270101-account-boot-7"></script>
 <script type="module" src="../assets/ochre-id-redesign.js?v=20270101-games-redesign-2"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
 <link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-games-redesign-2">
+<script>
+(() => {
+  let ready = false;
+  window.addEventListener("ochre-account-ready", () => { ready = true; }, { once: true });
+  window.setTimeout(() => {
+    if (ready || document.body.classList.contains("of-account-ready")) return;
+    const skeleton = document.getElementById("of-account-skeleton");
+    if (skeleton) skeleton.hidden = true;
+    document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
+    document.body.classList.add("of-account-ready", "of-account-boot-error");
+    const status = document.getElementById("auth-status");
+    if (status && !status.textContent.trim()) {
+      status.textContent = document.documentElement.lang === "en"
+        ? "The account could not finish starting. Check your connection and refresh."
+        : "Hesap başlatılamadı. Bağlantını kontrol edip sayfayı yenile.";
+      status.classList.add("error");
+    }
+  }, 30000);
+})();
+</script>
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
