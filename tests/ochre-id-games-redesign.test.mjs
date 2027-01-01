@@ -52,7 +52,7 @@ test("Games achievements always render four rows and default to 0/4",async()=>{
  const core=await read("site/assets/ochre-id.js");
  const html=await read("site/account/index.html");
  assert.match(html,/id="id-achievements-count">0\/4</);
- assert.match(js,/String\(value\)\+"\/"+maximum/);
+ assert.match(js,/achCount\.textContent=String\(value\)\+"\/"\+maximum/);
  assert.match(js,/createDefaultAchievementRows/);
  assert.match(js,/for\(let index=existing\+1;index<=4;index\+\+\)/);
  assert.match(js,/Gizli Başarım/);
@@ -83,7 +83,7 @@ test("Games view reads existing data and keeps unsupported metrics empty",async(
  const core=await read("site/assets/ochre-id.js");
  assert.match(js,/id-games-stat-time/);
  assert.match(js,/dataset\.available==="true"/);
- assert.match(js,/Henüz oturum kaydedilmedi/);
+ assert.match(js,/\|\|"Kokvara Oath"/);
  assert.match(core,/Henüz oyun geçmişi yok\./);
  assert.match(core,/badge\.textContent = isUnlocked \? "✓" : ""/);
 });
