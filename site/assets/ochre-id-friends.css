@@ -1,4 +1,4 @@
-/* Ochre ID — Friends section only. All dimensions are fixed in CSS pixels. */
+/* Ochre ID — Friends panel only. Fixed pixel typography overrides inherited root scaling. */
 .of-account-page #friends-panel{
   --friends-bg:#101014;
   --friends-surface:#18181C;
@@ -8,67 +8,281 @@
   box-sizing:border-box;
   width:100%;
   min-width:0;
-  margin:0;
-  padding:0!important;
-  border:0;
-  background:transparent;
   color:var(--friends-text);
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
 }
 .of-account-page #friends-panel *{box-sizing:border-box}
-.of-account-page #friends-panel .id-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0;margin:0 0 18px;padding:0 20px}
-.of-account-page #friends-panel .id-friends-heading-copy{min-width:0;flex:1 1 auto}
-.of-account-page #friends-panel .id-panel-heading h2{margin:0;color:var(--friends-text);font:600 24px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:24px!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.035em}
-.of-account-page #friends-panel .id-friends-subtitle{max-width:100%;margin:5px 0 0;overflow:hidden;color:var(--friends-muted);font:400 13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;white-space:nowrap;text-overflow:ellipsis}
-.of-account-page #friends-panel .id-friends-count{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:28px;padding:0 10px;border:1px solid rgba(217,164,65,.28);border-radius:999px;background:var(--friends-surface);color:var(--friends-text);font:600 11px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;white-space:nowrap}
-.of-account-page #friends-panel #friends-section{padding:0 20px 24px!important}
-
-.of-account-page #friends-panel .id-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0;margin:0 0 18px;padding:0}
-.of-account-page #friends-panel .id-friends-heading-copy{min-width:0;flex:1 1 auto}
-.of-account-page #friends-panel .id-panel-heading h2{margin:0;color:var(--friends-text);font:600 24px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:24px!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.035em}
-.of-account-page #friends-panel .id-friends-subtitle{max-width:100%;margin:5px 0 0;overflow:hidden;color:var(--friends-muted);font:400 13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;white-space:nowrap;text-overflow:ellipsis}
-.of-account-page #friends-panel .id-friends-count{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:28px;padding:0 10px;border:1px solid rgba(217,164,65,.28);border-radius:999px;background:var(--friends-surface);color:var(--friends-text);font:600 11px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;white-space:nowrap}
-.of-account-page #friends-panel .id-friends-segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:6px;width:100%;min-width:0;margin:0 0 15px;padding:0 0 14px;overflow:visible;border-bottom:1px solid rgba(150,150,158,.15)}
-.of-account-page #friends-panel .id-friends-segments span{display:inline-flex;min-width:0;width:100%;height:34px!important;min-height:34px!important;max-height:34px!important;align-items:center;justify-content:center;padding:0 4px;overflow:hidden;border:1px solid rgba(150,150,158,.2);border-radius:999px;background:transparent;color:var(--friends-muted);font:550 13px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;white-space:nowrap;text-overflow:clip}
-.of-account-page #friends-panel .id-friends-segments .is-active{border-color:rgba(217,164,65,.5);background:rgba(217,164,65,.13);color:var(--friends-accent)}
-.of-account-page #friends-panel .friend-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:100%;min-width:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.of-account-page #friends-panel .friend-list .loading-copy,.of-account-page #friends-panel .id-friends-empty-copy strong{color:var(--friends-text);font:500 13px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px!important}
-.of-account-page #friends-panel .friend-list .id-friends-empty{display:flex;align-items:flex-start;gap:12px;margin:0;padding:18px 0;border:0;border-radius:0;background:transparent}
-.of-account-page #friends-panel .id-friends-empty-mark{display:grid;flex:0 0 40px;width:40px!important;height:40px!important;place-items:center;border:1px solid rgba(217,164,65,.25);border-radius:50%;background:var(--friends-surface);color:var(--friends-accent);font:400 17px/1 system-ui,sans-serif!important}
-.of-account-page #friends-panel .id-friends-empty-copy{min-width:0}
+.of-account-page #friends-panel>.id-panel-heading{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  margin:0 0 18px;
+  padding:0 20px;
+}
+.of-account-page #friends-panel>.id-panel-heading .id-friends-heading-copy{min-width:0;flex:1 1 auto}
+.of-account-page #friends-panel>.id-panel-heading h2{
+  margin:0;
+  color:var(--friends-text);
+  font:600 24px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:24px!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  letter-spacing:-.035em;
+}
+.of-account-page #friends-panel>.id-panel-heading .id-friends-subtitle{
+  max-width:100%;
+  margin:5px 0 0;
+  overflow:hidden;
+  color:var(--friends-muted);
+  font:400 13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:13px!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.of-account-page #friends-panel>.id-panel-heading .id-friends-count{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  min-height:28px;
+  padding:0 10px;
+  border:1px solid rgba(217,164,65,.28);
+  border-radius:999px;
+  background:var(--friends-surface);
+  color:var(--friends-text);
+  font:600 11px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  white-space:nowrap;
+}
+.of-account-page #friends-panel #friends-section{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-height:0;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0 20px 24px!important;
+  border:0;
+  background:transparent;
+}
+.of-account-page #friends-panel .id-friends-segments{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:center;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  margin:0 0 15px;
+  padding:0 0 14px;
+  overflow:visible;
+  border-bottom:1px solid rgba(150,150,158,.15);
+}
+.of-account-page #friends-panel .id-friends-segments span{
+  display:inline-flex;
+  min-width:0;
+  width:100%;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  align-items:center;
+  justify-content:center;
+  padding:0 4px;
+  overflow:hidden;
+  border:1px solid rgba(150,150,158,.2);
+  border-radius:999px;
+  background:transparent;
+  color:var(--friends-muted);
+  font:550 13px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:13px!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  white-space:nowrap;
+  text-overflow:clip;
+}
+.of-account-page #friends-panel .id-friends-segments .is-active{
+  border-color:rgba(217,164,65,.5);
+  background:rgba(217,164,65,.13);
+  color:var(--friends-accent);
+}
+.of-account-page #friends-panel .friend-list{
+  display:grid;
+  flex:1 1 auto;
+  align-content:start;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  margin:0;
+  padding:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.of-account-page #friends-panel .friend-list .loading-copy,
+.of-account-page #friends-panel .id-friends-empty-copy strong{
+  color:var(--friends-text);
+  font:500 13px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:13px!important;
+}
+.of-account-page #friends-panel .friend-list .id-friends-empty{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  width:100%;
+  min-height:0;
+  margin:0;
+  padding:18px 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.of-account-page #friends-panel .id-friends-empty-mark{
+  display:grid;
+  flex:0 0 40px;
+  width:40px!important;
+  height:40px!important;
+  place-items:center;
+  border:1px solid rgba(217,164,65,.25);
+  border-radius:50%;
+  background:var(--friends-surface);
+  color:var(--friends-accent);
+  font:400 17px/1 system-ui,sans-serif!important;
+}
+.of-account-page #friends-panel .id-friends-empty-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
 .of-account-page #friends-panel .id-friends-empty-copy strong{display:block;font-size:13px!important}
-.of-account-page #friends-panel .id-friends-empty-copy p{margin:5px 0 0;color:var(--friends-muted);font:400 13px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px!important}
-.of-account-page #friends-panel .friend-row{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:58px;margin:0;padding:9px 0;border:0;border-bottom:1px solid rgba(150,150,158,.15);border-radius:0;background:transparent;box-shadow:none}
-.of-account-page #friends-panel .friend-avatar{display:grid;flex:0 0 38px;width:38px;height:38px;place-items:center;border:1px solid rgba(150,150,158,.2);border-radius:50%;background:var(--friends-surface);color:var(--friends-accent)}
+.of-account-page #friends-panel .id-friends-empty-copy p{
+  margin:0;
+  color:var(--friends-muted);
+  font:400 13px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:13px!important;
+}
+.of-account-page #friends-panel .friend-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  min-height:58px;
+  margin:0;
+  padding:9px 0;
+  border:0;
+  border-bottom:1px solid rgba(150,150,158,.15);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.of-account-page #friends-panel .friend-avatar{
+  display:grid;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  place-items:center;
+  border:1px solid rgba(150,150,158,.2);
+  border-radius:50%;
+  background:var(--friends-surface);
+  color:var(--friends-accent);
+}
 .of-account-page #friends-panel .friend-identity{display:flex;flex:1 1 auto;flex-direction:column;gap:3px;min-width:0}
 .of-account-page #friends-panel .friend-identity strong{overflow:hidden;color:var(--friends-text);font:600 13px/1.3 system-ui,sans-serif;text-overflow:ellipsis;white-space:nowrap}
 .of-account-page #friends-panel .friend-identity small{color:var(--friends-muted);font:400 11px/1.3 system-ui,sans-serif}
 .of-account-page #friends-panel .friend-state{flex:0 0 auto;color:var(--friends-muted);font:550 10px/1.3 system-ui,sans-serif;white-space:nowrap}
 .of-account-page #friends-panel .friend-actions{display:flex;flex:0 0 auto;gap:6px;margin-left:auto}
-.of-account-page #friends-panel .friend-actions button{min-height:32px;padding:0 10px;border:1px solid rgba(217,164,65,.35);border-radius:999px;background:transparent;color:var(--friends-accent);font:550 11px/1 system-ui,sans-serif}
+.of-account-page #friends-panel .friend-actions button{
+  min-height:32px;
+  padding:0 10px;
+  border:1px solid rgba(217,164,65,.35);
+  border-radius:999px;
+  background:transparent;
+  color:var(--friends-accent);
+  font:550 11px/1 system-ui,sans-serif;
+}
 .of-account-page #friends-panel .friends-tools{display:grid;gap:22px;margin-top:12px}
 .of-account-page #friends-panel .friends-add-form{min-width:0;margin:0}
-.of-account-page #friends-panel .friends-add-form h3{margin:0 0 10px;color:var(--friends-text);font:600 16px/1.3 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:16px!important}
+.of-account-page #friends-panel .friends-add-form h3{
+  margin:0 0 10px;
+  color:var(--friends-text);
+  font:600 16px/1.3 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:16px!important;
+}
 .of-account-page #friends-panel .friends-add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;min-width:0}
-.of-account-page #friends-panel .friends-add-row input{width:100%;min-width:0;height:44px!important;min-height:44px!important;padding:0 15px;border:1px solid rgba(150,150,158,.25);border-radius:999px;outline:none;background:var(--friends-surface);color:var(--friends-text);font:500 13px/1 system-ui,sans-serif!important;font-size:13px!important;text-transform:uppercase}
+.of-account-page #friends-panel .friends-add-row input{
+  width:100%;
+  min-width:0;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0 15px;
+  border:1px solid rgba(150,150,158,.25);
+  border-radius:999px;
+  outline:none;
+  background:var(--friends-surface);
+  color:var(--friends-text);
+  font:500 13px/1 system-ui,sans-serif!important;
+  font-size:13px!important;
+  text-transform:uppercase;
+}
 .of-account-page #friends-panel .friends-add-row input::placeholder{color:#777780;opacity:1}
 .of-account-page #friends-panel .friends-add-row input:focus{border-color:var(--friends-accent)}
 .of-account-page #friends-panel .friends-add-row input[aria-invalid="true"]{border-color:#F85149}
-.of-account-page #friends-panel .friends-add-row button{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:44px!important;min-height:44px!important;padding:0 17px;border:1px solid var(--friends-accent);border-radius:999px;background:var(--friends-accent);color:#101014;font:650 13px/1 system-ui,sans-serif!important}
+.of-account-page #friends-panel .friends-add-row button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:64px;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0 17px;
+  border:1px solid var(--friends-accent);
+  border-radius:999px;
+  background:var(--friends-accent);
+  color:#101014;
+  font:650 13px/1 system-ui,sans-serif!important;
+}
 .of-account-page #friends-panel .friends-add-row button:disabled{opacity:.55}
 .of-account-page #friends-panel .friends-id-note{margin:8px 0 0;color:var(--friends-muted);font:400 11px/1.4 system-ui,sans-serif!important}
-.of-account-page #friends-panel .friends-add-status,.of-account-page #friends-panel .friends-invite-status{min-height:0;margin:6px 0 0;color:var(--friends-muted);font:500 12px/1.4 system-ui,sans-serif!important}
-.of-account-page #friends-panel .friends-add-status:empty,.of-account-page #friends-panel .friends-invite-status:empty{display:none}
+.of-account-page #friends-panel .friends-add-status,
+.of-account-page #friends-panel .friends-invite-status{min-height:0;margin:6px 0 0;color:var(--friends-muted);font:500 12px/1.4 system-ui,sans-serif!important}
+.of-account-page #friends-panel .friends-add-status:empty,
+.of-account-page #friends-panel .friends-invite-status:empty{display:none}
 .of-account-page #friends-panel .friends-add-status[data-state="error"]{color:#F85149}
 .of-account-page #friends-panel .friends-add-status[data-state="success"]{color:#D9A441}
-.of-account-page #friends-panel .friends-invite-row{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;min-width:0;padding:15px 0 0;border-top:1px solid rgba(150,150,158,.15)}
+.of-account-page #friends-panel .friends-invite-row{
+  display:grid;
+  grid-template-columns:76px minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  padding:15px 0 0;
+  border-top:1px solid rgba(150,150,158,.15);
+}
 .of-account-page #friends-panel .friends-invite-avatars{display:flex;align-items:center;padding-left:2px}
-.of-account-page #friends-panel .friends-invite-avatars span{display:block;flex:0 0 27px;width:27px;height:27px;margin-left:-3px;border:1px dashed rgba(217,164,65,.55);border-radius:50%;background:rgba(217,164,65,.06)}
+.of-account-page #friends-panel .friends-invite-avatars span{
+  display:block;
+  flex:0 0 27px;
+  width:27px;
+  height:27px;
+  margin-left:-3px;
+  border:1px dashed rgba(217,164,65,.55);
+  border-radius:50%;
+  background:rgba(217,164,65,.06);
+}
 .of-account-page #friends-panel .friends-invite-avatars span:nth-child(2){transform:translateX(-7px)}
 .of-account-page #friends-panel .friends-invite-avatars span:nth-child(3){transform:translateX(-14px)}
-.of-account-page #friends-panel .friends-invite-avatars i{display:grid;flex:0 0 29px;width:29px;height:29px;margin-left:-17px;place-items:center;border:1px solid rgba(217,164,65,.65);border-radius:50%;background:var(--friends-surface);color:var(--friends-accent);font:500 18px/1 system-ui,sans-serif;font-style:normal}
+.of-account-page #friends-panel .friends-invite-avatars i{
+  display:grid;
+  flex:0 0 29px;
+  width:29px;
+  height:29px;
+  margin-left:-17px;
+  place-items:center;
+  border:1px solid rgba(217,164,65,.65);
+  border-radius:50%;
+  background:var(--friends-surface);
+  color:var(--friends-accent);
+  font:500 18px/1 system-ui,sans-serif;
+  font-style:normal;
+}
 .of-account-page #friends-panel .friends-invite-content{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;min-width:0}
 .of-account-page #friends-panel .friends-invite-content strong{color:var(--friends-text);font:550 13px/1.3 system-ui,sans-serif!important;font-size:13px!important}
 .of-account-page #friends-panel .friends-invite-content button{min-height:34px;padding:0 12px;border:1px solid rgba(217,164,65,.38);border-radius:999px;background:transparent;color:var(--friends-accent);font:550 12px/1 system-ui,sans-serif!important}
