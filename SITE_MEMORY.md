@@ -1360,3 +1360,9 @@ Updated: 2026-12-29
 - 390px Chromium doğrulaması tamamlandı: sayfa yatay taşma yok; öne çıkan 16:9, kütüphane 4:3, Detaylar 36px, 8 metrik, 4 dairesel başarım kilidi, 6 oyun bilgisi satırı, 3 konsept yer tutucu ve 4 yol haritası adımı ölçüldü. Browser console hataları boş; masaüstü 1440px ve mobil 390px beş sekme geçişleri, avatar/ülke düzenleme akışları geçti.
 - İlk QA koşusu, metrik kaynaklarının yanlış blok kapsamına alınması nedeniyle bir JS ReferenceError gösterdi; değişkenler Games başlatma kapsamına taşındı. Sonraki Chromium koşusunda BROWSER_ERRORS=[] ve GAMES_MOBILE_390 overflow=false doğrulandı.
 - Yeni tasarımın Games test seçicisi ve eski portal testindeki kaldırılmış Son Oynanan kartı beklentisi yeni yapıya uyarlandı. Genel depo testinde kalan eski Profil/Güvenlik/başlık test başarısızlıkları kapsam dışıdır; bu alanların kaynak dosyaları değiştirilmedi.
+
+
+- Nihai QA özeti (kaynak commit aacd16dc1931d2ee009d224057200c8b0c4f1c85): Chromium 390px ekran görüntüleri Öne Çıkan, Başarımlar/Oyun Bilgisi ve Sosyal ve Kayıt konumlarında görsel olarak incelendi. Yatay sayfa taşması yok; galeri kendi yatay şeridinde kalıyor. 1440px masaüstü taşma yok.
+- Tarayıcı QA: BROWSER_ERRORS=[]; beş masaüstü ve beş mobil sekme geçişi, avatar/ülke onay ve iptal akışları geçti. Games ölçümleri: 16:9 öne çıkan, 4:3 kütüphane, 36px Detaylar, 8 metrik, 4 başarım kilidi, 6 bilgi satırı, 3 konsept görsel, 4 yol haritası adımı.
+- Node tam depo paketi halen başarısız; kalan 20 başarısız beklenti Profil, Güvenlik, hesap başlığı ve önceki arayüz iterasyonlarına ait. Bu alanların uygulama dosyaları bu görevde değiştirilmedi. Yeni Games regresyon testleri ve Games tarayıcı QA kontrolleri geçti.
+- Son kaynak commit'i ve PR başlığı sonrasında ayrıca güncellenecek. PR #29 açık; main ve production deploy değişmedi.
