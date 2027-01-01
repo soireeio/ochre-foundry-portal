@@ -125,7 +125,7 @@
       <section class="id-security-command" id="security-dashboard" aria-labelledby="security-dashboard-title">
         <header class="security-dashboard-head">
           <div><span class="security-eyebrow">OCHRE ID / HESAP GÜVENLİĞİ</span><h4 id="security-dashboard-title">Güvenlik</h4></div>
-          <span class="security-protected-pill"><i aria-hidden="true"></i>Korunuyor</span>
+          <span class="security-protected-pill" id="security-posture-status" data-status="unknown"><i aria-hidden="true"></i><span>Durum ölçülüyor</span></span>
         </header>
         <div class="security-score-area">
           <div class="security-score-ring" id="security-score-ring" role="img" aria-label="Güvenlik puanı hesaplanıyor">
@@ -134,8 +134,12 @@
           <p id="security-recommendations">Öneriler hesaplanıyor…</p>
           <small id="security-score-coverage">Doğrulanabilir kontrol verisi bekleniyor</small>
         </div>
+        <section class="security-next-step" id="security-next-step" aria-labelledby="security-next-step-title">
+          <div class="security-next-step-copy"><span class="security-next-step-kicker">ÖNERİLEN SONRAKİ ADIM</span><h5 id="security-next-step-title">Koruma durumun kontrol ediliyor</h5><p id="security-next-step-description">Hesabından doğrulanabilir güvenlik bilgileri alınıyor.</p></div>
+          <button type="button" class="security-next-step-action" id="security-next-step-action" hidden>Şimdi incele <span aria-hidden="true">↗</span></button>
+        </section>
         <div class="security-overview-stats" aria-label="Güvenlik özeti">
-          <div><strong id="security-active-sessions">—</strong><span>Aktif Oturum</span></div>
+          <div><strong id="security-active-sessions">—</strong><span>Bilinen Oturum</span></div>
           <div><strong id="security-last-login">—</strong><span>Son Giriş</span></div>
           <div><strong id="security-alert-count">—</strong><span>Uyarı</span></div>
         </div>
