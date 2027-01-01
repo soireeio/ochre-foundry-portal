@@ -1298,3 +1298,5 @@ Updated: 2026-12-29
 - The profile country summary intentionally displays a flag glyph rather than a textual country name. Browser QA now asserts that the selected country updates the flag instead of expecting the literal label Türkiye.
 
 - The browser QA's old display-name test expected a confirmation bar on every keystroke, but the current profile design edits names inside a dedicated profile editor form. Replaced that stale assertion with direct open/close verification of the profile editor; this is test-fixture alignment, not an application behavior change.
+
+- Chromium QA passed all five desktop tab switches and country-flag update; the profile editor test initially queried its CSS class as an ID. The fixture now targets .id-profile-edit-button. The screenshot confirmed the former narrow desktop profile; the new CSS width override is included in the next browser run.
