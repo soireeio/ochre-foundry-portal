@@ -1198,3 +1198,8 @@ Updated: 2026-12-29
 - Aynı-origin `shared-layout.js` etiketi `defer` yapıldı; hesap belgesi ortak script yüklenirken parse işlemini durdurmaz. Modül URL önbellek anahtarı `20270101-account-boot-4` olarak yenilendi.
 - Bu kök neden için regresyon testi eklendi: parser-blocking Supabase etiketi olmaması, shared-layout defer, async IIFE, async CDN loader ve timeout/error yolları.
 - Değişiklikler yalnızca mevcut PR dalında; `main`, production ve Supabase backend değiştirilmedi. Node testleri ve gerçek Android tarayıcı doğrulaması henüz çalıştırılmadı; preview deploy sonucu bekleniyor.
+## 2027-01-01 — Asenkron hesap başlangıcı için CI ve preview durumu
+- Yeni başlangıç regresyon kontrolleri eklendi ve eski testin parser-blocking Supabase etiketi beklentisi kaldırılarak async loader davranışıyla eşitlendi. Ayrıca gerçek Chrome QA akışına `of-account-ready`, skeleton görünürlüğü ve `aria-busy` terminal durumunu doğrulayan kontrol eklendi.
+- GitHub Actions workflow'u bu dalda çalışacak şekilde genişletildi; odaklı startup testleri, tam test paketi ve tam paket başarısız olsa da çalışan headless browser QA adımı ayrıldı.
+- Cloudflare Pages Preview, `1b247b6` commit'i için başarılı dağıtım bildirdi: `https://2078c872.ochre-foundry.pages.dev/account/`. `main` ve production deploy hedefi değiştirilmedi.
+- `53153399442` numaralı CI çalışmasında tam Node paketi 26 mevcut/eskimiş UI regresyon assertion'ı nedeniyle başarısız oldu; yeni async startup testinde hata kaydı yok. Browser QA adımı henüz tamamlanmadı; bu nedenle gerçek Chrome doğrulaması ve çözümün cihazda kesinliği beklemede.
