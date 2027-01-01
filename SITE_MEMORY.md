@@ -1227,3 +1227,9 @@ Updated: 2026-12-29
 - Değişiklikler yalnızca `feat/ochre-id-games-redesign-20270101` dalında; `main` ve production değiştirilmedi. Preview ve gerçek cihaz doğrulaması bekleniyor.
 
 - Uygulama sonrası kaynak doğrulaması, async loader eklenirken IIFE açılışının senkron kaldığını gösterdi; bu `await` kullanımını sözdizimi hatasına dönüştürüyordu. IIFE `(async () => {` olarak düzeltildi ve başlangıç regresyon testine async IIFE assertion eklendi. Düzeltme commit'i `7ab1371`.
+
+
+## 2027-01-01 — Cloudflare Pages redirect yapılandırması
+- Kullanıcının paylaştığı deploy logunda `site/_redirects` dosyasındaki 21 kuralın tamamının `301!` durum kodu nedeniyle reddedildiği görüldü. Cloudflare Pages yalnızca `200, 301, 302, 303, 307, 308` kodlarını kabul eder; sondaki `!` geçersizdir.
+- `site/_redirects` içindeki tüm `301!` ifadeleri `301` olarak düzeltildi. Değişiklik commit'i `a42eba1`. Bu hata redirect kurallarını geçersiz kılıyordu; tek başına Ochre ID sonsuz yükleme sorununun kaynağı olduğu kanıtlanmış değildir.
+- Yalnızca `feat/ochre-id-games-redesign-20270101` dalı değişti. `main` ve production'a dokunulmadı. Yeni Preview deploy sonucu bekleniyor.
