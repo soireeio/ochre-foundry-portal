@@ -44,7 +44,7 @@ test("Games CSS is scoped and supports mobile overflow containment and horizonta
 });
 test("Search and platform filters remain wired without observing self-generated descendants",async()=>{
  const js=await read("site/assets/ochre-id-redesign.js");
- assert.match(js,/search\?\.addEventListener\("input",syncGamesView\)/);assert.match(js,/platformMatch|const match=selected/);assert.match(js,/syncRecentShelf\(\)/);
+ assert.match(js,/search\?\.addEventListener\("input",syncGamesView\)/);assert.match(js,/match=selected===/);assert.match(js,/syncRecentShelf\(\)/);
  assert.match(js,/new MutationObserver\(\(\)=>\{syncGamesView\(\);syncRecentShelf\(\);\}\)\.observe\(gameList,\{childList:true\}\)/);assert.doesNotMatch(js,/observe\(gameList,\{childList:true,subtree:true\}\)/);
 });
 test("Cache busting changes only the account presentation assets while other tab sections remain",async()=>{

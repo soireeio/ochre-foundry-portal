@@ -1355,3 +1355,8 @@ Updated: 2026-12-29
 - Oyun Bilgisi altı satır; üç görsel şeridi açıkça konsept yer tutucu olarak etiketli. Gerçek günlük verisi bulunmadığından Geliştirme Günlüğü kartı gösterilmiyor.
 - Arkadaş avatarları, bulut kayıtları ve etkinlikler mevcut hesap DOM verisinden okunuyor. Eksik sayılar uydurulmuyor; bulut kayıtlarının oyun çıkışında aktif olacağı belirtiliyor.
 - CSS yalnızca Games paneli altında kapsamlandı. Main ve production değiştirilmedi. 390px Chromium QA ve Cloudflare Pages Preview sonucu commit sonrasında ayrıca doğrulanacak.
+
+
+- 390px Chromium doğrulaması tamamlandı: sayfa yatay taşma yok; öne çıkan 16:9, kütüphane 4:3, Detaylar 36px, 8 metrik, 4 dairesel başarım kilidi, 6 oyun bilgisi satırı, 3 konsept yer tutucu ve 4 yol haritası adımı ölçüldü. Browser console hataları boş; masaüstü 1440px ve mobil 390px beş sekme geçişleri, avatar/ülke düzenleme akışları geçti.
+- İlk QA koşusu, metrik kaynaklarının yanlış blok kapsamına alınması nedeniyle bir JS ReferenceError gösterdi; değişkenler Games başlatma kapsamına taşındı. Sonraki Chromium koşusunda BROWSER_ERRORS=[] ve GAMES_MOBILE_390 overflow=false doğrulandı.
+- Yeni tasarımın Games test seçicisi ve eski portal testindeki kaldırılmış Son Oynanan kartı beklentisi yeni yapıya uyarlandı. Genel depo testinde kalan eski Profil/Güvenlik/başlık test başarısızlıkları kapsam dışıdır; bu alanların kaynak dosyaları değiştirilmedi.

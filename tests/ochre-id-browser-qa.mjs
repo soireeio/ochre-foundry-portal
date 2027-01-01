@@ -222,6 +222,10 @@ try {
   await capture("MOBILE_GAMES_390");
   await evaluate('window.scrollTo(0,document.querySelector("#id-achievements-title").getBoundingClientRect().top+window.scrollY-90)');
   await capture("MOBILE_GAMES_ACHIEVEMENTS_390");
+  await evaluate('window.scrollTo(0,document.querySelector(".id-games-social").getBoundingClientRect().top+window.scrollY-90)');
+  const socialOverflow=await evaluate('document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth');
+  assert.equal(socialOverflow,false,"Social and cloud section must not overflow at 390px.");
+  await capture("MOBILE_GAMES_SOCIAL_390");
   await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
 
   await evaluate('document.querySelector(".id-profile-edit-button").click()');
