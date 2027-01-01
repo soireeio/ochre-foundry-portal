@@ -309,7 +309,7 @@ if(gameSec&&gameList){
   const query=search.value.trim().toLocaleLowerCase();let visible=0;
   cards.forEach(card=>{const show=!query||card.textContent.toLocaleLowerCase().includes(query);card.hidden=!show;if(show)visible++;});
   let noResults=$("#id-game-no-results",gameSec);if(!noResults){noResults=make("p","id-game-no-results","Aramana uygun oyun bulunamadı.");gameList.after(noResults);}noResults.hidden=!query||visible>0;
-  const progress=$("#.id-achievements-progress",gameSec),fill=$("#id-achievements-progress-fill",gameSec),achCount=$("#id-achievements-count",gameSec);
+  const progress=$(".id-achievements-progress",gameSec),fill=$("#id-achievements-progress-fill",gameSec),achCount=$("#id-achievements-count",gameSec);
   if(achCount){const value=earned===null?0:earned,maximum=total||4;achCount.textContent=(earned===null?"—":String(value))+"/"+maximum;if(progress){progress.setAttribute("aria-valuemax",String(maximum));progress.setAttribute("aria-valuenow",String(value));}if(fill)fill.style.width=(maximum?Math.min(100,value/maximum*100):0)+"%";}
  }
  function syncRecentShelf(){
