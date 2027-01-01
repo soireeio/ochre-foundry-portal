@@ -1302,3 +1302,5 @@ Updated: 2026-12-29
 - Chromium QA passed all five desktop tab switches and country-flag update; the profile editor test initially queried its CSS class as an ID. The fixture now targets .id-profile-edit-button. The screenshot confirmed the former narrow desktop profile; the new CSS width override is included in the next browser run.
 
 - The profile editor is created with the class id-profile-edit-modal, not an HTML id. Browser QA now queries that class for open/close state; no application change was needed for this fixture mismatch.
+
+- Chromium screenshot after the desktop width correction confirms the profile now spans the intended wide canvas, with banner/identity, progression, three stats, and two-column achievements/featured-game layout. Desktop tab QA passes all five tabs; the mobile bottom-nav checks also progressed through every tab before a stale Games recent-shelf selector stopped the test. The selector now targets the actual #id-recent-track element.
