@@ -135,3 +135,10 @@ test("Shared layout reconciles stale mobile scroll locks on page restore",async(
  assert.match(shared,/window\.addEventListener\("pageshow",reconcileScrollLocks\)/);
  assert.match(shared,/if\(!settingsOpen\)\{document\.body\.style\.position=""/);
 });
+
+
+test("Games view observer ignores mutations made inside rendered game cards",async()=>{
+ const js=await read("site/assets/ochre-id-redesign.js");
+ assert.match(js,/new MutationObserver\(\(\)=>\{syncGamesView\(\);syncRecentShelf\(\);\}\)\.observe\(gameList,\{childList:true\}\)/);
+ assert.doesNotMatch(js,/observe\(gameList,\{childList:true,subtree:true\}\)/);
+});
