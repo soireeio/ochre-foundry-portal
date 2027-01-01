@@ -1391,3 +1391,5 @@ Updated: 2026-12-29
 - Üst site çubuğundaki tema, hesap ve menü kontrollerinin flex-basis dahil 40px olması sağlandı. Hesap bağlantısında metin gizlenerek ikon ortalandı. Alt içerik boşluğu 110px, bulut çubuğu 6px ve açıklama tek satır.
 - Browser QA'da eksik `stats` ölçümü eklendi; 390px kontrolü artık gerçek yan boşluk, başlık fontları, arama/filtre/etiket ölçüleri ve üst kontrol boyutlarını da doğruluyor.
 - `main` ve production deploy değişmedi. Preview doğrulaması yeni Cloudflare Pages build'i tamamlandıktan sonra yapılacak.
+
+- 390px Chromium QA, önceki cila commit'inde tüm hesaplanan ölçüleri doğruladı (20px gerçek yan boşluk, 40px üst kontroller, sans-serif alt başlıklar, 40/32/36/28px kontroller, tek satır metrikler, avatar şeridi, 6px bulut çubuğu ve 110px alt boşluk). Tarayıcı testi yalnızca metrik etiketinin beklenen metnindeki `Görünt`/`Görüntü` yazım farkında durdu; test beklentisi doğru görünen `Görüntü` metnine güncellendi. Diğer profil/güvenlik testlerindeki mevcut regresyonlar bu görev kapsamı dışındadır.
