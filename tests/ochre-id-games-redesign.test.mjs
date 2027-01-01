@@ -82,15 +82,16 @@ test("Games view reads existing data and keeps unsupported metrics empty",async(
  assert.match(core,/badge\.textContent = isUnlocked \? "✓" : ""/);
 });
 
-test("Account startup does not race Supabase and never leaves the loading skeleton after CDN failure",async()=>{
+test("Account startup loads Supabase asynchronously and fails visibly when its CDN is unavailable",async()=>{
  const html=await read("site/account/index.html");
  const core=await read("site/assets/ochre-id.js");
- assert.match(html,/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2\.121\.0"><\/script>/);
- assert.doesNotMatch(html,/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2\.121\.0" defer>/);
- assert.match(core,/typeof supabaseApi\?\.createClient !== "function"/);
- assert.match(core,/#of-account-skeleton/);
- assert.match(core,/Kimlik servisi yüklenemedi/);
- assert.match(core,/return;/);
+ assert.ok(!html.includes("cdn.jsdelivr.net/npm/@supabase/supabase-js"));
+ assert.match(core,/async function loadSupabaseApi\(\)/);
+ assert.match(core,/script\.async = true/);
+ assert.match(core,/supabase_cdn_timeout/);
+ assert.match(core,/supabase_cdn_unavailable/);
+ assert.match(core,/finishAccountLoading\(\)/);
+ assert.match(core,/global: \{ fetch: fetchWithTimeout \}/);
 });
 
 test("Account boot has a watchdog and Supabase requests have a bounded timeout",async()=>{
