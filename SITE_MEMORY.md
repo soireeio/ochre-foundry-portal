@@ -1368,3 +1368,7 @@ Updated: 2026-12-29
 - Nihai Oyunlar arayüzü kaynak commit'i: `c91d110564527a2ef266a0db800d779dbbf863cd`. PR #29 açık ve birleştirilmedi; main ve production deploy değişmedi.
 
 - 390px ekran görüntüsünde ikinci metrik satırındaki Ekran Görüntüsü etiketinin kırpılmaması için mobil istatistik etiketleri kontrollü biçimde iki satıra izin verecek şekilde düzeltildi; diğer kartlar ve sayfa taşma sınırı değişmedi. CSS cache anahtarı yenilendi.
+
+
+- Son uygulama commit'i c91d110564527a2ef266a0db800d779dbbf863cd için Chromium QA tekrarlandı: 390px taşma yok; tam metrik etiketleri kırpılmıyor; BROWSER_ERRORS=[]; Games ölçümleri ve 1440px masaüstü kontrolü geçti. Browser QA tüm beş desktop/mobile sekme geçişini de geçti.
+- Son test güncellemesi, yalnızca AAA CSS cache anahtarı yenilendiği için JS ve redesign CSS'in önceki cache anahtarlarını koruduğunu test beklentisine yansıtır. Games'e özel testler yeşil; tam depo paketi halen eski profil/güvenlik/başlık testleri nedeniyle kırmızı.
