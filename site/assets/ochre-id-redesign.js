@@ -66,20 +66,25 @@ if(sec){
  place(emailForm,"security-email-details");
  place(claimForm,"security-password-details");
  place(sessionAction,"security-sessions-actions");
+ [mfaPanel,recoveryPanel,passwordForm,emailForm].forEach(node=>{if(node)node.hidden=true;});
+ const reveal=(node,target)=>{
+  if(!node)return;
+  node.hidden=false;
+  node.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
+  target?.focus({preventScroll:true});
+ };
  const focusMfa=()=>{
-  mfaPanel?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
+  reveal(mfaPanel,$("#mfa-enroll",sec)?.hidden?$("#mfa-remove",sec):$("#mfa-enroll",sec));
   const target=$("#mfa-enroll",sec)?.hidden?$("#mfa-remove",sec):$("#mfa-enroll",sec);
   target?.focus({preventScroll:true});
  };
  $("#security-manage-mfa",sec)?.addEventListener("click",focusMfa);
  $("#id-security-focus-mfa",sec)?.addEventListener("click",focusMfa);
  $("#security-manage-recovery",sec)?.addEventListener("click",()=>{
-  recoveryPanel?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
-  $("#recovery-codes-generate",sec)?.focus({preventScroll:true});
+  reveal(recoveryPanel,$("#recovery-codes-generate",sec));
  });
  $("#security-manage-password",sec)?.addEventListener("click",()=>{
-  passwordForm?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"center"});
-  $("#game-password",sec)?.focus({preventScroll:true});
+  reveal(passwordForm,$("#game-password",sec));
  });
  let securityTelemetry=null;
  const dateText=value=>{
