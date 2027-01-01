@@ -28,7 +28,12 @@ test("Games panel removes its generated duplicate title and labels the actual Ga
 
 test("Kokvara Oath remains visible when the catalog is empty or unavailable",async()=>{
  const core=await read("site/assets/ochre-id.js");
- assert.match(core,/title:\s*["']Kokvara Oath["']/);
+ const html=await read("site/account/index.html");
+ assert.match(html,/<h4>Kokvara Oath<\/h4>/);
+ assert.match(html,/PC · Android/);
+ assert.match(html,/Geliştirme Aşamasında/);
+ assert.doesNotMatch(html,/Oyunlar yükleniyor/);
+ assert.match(core,/title:.*Kokvara Oath/);
  assert.match(core,/platforms:\s*\[["']pc["'],\s*["']android["']\]/);
  assert.match(core,/Geliştirme Aşamasında/);
  assert.match(core,/renderGames\(\[\],\s*\[\]\)/);
