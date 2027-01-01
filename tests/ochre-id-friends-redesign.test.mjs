@@ -90,3 +90,28 @@ test("Friends invite cluster stays in its own column and the chat preview is cen
   assert.match(css, /friends-message-sheet-panel\{[^}]*width:min\(100%,560px\)/s);
   assert.match(css, /friends-message-sheet-panel\{[^}]*margin:0 auto/s);
 });
+
+
+test("Friends chat is a full-screen conversation view with no floating sheet or fake messages", async () => {
+  const html = await read("../site/account/index.html");
+  const css = await read("../site/assets/ochre-id-friends.css");
+  const js = await read("../site/assets/ochre-id.js");
+  const start = html.indexOf('<div class="friends-message-sheet"');
+  const end = html.indexOf("</div>", html.indexOf("</section>", start)) + 6;
+  const sheet = html.slice(start, end);
+  assert.match(sheet, /friends-chat-topbar/);
+  assert.match(sheet, /friends-chat-profile/);
+  assert.match(sheet, /OCHRE-XXXX-XXXX/);
+  assert.match(sheet, /Ochre ID ile eklendi/);
+  assert.match(sheet, /Bu, aranızdaki sohbetin başlangıcı\./);
+  assert.match(sheet, />Bugün</);
+  for (const suggestion of ["Selam!", "Oyuna girelim mi?", "Profiline baktım"]) assert.ok(sheet.includes(suggestion));
+  assert.doesNotMatch(sheet, /friends-sheet-compose|Mesaj yaz|İlk mesajı gönder/);
+  assert.match(css, /\.friends-message-sheet\{[^}]*position:fixed[^}]*inset:0[^}]*background:#101014/s);
+  assert.match(css, /\.friends-message-sheet\{[^}]*z-index:20000/s);
+  assert.match(css, /friends-chat-topbar/);
+  assert.match(css, /friends-chat-profile/);
+  assert.match(css, /friends-chat-suggestions/);
+  assert.match(css, /body\.friends-sheet-open[^{]*\{[^}]*overflow:hidden/s);
+  assert.match(js, /friends-sheet-open/);
+});
