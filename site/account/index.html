@@ -12,12 +12,13 @@
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
 <script type="module" src="../assets/ochre-id.js?v=20261231-profile-fix-2"></script>
-<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-redesign-1"></script>
+<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-friends-preview-1"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
 <link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-1">
+<link rel="stylesheet" href="../assets/ochre-id-friends.css?v=20270101-friends-preview-1">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -278,7 +279,12 @@
     </div>
 
     <div class="passport-section" id="friends-section">
-      <div class="section-heading"><span>07 / OCHRE SOCIAL</span><h3 data-tr="Oyuncu arkadaşların." data-en="Your player friends.">Oyuncu arkadaşların.</h3></div>
+      <div class="id-friends-segments" role="group" aria-label="Arkadaş görünümleri">
+        <span class="is-active" aria-current="true">Tümü</span>
+        <span>Mesajlar</span>
+        <span>İstekler</span>
+        <span>Davet Et</span>
+      </div>
       <div class="friend-list" id="friends-list"><p class="loading-copy">Arkadaşlar yükleniyor…</p></div>
     </div>
     <div class="passport-section" id="achievements-section">
