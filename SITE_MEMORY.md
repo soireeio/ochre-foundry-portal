@@ -1249,3 +1249,5 @@ Updated: 2026-12-29
 - Bu değişiklik, ilk görünümdeki sonsuz iskelet örtüsünü kaldırır; kimlik doğrulama servisinin kendisinin çalıştığını kanıtlamaz. Yeni CI ve Preview sonucu bekleniyor. `main` ve production değiştirilmedi.
 
 - Browser QA güncellendi: harici CDN'nin `load` olayını geciktirmesi testin kendisini sonsuza kadar bekletmesin diye ilk doğrulama `DOMContentLoaded` aşamasına taşındı. Gerçek ilk görünümde skeleton gizliliği, auth panelinin görünürlüğü ve `aria-busy=false` kontrol ediliyor; ardından mevcut hesap modülü/tab testleri devam ediyor.
+
+- CI test altyapısında `tests/ochre-id-security-redesign.test.mjs` dosyasındaki `security-protected-pill` seçici regex'inin çift kaçış nedeniyle Node tarafından parse edilemediği düzeltildi. Bu, uygulama kodu hatası değil test dosyasının sözdizimi hatasıydı. Tam test paketindeki eski homepage beklentileri ayrıca başarısız durumda; bu hesap ilk görünüm düzeltmesinden bağımsızdır.
