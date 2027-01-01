@@ -272,17 +272,18 @@ test("Ochre ID profile follows the supplied PDF hierarchy and actions", async ()
   assert.match(css, /#profile-panel \.id-profile-row\{[^}]*border-bottom:1px solid/);
 });
 
-test("Ochre ID game library renders a horizontal recent-played shelf and honest cover panels", async () => {
+test("Ochre ID game library renders the 16:9 recent feature and two-column honest cover panels", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
-  const css = await read("../site/assets/ochre-id-redesign.css");
+  const css = await read("../site/assets/ochre-id-aaa.css");
   assert.match(ui, /id-recent-track/);
+  assert.match(ui, /id-recent-cover/);
+  assert.match(ui, /id-recent-gamepad/);
   assert.match(ui, /id-game-cover/);
-  assert.match(ui, /kokvara-hero-background\.png/);
-  assert.match(ui, /id-game-action/);
-  assert.match(ui, /\/games\/kokvara-oath\//);
-  assert.match(ui, /Kapak görseli hazırlanıyor/);
-  assert.match(css, /\.id-recent-track\{display:flex/);
-  assert.match(css, /\.id-game-cover\{/);
+  assert.match(ui, /id-gamepad-icon/);
+  assert.match(ui, /Geliştirme Aşamasında/);
+  assert.match(css, /\.id-recent-cover\{[^}]*aspect-ratio:16\/9/);
+  assert.match(css, /\.id-game-cover\{[^}]*aspect-ratio:4\/3/);
+  assert.match(css, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 });
 
 
