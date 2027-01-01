@@ -22,6 +22,7 @@ test("Friends presentation removes the obsolete active-now block and group heade
   const js = await read("../site/assets/ochre-id-redesign.js");
   assert.doesNotMatch(js, /id-friends-active|AKTİF ŞİMDİ|id-friend-group-title/);
   assert.match(js, /id-friends-count/);
+  assert.match(js, /Ochre ID ile arkadaşlarını bul\\./);
   assert.match(js, /friend-state/);
   assert.match(js, /total\s*\+\s*" friends"|total\s*\+\s*" arkadaş"/);
 });
