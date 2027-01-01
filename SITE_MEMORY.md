@@ -1182,3 +1182,10 @@ Updated: 2026-12-29
 - İstemci globali yine de mevcut değilse hesap başlatması artık güvenli biçimde durur: kullanıcıya bağlantı/yenileme mesajı gösterilir, yükleme iskeleti kaldırılır ve `aria-busy` sıfırlanır. Böylece CDN yükleme hatası sonsuz skeleton olarak görünmez.
 - Bu davranış için regresyon testi eklendi. Kaynak değişiklikleri yalnızca `feat/ochre-id-games-redesign-20270101` dalında yapıldı; `main`, production, Supabase şeması ve diğer sayfalar değiştirilmedi.
 - Tarayıcıda gerçek CDN yükleme/oturum testi ve ekran görüntüsü QA henüz doğrulanmadı; preview deploy ve test çalıştırması sonucu bekleniyor.
+
+## 2027-01-01 — Hesap açılış donması için ikinci düzeltme
+- Kullanıcı, ilk Supabase yükleme sırası düzeltmesine rağmen Hesap ekranının açılmadığını bildirdi. Önceki düzeltmenin gerçek cihaz/tarayıcı doğrulaması yapılmadan yeterli kabul edilmesi hataydı.
+- İkinci incelemede hesap açılışının `getSession()` ve oturum varsa `loadPassport()` içindeki Supabase ağ/oturum işlemlerini beklediği görüldü. Bu işlemler yanıt vermediğinde ilk yükleme iskeleti sonsuza kadar kalabiliyordu; ayrıca modül import/başlangıç hatasında JavaScript içindeki temizleme fonksiyonu hiç çalışmayabilirdi.
+- Supabase istemcisinin özel `global.fetch` uygulamasına 12 saniyelik abort sınırı eklendi. HTML tarafına, modül başlatması başarısız olsa dahi çalışacak 12 saniyelik bağımsız açılış koruması eklendi; bu koruma skeleton'ı kaldırır, `aria-busy` durumunu temizler ve kullanıcıya hata/yenileme bilgisi verir.
+- Hesap yükleme koruması için regresyon testi eklendi. Değişiklikler yalnızca `feat/ochre-id-games-redesign-20270101` dalında; `main` ve production değiştirilmedi.
+- Bu ikinci düzeltme için Cloudflare Preview ve gerçek Android tarayıcı testi bekleniyor. Ekran görüntüsü veya gerçek cihaz doğrulaması yapılmadan sorunun çözüldüğü iddia edilmeyecek.
