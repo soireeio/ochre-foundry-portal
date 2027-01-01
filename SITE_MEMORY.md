@@ -1265,3 +1265,11 @@ Updated: 2026-12-29
 - Oyun listesi gözlemcisi artık yalnızca `#games-list` doğrudan çocuk değişikliklerini izliyor (`{childList:true}`, `subtree` yok). Meta ve durum metni yazımları da değer değiştiğinde yapılıyor. Böylece kart içi düzenlemeler gözlemciyi yeniden tetiklemiyor; oyun kartı ekleme/silme hâlâ yakalanıyor.
 - Regresyon testi eklendi: oyun listesi gözlemcisinin `subtree:true` kullanmadığını ve doğrudan çocukları izlediğini doğruluyor. Hesap HTML'inde redesign JS cache anahtarı `20270101-games-redesign-3` yapıldı.
 - Kod değişiklikleri özellik dalında. CI ve Cloudflare Preview doğrulaması bekleniyor; gerçek cihazda henüz doğrulanmadı. `main` ve production değiştirilmedi.
+
+
+## 2027-01-01 — Ochre ID profile initialization regression
+- GitHub Actions browser QA reproduced the signed-in profile failure: `ochre-id-redesign.js` referenced an undeclared `achievements` identifier before the dynamic profile shell and mobile tab bar could finish initializing.
+- The same redesign replaced the identity header children without reattaching the player ID row, while `ochre-id.js` assumed the copy-ID button remained present and threw during startup.
+- Fixed the achievement source to query `#achievements-list` from the existing Games panel, bound activity to the already-resolved `activityList` node, and reattached the player ID/copy control to the profile identity header.
+- Made the copy-ID event binding null-safe, refreshed the redesign script cache key, and added regression assertions for these profile initialization dependencies.
+- The fixes are isolated to `feat/ochre-id-games-redesign-20270101`. CI/browser QA must pass before this is considered complete; no production deployment or main-branch change is authorized.
