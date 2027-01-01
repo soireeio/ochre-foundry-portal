@@ -2673,6 +2673,7 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #games-panel #games-section .achievement-list{display:none!important}
 @media(max-width:560px){
  .of-account-page #games-panel #games-section .id-games-stats{gap:16px 8px}
+ .of-account-page #games-panel #games-section .id-games-stats span{min-height:26px;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.25}
  .of-account-page #games-panel #games-section .id-feature-wordmark strong{letter-spacing:.14em}
  .of-account-page #games-panel #games-section .id-feature-actions{font-size:11px}
  .of-account-page #games-panel #games-section .id-feature-action-group{gap:6px}
