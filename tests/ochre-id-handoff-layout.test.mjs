@@ -259,7 +259,7 @@ test("Security workspace keeps telemetry-backed metrics honest and unavailable f
   assert.match(html, /id="security-alert-summary"/);
   assert.match(html, /id="security-recent-list"/);
   assert.match(html, /ochre-id-redesign.js\?v=20270101-security-redesign-5/);
-  assert.match(html, /ochre-id-aaa.css\?v=20270101-security-redesign-1/);
+  assert.match(html, /ochre-id-aaa.css\?v=20270101-security-redesign-5/);
 });
 
 test("Security workspace uses the requested graphite palette, thin dividers and compact mobile rows", async () => {
