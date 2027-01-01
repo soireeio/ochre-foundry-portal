@@ -1258,3 +1258,10 @@ Updated: 2026-12-29
 - Ortak `shared-layout.js` içine `pageshow` sırasında menü/ayar panelinin gerçek açık durumuyla body scroll kilitlerini uzlaştıran kurtarma eklendi. Menü kapalıysa `of-menu-open` kaldırılır; ayarlar kapalıysa `of-settings-open` ve eski inline `position:fixed/top/left/right/width` stilleri temizlenir. Açık panelin kilidi korunur.
 - Hesap HTML'inde JS ve ortak layout cache anahtarları yenilendi. Node regresyon testleri CDN yüklemesinin `window.load` sonrasına bırakıldığını ve scroll-lock uzlaştırmasını doğruluyor; Chromium QA mobil viewportta body'nin fixed olmamasını ve kapalı menü/ayar kilitlerinin bulunmamasını kontrol ediyor.
 - Bu commitler özellik dalında. CI ve Cloudflare Preview sonucu bekleniyor; gerçek telefonda kullanıcı doğrulaması henüz yapılmadı. `main` ve production değiştirilmedi.
+
+
+## 2027-01-01 — Ochre ID profilinde ana iş parçacığı kilitlenmesi
+- Kullanıcının hesap açıldıktan kısa süre sonra etkileşimin tamamen donduğu ve Chrome yükleme göstergesinin durduğu bildirimi üzerine oyun listesi render akışı incelendi. `ochre-id-redesign.js` içinde `MutationObserver`, `#games-list` alt ağacını (`subtree:true`) izlerken aynı callback `syncGamesView()` çağırıyor; bu fonksiyon da her tetiklemede kart içindeki `.id-game-meta` ve `.game-state` metin düğümlerini yeniden yazıyordu. Gözlemcinin kendi DOM değişiklikleri yeniden tetiklenerek sürekli microtask döngüsü ve ana iş parçacığı kilitlenmesi oluşturabiliyordu.
+- Oyun listesi gözlemcisi artık yalnızca `#games-list` doğrudan çocuk değişikliklerini izliyor (`{childList:true}`, `subtree` yok). Meta ve durum metni yazımları da değer değiştiğinde yapılıyor. Böylece kart içi düzenlemeler gözlemciyi yeniden tetiklemiyor; oyun kartı ekleme/silme hâlâ yakalanıyor.
+- Regresyon testi eklendi: oyun listesi gözlemcisinin `subtree:true` kullanmadığını ve doğrudan çocukları izlediğini doğruluyor. Hesap HTML'inde redesign JS cache anahtarı `20270101-games-redesign-3` yapıldı.
+- Kod değişiklikleri özellik dalında. CI ve Cloudflare Preview doğrulaması bekleniyor; gerçek cihazda henüz doğrulanmadı. `main` ve production değiştirilmedi.
