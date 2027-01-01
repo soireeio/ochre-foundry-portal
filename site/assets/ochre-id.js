@@ -20,7 +20,14 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     document.dispatchEvent(new Event("ochre-account-ready"));
   }
 
+  function waitForDocumentLoad() {
+    if (document.readyState === "complete") return Promise.resolve();
+    return new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+  }
+
   async function loadSupabaseApi() {
+    // Keep the third-party auth CDN request outside the document loading phase.
+    await waitForDocumentLoad();
     if (typeof window.supabase?.createClient === "function") return window.supabase;
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
