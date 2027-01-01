@@ -87,6 +87,7 @@ test("Account boot handles missing Supabase and bounds session and passport load
  const core=await read("site/assets/ochre-id.js");
  assert.doesNotMatch(html,/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js/);
  assert.match(core,/async function loadSupabaseApi\(\)/);
+ assert.match(core,/\(async \(\) => \{/);
  assert.match(core,/script\.async = true/);
  assert.match(core,/supabase_cdn_timeout/);
  assert.match(core,/document\.dispatchEvent\(new Event\("ochre-account-ready"\)\)/);
