@@ -476,7 +476,7 @@ const updateProfileShowcase=()=>{
  const xpText=$("#stat-xp",stats||passport)?.textContent?.trim()||"";
  xpValue.textContent=xpText||"—";
  xpFill.style.width="0%";
- statNodes.forEach(item=>{const source=$(item.selector,stats||passport);item.value.textContent=source?.textContent?.trim()||"—";});
+ statNodes.forEach(item=>{const source=$(item.selector,stats||passport),available=source?.dataset.available==="true";item.value.textContent=available?(source.textContent.trim()||"—"):"—";});
 
  const achievementsRows=achievementSource?Array.from(achievementSource.children).filter(row=>row.matches(".achievement-row,.achievement-item,[data-achievement]")):[];
  achievementShow.replaceChildren();
