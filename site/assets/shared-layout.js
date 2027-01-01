@@ -57,7 +57,15 @@ const lockSettingsScroll=()=>{
  document.body.classList.add("of-settings-open");
 };
 let activeSettingsTrigger=null;
-const closeSettings=()=>{
+const reconcileScrollLocks=()=>{
+  const menuOpen=menu?.getAttribute("aria-expanded")==="true";
+  const settingsOpen=settingsPanel.classList.contains("is-open");
+  document.body.classList.toggle("of-menu-open",menuOpen);
+  document.body.classList.toggle("of-settings-open",settingsOpen);
+  if(!settingsOpen){document.body.style.position="";document.body.style.top="";document.body.style.left="";document.body.style.right="";document.body.style.width="";}
+ };
+ window.addEventListener("pageshow",reconcileScrollLocks);
+ const closeSettings=()=>{
  if(!settingsPanel.classList.contains("is-open"))return;
  settingsPanel.classList.remove("is-open");
  settingsPanel.setAttribute("aria-hidden","true");

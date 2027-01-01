@@ -229,9 +229,10 @@ test("Ochre ID friend grouping handles Turkish and English labels without invent
 
 test("Ochre ID game detail uses only recorded session data and has a close action", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
-  assert.match(ui, /id-game-playtime/);
-  assert.match(ui, /id-game-last-played/);
-  assert.match(ui, /id-game-return/);
+  assert.match(ui, /id-game-modal-playtime/);
+  assert.match(ui, /id-game-modal-last/);
+  assert.match(ui, /id-game-modal-action/);
+  assert.match(ui, /data-game-close/);
   assert.match(ui, /activity-row/);
 });
 
@@ -272,17 +273,19 @@ test("Ochre ID profile follows the supplied PDF hierarchy and actions", async ()
   assert.match(css, /#profile-panel \.id-profile-row\{[^}]*border-bottom:1px solid/);
 });
 
-test("Ochre ID game library renders a horizontal recent-played shelf and honest cover panels", async () => {
+test("Ochre ID Games tab uses the new featured and two-column library layout", async () => {
   const ui = await read("../site/assets/ochre-id-redesign.js");
-  const css = await read("../site/assets/ochre-id-redesign.css");
-  assert.match(ui, /id-recent-track/);
-  assert.match(ui, /id-game-cover/);
-  assert.match(ui, /kokvara-hero-background\.png/);
-  assert.match(ui, /id-game-action/);
-  assert.match(ui, /\/games\/kokvara-oath\//);
-  assert.match(ui, /Kapak görseli hazırlanıyor/);
-  assert.match(css, /\.id-recent-track\{display:flex/);
-  assert.match(css, /\.id-game-cover\{/);
+  const html = await read("../site/account/index.html");
+  const css = await read("../site/assets/ochre-id-aaa.css");
+  assert.match(html, /id-feature-cover/);
+  assert.match(html, /KOKVARA OATH/);
+  assert.match(html, /id-game-coming/);
+  assert.match(ui, /id-achievement-orb/);
+  assert.match(ui, /id-social-avatar-rail/);
+  assert.match(ui, /id-event-list/);
+  assert.match(css, /\.id-feature-cover\{[^}]*aspect-ratio:16\/9/);
+  assert.match(css, /\.game-card \.id-game-cover\{[^}]*aspect-ratio:4\/3/);
+  assert.match(css, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 });
 
 

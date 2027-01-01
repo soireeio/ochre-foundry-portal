@@ -1153,3 +1153,276 @@ Updated: 2026-12-29
 
 - Accessibility follow-up: live posture and recommended-next-step changes are exposed through polite status announcements. The AAL1 recommendation now opens recovery options instead of focusing a potentially destructive MFA removal control when MFA is already enabled.
 - Local verification: regression test file passed `node --check`; GitHub source checks confirmed the three empty-state panels remain visible, the stale hidden-panel/cache assertions are removed, and the dynamic posture/action/CSS hooks are present. Full Node test execution and authenticated in-browser screenshot QA remain unverified.
+
+
+## 2027-01-01 — Ochre ID Oyunlar sekmesi yeniden tasarımı
+- Kullanıcının dört parçalı spesifikasyonu doğrultusunda yalnızca Oyunlar sekmesi yeniden düzenlendi: 22px başlık ve oyun sayısı hapı, tam genişlik 44px arama hapı, dört gerçek veri metriği, 16:9 son oynanan alanı, iki sütun 4:3 kütüphane, tek sütun başarım satırları ve kompakt oyun geçmişi.
+- Palet: #101014 zemin, #18181C yüzey, #D9A441 vurgu, #EDEDEF metin, #96969E ikincil metin. Kutu/kart çerçeveleri kaldırıldı; yalnızca ince satır ayraçları kullanıldı. Tüm tipografi 22px üst sınırına uyuyor.
+- Oyun sayısı, toplam süre ve kazanılmış başarım sayısı mevcut katalog/istatistik verilerinden alınır; veri yoksa çizgi gösterilir. Son oynanan alanı yalnızca gerçek oturum varsa oluşturulur. Katalogda kapak görseli alanı bulunmadığından uydurma oyun resmi eklenmedi; oranı koruyan düşük kontrastlı tema yüzeyi kullanıldı.
+- Başarımlar ve geçmiş Oyunlar sekmesi içinde sunulur. Güvenlik, Profil, Arkadaşlar, Bulut, Mağaza ve diğer hesap sekmelerinin içerik/işlevlerine dokunulmadı.
+- Değişiklikler feat/ochre-id-games-redesign-20270101 dalında tutulur; main'e commit/merge ve production deploy yapılmaz. Preview ve görsel QA doğrulaması bekleniyor.
+
+## 2027-01-01 — Oyunlar sekmesi üst üste binme düzeltmesi
+- Kullanıcı, Oyunlar sekmesinde yeni arayüzün eski içerikle üst üste geldiğini bildirdi. Kök neden kaynakta doğrulandı: çalışma alanı oluşturucusu ayrı `purchases-section` bölümünü de Oyunlar paneline taşıyordu; ayrıca dinamik panel başlığı ile sekme içi 22px başlık aynı anda görünüyordu.
+- Eski satın alınan oyunlar/lisans bölümünün HTML'i ve bu bölümü Oyunlar paneline taşıyan JS bağlantısı kaldırıldı. Oyunlar panelindeki otomatik tekrar başlık kaldırıldı; erişilebilir panel etiketi tek 22px başlığa bağlandı.
+- Kütüphane için statik ve dinamik Kokvara Oath yedeği eklendi (PC · Android, Geliştirme Aşamasında); katalog sorgusu boş veya hatalı olduğunda da oyun kartı kalır. Lisans sorgusu artık oyun kütüphanesinin yüklenmesini engellemez.
+- Başarımlar kataloğu yüklenmediğinde dört kilitli yer tutucu satır ve `0/4` gösterilir. Gerçek katalog satırları geldiyse ilk dört kayıt kullanılır; kazanım sayısı doğrulanmış veriye bağlıdır.
+- Yalnızca Oyunlar sekmesinin HTML/JS/CSS'i, oyun kataloğu görüntüleme akışı ve bu sekmenin regresyon testi değiştirildi. Diğer sekmelerin içerikleri/işlevleri, `main`, production ve backend şeması değiştirilmedi.
+- Kaynak düzeyi doğrulama: 11/11 hedef kontrol geçti. Gerçek Node test çalıştırması ve tarayıcı ekran görüntüsü QA henüz doğrulanmadı; Cloudflare preview'ın son commit için tamamlanması bekleniyor.
+- Başarım yer tutucusu, katalog hiç gelmediğinde veya 1–3 gerçek kayıt geldiğinde toplamı dört satıra tamamlar; katalogdan en fazla dört gerçek başarım gösterilir. Kilitli durum metni “Kilitli”, kazanılmış durum işareti yeşil tik olarak sadeleştirildi.
+## 2027-01-01 — Hesap sayfası DOM bütünlüğü düzeltmesi
+- Oyunlar sekmesi değişikliğinden sonra hesap açılışında bildirilen sorun üzerine önceki çalışan güvenlik tabanıyla karşılaştırma yapıldı. Oyunlar HTML'inde `activity-list` kimliğinin iki kez kullanıldığı ve gizli eski `achievements-section` / `history-section` sarmalayıcılarının yeni Oyunlar içeriğiyle birlikte tutulduğu doğrulandı.
+- Başarım ve geçmiş listeleri tekil kimliklerle doğrudan Oyunlar sekmesinde tutulacak şekilde DOM sadeleştirildi. Eski gizli sarmalayıcılar kaldırıldı; Oyunlar düzenleyicisi bu listeleri artık yalnızca `games` paneli içinde arıyor ve DOM'da tekrar taşımıyor.
+- Auth istemcisi, oturum okuma, `showSignedOut` ve `finishAccountLoading` akışlarına dokunulmadı. Diğer sekme içerikleri, Supabase şeması, `main` ve production değiştirilmedi.
+- Regresyon testi eklendi: hesap HTML'indeki tüm ID'lerin benzersiz olması, eski gizli sarmalayıcıların bulunmaması ve tekil oyun geçmişi/başarım listeleri. Kaynak denetimleri ve iki JavaScript dosyasının parse kontrolü geçti. Gerçek tarayıcı oturumuyla giriş/hesap açılış testi bu ortamda henüz yapılamadı.
+
+## 2027-01-01 — Ochre ID hesap açılış donması için başlangıç güvenliği
+- Kullanıcı, ana sayfadan Hesap'a geçince hesap yükleme iskeletinin kalıcı kaldığını bildirdi. İncelemede `ochre-id.js` dosyasının ilk satırlarında doğrudan `window.supabase.createClient(...)` çağrısı yaptığı ve bu çağrıdan önce Supabase globalinin mevcut olduğunu doğrulamadığı; bu başlangıç hatasında `finishAccountLoading()` akışına hiç ulaşılamadığı doğrulandı.
+- Supabase CDN etiketi `defer` ile yükleniyordu. Script parser-blocking hâle getirildi; böylece sonraki module script çalışmadan önce Supabase UMD istemcisinin yüklenmesi beklenir.
+- İstemci globali yine de mevcut değilse hesap başlatması artık güvenli biçimde durur: kullanıcıya bağlantı/yenileme mesajı gösterilir, yükleme iskeleti kaldırılır ve `aria-busy` sıfırlanır. Böylece CDN yükleme hatası sonsuz skeleton olarak görünmez.
+- Bu davranış için regresyon testi eklendi. Kaynak değişiklikleri yalnızca `feat/ochre-id-games-redesign-20270101` dalında yapıldı; `main`, production, Supabase şeması ve diğer sayfalar değiştirilmedi.
+- Tarayıcıda gerçek CDN yükleme/oturum testi ve ekran görüntüsü QA henüz doğrulanmadı; preview deploy ve test çalıştırması sonucu bekleniyor.
+
+## 2027-01-01 — Hesap açılış donması için ikinci düzeltme
+- Kullanıcı, ilk Supabase yükleme sırası düzeltmesine rağmen Hesap ekranının açılmadığını bildirdi. Önceki düzeltmenin gerçek cihaz/tarayıcı doğrulaması yapılmadan yeterli kabul edilmesi hataydı.
+- İkinci incelemede hesap açılışının `getSession()` ve oturum varsa `loadPassport()` içindeki Supabase ağ/oturum işlemlerini beklediği görüldü. Bu işlemler yanıt vermediğinde ilk yükleme iskeleti sonsuza kadar kalabiliyordu; ayrıca modül import/başlangıç hatasında JavaScript içindeki temizleme fonksiyonu hiç çalışmayabilirdi.
+- Supabase istemcisinin özel `global.fetch` uygulamasına 12 saniyelik abort sınırı eklendi. HTML tarafına, modül başlatması başarısız olsa dahi çalışacak 12 saniyelik bağımsız açılış koruması eklendi; bu koruma skeleton'ı kaldırır, `aria-busy` durumunu temizler ve kullanıcıya hata/yenileme bilgisi verir.
+- Hesap yükleme koruması için regresyon testi eklendi. Değişiklikler yalnızca `feat/ochre-id-games-redesign-20270101` dalında; `main` ve production değiştirilmedi.
+- Bu ikinci düzeltme için Cloudflare Preview ve gerçek Android tarayıcı testi bekleniyor. Ekran görüntüsü veya gerçek cihaz doğrulaması yapılmadan sorunun çözüldüğü iddia edilmeyecek.
+
+- Ek önbellek incelemesinde `ochre-id.js` içeriği değişmesine rağmen HTML script URL'sindeki `v=20261231-profile-fix-2` parametresinin aynı kaldığı doğrulandı. Mobil tarayıcının eski modülü kullanma olasılığını kaldırmak için URL `v=20270101-account-boot-3` olarak yenilendi; buna yönelik regresyon kontrolü eklendi.
+
+## 2027-01-01 — Hesap açılışında parser-blocking CDN kök neden düzeltmesi
+- Kullanıcı, ikinci düzeltmeye rağmen hesap ekranının hâlâ açılmadığını doğruladı. Önceki sürümde Supabase CDN etiketi parser-blocking olarak `<head>` içinde çalışıyordu. Üçüncü taraf CDN yanıt vermediğinde HTML ayrıştırıcısı bu etikette bekliyor; böylece sayfanın geri kalanı ve en alttaki 12 saniyelik bağımsız watchdog henüz parse edilmediği için hiç kaydolamıyordu. Bu, önceki bağımsız watchdog varsayımını geçersiz kılan somut başlangıç zinciri hatasıdır.
+- Supabase CDN etiketi HTML'den kaldırıldı. `ochre-id.js` artık async IIFE içinde Supabase UMD dosyasını dinamik olarak yükler; `async` script için 10 saniyelik sınır, `onerror` ve global API doğrulaması vardır. CDN başarısızsa kullanıcıya açık hata gösterilir ve skeleton temizlenir.
+- Aynı-origin `shared-layout.js` etiketi `defer` yapıldı; hesap belgesi ortak script yüklenirken parse işlemini durdurmaz. Modül URL önbellek anahtarı `20270101-account-boot-4` olarak yenilendi.
+- Bu kök neden için regresyon testi eklendi: parser-blocking Supabase etiketi olmaması, shared-layout defer, async IIFE, async CDN loader ve timeout/error yolları.
+- Değişiklikler yalnızca mevcut PR dalında; `main`, production ve Supabase backend değiştirilmedi. Node testleri ve gerçek Android tarayıcı doğrulaması henüz çalıştırılmadı; preview deploy sonucu bekleniyor.
+## 2027-01-01 — Asenkron hesap başlangıcı için CI ve preview durumu
+- Yeni başlangıç regresyon kontrolleri eklendi ve eski testin parser-blocking Supabase etiketi beklentisi kaldırılarak async loader davranışıyla eşitlendi. Ayrıca gerçek Chrome QA akışına `of-account-ready`, skeleton görünürlüğü ve `aria-busy` terminal durumunu doğrulayan kontrol eklendi.
+- GitHub Actions workflow'u bu dalda çalışacak şekilde genişletildi; odaklı startup testleri, tam test paketi ve tam paket başarısız olsa da çalışan headless browser QA adımı ayrıldı.
+- Cloudflare Pages Preview, `1b247b6` commit'i için başarılı dağıtım bildirdi: `https://2078c872.ochre-foundry.pages.dev/account/`. `main` ve production deploy hedefi değiştirilmedi.
+- `53153399442` numaralı CI çalışmasında tam Node paketi 26 mevcut/eskimiş UI regresyon assertion'ı nedeniyle başarısız oldu; yeni async startup testinde hata kaydı yok. Browser QA adımı henüz tamamlanmadı; bu nedenle gerçek Chrome doğrulaması ve çözümün cihazda kesinliği beklemede.
+## 2027-01-01 — Önceki hesap açılış değişikliklerinin geri alınması
+- Kullanıcı, asenkron Supabase loader ve watchdog değişikliklerinden sonra hesabın hâlâ açılmadığını bildirdi. Bu değişiklikler kök nedeni kanıtlamadı ve yükleme davranışını daha karmaşık hâle getirdi.
+- Yalnızca bu oturumda eklenen hesap başlangıç değişiklikleri geri alındı: `ochre-id.js` güvenlik tabanındaki sürüme döndürüldü; Supabase UMD tekrar `defer` ile yükleniyor; shared-layout script'i önceki sırasına döndü; bağımsız watchdog kaldırıldı. HTML'deki Oyunlar tasarımı ve diğer sekme içerikleri korunuyor.
+- Bu geri alma, sorunun çözüldüğü anlamına gelmez. Önizleme ve gerçek tarayıcı doğrulaması bekleniyor. `main` ve production değiştirilmedi.
+
+## 2027-01-01 — Ochre ID hesap ekranı sonsuz yükleme düzeltmesi
+- Kullanıcının mobil ekran görüntüsündeki kalıcı iskeletin iki somut kırılma noktası bulundu: Supabase CDN globali yoksa createClient() en üst seviyede istisna fırlatıp başlangıç akışını kesiyordu; oturum/Passport yüklemesindeki ağ çağrıları için toplam süre sınırı yoktu, dolayısıyla yanıtı bekleyen bir istek finishAccountLoading() çağrısına ulaşılmasını engelleyebiliyordu.
+- Oyunlar tasarımının kaldırdığı #licenses-list düğümüne eski renderEntitlements() fonksiyonu hâlâ erişiyordu; oturumlu hesapta null üzerinde replaceChildren() çalıştırma riski vardı. Renderer artık düğüm yoksa güvenli biçimde çıkar.
+- Supabase globali yoksa görünür hata mesajı gösterilip iskelet kaldırılıyor. getSession için 10 saniye, Passport veri yüklemesinin tamamı için 18 saniye sınırı eklendi; zaman aşımında görünür hata ve terminal loading durumu üretiliyor.
+- Eski async-loader/watchdog test beklentileri kaldırıldı; mevcut CDN defer düzenine ve yeni hata/timeout davranışına göre regresyon testi eklendi.
+- Değişiklikler yalnızca feat/ochre-id-games-redesign-20270101 dalında. main ve production'a dokunulmadı. Cloudflare Preview ve gerçek cihaz doğrulaması bekleniyor.
+
+- Ek kontrol sırasında başlangıç timeout catch bloğunda hata parametresinin eksik bırakıldığı tespit edilip düzeltildi; regresyon testi catch parametresini de doğruluyor. Son kod commit'i be97abe öncesinde f7007f8.
+
+- Mobilde ilk düzeltme görünmedi. Sebep: `site/account/index.html`, güncellenen `ochre-id.js` için eski `?v=20270101-account-rollback-1` URL'sini kullanmaya devam ediyordu. Böylece istemci/CDN önbelleği eski JS'i sunabiliyordu. URL `?v=20270101-account-boot-5` olarak değiştirildi; bu cache-bust değişikliği `2669e7f` commit'inde. Yeni Cloudflare Preview dağıtımı ve cihaz doğrulaması bekleniyor.
+
+
+## 2027-01-01 — Hesap ekranının CDN beklemesi nedeniyle açılmaması
+- Mevcut HTML başlangıç sırası incelendi. Supabase UMD CDN dosyası `defer` ile yükleniyordu; bu harici ertelenmiş script, aynı belgede arkasından gelen ES module hesap başlangıçlarının çalışmasını CDN yanıt verene kadar geciktirebiliyordu. CDN erişimi takıldığında `ochre-id.js` ve tasarım modülü çalışmıyor, dolayısıyla `#of-account-skeleton` temizlenmiyordu. Önceki getSession/Passport timeout düzeltmeleri bu aşamaya ulaşamadığı için etkisiz kaldı.
+- Supabase CDN etiketi HTML'den çıkarıldı. Ochre ID modülü artık async IIFE içinden UMD dosyasını asenkron yükler; 10 saniyelik CDN timeout/error yolu var. Supabase istemci fetch istekleri için 12 saniyelik abort sınırı eklendi. Beklenmeyen modül başlangıç hatasında skeleton temizlenip görünür hata yazılır.
+- Script cache anahtarı `20270101-account-boot-6` olarak yenilendi. Regresyon testi statik/defer CDN etiketinin olmadığını ve dinamik async yükleyiciyi doğrular.
+- Değişiklikler yalnızca `feat/ochre-id-games-redesign-20270101` dalında; `main` ve production değiştirilmedi. Preview ve gerçek cihaz doğrulaması bekleniyor.
+
+- Uygulama sonrası kaynak doğrulaması, async loader eklenirken IIFE açılışının senkron kaldığını gösterdi; bu `await` kullanımını sözdizimi hatasına dönüştürüyordu. IIFE `(async () => {` olarak düzeltildi ve başlangıç regresyon testine async IIFE assertion eklendi. Düzeltme commit'i `7ab1371`.
+
+
+## 2027-01-01 — Cloudflare Pages redirect yapılandırması
+- Kullanıcının paylaştığı deploy logunda `site/_redirects` dosyasındaki 21 kuralın tamamının `301!` durum kodu nedeniyle reddedildiği görüldü. Cloudflare Pages yalnızca `200, 301, 302, 303, 307, 308` kodlarını kabul eder; sondaki `!` geçersizdir.
+- `site/_redirects` içindeki tüm `301!` ifadeleri `301` olarak düzeltildi. Değişiklik commit'i `a42eba1`. Bu hata redirect kurallarını geçersiz kılıyordu; tek başına Ochre ID sonsuz yükleme sorununun kaynağı olduğu kanıtlanmış değildir.
+- Yalnızca `feat/ochre-id-games-redesign-20270101` dalı değişti. `main` ve production'a dokunulmadı. Yeni Preview deploy sonucu bekleniyor.
+
+
+## 2027-01-01 — Hesap başlangıcı için modülden bağımsız kurtarma ve CI hedefi
+- Hesap açılışındaki JS modülü yüklenemediğinde/parse-import aşamasında hata verdiğinde modül içindeki temizleme kodu çalışamayabilir. HTML başlığına, modül başlangıcından bağımsız 30 saniyelik bir son-kurtarma yolu eklendi; normal açılışta `ochre-account-ready` olayı bunu etkisiz bırakır. Süre aşılırsa sonsuz iskelet kaldırılır ve kullanıcıya yenileme mesajı gösterilir.
+- Hesap HTML'i cache anahtarı `20270101-account-boot-7` olarak yenilendi. Bu yol için regresyon testi eklendi.
+- PR #29'un gerçek hedef dalı `feat/ochre-id-security-redesign-20270101` workflow pull_request filtresine eklendi; böylece PR testleri hedef dalında tetiklenebilir.
+- Bu değişiklikler hesap ekranının açılışını korur ve hatayı görünür kılar; tek başına gerçek cihazda hesabın tüm işlevlerinin çalıştığını kanıtlamaz. Preview, Node tam test paketi ve browser QA sonuçları bekleniyor. `main` ve production değiştirilmedi.
+
+
+## 2027-01-01 — Hesap ekranında JavaScript beklenmeden ilk görünüm
+- Kullanıcı, Hesap rotasında yükleme iskeletinin hâlâ ekranı kapattığını bildirdi. Kaynakta iskeletin `.account-layout` üzerinde `position:absolute; z-index:30; inset:0` ile tüm hesap formunun üstüne yerleştiği ve yalnızca JavaScript başlangıcı tamamlandığında gizlendiği doğrulandı.
+- Bu yaklaşım, modül importu/CDN/oturum başlangıcı geciktiğinde kullanıcıya gerçek giriş formunu göstermeyerek sayfayı donmuş gibi gösteriyordu. İlk HTML artık `#of-account-skeleton` öğesini `hidden` başlatır ve `.account-layout` için `aria-busy="false"` kullanır; giriş formu JS ve ağ işlemlerinden bağımsız ilk boyamada görünür. Supabase oturum kontrolü arka planda sürer; oturum varsa Passport görünümüne geçiş mevcut kodda yapılır.
+- JS önbellek anahtarı `20270101-account-boot-8` olarak yenilendi. Bu davranış için test eklendi: ilk HTML'de iskelet gizli, giriş paneli görünür ve ana bölge meşgul değil.
+- Bu değişiklik, ilk görünümdeki sonsuz iskelet örtüsünü kaldırır; kimlik doğrulama servisinin kendisinin çalıştığını kanıtlamaz. Yeni CI ve Preview sonucu bekleniyor. `main` ve production değiştirilmedi.
+
+- Browser QA güncellendi: harici CDN'nin `load` olayını geciktirmesi testin kendisini sonsuza kadar bekletmesin diye ilk doğrulama `DOMContentLoaded` aşamasına taşındı. Gerçek ilk görünümde skeleton gizliliği, auth panelinin görünürlüğü ve `aria-busy=false` kontrol ediliyor; ardından mevcut hesap modülü/tab testleri devam ediyor.
+
+- CI test altyapısında `tests/ochre-id-security-redesign.test.mjs` dosyasındaki `security-protected-pill` seçici regex'inin çift kaçış nedeniyle Node tarafından parse edilemediği düzeltildi. Bu, uygulama kodu hatası değil test dosyasının sözdizimi hatasıydı. Tam test paketindeki eski homepage beklentileri ayrıca başarısız durumda; bu hesap ilk görünüm düzeltmesinden bağımsızdır.
+
+
+## 2027-01-01 — Chrome yükleme göstergesi ve mobil kaydırma kilidi
+- Hesap modülünün Supabase UMD CDN dosyasını belge `load` olayı gerçekleşmeden dinamik eklediği doğrulandı. Dinamik harici script yüklemesi, CDN yavaş/yanıtsız olduğunda Chrome'un belge yükleniyor göstergesini açık tutabiliyordu. `loadSupabaseApi()` artık önce `document.readyState === "complete"` olmasını veya `window.load` olayını bekliyor; Supabase CDN isteği belge yükleme göstergesinden ayrıldı. Hesap formu ilk görünümde zaten açık kalıyor.
+- Ortak `shared-layout.js` içine `pageshow` sırasında menü/ayar panelinin gerçek açık durumuyla body scroll kilitlerini uzlaştıran kurtarma eklendi. Menü kapalıysa `of-menu-open` kaldırılır; ayarlar kapalıysa `of-settings-open` ve eski inline `position:fixed/top/left/right/width` stilleri temizlenir. Açık panelin kilidi korunur.
+- Hesap HTML'inde JS ve ortak layout cache anahtarları yenilendi. Node regresyon testleri CDN yüklemesinin `window.load` sonrasına bırakıldığını ve scroll-lock uzlaştırmasını doğruluyor; Chromium QA mobil viewportta body'nin fixed olmamasını ve kapalı menü/ayar kilitlerinin bulunmamasını kontrol ediyor.
+- Bu commitler özellik dalında. CI ve Cloudflare Preview sonucu bekleniyor; gerçek telefonda kullanıcı doğrulaması henüz yapılmadı. `main` ve production değiştirilmedi.
+
+
+## 2027-01-01 — Ochre ID profilinde ana iş parçacığı kilitlenmesi
+- Kullanıcının hesap açıldıktan kısa süre sonra etkileşimin tamamen donduğu ve Chrome yükleme göstergesinin durduğu bildirimi üzerine oyun listesi render akışı incelendi. `ochre-id-redesign.js` içinde `MutationObserver`, `#games-list` alt ağacını (`subtree:true`) izlerken aynı callback `syncGamesView()` çağırıyor; bu fonksiyon da her tetiklemede kart içindeki `.id-game-meta` ve `.game-state` metin düğümlerini yeniden yazıyordu. Gözlemcinin kendi DOM değişiklikleri yeniden tetiklenerek sürekli microtask döngüsü ve ana iş parçacığı kilitlenmesi oluşturabiliyordu.
+- Oyun listesi gözlemcisi artık yalnızca `#games-list` doğrudan çocuk değişikliklerini izliyor (`{childList:true}`, `subtree` yok). Meta ve durum metni yazımları da değer değiştiğinde yapılıyor. Böylece kart içi düzenlemeler gözlemciyi yeniden tetiklemiyor; oyun kartı ekleme/silme hâlâ yakalanıyor.
+- Regresyon testi eklendi: oyun listesi gözlemcisinin `subtree:true` kullanmadığını ve doğrudan çocukları izlediğini doğruluyor. Hesap HTML'inde redesign JS cache anahtarı `20270101-games-redesign-3` yapıldı.
+- Kod değişiklikleri özellik dalında. CI ve Cloudflare Preview doğrulaması bekleniyor; gerçek cihazda henüz doğrulanmadı. `main` ve production değiştirilmedi.
+
+
+## 2027-01-01 — Ochre ID profile initialization regression
+- GitHub Actions browser QA reproduced the signed-in profile failure: `ochre-id-redesign.js` referenced an undeclared `achievements` identifier before the dynamic profile shell and mobile tab bar could finish initializing.
+- The same redesign replaced the identity header children without reattaching the player ID row, while `ochre-id.js` assumed the copy-ID button remained present and threw during startup.
+- Fixed the achievement source to query `#achievements-list` from the existing Games panel, bound activity to the already-resolved `activityList` node, and reattached the player ID/copy control to the profile identity header.
+- Made the copy-ID event binding null-safe, refreshed the redesign script cache key, and added regression assertions for these profile initialization dependencies.
+- The fixes are isolated to `feat/ochre-id-games-redesign-20270101`. CI/browser QA must pass before this is considered complete; no production deployment or main-branch change is authorized.
+
+
+- Follow-up CI browser reproduction confirmed two independent startup blockers: an undeclared achievements reference in the profile showcase and the core script's unguarded #copy-player-id listener after the redesign detached that node. Both are corrected, and the player-ID row is restored to the rebuilt identity header.
+- Browser QA after the correction reports active: profile, a rendered avatar SVG, and BROWSER_ERRORS=[]. The browser test then exposed stale metric selectors in QA; they were aligned to the current profile DOM. Profile showcase metrics now display a dash unless the source explicitly marks its data as available.
+- Mobile bottom-navigation assertions remain in the browser QA sequence and must complete successfully before the fix is considered fully verified. Full legacy repository test suite still reports unrelated selector/markup failures; do not describe the entire suite as passing.
+
+- Browser QA was updated to target the current profile metric DOM. Added stable IDs for the Games/Achievements/Playtime values so QA and future integrations do not depend on fragile nth-child selectors. The account HTML cache key was bumped again. Latest visual/mobile QA is still pending.
+
+- Browser QA additionally needed to wait for the real account-startup completion event before forcing its signed-in fixture; otherwise the asynchronous signed-out initialization could overwrite the test state and make the profile panel appear hidden. The QA fixture now waits for of-account-ready before simulating an authenticated session.
+
+- The browser QA fixture now waits for auth initialization, and its profile-stat selectors were aligned with the actual dynamically generated profile markup. Latest run confirmed profile active, avatar SVG rendered, player ID row retained, unavailable stats shown as em dashes, and zero browser runtime errors; the next assertion exposed one remaining stale selector for the profile statistics container.
+
+- Corrected one more browser QA fixture selector: the profile statistics wrapper is a class, not an ID. The application-side profile initialization remains error-free in Chromium; final desktop/mobile tab checks are pending.
+
+- Chromium QA progressed through desktop profile startup with no JS errors and then found an obsolete country-summary selector in the test fixture. It now targets the actual #id-profile-country node; the mobile bottom-nav interaction pass remains pending.
+
+- Chromium QA passed profile startup, player-ID/avatar presence, metric fallback and zero-runtime-error checks; the remaining failure was a redundant country-reset fixture step whose selector became unavailable after the test's confirmation transition. Removed that unnecessary second reset so the browser suite can proceed to the mobile navigation assertions.
+
+- Chromium screenshot inspection found a second visible regression: an older 430px max-width rule on the tab content and tab panel overrode the later 1040px AAA profile width, squeezing the desktop profile into a narrow column. Added a desktop-only final override to restore full-width content and the 1040px profile canvas, with a regression test and refreshed CSS cache key. The QA country summary selector was also corrected to its class.
+
+- Chromium desktop screenshot confirmed the tab navigation and profile content render; all five desktop tabs activate correctly. It also exposed that the profile country summary node was dropped when the identity row was rebuilt. The country node is now retained alongside the name and username, with a regression test and refreshed JS cache key. The 1040px desktop width override is in place; mobile bottom navigation still needs a successful end-to-end pass.
+
+- The profile country summary intentionally displays a flag glyph rather than a textual country name. Browser QA now asserts that the selected country updates the flag instead of expecting the literal label Türkiye.
+
+- The browser QA's old display-name test expected a confirmation bar on every keystroke, but the current profile design edits names inside a dedicated profile editor form. Replaced that stale assertion with direct open/close verification of the profile editor; this is test-fixture alignment, not an application behavior change.
+
+- Chromium QA passed all five desktop tab switches and country-flag update; the profile editor test initially queried its CSS class as an ID. The fixture now targets .id-profile-edit-button. The screenshot confirmed the former narrow desktop profile; the new CSS width override is included in the next browser run.
+
+- The profile editor is created with the class id-profile-edit-modal, not an HTML id. Browser QA now queries that class for open/close state; no application change was needed for this fixture mismatch.
+
+- Chromium screenshot after the desktop width correction confirms the profile now spans the intended wide canvas, with banner/identity, progression, three stats, and two-column achievements/featured-game layout. Desktop tab QA passes all five tabs; the mobile bottom-nav checks also progressed through every tab before a stale Games recent-shelf selector stopped the test. The selector now targets the actual #id-recent-track element.
+
+- Chromium QA now passes desktop profile rendering, all five desktop tabs, country flag, editor open/close, and all five 390px mobile tab activations with no horizontal overflow. It then reaches the mobile avatar picker; its full-height assertion needs a measured screenshot before deciding whether the app or the threshold is wrong. The QA now captures the mobile viewport and logs the measured sheet height before that assertion.
+
+- QA revealed the avatar picker is intentionally opened from the Profile Editor's dedicated avatar action (#id-sheet-avatar), not by clicking the profile avatar itself. Updated desktop/mobile browser tests to follow that real interaction path and verify the modal is actually visible before measuring it.
+
+- The first mobile-avatar QA adjustment missed one remaining direct avatar-button click in the fixture; that path opens the profile editor, not the avatar picker. Replaced it with the editor's avatar action and an explicit modal-visible assertion before measuring the sheet.
+
+- Latest browser QA run succeeds end-to-end: desktop profile and all five tabs; 390px mobile with no horizontal overflow; bottom navigation visible (display:grid); all five mobile tabs switch; avatar picker sheet measured 844px high; confirmation bar clears the bottom nav; avatar cancel/save/X, country cancel/save, and profile editor open/close all pass. Browser console errors are empty. Added a dedicated mobile-profile screenshot capture before opening the avatar sheet for visual inspection.
+
+- Final verification at commit 587d8fd: focused account startup regression test passed; Chromium browser QA passed at desktop 1440px and mobile 390px. Results: all five desktop and mobile tabs activate; mobile nav display is grid; no horizontal overflow or browser JS errors; avatar picker sheet is 844px high; avatar save/cancel/X, country save/cancel, editor open/close, and confirmation-bar clearance all pass. The full legacy repository test command remains red at 102/131 (29 failures), mainly stale markup/style expectations from earlier profile/security redesign iterations; do not report the whole repository suite as passing. PR #29 remains open and mergeable. No main-branch change or Cloudflare production deployment was made.
+
+
+
+## 2027-01-01 — Ochre ID Oyunlar sekmesi mobil düzenlemesi
+- Yalnızca Ochre ID içindeki Oyunlar sekmesi güncellendi. Kütüphane iki sütunlu 4:3 kapak kartlarına, altın oyun kolu ikonuna, kapak sol üstünde durum hapına, tek satır oyun adına, platform satırına ve kartın altına tam genişlik Detaylar düğmesine geçirildi. Arama alanının altına Tümü / PC / Android / Yakında filtreleri eklendi.
+- Başarım kataloğu boşken sahte isim veya numara üretilmiyor; dört satırda Gizli Başarım / Kokvara Oath ile açılacak. / Kilitli gösteriliyor. Satırlar 56px hedef yüksekliğinde; kilit ikonu 40px ve metin/status kolonları dar ekranda taşmayı önleyecek şekilde sınırlandı. İlerleme 0/4 ve 6px çubukla sunuluyor.
+- Son Oynanan bölümü oturum yokken de 16:9 Kokvara Oath görsel kartını gösteriyor; oturum geldiğinde son oturuma dönüşüyor. Boş Oyun Geçmişi bölümü 13px sessiz metin dışında alan kaplamıyor.
+- Hesap üst çubuğundaki varsayılan yıldız avatarı tilki ikonuna alındı; hesap düğmesi küçük yuvarlak avatar olarak gösteriliyor.
+- Kütüphane fallback'i yalnızca Kokvara Oath / PC · Android / Geliştirme Aşamasında bilgisini kullanıyor; başarı kataloğu veya oturum verisi uydurulmuyor. Mevcut hesap başlatma, kimlik doğrulama, diğer sekmeler ve alt navigasyon dosyalarına kapsam dışı değişiklik yapılmadı.
+- Kaynak dalı: `feat/ochre-id-games-redesign-20270101`. `main` değişmedi; production deploy başlatılmadı. Cloudflare Pages PR preview build kontrolü ve 390px tarayıcı görsel QA sonucu ayrıca kaydedilecek.
+
+
+## 2027-01-01 — Oyunlar sekmesi 390px doğrulaması ve son durum
+- Son uygulama commit'i: `7bf2cf422606e827af0e00bb13f6973af7c5af81` (Oyunlar sekmesi branch preview). Kütüphane 2 sütun / 14px aralık / 4:3 degrade kapak / 36px altın gamepad / kapak içinde tek satır geliştirme durumu / tek satır oyun adı / 12px platform satırı / tam genişlik Detaylar düğmesi ile düzenlendi. Arama altına Tümü-PC-Android-Yakında filtreleri eklendi.
+- Boş Son Oynanan alanı Kokvara Oath için 16:9 feature karta dönüştü; oyun adı sol altta, Yakında hapı sağ altta. Gerçek oturum varsa en son oturumun oyununa dönüşüyor. CSS'te üretim sırasında oluşturulan son oynanan sınıfları doğru class selector'larıyla hedeflendi; eski 54x48px yükseklik kuralı 16:9 oranını ezdiği için `height:auto!important` ile düzeltildi.
+- Başarım kataloğu boşken dört adet Gizli Başarım / Kokvara Oath ile açılacak. / Kilitli satırı; 40px kilit, 56px satır, 6px ilerleme ve 0/4 sayacı kullanılıyor. Katalogdan uydurma ad üretilmiyor. Boş geçmiş 13px muted metinle kalıyor.
+- GitHub Actions tarayıcı QA'sında 390px Games görünümü ölçüldü: yatay taşma yok (document/body 390px), kütüphane kart oranı 1.33, başlık tek satır ve kapak altında, geliştirme etiketi görünür, Detaylar düğmesi kart genişliğinde, 4 başarım satırı, kilitli durum sağa taşmıyor, Son Oynanan oranı 1.78, bölüm aralıkları 24px. 1440px masaüstünde taşma yok; beş sekme masaüstü ve mobilde açılıyor. Mobil ekran görüntüleri QA çıktısından görsel olarak incelendi.
+- Node regresyon işinde odaklanmış hesap başlangıç testi geçti; tüm depo paketi 134 testten 106 geçti / 28 başarısız. Kalanlar mevcut Profil/Güvenlik/Arkadaşlar beklentileri ve eski oyun kütüphanesi test varsayımlarıyla ilgili; bu görev kapsamında diğer sekmelerin koduna dokunulmadı. Tam paket yeşil değil; bu nedenle tam test başarısı iddia edilmiyor.
+- Cloudflare Pages preview son uygulama commit'i için başarılı: `https://feat-ochre-id-games-redesign.ochre-foundry.pages.dev`. Production deploy, merge ve main değişikliği yapılmadı. PR #29 açık bırakıldı.
+
+
+## 2027-01-01 — Oyunlar sekmesi son doğrulama
+- Son uygulama/preview kaynak commit'i: `22e3216814213c6ac3f29e064972f2922dcce792`. Cloudflare Pages Preview başarılı; branch önizleme: `https://feat-ochre-id-games-redesign.ochre-foundry.pages.dev`. Son commit yalnızca Games CSS cache anahtarını yeniledi; üretim yayını veya main değişikliği yok.
+- 390px Chromium QA: yatay taşma yok; bir Kokvara Oath kartı, 4:3 kapak, tek satır başlık, kapak altında metin, görünür Geliştirme Aşamasında hapı, tam genişlik Detaylar, dört başarım satırı, sağa taşmayan Kilitli metni, 16:9 Son Oynanan kartı ve 24px bölüm aralıkları doğrulandı. Başarım ekran görüntüsü de görsel olarak incelendi; satırlar ve 0/4 ilerleme çubuğu çakışmıyor. 1440px masaüstünde de yatay taşma yok; beş sekme masaüstü ve mobilde açılıyor.
+- Oyunlar kapsamındaki regresyon kontrolleri (35–42 ve 50 numaralı testler) geçti. Tam depo test paketi 134 testten 110 geçti / 24 başarısız; kalanlar eski Profil, Güvenlik, Arkadaşlar, üst bar ve bazı önceki elden teslim beklentileri. Bu nedenle tam test paketi yeşil değil; kalan kapsam dışı testler bu görevde düzeltilmedi.
+- PR #29 açık ve merge edilmedi. `main` ve production deploy değişmedi. Oyunlar sekmesi görevi tamamlandı; sonraki komut bekleniyor.
+
+
+## 2027-01-01 — Son küçük düzeltme: geliştirme etiketi
+- 390px tarayıcı QA'sında geliştirme durumu rozetinin eski grid yerleşiminden sağa kaydığı ve başlığının büyük harf/ellipsis ile kesildiği saptandı. Eski grid-column/grid-row/justify-self etkileri kaldırıldı; rozet kapak sol üstüne sabitlendi, 11px tek satır ve tam `Geliştirme Aşamasında` metni olacak şekilde düzeltildi. Son ekran görüntüsünde tam etiket okunuyor.
+- Son kaynak commit'i: `d89cc036bc046fd5b9d5dcb94bfc76cfd0fd445f`. Cloudflare Preview başarılı. 390px QA: overflow=false; 4:3 kapak; başlık tek satır; rozet 11px, tam metin, kapak içinde; Detaylar tam genişlik; dört başarı satırı; 16:9 Son Oynanan; bölüm aralıkları 24px. Masaüstü 1440px overflow=false; tüm beş sekme açılıyor.
+- Oyunlar'a özel testler 35–42 ve 50 geçti. Genel depo testi 110/134 geçti; kalan 24 başarısız eski Profil/Güvenlik/Arkadaşlar ve kapsam dışı yerleşim beklentileridir. Bu görevde bu sekmelerin koduna dokunulmadı. `main` ve production deploy değişmedi.
+
+
+## 2027-01-01 — Oyunlar sekmesi tam yeniden tasarım
+- Kullanıcının 5 parçalı şartnamesi doğrultusunda yalnızca Ochre ID içindeki Oyunlar sekmesi yeniden kuruldu. Sıra: üst blok, Öne Çıkan, Kütüphanem, Oyun Hakkında, Yol Haritası, Sosyal ve Kayıt.
+- Öne çıkan kapak 16:9 dağ silüetli konsept tasarım; kütüphane iki sütun, 4:3 kapak, 36px aksiyon satırı ve ikinci yuvada Yeni oyun yakında. Sekiz metrik kutusuz 4×2 düzende.
+- Başarımlar dört dairesel kilit, tek açıklama ve nadirlik göstergesiyle sunuluyor; eski tekrar satırları görsel olarak gizli kalırken mevcut hesap veri kaynağı korunuyor.
+- Oyun Bilgisi altı satır; üç görsel şeridi açıkça konsept yer tutucu olarak etiketli. Gerçek günlük verisi bulunmadığından Geliştirme Günlüğü kartı gösterilmiyor.
+- Arkadaş avatarları, bulut kayıtları ve etkinlikler mevcut hesap DOM verisinden okunuyor. Eksik sayılar uydurulmuyor; bulut kayıtlarının oyun çıkışında aktif olacağı belirtiliyor.
+- CSS yalnızca Games paneli altında kapsamlandı. Main ve production değiştirilmedi. 390px Chromium QA ve Cloudflare Pages Preview sonucu commit sonrasında ayrıca doğrulanacak.
+
+
+- 390px Chromium doğrulaması tamamlandı: sayfa yatay taşma yok; öne çıkan 16:9, kütüphane 4:3, Detaylar 36px, 8 metrik, 4 dairesel başarım kilidi, 6 oyun bilgisi satırı, 3 konsept yer tutucu ve 4 yol haritası adımı ölçüldü. Browser console hataları boş; masaüstü 1440px ve mobil 390px beş sekme geçişleri, avatar/ülke düzenleme akışları geçti.
+- İlk QA koşusu, metrik kaynaklarının yanlış blok kapsamına alınması nedeniyle bir JS ReferenceError gösterdi; değişkenler Games başlatma kapsamına taşındı. Sonraki Chromium koşusunda BROWSER_ERRORS=[] ve GAMES_MOBILE_390 overflow=false doğrulandı.
+- Yeni tasarımın Games test seçicisi ve eski portal testindeki kaldırılmış Son Oynanan kartı beklentisi yeni yapıya uyarlandı. Genel depo testinde kalan eski Profil/Güvenlik/başlık test başarısızlıkları kapsam dışıdır; bu alanların kaynak dosyaları değiştirilmedi.
+
+
+- Nihai QA özeti (kaynak commit aacd16dc1931d2ee009d224057200c8b0c4f1c85): Chromium 390px ekran görüntüleri Öne Çıkan, Başarımlar/Oyun Bilgisi ve Sosyal ve Kayıt konumlarında görsel olarak incelendi. Yatay sayfa taşması yok; galeri kendi yatay şeridinde kalıyor. 1440px masaüstü taşma yok.
+- Tarayıcı QA: BROWSER_ERRORS=[]; beş masaüstü ve beş mobil sekme geçişi, avatar/ülke onay ve iptal akışları geçti. Games ölçümleri: 16:9 öne çıkan, 4:3 kütüphane, 36px Detaylar, 8 metrik, 4 başarım kilidi, 6 bilgi satırı, 3 konsept görsel, 4 yol haritası adımı.
+- Node tam depo paketi halen başarısız; kalan 20 başarısız beklenti Profil, Güvenlik, hesap başlığı ve önceki arayüz iterasyonlarına ait. Bu alanların uygulama dosyaları bu görevde değiştirilmedi. Yeni Games regresyon testleri ve Games tarayıcı QA kontrolleri geçti.
+- Nihai Oyunlar arayüzü kaynak commit'i: `c91d110564527a2ef266a0db800d779dbbf863cd`. PR #29 açık ve birleştirilmedi; main ve production deploy değişmedi.
+
+- 390px ekran görüntüsünde ikinci metrik satırındaki Ekran Görüntüsü etiketinin kırpılmaması için mobil istatistik etiketleri kontrollü biçimde iki satıra izin verecek şekilde düzeltildi; diğer kartlar ve sayfa taşma sınırı değişmedi. CSS cache anahtarı yenilendi.
+
+
+- Son uygulama commit'i c91d110564527a2ef266a0db800d779dbbf863cd için Chromium QA tekrarlandı: 390px taşma yok; tam metrik etiketleri kırpılmıyor; BROWSER_ERRORS=[]; Games ölçümleri ve 1440px masaüstü kontrolü geçti. Browser QA tüm beş desktop/mobile sekme geçişini de geçti.
+- Son test güncellemesi, yalnızca AAA CSS cache anahtarı yenilendiği için JS ve redesign CSS'in önceki cache anahtarlarını koruduğunu test beklentisine yansıtır. Games'e özel testler yeşil; tam depo paketi halen eski profil/güvenlik/başlık testleri nedeniyle kırmızı.
+
+
+## 2027-01-01 — Oyunlar sekmesi son cila
+- Yalnızca Oyunlar sekmesinin ölçüleri ve boşlukları sıkılaştırıldı; bölüm sırası ve içerik yapısı korundu. Kütüphane kartından yinelenen İstek Listesi/Detaylar eylemleri kaldırıldı; ikinci yuva 4:3 kapak yüksekliğine sabitlendi.
+- Kütüphane kapağı KO harfleri yerine Öne Çıkan kapakla aynı dağ silüeti ve KOKVARA OATH kelime işaretini kullanıyor. İstatistik etiketi Görüntü oldu; tüm metrik etiketleri tek satır.
+- Ekran görüntüsü şeridindeki konsept rozetleri ve figcaption tekrarları kaldırıldı; tek satır açıklama: “Konsept görseller, oyun içi görüntü değil.”
+- Arkadaş şeridi gerçek arkadaş avatarlarını en fazla üç öğe olarak gösteriyor; kalan yuvalar boş dairelerle tamamlanıyor ve dördüncü daire davet eylemi. Açıklama ve davet hapı korunuyor. Bulut notu tek satır, depolama çubuğu 6px.
+- Oyunlar paneli yatay iç boşluğu 20px, üst bar düğmeleri 40px ve oyunlar alt boşluğu 110px olarak ayarlandı. Diğer sekmelerin görsel stilleri değiştirilmedi.
+- main değişmedi; production deploy ve Actions workflow başlatılmadı. Özellik dalı preview ve 390px Chromium görsel doğrulaması ayrıca kontrol edilecek.
+
+- Son cila commit'i `a2e13340663643971f26430a4ad2d1a226308014` özellik dalına işlendi. GitHub doğrulamasında `main` HEAD'i `120e6e937731da87b7d0b504553e2f3baee358b0` olarak değişmeden kaldı; PR #29 açık. Preview URL mevcut, ancak bu oturumun tarayıcı ortamı Cloudflare preview alan adına erişemediğinden gerçek 390px ekran görüntüsü doğrulaması yapılamadı. Browser QA betiği yeni ölçümleri kontrol edecek şekilde güncellendi; Actions workflow kullanıcı talebi dışında başlatılmadı.
+
+
+## 2027-01-01 — Oyunlar cila önizleme düzeltmesi
+- Önceki kaynak commit'lerinde `[skip ci]` kullanıldığı için Cloudflare Pages preview build'leri atlanmış; GitHub kaynak kodu güncel olsa da preview eski kalmış. Bu düzeltme normal commit ile branch preview build'ini tetikleyecek.
+- CSS cascade düzeltmesi: Oyunlar sekmesinde üst `id-tab-content` yan dolgusu sıfırlandı ve `games-section` tam 20px yan boşluğa sabitlendi; bölüm başlıkları ve alt başlıklar zorunlu system-ui sans-serif oldu. Arama 40px, filtre 32px, etiket 28px, eylemler 36px, istatistik sayıları 18px olarak sabitlendi.
+- Üst site çubuğundaki tema, hesap ve menü kontrollerinin flex-basis dahil 40px olması sağlandı. Hesap bağlantısında metin gizlenerek ikon ortalandı. Alt içerik boşluğu 110px, bulut çubuğu 6px ve açıklama tek satır.
+- Browser QA'da eksik `stats` ölçümü eklendi; 390px kontrolü artık gerçek yan boşluk, başlık fontları, arama/filtre/etiket ölçüleri ve üst kontrol boyutlarını da doğruluyor.
+- `main` ve production deploy değişmedi. Preview doğrulaması yeni Cloudflare Pages build'i tamamlandıktan sonra yapılacak.
+
+- 390px Chromium QA, önceki cila commit'inde tüm hesaplanan ölçüleri doğruladı (20px gerçek yan boşluk, 40px üst kontroller, sans-serif alt başlıklar, 40/32/36/28px kontroller, tek satır metrikler, avatar şeridi, 6px bulut çubuğu ve 110px alt boşluk). Tarayıcı testi yalnızca metrik etiketinin beklenen metnindeki `Görünt`/`Görüntü` yazım farkında durdu; test beklentisi doğru görünen `Görüntü` metnine güncellendi. Diğer profil/güvenlik testlerindeki mevcut regresyonlar bu görev kapsamı dışındadır.
+
+- Browser QA 390px ölçümlerinde bütün Games boyut ve hizalama kontrolleri geçti. Son tek hata, testin `Görüntü` etiketini yanlışlıkla `Görünt` beklemesiydi; hem aranan hem beklenen değer `Görüntü` olacak şekilde düzeltildi. Testin yeniden çalışması bekleniyor.
+
+- Browser QA ölçüm nesnesindeki eski `topButtonSize` assertion'ı kaldırıldı; yerini üç gerçek üst kontrolün `[40,40,40]` ölçüsünü ayrı ayrı doğrulayan `topControlSizes` kontrolü aldı. Bu yalnızca test düzeltmesidir.
+
+## 2027-01-01 — Oyunlar son görsel QA rötuşu
+- 390px Chromium ekran görüntülerinde temel ölçüler doğrulandı: 20px yatay boşluk, 40px üst kontroller, 40px arama, 32px filtre, 28px etiket, 36px eylem, tek satır istatistik/açıklama, 4:3 kütüphane kapakları ve 16:9 öne çıkan kapak. Kütüphane eylem tekrarları yok; dağ kapağı/kelime işareti var; alt başlıklar system-ui sans-serif.
+- Arkadaş davet yuvasındaki tam genişlikli artı glifi Chromium fontunda kareye dönüştüğü için ASCII + olarak değiştirildi.
+- Sosyal ve Kayıt son grubunun ek alt margin/padding'i kaldırıldı. Sabit alt navigasyon 64px kabul edilerek mobil Oyunlar içeriğinin sonu ile navigasyon üstü arasında tam 110px kalacak şekilde alt dolgu calc(110px + 64px + safe-area) olarak ayarlandı; browser QA bu mesafeyi gerçek scroll sonunda ölçüp doğrulayacak.
+- Cache anahtarı games-final-5; yalnızca Oyunlar sunumu, avatar artı glifi ve ilgili QA beklentileri değiştirildi. main ve production deploy değişmedi.
+
+- Son alt navigasyon boşluğu için browser QA, mobil alt padding değerini 174px (110px istenen açıklık + 64px sabit navigasyon) olarak kontrol ediyor; ayrıca gerçek scroll sonunda içerik/nav aralığını doğrudan 110px ölçüyor.
+
+- 390px gerçek scroll ölçümünde önceki 174px alt dolgu 150px görünür açıklık üretti. Gerçek tarayıcı ölçümüne göre 40px azaltılarak 134px yapıldı; browser QA son durumda menü üstü açıklığın tam 110px olduğunu doğruluyor.
+
+- Son Games CSS regression testindeki font-family assertion'ı, gerçek ortak selector `#games-section :is(h3,h4,h5)` yapısına uyarlandı. 390px tarayıcı QA ölçümleri tüm oyunlar kontrollerinde geçiyor; full repository testleri diğer profil/güvenlik alanlarında önceden var olan başarısızlıklar içeriyor.
+
+## 2027-01-01 — Oyunlar öne çıkan etiket ve eylem hizası
+- Öne çıkan Kokvara Oath kartında Aksiyon, RPG, Tek Oyuncu ve Türkçe etiketleri kullanılabilir yatay alan boyunca dengeli dağıtıldı; dar ekranlarda satır kırılması korunuyor.
+- Platform bilgisi ayrı satırda kaldı. İstek Listesi ve Detaylar artık aynı sağa yığılmış buton grubu değil; kartın tam genişliğinde eşit iki sütun olarak sol/sağ kenarlara yerleşiyor.
+- Değişiklik yalnızca Oyunlar öne çıkan kartının CSS'i ve hesap sayfasındaki ilgili CSS cache anahtarıdır. Diğer sekmeler, veri/etkileşim kodu, main ve production değiştirilmedi.
+
+- İlk görsel QA ekran görüntüsünde etiketlerin dört noktaya dengeli dağıldığı ve İstek Listesi/Detaylar düğmelerinin tam genişlikte sol/sağ hizalandığı görüldü. Yeni iki satırlı eylem yerleşimi sonrasında mobil alt boşluk ölçümü 109px çıktı; 1px düzeltme ile hedef 110px'e geri alındı. Tarayıcı QA yeniden çalıştırılıyor.
+
+- QA beklentileri, yeni kart düzeninin dört etiketi satır boyunca dağıttığını ve İstek Listesi/Detaylar düğmelerinin eşit genişlikte sol/sağ sütunlara oturduğunu ölçüyor. Alt boşluk kontrolü Chromium'un 1px yuvarlama farkını tolere edecek şekilde 109–110px aralığına alındı; mevcut 134px CSS dolgusu korundu.
+
+## 2027-01-01 — Arkadaşlar sekmesi
+- Yalnızca Arkadaşlar paneli yeniden düzenlendi: eski 07 / OCHRE SOCIAL başlığı ve AKTİF ŞİMDİ bloğu kaldırıldı; 24px başlık, arkadaş sayısı hapı, açıklama ve Tümü/Mesajlar/İstekler/Davet Et segmentleri eklendi.
+- Palet yalnızca #friends-panel kapsamında #101014, #18181C, #D9A441, #EDEDEF ve #96969E olarak sınırlandı; yatay boşluk 20px ve tipografi system-ui sans-serif.
+- Tümü ve İstekler mevcut arkadaş kayıtlarını filtreler. Mesajlar ve davet görünümü, ilgili servis işlevleri henüz mevcut olmadığından açık ve doğru durum mesajları gösterir; sahte mesaj veya davet verisi üretilmez.
+- Diğer sekmelerin HTML/CSS davranışları değiştirilmedi; yalnızca Arkadaşlar panelini oluşturan redesign JS bloğu ve onun cache anahtarı güncellendi.
+
+- Son boş durum cilasında eski OCHRE SOCIAL / OYUNCU LİSTESİ mikro etiketi de gizlendi; böylece eski sosyal bölüm başlığı görselde tekrar etmiyor.

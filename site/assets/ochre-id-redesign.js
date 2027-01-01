@@ -48,7 +48,8 @@ const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading"
 });
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
-const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),purchases=$("#purchases-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
+games.querySelector(".id-panel-heading")?.remove();games.setAttribute("aria-labelledby","id-games-heading-title");
+const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
 if(identity)profile.append(identity);if(stats){stats.hidden=true;stats.classList.add("id-profile-data-source");}if(profileForm)profile.append(profileForm);
 if(sec){
  security.append(sec);
@@ -244,7 +245,7 @@ if(sec){
 }
 
 if(exportTools)security.append(exportTools);
-if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
+if(gameSec)games.append(gameSec);
 if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
 
 const gameList=$("#games-list",games),activityList=$("#activity-list",games);
@@ -280,75 +281,110 @@ $("#id-game-modal-action",gameModal).addEventListener("click",()=>{
  window.setTimeout(()=>target?.classList.remove("is-highlighted"),1400);
 });
 if(gameSec&&gameList){
- const search=make("label","id-game-search");
- const searchTitle=make("span","","OYUN ARA");
- searchTitle.dataset.tr="OYUN ARA";searchTitle.dataset.en="SEARCH GAMES";
- gameSearchInput=make("input");gameSearchInput.type="search";gameSearchInput.id="id-game-search-input";
- gameSearchInput.autocomplete="off";gameSearchInput.placeholder=document.documentElement.lang==="en"?"Search your library":"Kütüphanende ara";
- gameSearchInput.setAttribute("aria-label","Oyun ara");
- search.append(searchTitle,gameSearchInput);
- const shelf=make("section","id-recent-shelf");
- const shelfHead=make("div","id-recent-heading");
- const shelfTitle=make("h3","","SON OYNANAN");
- shelfTitle.dataset.tr="SON OYNANAN";shelfTitle.dataset.en="RECENTLY PLAYED";
- const shelfMeta=make("span","id-recent-count","—");
- const track=make("div","id-recent-track");
- shelfHead.append(shelfTitle,shelfMeta);shelf.append(shelfHead,track);
- gameSec.insertBefore(search,gameList);gameSec.insertBefore(shelf,gameList);
- function applyGameFilter(){
-  const query=gameSearchInput?.value?.trim().toLocaleLowerCase()||"";
-  const cards=Array.from(gameList.querySelectorAll(".game-card"));
-  let visible=0;
+ const search=$("#id-game-search-input",gameSec),track=$("#id-recent-track",gameSec);
+ const count=$("#id-games-count",gameSec),statCount=$("#id-games-stat-count",gameSec),statTime=$("#id-games-stat-time",gameSec),statAchievements=$("#id-games-stat-achievements",gameSec),statLast=$("#id-games-stat-last",gameSec),statCloud=$("#id-games-stat-cloud",gameSec),statFriends=$("#id-games-stat-friends",gameSec);
+ const achievementList=$("#achievements-list",games);
+ const rows=()=>Array.from(activityList?.querySelectorAll(".activity-row")||[]);
+ const timeSource=$("#stat-playtime",document),achievementSource=$("#stat-achievements",document);
+ const friendRows=()=>Array.from(friendList?.querySelectorAll(".friend-row")||[]);
+ const saveRows=()=>Array.from(savesList?.querySelectorAll(".save-card")||[]);
+ function createDefaultAchievementRows(){
+  if(!achievementList)return;
+  const existing=achievementList.querySelectorAll(".achievement-row").length;
+  if(existing>=4)return;
+  if(existing===0)achievementList.replaceChildren();
+  for(let index=existing+1;index<=4;index++){
+   const row=make("article","achievement-row locked"),badge=make("span","achievement-symbol"),copy=make("div","achievement-copy");
+   badge.setAttribute("aria-hidden","true");copy.append(make("strong","","Gizli Başarım"),make("p","","Kokvara Oath ile açılacak."));
+   row.append(badge,copy,make("span","achievement-status","Kilitli"));achievementList.append(row);
+  }
+ }
+ function renderAchievementOrbs(earned,total){
+  const root=$("#id-achievement-orbs",gameSec);if(!root)return;root.replaceChildren();
+  const sourceRows=Array.from(achievementList?.querySelectorAll(".achievement-row")||[]);
+  for(let i=0;i<total;i++){
+   const row=sourceRows[i],unlocked=Boolean(row&&(row.classList.contains("unlocked")||row.dataset.unlocked==="true"));
+   const orb=make("span","id-achievement-orb"+(unlocked?" earned":" locked"));
+   orb.setAttribute("aria-label",unlocked?"Kazanılmış başarım":"Kilitli gizli başarım");
+   orb.innerHTML=unlocked?'<span aria-hidden="true">✓</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+   root.append(orb);
+  }
+  const description=$("#id-achievement-description",gameSec);
+  if(description)description.textContent=earned?earned+" başarım kazanıldı · "+(total-earned)+" gizli başarım kaldı.":total+" gizli başarım seni bekliyor.";
+ }
+ function syncSocial(){
+  const avatarRail=$("#id-social-avatar-rail",gameSec),friends=friendRows();
+  if(avatarRail){
+   avatarRail.replaceChildren();
+   friends.slice(0,3).forEach(row=>{
+    const source=row.querySelector(".friend-avatar"),avatar=make("span","id-social-avatar");
+    const img=source?.querySelector("img");
+    if(img)avatar.append(img.cloneNode(true));else avatar.textContent=(row.querySelector("strong")?.textContent?.trim()||"O").slice(0,1).toUpperCase();
+    avatar.title=row.querySelector("strong")?.textContent?.trim()||"Arkadaş";avatarRail.append(avatar);
+   });
+   while(avatarRail.children.length<3){const placeholder=make("span","id-social-avatar id-social-avatar-empty");placeholder.setAttribute("aria-hidden","true");avatarRail.append(placeholder);}
+   const inviteAvatar=make("button","id-social-avatar id-social-avatar-invite","+");
+   inviteAvatar.type="button";inviteAvatar.setAttribute("aria-label","Arkadaşlarını davet et");
+   inviteAvatar.addEventListener("click",()=>buttons.get("friends")?.click());avatarRail.append(inviteAvatar);
+  }
+  const empty=$("#id-social-friends-empty",gameSec);
+  if(empty){empty.hidden=false;empty.textContent=friends.length?"Arkadaşların burada listelenir.":"Arkadaşların burada görünecek.";}
+  if(statFriends)statFriends.textContent=String(friends.length);
+  const saves=saveRows();if(statCloud)statCloud.textContent=String(saves.length);
+  const cloudStatus=$("#id-social-cloud-status",gameSec);if(cloudStatus)cloudStatus.textContent=saves.length?saves.length+" bulut kaydı":"Henüz bulut kaydı yok.";
+  const eventList=$("#id-event-list",gameSec);
+  if(eventList){eventList.replaceChildren();const events=rows();
+   if(!events.length)eventList.append(make("p","","Henüz oyun etkinliği yok."));
+   events.slice(0,6).forEach(row=>{const item=make("article","id-event-row"),title=make("strong","",row.querySelector("strong")?.textContent?.trim()||"Oyun oturumu"),detail=row.querySelector("span")?.textContent?.trim()||"";item.append(make("span","id-event-dot"),title,make("small","",detail));eventList.append(item);});
+  }
+ }
+ function syncGamesView(){
+  createDefaultAchievementRows();
+  const cards=Array.from(gameList.querySelectorAll(".game-card")),sessionRows=rows();
+  count.textContent=cards.length+" oyun";if(statCount)statCount.textContent=String(cards.length);
+  const reported=timeSource?.textContent?.trim()||"";
+  if(statTime)statTime.textContent=timeSource?.dataset.available==="true"&&reported?reported:"0 sa";
+  const earned=achievementSource?.dataset.available==="true"?Math.max(0,Number.parseInt(achievementSource.textContent,10)||0):0,total=4;
+  if(statAchievements)statAchievements.textContent=earned+"/"+total;
+  if(statLast)statLast.textContent=sessionRows[0]?.querySelector("span")?.textContent?.trim()||"—";
   cards.forEach(card=>{
-   if(!card.querySelector(".id-game-open")){
-    const open=make("button","id-game-open",document.documentElement.lang==="en"?"DETAILS":"DETAYLAR");
-    open.type="button";open.addEventListener("click",()=>openGameModal(card));card.append(open);
-   }
+   const title=card.querySelector("h4")?.textContent?.trim()||"Kokvara Oath",platform=card.querySelector("p")?.textContent?.trim()||"PC · Android";
    const cover=card.querySelector(".id-game-cover");
-   if(!cover){const visual=make("span","id-game-cover");visual.setAttribute("aria-hidden","true");card.prepend(visual);}
-   const show=!query||card.textContent.toLocaleLowerCase().includes(query);
-   card.hidden=!show;if(show)visible++;
+   if(cover){let badge=cover.querySelector(".game-state");if(!badge){badge=make("span","game-state id-game-status","Geliştirme Aşamasında");cover.append(badge);}badge.textContent="Geliştirme Aşamasında";}
+   const meta=card.querySelector(".id-game-meta");if(meta&&meta.textContent!==platform)meta.textContent=platform;
+   const titleNode=card.querySelector("h4");if(titleNode)titleNode.title=title;
+   const progress=card.querySelector(".id-game-progress>span"),progressLabel=card.querySelector(".id-game-progress-label"),unlocked=Math.min(total,earned);
+   if(progress)progress.style.width=(unlocked/total*100)+"%";if(progressLabel)progressLabel.textContent=unlocked+"/"+total+" başarım";
+   const details=card.querySelector(".id-game-open");if(details&&!details.dataset.bound){details.dataset.bound="true";details.addEventListener("click",()=>openGameModal(card));}
+   card.querySelectorAll("p").forEach(p=>p.hidden=true);
   });
-  let empty=gameSec.querySelector(".id-game-no-results");
-  if(!empty){empty=make("p","id-game-no-results","Aramana uygun oyun bulunamadı.");empty.dataset.tr="Aramana uygun oyun bulunamadı.";empty.dataset.en="No games match your search.";gameSec.insertBefore(empty,gameList);}
-  empty.hidden=!query||visible>0;
-  shelfMeta.textContent=String(track.querySelectorAll(".id-recent-card").length);
+  const query=search?.value.trim().toLocaleLowerCase()||"",selected=gameSec.querySelector("[data-game-filter].is-active")?.dataset.gameFilter||"all";
+  let visible=0;
+  cards.forEach(card=>{const platform=card.querySelector(".id-game-meta")?.textContent?.toLocaleLowerCase()||"",match=selected==="all"||(selected==="pc"&&platform.includes("pc"))||(selected==="android"&&platform.includes("android"))||(selected==="soon"&&card.querySelector(".game-state")?.textContent.includes("Geliştirme"));const show=match&&(!query||card.textContent.toLocaleLowerCase().includes(query));card.hidden=!show;if(show)visible++;});
+  let noResults=$("#id-game-no-results",gameSec);if(!noResults){noResults=make("p","id-game-no-results","Aramana uygun oyun bulunamadı.");gameList.after(noResults);}noResults.hidden=!query||visible>0;
+  const fill=$("#id-achievements-progress-fill",gameSec),progressRoot=$(".id-achievements-progress",gameSec),achCount=$("#id-achievements-count",gameSec);
+  if(achCount)achCount.textContent=earned+"/"+total;if(progressRoot){progressRoot.setAttribute("aria-valuemax",String(total));progressRoot.setAttribute("aria-valuenow",String(earned));}if(fill)fill.style.width=(earned/total*100)+"%";
+  renderAchievementOrbs(earned,total);syncSocial();
  }
  function syncRecentShelf(){
-  const rows=Array.from(activityList?.querySelectorAll(".activity-row")||[]);
-  const seen=new Set(),recent=[];
-  rows.forEach(row=>{
-   const title=row.querySelector("strong")?.textContent?.trim()||"";
-   if(title&&!seen.has(title)){seen.add(title);recent.push(row);}
-  });
-  track.replaceChildren();
-  if(!recent.length){
-   const empty=make("p","id-recent-empty","Oyun oturumu kaydedildiğinde son oynadıkların burada görünecek.");
-   empty.dataset.tr="Oyun oturumu kaydedildiğinde son oynadıkların burada görünecek.";
-   empty.dataset.en="Your recently played games will appear here when a session is recorded.";
-   track.append(empty);
-  }else{
-   recent.slice(0,6).forEach(row=>{
-    const title=row.querySelector("strong")?.textContent?.trim()||"";
-    const meta=row.querySelector("span")?.textContent?.trim()||"—";
-    const duration=row.querySelector("small")?.textContent?.trim()||"—";
-    const card=make("button","id-recent-card");card.type="button";
-    const visual=make("span","id-recent-cover");visual.setAttribute("aria-hidden","true");
-    const copy=make("span","id-recent-copy"),name=make("strong","",title),detail=make("span","",meta),time=make("small","",duration);
-    copy.append(name,detail,time);card.append(visual,copy);
-    card.addEventListener("click",()=>{
-     const target=Array.from(gameList.querySelectorAll(".game-card")).find(item=>item.querySelector("h4")?.textContent?.trim()===title);
-     if(target)openGameModal(target);
-    });
-    track.append(card);
-   });
-  }
-  shelfMeta.textContent=String(recent.length);
+  if(!track)return;track.replaceChildren();
+  const recent=rows()[0]||null,title=recent?.querySelector("strong")?.textContent?.trim()||"Kokvara Oath",game=Array.from(gameList.querySelectorAll(".game-card")).find(card=>card.querySelector("h4")?.textContent?.trim()===title);
+  const feature=make("article","id-recent-feature"),cover=make("div","id-recent-cover");
+  cover.innerHTML='<div class="id-recent-mountains" aria-hidden="true"><i></i><b></b><em></em></div><svg class="id-recent-gamepad" width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11a3.5 3.5 0 0 1 3.35 4.5l-1.1 3.8a2 2 0 0 1-3.35.85L14.5 13h-5l-1.9 4.15a2 2 0 0 1-3.35-.85l-1.1-3.8A3.5 3.5 0 0 1 6.5 8Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M7.5 10.5v4m-2-2h4m7.5-1h.01m2 2h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const overlay=make("div","id-recent-overlay");overlay.append(make("strong","id-recent-name",title),make("span","id-recent-status",recent?(game?.querySelector(".game-state")?.textContent?.trim()||"Son Oynanan"):"Yakında"));
+  cover.append(overlay);feature.append(cover);track.append(feature);
  }
- gameSearchInput.addEventListener("input",applyGameFilter);
- new MutationObserver(applyGameFilter).observe(gameList,{childList:true,subtree:true});
- if(activityList)new MutationObserver(syncRecentShelf).observe(activityList,{childList:true,subtree:true});
- applyGameFilter();syncRecentShelf();
+ search?.addEventListener("input",syncGamesView);
+ gameSec.querySelectorAll("[data-game-filter]").forEach(button=>button.addEventListener("click",()=>{gameSec.querySelectorAll("[data-game-filter]").forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});syncGamesView();}));
+ $("[data-open-feature]",gameSec)?.addEventListener("click",()=>{const card=gameList.querySelector(".game-card");if(card)openGameModal(card);});
+ new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(gameList,{childList:true});
+ if(activityList)new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(activityList,{childList:true,subtree:true});
+ if(achievementList)new MutationObserver(syncGamesView).observe(achievementList,{childList:true,subtree:true});
+ [timeSource,achievementSource].filter(Boolean).forEach(node=>new MutationObserver(syncGamesView).observe(node,{childList:true,subtree:true,characterData:true,attributes:true}));
+ if(friendList)new MutationObserver(syncSocial).observe(friendList,{childList:true,subtree:true});
+ if(savesList)new MutationObserver(syncSocial).observe(savesList,{childList:true,subtree:true});
+ $("#id-social-invite",gameSec)?.addEventListener("click",()=>buttons.get("friends")?.click());
+ syncGamesView();syncRecentShelf();
 }
 if(savesList&&cloudSec){
  const overview=make("section","id-storage-overview");
@@ -373,13 +409,80 @@ if(savesList&&cloudSec){
  syncStorageOverview();
 }
 if(friendList&&friendSec){
- const active=make("section","id-friends-active");
- const activeHeading=make("h3","","AKTİF ŞİMDİ");
- activeHeading.dataset.tr="AKTİF ŞİMDİ";activeHeading.dataset.en="ACTIVE NOW";
- const activeNote=make("p","","Çevrimiçi durumu henüz paylaşılmıyor.");
- activeNote.dataset.tr="Çevrimiçi durumu henüz paylaşılmıyor.";
- activeNote.dataset.en="Online presence is not available yet.";
- active.append(activeHeading,activeNote);friendSec.insertBefore(active,friendList);
+ const oldHeading=friendSec.querySelector(".section-heading");
+ oldHeading?.remove();
+ const friendsHeader=make("header","id-friends-header");friendsHeader.id="id-friends-header";
+ const friendsTitle=make("h2","id-friends-title","Arkadaşlar");friendsTitle.id="id-friends-title";
+ friendsTitle.dataset.tr="Arkadaşlar";friendsTitle.dataset.en="Friends";
+ const friendsCount=make("span","id-friends-count","0 arkadaş");friendsCount.id="id-friends-count";
+ friendsCount.dataset.tr="0 arkadaş";friendsCount.dataset.en="0 friends";
+ friendsHeader.append(friendsTitle,friendsCount);
+ const friendsIntro=make("p","id-friends-intro","Ochre ID ile arkadaşlarını bul.");friendsIntro.id="id-friends-intro";
+ friendsIntro.dataset.tr="Ochre ID ile arkadaşlarını bul.";
+ friendsIntro.dataset.en="Find your friends with Ochre ID.";
+ const friendsTabs=make("nav","id-friends-tabs");friendsTabs.id="id-friends-tabs";
+ friendsTabs.setAttribute("aria-label","Arkadaş görünümü");
+ friendsTabs.setAttribute("role","tablist");
+ const friendViews=[
+  ["all","Tümü","All"],["messages","Mesajlar","Messages"],
+  ["requests","İstekler","Requests"],["invite","Davet Et","Invite"]
+ ];
+ const friendTabButtons=new Map();
+ friendViews.forEach(([key,tr,en],index)=>{
+  const button=make("button","id-friends-tab",tr);
+  button.type="button";button.dataset.friendsView=key;
+  button.dataset.tr=tr;button.dataset.en=en;
+  button.setAttribute("role","tab");button.setAttribute("aria-pressed",String(index===0));
+  friendTabButtons.set(key,button);friendsTabs.append(button);
+ });
+ const friendsViewEmpty=make("div","id-friends-view-empty");friendsViewEmpty.id="id-friends-view-empty";
+ friendsViewEmpty.hidden=true;
+ const friendsViewTitle=make("strong","id-friends-view-title","");friendsViewTitle.id="id-friends-view-title";
+ const friendsViewCopy=make("p","id-friends-view-copy","");friendsViewCopy.id="id-friends-view-copy";
+ friendsViewEmpty.append(friendsViewTitle,friendsViewCopy);
+ friendSec.prepend(friendsHeader,friendsIntro,friendsTabs);
+ friendList.before(friendsViewEmpty);
+ let currentFriendsView="all";
+ const locale=()=>document.documentElement.lang==="en";
+ const updateFriendsCount=()=>{
+  const accepted=Array.from(friendList.querySelectorAll(".friend-state"))
+   .filter(node=>["ARKADAŞ","FRIEND"].includes(node.textContent.trim().toLocaleUpperCase("tr-TR"))).length;
+  friendsCount.textContent=locale()?accepted+" friends":accepted+" arkadaş";
+ };
+ const applyFriendsView=()=>{
+  friendTabButtons.forEach((button,key)=>button.setAttribute("aria-pressed",String(key===currentFriendsView)));
+  const isMessages=currentFriendsView==="messages",isInvite=currentFriendsView==="invite",isRequests=currentFriendsView==="requests";
+  friendList.hidden=isMessages||isInvite;
+  friendsViewEmpty.hidden=!(isMessages||isInvite);
+  if(isMessages){
+   friendsViewTitle.textContent=locale()?"Mesajlar henüz etkin değil":"Messaging is not available yet";
+   friendsViewCopy.textContent=locale()?"Ochre ID mesajlaşma özelliği kullanıma açıldığında konuşmaların burada görünecek.":"Your conversations will appear here when Ochre ID messaging becomes available.";
+  }else if(isInvite){
+   friendsViewTitle.textContent=locale()?"Arkadaş daveti":"Invite friends";
+   friendsViewCopy.textContent=locale()?"Arkadaş davet bağlantıları henüz etkin değil.":"Friend invitation links are not available yet.";
+  }
+  friendList.querySelectorAll(".id-friend-group").forEach(group=>{
+   const pending=group.classList.contains("id-friend-group-incoming")||group.classList.contains("id-friend-group-outgoing");
+   group.hidden=isRequests?!pending:false;
+  });
+  if(isRequests){
+   const hasRequests=Array.from(friendList.querySelectorAll(".id-friend-group")).some(group=>!group.hidden);
+   if(!hasRequests){
+    friendsViewEmpty.hidden=false;friendList.hidden=true;
+    friendsViewTitle.textContent=locale()?"Bekleyen istek yok":"No pending requests";
+    friendsViewCopy.textContent=locale()?"Yeni arkadaş istekleri burada görünecek.":"New friend requests will appear here.";
+   }
+  }
+ };
+ friendTabButtons.forEach((button,key)=>button.addEventListener("click",()=>{currentFriendsView=key;applyFriendsView();}));
+ document.addEventListener("ochre-language-change",()=>{
+  friendsTitle.textContent=locale()?"Friends":"Arkadaşlar";
+  friendsIntro.textContent=locale()?"Find your friends with Ochre ID.":"Ochre ID ile arkadaşlarını bul.";
+  friendTabButtons.forEach((button,key)=>{
+   const view=friendViews.find(item=>item[0]===key);button.textContent=locale()?view[2]:view[1];
+  });
+  updateFriendsCount();applyFriendsView();
+ });
  let grouping=false;
  function groupFriends(){
   if(grouping)return;
@@ -408,9 +511,14 @@ if(friendList&&friendSec){
    items.forEach(row=>list.append(row));section.append(title,list);friendList.append(section);
   });
   grouping=false;
+  updateFriendsCount();
+  applyFriendsView();
  }
  new MutationObserver(groupFriends).observe(friendList,{childList:true});
+ new MutationObserver(updateFriendsCount).observe(friendList,{childList:true,subtree:true});
  groupFriends();
+ updateFriendsCount();
+ applyFriendsView();
 }
 if(dash){dash.classList.add("id-status-toast");document.body.append(dash);let toastTimer;const toastObserver=new MutationObserver(()=>{dash.classList.toggle("is-visible",Boolean(dash.textContent.trim()));window.clearTimeout(toastTimer);if(dash.textContent.trim())toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);});toastObserver.observe(dash,{childList:true,characterData:true,subtree:true});if(dash.textContent.trim()){dash.classList.add("is-visible");toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);}}if(signOut&&top)top.append(signOut);
 const avatarNode=$("#passport-player-avatar"),playerName=$("#passport-player-name"),playerId=$("#player-id"),copyId=$("#copy-player-id");
@@ -445,6 +553,7 @@ if(playerId&&copyId){
  idRow.append(playerId,copyId,idStatus);
  copyId.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="sr-only">Kopyala</span>';
  copyId.setAttribute("aria-label","Ochre ID kimliğini kopyala");copyId.title="Ochre ID kimliğini kopyala";
+ identityCopy?.append(idRow);
 }
 const profileFormEditor=profileForm;
 const countryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EH ER ES ET FI FJ FK FM FO FR GA GD GE GF GG GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TJ TK TL TM TN TO TP TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" ");
@@ -467,14 +576,14 @@ const xpFill=make("span","id-profile-xp-fill");
 xpTrack.append(xpFill);levelBlock.append(levelHead,xpTrack);
 const statsBar=make("div","id-profile-stats");
 const statSources=[["games","Oyun","#stat-games"],["achievements","Başarım","#stat-achievements"],["playtime","Oyun Süresi","#stat-playtime"]];
-const statNodes=statSources.map(([key,label,selector])=>{const cell=make("div","id-profile-stat");const value=make("strong","id-profile-stat-value","—");const caption=make("span","id-profile-stat-label",label);cell.append(value,caption);statsBar.append(cell);return {key,selector,value};});
+const statNodes=statSources.map(([key,label,selector])=>{const cell=make("div","id-profile-stat");const value=make("strong","id-profile-stat-value","—");value.id="id-profile-stat-"+key;const caption=make("span","id-profile-stat-label",label);cell.append(value,caption);statsBar.append(cell);return {key,selector,value};});
 const showcase=make("div","id-profile-showcase");
 const makeShowcase=(key,title,icon)=>{const section=make("section","id-showcase-section id-showcase-"+key),heading=make("div","id-showcase-heading"),glyph=make("span","id-showcase-glyph",icon),body=make("div","id-showcase-content");glyph.setAttribute("aria-hidden","true");heading.append(glyph,make("h3","",title));section.append(heading,body);showcase.append(section);return body;};
 const achievementShow=makeShowcase("achievements","Başarımlar","✧");
 const gamesShow=makeShowcase("games","Öne Çıkan Oyun","◈");
 const activityShow=makeShowcase("activity","Son Aktivite","◷");
-const achievementSource=achievements?.querySelector("#achievements-list");
-const activitySource=history?.querySelector("#activity-list");
+const achievementSource=gameSec?.querySelector("#achievements-list");
+const activitySource=activityList;
 const gameSource=games?.querySelector("#games-list");
 const updateProfileShowcase=()=>{
  const levelAvailable=realLevelSource?.dataset.available==="true";
@@ -482,7 +591,7 @@ const updateProfileShowcase=()=>{
  const xpText=$("#stat-xp",stats||passport)?.textContent?.trim()||"";
  xpValue.textContent=xpText||"—";
  xpFill.style.width="0%";
- statNodes.forEach(item=>{const source=$(item.selector,stats||passport);item.value.textContent=source?.textContent?.trim()||"—";});
+ statNodes.forEach(item=>{const source=$(item.selector,stats||passport),available=source?.dataset.available==="true";item.value.textContent=available?(source.textContent.trim()||"—"):"—";});
 
  const achievementsRows=achievementSource?Array.from(achievementSource.children).filter(row=>row.matches(".achievement-row,.achievement-item,[data-achievement]")):[];
  achievementShow.replaceChildren();
@@ -581,7 +690,7 @@ if(playerName)nameRow.append(playerName);
 const idPill=make("div","id-player-id-pill");
 if(playerId&&copyId){idPill.append(playerId,copyId);copyId.setAttribute("aria-label","Ochre ID kopyala");}
 nameRow.append(idPill);
-if(identityCopy){usernameNode.textContent=profileUser?"@"+profileUser:"@—";countryNode.textContent="";identityCopy.replaceChildren(nameRow,usernameNode);}
+if(identityCopy){usernameNode.textContent=profileUser?"@"+profileUser:"@—";countryNode.textContent="";identityCopy.replaceChildren(nameRow,usernameNode,countryNode);}
 const profileEditButton=make("button","id-profile-edit-button");
 profileEditButton.type="button";
 profileEditButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-tr="Profili Düzenle" data-en="Edit Profile">Profili Düzenle</span>';
@@ -618,7 +727,8 @@ countrySelect.addEventListener("change",updateCountryFlag);updateCountryFlag();
 const confirm=make("div","id-confirm-bar");confirm.hidden=true;confirm.setAttribute("role","group");confirm.setAttribute("aria-label","Avatar değişikliği onayı");confirm.innerHTML='<span id="id-confirm-label">Avatar değişikliği kaydedilsin mi?</span><div><button type="button" class="id-confirm-yes">Evet</button><button type="button" class="id-confirm-no">Hayır</button></div>';document.body.append(confirm);
 const modal=make("div","id-avatar-modal");modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","id-avatar-modal-title");
 modal.innerHTML='<div class="id-modal-backdrop" data-avatar-close></div><div class="id-avatar-sheet"><div class="id-modal-top"><div><span>OCHRE ID / PROFİL</span><h2 id="id-avatar-modal-title">Avatar seç</h2></div><button type="button" class="id-modal-close" data-avatar-close aria-label="Kapat">×</button></div><div class="id-avatar-preview"><div id="id-avatar-preview-icon"></div><strong id="id-avatar-preview-name">Oyuncu</strong><small id="id-avatar-preview-handle">Ochre ID</small></div><div class="id-avatar-grid" id="id-avatar-grid"></div><p class="id-local-note">Avatar tercihi bu cihazda saklanır; hesaplar arasında eşitlenmez.</p></div>';document.body.append(modal);
-let currentAvatar=safeGet("ochre-id-avatar","star"),selectedAvatar=currentAvatar,pending=null,returnToProfileSheet=false;
+let currentAvatar=safeGet("ochre-id-avatar","fox"),selectedAvatar=currentAvatar,pending=null,returnToProfileSheet=false;
+if(currentAvatar==="star"){currentAvatar="fox";selectedAvatar="fox";safeSet("ochre-id-avatar",currentAvatar);}
 const syncProfileEditorPreview=()=>{
  const previewAvatar=$("#id-profile-edit-preview-avatar",profileSheet);
  const previewName=$("#id-profile-edit-preview-name",profileSheet);

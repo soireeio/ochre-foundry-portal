@@ -10,21 +10,40 @@
 <link rel="icon" href="../assets/ochre-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/ochre-account.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
-<script type="module" src="../assets/ochre-id.js?v=20261231-profile-fix-2"></script>
-<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-redesign-6"></script>
+<script type="module" src="../assets/ochre-id.js?v=20270101-account-boot-9"></script>
+<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-friends-final-1"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
-<link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
-<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-6">
+<link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20270101-games-rebuild-1">
+<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-friends-final-2">
+<script>
+(() => {
+  let ready = false;
+  window.addEventListener("ochre-account-ready", () => { ready = true; }, { once: true });
+  window.setTimeout(() => {
+    if (ready || document.body.classList.contains("of-account-ready")) return;
+    const skeleton = document.getElementById("of-account-skeleton");
+    if (skeleton) skeleton.hidden = true;
+    document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
+    document.body.classList.add("of-account-ready", "of-account-boot-error");
+    const status = document.getElementById("auth-status");
+    if (status && !status.textContent.trim()) {
+      status.textContent = document.documentElement.lang === "en"
+        ? "The account could not finish starting. Check your connection and refresh."
+        : "Hesap başlatılamadı. Bağlantını kontrol edip sayfayı yenile.";
+      status.classList.add("error");
+    }
+  }, 30000);
+})();
+</script>
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
 <div id="of-site-header"></div>
-<script src="/assets/shared-layout.js?v=20261231-account-header-3"></script>
+<script src="/assets/shared-layout.js?v=20270101-account-scroll-1"></script>
 
-<main class="account-layout" aria-busy="true"><div class="of-account-skeleton" id="of-account-skeleton" aria-hidden="true"><div class="of-account-skeleton-card"><span></span><strong></strong><i></i><i></i><i></i><b></b></div></div>
+<main class="account-layout" aria-busy="false"><div class="of-account-skeleton" id="of-account-skeleton" aria-hidden="true" hidden><div class="of-account-skeleton-card"><span></span><strong></strong><i></i><i></i><i></i><b></b></div></div>
   <section class="account-card" id="auth-panel" aria-labelledby="auth-title">
     <div class="auth-panel-topline"><div class="card-kicker">01 / OCHRE ID</div><span class="auth-account-badge"><span aria-hidden="true"></span><span data-tr="ÜCRETSİZ OYUNCU HESABI" data-en="FREE PLAYER ACCOUNT">ÜCRETSİZ OYUNCU HESABI</span></span></div>
 <h2 id="auth-title" data-tr="Oyuncu hesabın." data-en="Your player account.">Oyuncu hesabın.</h2>
@@ -264,17 +283,51 @@
       <div class="mfa-setup" id="mfa-setup" hidden><p class="form-hint" data-tr="QR kodunu doğrulama uygulamanla tara. Alternatif olarak gizli anahtarı elle gir." data-en="Scan the QR code or enter the secret key manually.">QR kodunu doğrulama uygulamanla tara. Alternatif olarak gizli anahtarı elle gir.</p><img id="mfa-qr" alt="Ochre ID authenticator QR code" width="180" height="180"><label for="mfa-secret" data-tr="Gizli kurulum anahtarı" data-en="Setup secret">Gizli kurulum anahtarı</label><code id="mfa-secret"></code><form id="mfa-enroll-form"><label for="mfa-enroll-code" data-tr="6 haneli kod" data-en="6-digit code">6 haneli kod</label><input id="mfa-enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button class="button primary" type="submit" data-tr="Doğrulamayı etkinleştir" data-en="Enable verification">Doğrulamayı etkinleştir</button></form></div><p class="status-message" id="mfa-status" role="status" aria-live="polite"></p></div>
     </div>
     <div class="passport-section" id="games-section">
-      <div class="section-heading"><span>04 / OCHRE PLAY</span><h3 data-tr="Oyun kütüphanen." data-en="Your game library.">Oyun kütüphanen.</h3></div>
-      <div class="game-list" id="games-list"><p class="loading-copy" data-tr="Oyunlar yükleniyor…" data-en="Loading games…">Oyunlar yükleniyor…</p></div>
+      <header class="id-games-heading"><h3 id="id-games-heading-title">Oyunlar</h3><span id="id-games-count">1 oyun</span></header>
+      <label class="id-game-search" id="id-game-search"><span class="id-game-search-icon" aria-hidden="true">⌕</span><input id="id-game-search-input" type="search" autocomplete="off" placeholder="Kütüphanende ara" aria-label="Kütüphanende ara"></label>
+      <div class="id-game-filters" role="group" aria-label="Platform filtresi"><button type="button" class="is-active" data-game-filter="all" aria-pressed="true">Tümü</button><button type="button" data-game-filter="pc" aria-pressed="false">PC</button><button type="button" data-game-filter="android" aria-pressed="false">Android</button><button type="button" data-game-filter="soon" aria-pressed="false">Yakında</button></div>
+      <section class="id-games-featured" aria-labelledby="id-featured-title">
+        <h4 id="id-featured-title">Öne Çıkan</h4>
+        <article class="id-feature-card"><div class="id-feature-cover" aria-label="Kokvara Oath için dağ silüetli konsept kapak"><span class="id-feature-status">Geliştirme Aşamasında</span><div class="id-mountain-art" aria-hidden="true"><i></i><b></b><em></em></div><div class="id-feature-wordmark"><strong>KOKVARA OATH</strong><span>Göktürk destanı</span></div></div>
+          <div class="id-feature-tags"><span>Aksiyon</span><span>RPG</span><span>Tek Oyuncu</span><span>Türkçe</span></div>
+          <div class="id-feature-actions"><span>PC · Android</span><span class="id-feature-action-group"><span class="id-wishlist-pill">İstek Listesi</span><button class="id-game-open id-feature-details" type="button" data-open-feature>Detaylar</button></span></div>
+        </article>
+      </section>
+      <section class="id-games-library" aria-labelledby="id-library-title"><h4 id="id-library-title">Kütüphanem</h4>
+        <div class="id-games-stats" aria-label="Oyun istatistikleri">
+          <div><strong id="id-games-stat-count">1</strong><span>Oyun</span></div><div><strong id="id-games-stat-time">0 sa</strong><span>Toplam Süre</span></div><div><strong id="id-games-stat-achievements">0/4</strong><span>Başarım</span></div><div><strong id="id-games-stat-last">—</strong><span>Son Oynama</span></div>
+          <div><strong id="id-games-stat-wishlist">—</strong><span>İstek Listesi</span></div><div><strong id="id-games-stat-cloud">0</strong><span>Bulut Kaydı</span></div><div><strong id="id-games-stat-screenshots">—</strong><span>Görüntü</span></div><div><strong id="id-games-stat-friends">0</strong><span>Arkadaş</span></div>
+        </div>
+        <div class="game-list" id="games-list">
+          <article class="game-card"><div class="id-game-cover" aria-label="Kokvara Oath konsept kapağı"><span class="game-state id-game-status">Geliştirme Aşamasında</span><div class="id-library-cover-art" aria-hidden="true"><div class="id-mountain-art"><i></i><b></b><em></em></div><strong class="id-library-wordmark">KOKVARA OATH</strong></div></div><h4>Kokvara Oath</h4><p>PC · Android</p><span class="id-game-meta">PC · Android</span><div class="id-game-progress" aria-label="0/4 başarım"><span></span></div><small class="id-game-progress-label">0/4 başarım</small></article>
+          <article class="id-game-coming" aria-label="Yeni oyun yakında"><span aria-hidden="true">＋</span><small>Yeni oyun yakında</small></article>
+        </div>
+      </section>
+      <section class="id-games-achievements" aria-labelledby="id-achievements-title"><header><h4 id="id-achievements-title">Başarımlar</h4><strong id="id-achievements-count">0/4</strong></header>
+        <div class="id-achievements-progress" role="progressbar" aria-label="Kazanılan başarımlar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="id-achievements-progress-fill"></span></div>
+        <div class="id-achievement-orbs" id="id-achievement-orbs" aria-label="Dört kilitli gizli başarım"></div><p class="id-achievement-description" id="id-achievement-description">4 gizli başarım seni bekliyor.</p>
+        <div class="id-rarity-bar" aria-label="Başarım nadirlikleri"><span class="legendary"></span><span class="rare"></span><span class="common"></span></div><div class="id-rarity-legend"><span><i class="legendary"></i>Efsanevi</span><span><i class="rare"></i>Nadir</span><span><i class="common"></i>Yaygın</span></div>
+        <div class="achievement-list" id="achievements-list" aria-hidden="true"></div>
+      </section>
+      <section class="id-games-info" aria-labelledby="id-game-info-title"><h4 id="id-game-info-title">Oyun Hakkında</h4><h5>Oyun Bilgisi</h5>
+        <dl class="id-game-facts"><div><dt>Geliştirici</dt><dd>Ochre Foundry</dd></div><div><dt>Platform</dt><dd>PC · Android</dd></div><div><dt>Durum</dt><dd>Geliştirme Aşamasında</dd></div><div><dt>Tür</dt><dd>Aksiyon RPG</dd></div><div><dt>Dil</dt><dd>Türkçe</dd></div><div><dt>Çıkış</dt><dd>Duyurulacak</dd></div></dl>
+        <h5 class="id-screenshots-title">Ekran Görüntüleri</h5><div class="id-screenshot-rail" aria-label="Konsept görseller, oyun içi görüntü değil.">
+          <figure><div class="id-screenshot-art art-one" aria-hidden="true"></div></figure><figure><div class="id-screenshot-art art-two" aria-hidden="true"></div></figure><figure><div class="id-screenshot-art art-three" aria-hidden="true"></div></figure>
+        </div><p class="id-screenshot-note">Konsept görseller, oyun içi görüntü değil.</p>
+      </section>
+      <section class="id-games-roadmap" aria-labelledby="id-roadmap-title"><h4 id="id-roadmap-title">Yol Haritası</h4><ol class="id-roadmap-list">
+        <li class="complete"><span class="id-roadmap-marker">✓</span><div><strong>Prototip</strong><small>Tamamlandı</small></div></li><li class="current"><span class="id-roadmap-marker"></span><div><strong>Kapalı Test</strong><small>Sıradaki aşama</small></div></li><li class="planned"><span class="id-roadmap-marker"></span><div><strong>Açık Beta</strong><small>Planlanıyor</small></div></li><li class="planned"><span class="id-roadmap-marker"></span><div><strong>Çıkış</strong><small>Planlanıyor</small></div></li>
+      </ol></section>
+      <section class="id-games-social" aria-labelledby="id-social-title"><h4 id="id-social-title">Sosyal ve Kayıt</h4>
+        <section class="id-social-friends" aria-labelledby="id-social-friends-title"><h5 id="id-social-friends-title">Arkadaşların</h5><div class="id-social-avatar-rail" id="id-social-avatar-rail"></div><p id="id-social-friends-empty">Arkadaş listen burada görünecek.</p><button type="button" class="id-social-invite" id="id-social-invite">Arkadaşlarını davet et</button></section>
+        <section class="id-social-cloud" aria-labelledby="id-social-cloud-title"><h5 id="id-social-cloud-title"><span aria-hidden="true">☁</span> Bulut</h5><p id="id-social-cloud-status">Henüz bulut kaydı yok.</p><div class="id-cloud-meter" role="progressbar" aria-label="Bulut kayıt alanı kullanımı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="id-social-cloud-fill"></span></div><p class="id-social-note">Bulut kayıtları oyun çıkışında aktif olacak.</p></section>
+        <section class="id-social-events" aria-labelledby="id-social-events-title"><h5 id="id-social-events-title">Etkinlik</h5><div class="id-event-list" id="id-event-list"><p>Henüz oyun etkinliği yok.</p></div></section>
+      </section>
     </div>
     <div class="passport-section" id="connections-section">
       <div class="section-heading"><span>05 / CONNECTED PLATFORMS</span><h3 data-tr="Bağlı platform hesapların." data-en="Your connected platforms.">Bağlı platform hesapların.</h3></div>
       <div class="connection-list" id="platform-accounts-list"><p class="loading-copy" data-tr="Bağlı hesaplar yükleniyor…" data-en="Loading connected accounts…">Bağlı hesaplar yükleniyor…</p></div>
       <p class="form-hint" data-tr="Steam ve Google Play bağlantıları yalnızca sunucu tarafından doğrulandıktan sonra etkin görünür. Bu bölümde doğrulanmamış hesap bağlantısı oluşturulamaz." data-en="Steam and Google Play connections appear only after server verification. This page cannot create unverified platform links.">Steam ve Google Play bağlantıları yalnızca sunucu tarafından doğrulandıktan sonra etkin görünür. Bu bölümde doğrulanmamış hesap bağlantısı oluşturulamaz.</p>
-    </div>
-    <div class="passport-section" id="purchases-section">
-      <div class="section-heading"><span>05 / OCHRE PLAY</span><h3 data-tr="Satın aldığın oyunlar." data-en="Your owned games.">Satın aldığın oyunlar.</h3></div>
-      <div class="license-list" id="licenses-list"><p class="loading-copy" data-tr="Lisanslar yükleniyor…" data-en="Loading licenses…">Lisanslar yükleniyor…</p></div>
     </div>
     <div class="passport-section" id="cloud-section">
       <div class="section-heading"><span>06 / OCHRE CLOUD</span><h3 data-tr="Bulut kayıtların." data-en="Your cloud saves.">Bulut kayıtların.</h3></div>
@@ -284,16 +337,6 @@
     <div class="passport-section" id="friends-section">
       <div class="section-heading"><span>07 / OCHRE SOCIAL</span><h3 data-tr="Oyuncu arkadaşların." data-en="Your player friends.">Oyuncu arkadaşların.</h3></div>
       <div class="friend-list" id="friends-list"><p class="loading-copy">Arkadaşlar yükleniyor…</p></div>
-    </div>
-    <div class="passport-section" id="achievements-section">
-      <div class="section-heading"><span>08 / OCHRE ACHIEVEMENTS</span><h3 data-tr="Başarımların." data-en="Your achievements.">Başarımların.</h3></div>
-      <div class="achievement-list" id="achievements-list"><p class="loading-copy">Başarımlar yükleniyor…</p></div>
-      <p class="form-hint" data-tr="XP ve oyun oturumları oyun istemcisinin bildirdiği ilerlemedir; sunucu tarafından doğrulanmış rekabetçi skor değildir. Başarımların resmî doğrulaması oyun sunucusu entegrasyonuyla etkinleşecek." data-en="XP and play sessions are reported by the game client; they are not server-verified competitive scores. Official achievement verification will follow game-server integration.">İstemciden bildirilen başarımlar doğrulanmış rozet sayılmaz. Resmî doğrulama, oyun sunucusu entegrasyonu tamamlandığında etkinleşecek.</p>
-    </div>
-    <div class="passport-section" id="history-section">
-      <div class="section-heading"><span>09 / PLAYER HISTORY</span><h3 data-tr="Oyun geçmişin." data-en="Your game history.">Oyun geçmişin.</h3></div>
-      <div class="activity-list" id="activity-list"><p class="loading-copy">Oyun geçmişi yükleniyor…</p></div>
-      <p class="form-hint" data-tr="Oyun süresi ve oturum kayıtları, oyun istemcisinin bildirdiği verilerdir; mağaza veya platform tarafından doğrulanmış süre değildir." data-en="Play time and session records are reported by the game client; they are not verified by a store or platform.">Oyun süresi ve oturum kayıtları, oyun istemcisinin bildirdiği verilerdir; mağaza veya platform tarafından doğrulanmış süre değildir.</p>
     </div>
     <div class="account-data-tools">
       <div><strong data-tr="Hesap verilerin" data-en="Your account data">Hesap verilerin</strong><p class="form-hint" data-tr="Profilini, bulut kayıtlarını, arkadaşlarını ve oyun etkinliğini JSON olarak dışa aktar." data-en="Export your profile, cloud saves, friends and game activity as JSON.">Profilini, bulut kayıtlarını, arkadaşlarını ve oyun etkinliğini JSON olarak dışa aktar.</p></div>
@@ -309,7 +352,10 @@
   </aside>
 </main>
 <script>
-(()=>{const passport=document.querySelector('#passport-panel');document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#auth-username')?.focus({preventScroll:true});}}));})();
+(()=>{
+ const passport=document.querySelector('#passport-panel');
+ document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#auth-username')?.focus({preventScroll:true});}}));
+ })();
 </script>
 <footer class="account-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="year"></span> · PLAYER SERVICES</span><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></footer>
 </body>

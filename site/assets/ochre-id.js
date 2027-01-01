@@ -1,13 +1,88 @@
 import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUsername, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs?v=20261230-8";
 
-(() => {
+(async () => {
   "use strict";
 
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gwy2ro-7kdZH39egqA3EWg_oaW20wh8";
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = (selector) => document.querySelector(selector);
   let locale = document.documentElement.lang === "en" ? "en" : "tr";
+  let accountLoadingFinished = false;
+  let recoveryCodes = [];
+
+  function finishAccountLoading() {
+    if (accountLoadingFinished) return;
+    accountLoadingFinished = true;
+    const skeleton = $("#of-account-skeleton");
+    if (skeleton) skeleton.hidden = true;
+    document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
+    document.body.classList.add("of-account-ready");
+    document.dispatchEvent(new Event("ochre-account-ready"));
+  }
+
+  function waitForDocumentLoad() {
+    if (document.readyState === "complete") return Promise.resolve();
+    return new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+  }
+
+  async function loadSupabaseApi() {
+    // Keep the third-party auth CDN request outside the document loading phase.
+    await waitForDocumentLoad();
+    if (typeof window.supabase?.createClient === "function") return window.supabase;
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      let settled = false;
+      const finish = (error) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (error) {
+          script.remove();
+          reject(error);
+        } else if (typeof window.supabase?.createClient === "function") {
+          resolve();
+        } else {
+          script.remove();
+          reject(new Error("supabase_cdn_unavailable"));
+        }
+      };
+      const timeout = window.setTimeout(() => finish(new Error("supabase_cdn_timeout")), 10000);
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0";
+      script.async = true;
+      script.onload = () => finish();
+      script.onerror = () => finish(new Error("supabase_cdn_unavailable"));
+      document.head.append(script);
+    });
+    return window.supabase;
+  }
+
+  const supabaseApi = await loadSupabaseApi().catch((error) => {
+    const status = $("#auth-status");
+    if (status) {
+      const message = error?.message === "supabase_cdn_timeout"
+        ? (locale === "en" ? "The identity service timed out while loading. Check your connection and refresh." : "Kimlik servisi 10 saniyede yüklenemedi. Bağlantını kontrol edip yenile.")
+        : (locale === "en" ? "The identity service could not be loaded. Check your connection and refresh the page." : "Kimlik servisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.");
+      status.textContent = message;
+      status.classList.add("error");
+    }
+    finishAccountLoading();
+    return null;
+  });
+  if (!supabaseApi) return;
+
+  const fetchWithTimeout = (input, init = {}) => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    if (init.signal) {
+      if (init.signal.aborted) controller.abort();
+      else init.signal.addEventListener("abort", () => controller.abort(), { once: true });
+    }
+    return window.fetch(input, { ...init, signal: controller.signal })
+      .finally(() => window.clearTimeout(timeout));
+  };
+  const client = supabaseApi.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    global: { fetch: fetchWithTimeout }
+  });
   let activeUserId = null;
   let currentUser = null;
   let authMode = "signup";
@@ -15,8 +90,6 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   let mfaEnrollFactorId = null;
   let loginChallengeFactorId = null;
   let loginChallengeId = null;
-  let accountLoadingFinished = false;
-  let recoveryCodes = [];
 
   function finishAccountLoading() {
     if (accountLoadingFinished) return;
@@ -245,14 +318,13 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   function renderGames(games, saves) {
     const list = $("#games-list");
     list.replaceChildren();
-    if (!games.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = copy("Henüz kataloğa eklenmiş oyun yok.", "No games have been added to the catalogue yet.");
-      list.append(empty);
-      return;
-    }
-    games.forEach((game) => {
+    const catalogueGames = games.length ? games : [{
+      game_id: "kokvara-oath",
+      title: "Kokvara Oath",
+      platforms: ["pc", "android"],
+      status: "in_development"
+    }];
+    catalogueGames.forEach((game) => {
       const row = document.createElement("article");
       row.className = "game-card";
       const title = document.createElement("h4");
@@ -307,6 +379,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   function renderEntitlements(entitlements, games) {
     const list = $("#licenses-list");
+    if (!list) return;
     list.replaceChildren();
     if (!entitlements.length) {
       const empty = document.createElement("p");
@@ -440,12 +513,27 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const list = $("#achievements-list");
     list.replaceChildren();
     if (!catalogue.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = copy("Oyunlara ait resmî başarım kataloğu henüz yayımlanmadı.", "The official achievement catalogue has not been published yet.");
-      list.append(empty);
-      $("#stat-achievements").textContent = "—";
-      $("#stat-achievements").dataset.available = "false";
+      for (let index = 0; index < 4; index += 1) {
+        const row = document.createElement("article");
+        row.className = "achievement-row locked";
+        const badge = document.createElement("span");
+        badge.className = "achievement-symbol";
+        badge.setAttribute("aria-hidden", "true");
+        const text = document.createElement("div");
+        text.className = "achievement-copy";
+        const title = document.createElement("strong");
+        title.textContent = copy("Gizli Başarım", "Hidden Achievement");
+        const description = document.createElement("p");
+        description.textContent = copy("Kokvara Oath ile açılacak.", "Unlock by playing Kokvara Oath.");
+        text.append(title, description);
+        const status = document.createElement("span");
+        status.className = "achievement-status";
+        status.textContent = copy("Kilitli", "Locked");
+        row.append(badge, text, status);
+        list.append(row);
+      }
+      $("#stat-achievements").textContent = "0";
+      $("#stat-achievements").dataset.available = "true";
       return;
     }
     const unlocked = new Map(unlocks.map((item) => [item.game_id + ":" + item.achievement_key, item]));
@@ -511,7 +599,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     });
   }
 
-  async function loadPassport(user, force = false) {
+  async function loadPassportData(user, force = false) {
     if (!user) { finishAccountLoading(); return; }
     const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel();
     if (assurance.error) { setStatus("#auth-status", "Hesap güvenlik seviyesi doğrulanamadı. Giriş durduruldu.", "Could not verify account security level. Sign-in paused."); finishAccountLoading(); return; }
@@ -613,6 +701,29 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     setAuthStep(3);
     setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
     finishAccountLoading();
+  }
+
+  function withAccountTimeout(promise, milliseconds, code) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = window.setTimeout(() => reject(new Error(code)), milliseconds);
+      })
+    ]).finally(() => window.clearTimeout(timer));
+  }
+
+  async function loadPassport(user, force = false) {
+    try {
+      await withAccountTimeout(loadPassportData(user, force), 18000, "passport_load_timeout");
+    } catch (error) {
+      const message = error?.message === "passport_load_timeout"
+        ? copy("Hesap verileri zamanında yanıt vermedi. Bağlantını kontrol edip yeniden yükle.", "Account data did not respond in time. Check your connection and reload.")
+        : copy("Hesap verileri yüklenirken beklenmeyen bir hata oluştu.", "An unexpected error occurred while loading account data.");
+      setStatus("#auth-status", message, message);
+      setStatus("#dashboard-status", message, message);
+      finishAccountLoading();
+    }
   }
 
   async function refreshPassport() {
@@ -807,7 +918,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       : "Other device sessions were revoked. This device remains signed in.");
   });
 
-  $("#copy-player-id").addEventListener("click", async () => {
+  $("#copy-player-id")?.addEventListener("click", async () => {
     const button = $("#copy-player-id");
     const playerId = $("#player-id").textContent.trim();
     if (!playerId || playerId === "OCH-") return;
@@ -1173,7 +1284,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (session?.user) window.setTimeout(() => loadPassport(session.user).catch(() => finishAccountLoading()), 0);
     else showSignedOut();
   });
-  client.auth.getSession().then(async ({ data, error }) => {
+  withAccountTimeout(client.auth.getSession(), 10000, "account_startup_timeout").then(async ({ data, error }) => {
     if (error) {
       setStatus("#auth-status", "Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
       finishAccountLoading();
@@ -1181,11 +1292,22 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     }
     if (data.session?.user) await loadPassport(data.session.user);
     else showSignedOut();
-  }).catch(() => {
-    setStatus("#auth-status", "Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
+  }).catch((error) => {
+    const message = error?.message === "account_startup_timeout"
+      ? copy("Oturum servisi zamanında yanıt vermedi. Bağlantını kontrol edip yeniden yükle.", "The session service did not respond in time. Check your connection and reload.")
+      : copy("Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
+    setStatus("#auth-status", message, message);
     finishAccountLoading();
   });
 
   $("#year").textContent = String(new Date().getFullYear());
   setLanguage(locale);
-})();
+})().catch((error) => {
+  const status = document.querySelector("#auth-status");
+  if (status) status.textContent = "Hesap başlatılamadı. Sayfayı yenileyip tekrar dene.";
+  const skeleton = document.querySelector("#of-account-skeleton");
+  if (skeleton) skeleton.hidden = true;
+  document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
+  document.body.classList.add("of-account-ready");
+  console.error("Ochre ID startup failed:", error);
+});

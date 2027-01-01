@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - ochre-foundry-portal
+      - feat/ochre-id-games-redesign-20270101
     paths:
       - "site/**"
       - "supabase/**"
@@ -15,6 +16,7 @@ on:
   pull_request:
     branches:
       - ochre-foundry-portal
+      - feat/ochre-id-security-redesign-20270101
     paths:
       - "site/**"
       - "supabase/**"
@@ -41,7 +43,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Run focused account startup regression tests
+        run: node --test --test-name-pattern="Account startup|Account boot" tests/ochre-id-games-redesign.test.mjs
       - name: Run repository tests
         run: node --test tests/*.test.mjs
       - name: Run read-only account browser QA and capture screenshots
+        if: always()
         run: node tests/ochre-id-browser-qa.mjs
