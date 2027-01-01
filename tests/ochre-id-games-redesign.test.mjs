@@ -81,3 +81,14 @@ test("Games view reads existing data and keeps unsupported metrics empty",async(
  assert.match(core,/Henüz oyun geçmişi yok\./);
  assert.match(core,/badge\.textContent = isUnlocked \? "✓" : ""/);
 });
+
+test("Account startup does not race Supabase and never leaves the loading skeleton after CDN failure",async()=>{
+ const html=await read("site/account/index.html");
+ const core=await read("site/assets/ochre-id.js");
+ assert.match(html,/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2\.121\.0"><\/script>/);
+ assert.doesNotMatch(html,/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2\.121\.0" defer>/);
+ assert.match(core,/typeof window\.supabase\?\.createClient !== "function"/);
+ assert.match(core,/#of-account-skeleton/);
+ assert.match(core,/Kimlik servisi yüklenemedi/);
+ assert.match(core,/return;/);
+});
