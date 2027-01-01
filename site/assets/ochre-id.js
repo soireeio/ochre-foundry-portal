@@ -5,6 +5,15 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gwy2ro-7kdZH39egqA3EWg_oaW20wh8";
+  if (!window.supabase?.createClient) {
+    const status = document.querySelector("#auth-status");
+    if (status) status.textContent = "Hesap servisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.";
+    const skeleton = document.querySelector("#of-account-skeleton");
+    if (skeleton) skeleton.hidden = true;
+    document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
+    document.body.classList.add("of-account-ready");
+    return;
+  }
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = (selector) => document.querySelector(selector);
   let locale = document.documentElement.lang === "en" ? "en" : "tr";
@@ -307,6 +316,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
 
   function renderEntitlements(entitlements, games) {
     const list = $("#licenses-list");
+    if (!list) return;
     list.replaceChildren();
     if (!entitlements.length) {
       const empty = document.createElement("p");
@@ -511,7 +521,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     });
   }
 
-  async function loadPassport(user, force = false) {
+  async function loadPassportData(user, force = false) {
     if (!user) { finishAccountLoading(); return; }
     const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel();
     if (assurance.error) { setStatus("#auth-status", "Hesap güvenlik seviyesi doğrulanamadı. Giriş durduruldu.", "Could not verify account security level. Sign-in paused."); finishAccountLoading(); return; }
@@ -613,6 +623,28 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     setAuthStep(3);
     setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
     finishAccountLoading();
+  }
+
+  function withAccountTimeout(promise, milliseconds, code) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = window.setTimeout(() => reject(new Error(code)), milliseconds);
+      })
+    ]).finally(() => window.clearTimeout(timer));
+  }
+
+  async function loadPassport(user, force = false) {
+    try {
+      await withAccountTimeout(loadPassportData(user, force), 18000, "passport_load_timeout");
+    } catch (error) {
+      const message = error?.message === "passport_load_timeout"
+        ? copy("Hesap verileri zamanında yanıt vermedi. Bağlantını kontrol edip yeniden yükle.", "Account data did not respond in time. Check your connection and reload.")
+        : copy("Hesap verileri yüklenirken beklenmeyen bir hata oluştu.", "An unexpected error occurred while loading account data.");
+      setStatus("#dashboard-status", message, message);
+      finishAccountLoading();
+    }
   }
 
   async function refreshPassport() {
@@ -1173,7 +1205,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (session?.user) window.setTimeout(() => loadPassport(session.user).catch(() => finishAccountLoading()), 0);
     else showSignedOut();
   });
-  client.auth.getSession().then(async ({ data, error }) => {
+  withAccountTimeout(client.auth.getSession(), 10000, "account_startup_timeout").then(async ({ data, error }) => {
     if (error) {
       setStatus("#auth-status", "Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
       finishAccountLoading();
@@ -1182,7 +1214,10 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (data.session?.user) await loadPassport(data.session.user);
     else showSignedOut();
   }).catch(() => {
-    setStatus("#auth-status", "Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
+    const message = error?.message === "account_startup_timeout"
+      ? copy("Oturum servisi zamanında yanıt vermedi. Bağlantını kontrol edip yeniden yükle.", "The session service did not respond in time. Check your connection and reload.")
+      : copy("Oturum bilgisi alınamadı. Sayfayı yenileyebilirsin.", "Could not read the session. You can refresh the page.");
+    setStatus("#auth-status", message, message);
     finishAccountLoading();
   });
 
