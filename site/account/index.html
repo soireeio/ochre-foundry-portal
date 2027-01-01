@@ -280,12 +280,11 @@
 
     <div class="passport-section" id="friends-section">
       <div class="id-friends-segments" role="group" aria-label="Arkadaş görünümleri">
-        <span class="is-active" aria-current="true">Tümü</span>
-        <span>Mesajlar</span>
-        <span>İstekler</span>
-        <span>Davet Et</span>
+        <button class="is-active" type="button" data-friends-segment="all" aria-pressed="true">Tümü</button>
+        <button type="button" data-friends-segment="messages" aria-pressed="false">Mesajlar</button>
+        <button type="button" data-friends-segment="requests" aria-pressed="false">İstekler</button>
+        <button type="button" data-friends-segment="invite" aria-pressed="false">Davet Et</button>
       </div>
-      <div class="friend-list" id="friends-list"><p class="loading-copy">Arkadaşlar yükleniyor…</p></div>
       <div class="friends-tools">
         <form class="friends-add-form" id="friends-add-form" novalidate>
           <h3 data-tr="Arkadaş Ekle" data-en="Add a friend">Arkadaş Ekle</h3>
@@ -304,6 +303,46 @@
           </div>
         </div>
         <p class="friends-invite-status" id="friends-invite-status" role="status" aria-live="polite"></p>
+      </div>
+      <section class="friends-subsection friends-messages" aria-labelledby="friends-messages-title">
+        <header><h3 id="friends-messages-title">Mesajlar</h3><button type="button" class="friends-message-add" data-open-message-sheet aria-label="Yeni sohbet">+</button></header>
+        <input class="friends-message-search" type="search" placeholder="Sohbetlerde ara" aria-label="Sohbetlerde ara" disabled>
+        <div class="friends-message-empty">
+          <span class="friends-message-empty-icon" aria-hidden="true">▤</span>
+          <strong>Henüz sohbetin yok.</strong>
+          <p>Mesajlaşma yakında aktif olacak.</p>
+        </div>
+        <button class="friends-chat-preview" type="button" data-open-message-sheet>Sohbet ekranı önizlemesi <span aria-hidden="true">›</span></button>
+        <p class="friends-disabled-note">Giriş kapalı · Mesajlaşma yakında aktif olacak.</p>
+      </section>
+      <section class="friends-subsection friends-requests" aria-labelledby="friends-requests-title">
+        <header><h3 id="friends-requests-title">Gelen İstekler</h3><span id="friends-request-count">0</span></header>
+        <div id="friends-requests-list"><p class="friends-inline-empty">Bekleyen istek yok.</p></div>
+      </section>
+      <section class="friends-subsection friends-accepted" aria-labelledby="friends-accepted-title">
+        <header><h3 id="friends-accepted-title">Arkadaşların</h3><span id="friends-accepted-count">0</span></header>
+        <div class="friends-empty-avatars" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="friends-inline-empty" id="friends-accepted-empty">Henüz arkadaşın yok. İlk arkadaşını ID ile ekle.</p>
+        <div class="friend-list" id="friends-list"><p class="friends-loading">Arkadaşlar yükleniyor…</p></div>
+      </section>
+      <section class="friends-subsection friends-presence">
+        <h4>Aktif Şimdi</h4>
+        <p><i aria-hidden="true"></i>Çevrimiçi durumu henüz paylaşılmıyor.</p>
+      </section>
+      <div class="friends-stat-strip" aria-label="Arkadaş istatistikleri">
+        <div><strong id="friends-stat-friends">0</strong><span>Arkadaş</span></div>
+        <div><strong id="friends-stat-requests">0</strong><span>İstek</span></div>
+        <div><strong id="friends-stat-invites">0</strong><span>Davet</span></div>
+        <div><strong>—</strong><span>Aktif</span></div>
+      </div>
+      <div class="friends-message-sheet" id="friends-message-sheet" hidden>
+        <button class="friends-message-backdrop" type="button" data-close-message-sheet aria-label="Kapat"></button>
+        <section class="friends-message-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="friends-message-sheet-title">
+          <header><button type="button" data-close-message-sheet aria-label="Geri">←</button><span class="friends-sheet-avatar" aria-hidden="true"></span><div><strong id="friends-message-sheet-title">Arkadaşın</strong><small>çevrimiçi durumu paylaşılmıyor</small></div></header>
+          <div class="friends-sheet-empty">İlk mesajı gönder</div>
+          <form class="friends-sheet-compose"><input type="text" placeholder="Mesaj yaz..." aria-label="Mesaj yaz" disabled><button type="button" disabled aria-label="Gönder">↑</button></form>
+          <p>Mesajlaşma yakında aktif olacak.</p>
+        </section>
       </div>
     </div>
     <div class="passport-section" id="achievements-section">
