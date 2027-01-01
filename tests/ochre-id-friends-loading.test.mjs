@@ -62,6 +62,7 @@ test("a stalled profile lookup preserves relation rows and still finishes", asyn
 test("the friends request is independent from the account dashboard Promise.all", async () => {
   const source = await (await import("node:fs/promises")).readFile(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
   assert.match(source, /void loadFriendsData\(client, user\.id, 8000\)/);
+  assert.ok(source.includes("renderFriends([], [], user.id), 4000"), "The Friends UI must leave loading within four seconds.");
   assert.doesNotMatch(source, /const \[gamesResult, savesResult, entitlementsResult, friendsResult,/);
   assert.doesNotMatch(source, /renderFriends\(friends, friendProfiles, user\.id\)/);
 });
