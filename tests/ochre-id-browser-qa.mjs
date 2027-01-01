@@ -173,9 +173,9 @@ try {
   assert.ok((await evaluate('document.querySelector(".id-profile-country").textContent')).length > 0, "Country selection must update the profile flag.");
 
   await evaluate('document.querySelector(".id-profile-edit-button").click()');
-  assert.equal(await evaluate('!document.querySelector("#id-profile-edit-modal").hidden'), true, "Profile edit action must open the profile editor.");
+  assert.equal(await evaluate('!document.querySelector(".id-profile-edit-modal").hidden'), true, "Profile edit action must open the profile editor.");
   await evaluate('document.querySelector("[data-profile-edit-close]").click()');
-  assert.equal(await evaluate('document.querySelector("#id-profile-edit-modal").hidden'), true, "Profile editor close action must close the editor.");
+  assert.equal(await evaluate('document.querySelector(".id-profile-edit-modal").hidden'), true, "Profile editor close action must close the editor.");
 
   await evaluate('document.querySelector("#passport-player-avatar").click()');
   await evaluate('document.querySelector(\'#id-avatar-grid [data-avatar="bear"]\').click()');
