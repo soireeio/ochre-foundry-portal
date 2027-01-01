@@ -2552,3 +2552,137 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
  .of-account-page #games-panel #games-section .achievement-row{grid-template-columns:40px minmax(0,1fr) auto;gap:8px}
  .of-account-page #games-panel #games-section .achievement-status{font-size:12px}
 }
+
+
+/* 2027-01-01 Games tab rebuild — scoped to Games only. */
+.of-account-page #games-panel #games-section{box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0 20px 36px!important;overflow-x:clip;background:#101014;color:#EDEDEF}
+.of-account-page #games-panel #games-section *{box-sizing:border-box}
+.of-account-page #games-panel #games-section .id-games-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.of-account-page #games-panel #games-section .id-games-heading h3{margin:0;color:#EDEDEF;font-size:22px;font-weight:650;line-height:1.2}
+.of-account-page #games-panel #games-section #id-games-count{padding:5px 10px;border:1px solid #34343A;border-radius:999px;color:#96969E;font-size:11px;white-space:nowrap}
+.of-account-page #games-panel #games-section .id-game-search{display:flex;align-items:center;gap:10px;width:100%;height:40px;margin:0 0 10px;padding:0 14px;border:1px solid #29292F;border-radius:999px;background:#18181C}
+.of-account-page #games-panel #games-section .id-game-search input{width:100%;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:#EDEDEF;font-size:13px}
+.of-account-page #games-panel #games-section .id-game-search input::placeholder,.of-account-page #games-panel #games-section .id-game-search-icon{color:#96969E}
+.of-account-page #games-panel #games-section .id-game-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;min-width:0}
+.of-account-page #games-panel #games-section .id-game-filters button{min-height:32px;padding:0 13px;border:1px solid #34343A;border-radius:999px;background:#18181C;color:#96969E;font-size:12px;line-height:1;cursor:pointer}
+.of-account-page #games-panel #games-section .id-game-filters button.is-active{border-color:#D9A441;background:rgba(217,164,65,.13);color:#D9A441}
+.of-account-page #games-panel #games-section .id-games-featured,.of-account-page #games-panel #games-section .id-games-library,.of-account-page #games-panel #games-section .id-games-achievements,.of-account-page #games-panel #games-section .id-games-info,.of-account-page #games-panel #games-section .id-games-roadmap,.of-account-page #games-panel #games-section .id-games-social{min-width:0;margin:0 0 30px;padding:0 0 28px;border:0;border-bottom:1px solid #2b2b31;background:transparent}
+.of-account-page #games-panel #games-section :is(.id-games-featured,.id-games-library,.id-games-achievements,.id-games-info,.id-games-roadmap,.id-games-social)>h4{margin:0 0 15px;color:#EDEDEF;font-size:17px;font-weight:650;line-height:1.3}
+.of-account-page #games-panel #games-section .id-feature-card{display:grid;gap:12px;min-width:0}
+.of-account-page #games-panel #games-section .id-feature-cover{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 72% 28%,rgba(217,164,65,.23),transparent 32%),linear-gradient(145deg,#383329 0%,#242321 42%,#101014 100%)}
+.of-account-page #games-panel #games-section .id-feature-cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(8,9,11,.78))}
+.of-account-page #games-panel #games-section .id-feature-status{position:absolute;z-index:3;top:10px;left:10px;padding:5px 8px;border:1px solid rgba(217,164,65,.28);border-radius:999px;background:rgba(10,10,12,.68);color:#D9A441;font-size:11px;line-height:1.2}
+.of-account-page #games-panel #games-section .id-mountain-art,.of-account-page #games-panel #games-section .id-recent-mountains{position:absolute;inset:0;overflow:hidden}
+.of-account-page #games-panel #games-section .id-mountain-art:before,.of-account-page #games-panel #games-section .id-recent-mountains:before{content:"";position:absolute;left:-5%;right:35%;bottom:-4%;height:72%;background:linear-gradient(145deg,#5a5142,#282723 70%);clip-path:polygon(0 100%,0 58%,20% 35%,35% 52%,55% 8%,72% 42%,85% 25%,100% 56%,100% 100%)}
+.of-account-page #games-panel #games-section .id-mountain-art:after,.of-account-page #games-panel #games-section .id-recent-mountains:after{content:"";position:absolute;left:25%;right:-8%;bottom:-8%;height:65%;background:linear-gradient(135deg,#39362f,#17191b 75%);clip-path:polygon(0 100%,0 55%,18% 22%,33% 44%,52% 0,72% 49%,86% 28%,100% 48%,100% 100%)}
+.of-account-page #games-panel #games-section .id-mountain-art i,.of-account-page #games-panel #games-section .id-recent-mountains i{position:absolute;z-index:1;left:0;right:0;bottom:0;height:35%;background:linear-gradient(0deg,#111214,#292723);clip-path:polygon(0 40%,18% 0,36% 45%,55% 10%,78% 55%,100% 20%,100% 100%,0 100%)}
+.of-account-page #games-panel #games-section .id-feature-wordmark{position:relative;z-index:2;display:grid;gap:5px;text-align:center;transform:translateY(7px)}
+.of-account-page #games-panel #games-section .id-feature-wordmark strong{color:#F1EDE5;font-family:Georgia,serif;font-size:clamp(19px,5vw,30px);font-weight:600;letter-spacing:.2em;text-shadow:0 2px 14px #000}
+.of-account-page #games-panel #games-section .id-feature-wordmark span{color:#D9C9A7;font-size:12px;letter-spacing:.08em}
+.of-account-page #games-panel #games-section .id-feature-tags{display:flex;flex-wrap:wrap;gap:7px}
+.of-account-page #games-panel #games-section .id-feature-tags span{padding:5px 9px;border:1px solid #34343A;border-radius:999px;color:#B9B8BE;font-size:11px}
+.of-account-page #games-panel #games-section .id-feature-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;color:#96969E;font-size:12px}
+.of-account-page #games-panel #games-section .id-feature-action-group{display:flex;align-items:center;gap:7px}
+.of-account-page #games-panel #games-section .id-wishlist-pill{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border:1px solid #34343A;border-radius:999px;background:#18181C;color:#B7B5BC;font-size:11px;white-space:nowrap}
+.of-account-page #games-panel #games-section .id-feature-details{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:88px;height:36px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#D9A441;color:#17130A;font-size:11px;font-weight:700}
+.of-account-page #games-panel #games-section .id-games-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 10px;margin:0 0 20px}
+.of-account-page #games-panel #games-section .id-games-stats>div{display:grid;gap:4px;min-width:0}
+.of-account-page #games-panel #games-section .id-games-stats strong{overflow:hidden;color:#EDEDEF;font-size:18px;font-weight:650;line-height:1.15;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page #games-panel #games-section .id-games-stats span{overflow:hidden;color:#96969E;font-size:11px;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page #games-panel #games-section .game-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important;width:100%;min-width:0}
+.of-account-page #games-panel #games-section .game-card{display:flex!important;flex-direction:column;align-items:stretch;gap:0;min-width:0;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.of-account-page #games-panel #games-section .game-card .id-game-cover{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;overflow:hidden;margin:0 0 9px;border-radius:14px;background:radial-gradient(ellipse at 70% 20%,rgba(217,164,65,.25),transparent 35%),linear-gradient(145deg,#34332e,#1b1d20 70%,#101014)}
+.of-account-page #games-panel #games-section .id-library-cover-mark{color:rgba(237,237,239,.58);font-family:Georgia,serif;font-size:28px;letter-spacing:.16em}
+.of-account-page #games-panel #games-section .game-card .game-state.id-game-status{position:absolute;z-index:2;top:8px;left:8px;display:block!important;width:max-content;max-width:calc(100% - 16px);overflow:hidden;padding:5px 7px;border-radius:999px;background:rgba(9,10,12,.78);color:#D9A441;font-size:11px;line-height:1.15;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page #games-panel #games-section .game-card h4{display:block;width:100%;min-width:0;overflow:hidden;margin:0 0 4px;color:#EDEDEF;font-size:14px;font-weight:600;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page #games-panel #games-section .game-card>p{display:none!important}
+.of-account-page #games-panel #games-section .game-card .id-game-meta{display:block;min-width:0;margin:0 0 8px;color:#96969E;font-size:12px;line-height:1.3}
+.of-account-page #games-panel #games-section .id-game-progress{height:4px;overflow:hidden;margin:0 0 5px;border-radius:999px;background:#29292F}
+.of-account-page #games-panel #games-section .id-game-progress>span{display:block;width:0;height:100%;border-radius:inherit;background:#D9A441;transition:width .25s ease}
+.of-account-page #games-panel #games-section .id-game-progress-label{margin:0 0 9px;color:#96969E;font-size:11px;line-height:1.2}
+.of-account-page #games-panel #games-section .id-game-card-actions{display:flex;align-items:center;gap:6px;min-width:0}
+.of-account-page #games-panel #games-section .id-game-card-actions .id-wishlist-pill{min-height:36px;padding:0 9px;font-size:10px}
+.of-account-page #games-panel #games-section .id-game-card-actions .id-game-open{display:inline-flex;align-items:center;justify-content:center;flex:1;min-width:0;height:36px;min-height:36px;margin:0;padding:0 8px;border:0;border-radius:999px;background:#D9A441;color:#17130A;font-size:11px;font-weight:700}
+.of-account-page #games-panel #games-section .id-game-coming{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;aspect-ratio:4/3;border:1px dashed #45454C;border-radius:14px;color:#777780}
+.of-account-page #games-panel #games-section .id-game-coming>span{font-size:26px;font-weight:300;line-height:1}
+.of-account-page #games-panel #games-section .id-game-coming small{font-size:12px}
+.of-account-page #games-panel #games-section .id-games-achievements>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.of-account-page #games-panel #games-section .id-games-achievements>header h4{margin:0}
+.of-account-page #games-panel #games-section #id-achievements-count{color:#96969E;font-size:12px;font-weight:500}
+.of-account-page #games-panel #games-section .id-achievements-progress{height:6px;overflow:hidden;margin:0 0 16px;border-radius:999px;background:#29292F}
+.of-account-page #games-panel #games-section #id-achievements-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:#D9A441;transition:width .25s ease}
+.of-account-page #games-panel #games-section .id-achievement-orbs{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.of-account-page #games-panel #games-section .id-achievement-orb{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:1px solid #414149;border-radius:50%;background:#1B1B20;color:#96969E}
+.of-account-page #games-panel #games-section .id-achievement-orb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.of-account-page #games-panel #games-section .id-achievement-orb.earned{border-color:#D9A441;background:rgba(217,164,65,.12);color:#D9A441}
+.of-account-page #games-panel #games-section .id-achievement-description{margin:0 0 16px;color:#96969E;font-size:12px;line-height:1.4}
+.of-account-page #games-panel #games-section .id-rarity-bar{display:flex;gap:3px;width:100%;height:6px;overflow:hidden;border-radius:999px;background:#29292F}
+.of-account-page #games-panel #games-section .id-rarity-bar span{display:block;flex:1}
+.of-account-page #games-panel #games-section .id-rarity-bar .legendary,.of-account-page #games-panel #games-section .id-rarity-legend .legendary{background:#D9A441}
+.of-account-page #games-panel #games-section .id-rarity-bar .rare,.of-account-page #games-panel #games-section .id-rarity-legend .rare{background:#8E83C5}
+.of-account-page #games-panel #games-section .id-rarity-bar .common,.of-account-page #games-panel #games-section .id-rarity-legend .common{background:#777780}
+.of-account-page #games-panel #games-section .id-rarity-legend{display:flex;align-items:center;gap:18px;margin-top:9px}
+.of-account-page #games-panel #games-section .id-rarity-legend span{display:flex;align-items:center;gap:6px;color:#96969E;font-size:12px}
+.of-account-page #games-panel #games-section .id-rarity-legend i{width:7px;height:7px;border-radius:50%}
+.of-account-page #games-panel #games-section .id-games-info>h5,.of-account-page #games-panel #games-section .id-games-social h5{margin:20px 0 8px;color:#EDEDEF;font-size:15px;font-weight:600}
+.of-account-page #games-panel #games-section .id-game-facts{margin:0;padding:0}
+.of-account-page #games-panel #games-section .id-game-facts>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;border-bottom:1px solid #2b2b31}
+.of-account-page #games-panel #games-section .id-game-facts dt{color:#96969E;font-size:13px}
+.of-account-page #games-panel #games-section .id-game-facts dd{margin:0;color:#EDEDEF;font-size:13px;text-align:right}
+.of-account-page #games-panel #games-section .id-screenshots-title{margin-top:24px!important}
+.of-account-page #games-panel #games-section .id-screenshot-rail{display:flex;gap:12px;width:calc(100% + 20px);max-width:none;overflow-x:auto;overscroll-behavior-x:contain;padding:0 20px 8px 0;scroll-snap-type:x mandatory;scrollbar-width:none}
+.of-account-page #games-panel #games-section .id-screenshot-rail::-webkit-scrollbar{display:none}
+.of-account-page #games-panel #games-section .id-screenshot-rail figure{flex:0 0 76%;min-width:0;margin:0;scroll-snap-align:start}
+.of-account-page #games-panel #games-section .id-screenshot-art{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:linear-gradient(140deg,#3d3528,#1d2022 60%,#101014)}
+.of-account-page #games-panel #games-section .id-screenshot-art:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(217,164,65,.18),transparent 45%)}
+.of-account-page #games-panel #games-section .id-screenshot-art:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-10%;height:70%;background:linear-gradient(145deg,#4a4439,#17191b);clip-path:polygon(0 100%,0 55%,18% 30%,32% 52%,52% 0,73% 47%,89% 18%,100% 48%,100% 100%)}
+.of-account-page #games-panel #games-section .id-screenshot-art.art-two{background:linear-gradient(145deg,#3c2c22,#1b2221 65%,#101014)}
+.of-account-page #games-panel #games-section .id-screenshot-art.art-three{background:linear-gradient(145deg,#34343b,#25251f 60%,#101014)}
+.of-account-page #games-panel #games-section .id-screenshot-art>span{position:relative;z-index:2;padding:5px 8px;border:1px solid #ffffff35;border-radius:999px;background:#101014b8;color:#EDEDEF;font-size:10px;letter-spacing:.04em}
+.of-account-page #games-panel #games-section .id-screenshot-rail figcaption{margin-top:6px;color:#96969E;font-size:10px;line-height:1.35}
+.of-account-page #games-panel #games-section .id-screenshot-note{margin:8px 0 0;color:#96969E;font-size:12px;line-height:1.4}
+.of-account-page #games-panel #games-section .id-roadmap-list{position:relative;display:grid;gap:0;margin:0;padding:0;list-style:none}
+.of-account-page #games-panel #games-section .id-roadmap-list:before{content:"";position:absolute;top:9px;bottom:22px;left:7px;width:1px;background:#393940}
+.of-account-page #games-panel #games-section .id-roadmap-list li{position:relative;display:flex;align-items:flex-start;gap:13px;min-height:58px}
+.of-account-page #games-panel #games-section .id-roadmap-marker{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 15px;width:15px;height:15px;margin-top:2px;border:1px solid #55555E;border-radius:50%;background:#101014;color:#101014;font-size:10px;font-weight:800}
+.of-account-page #games-panel #games-section .id-roadmap-list .complete .id-roadmap-marker{border-color:#35B350;background:#35B350;color:#101014}
+.of-account-page #games-panel #games-section .id-roadmap-list .current .id-roadmap-marker{border:2px solid #D9A441;background:#101014;box-shadow:0 0 0 3px rgba(217,164,65,.1)}
+.of-account-page #games-panel #games-section .id-roadmap-list li>div{display:grid;gap:4px}
+.of-account-page #games-panel #games-section .id-roadmap-list strong{color:#EDEDEF;font-size:14px;font-weight:550}
+.of-account-page #games-panel #games-section .id-roadmap-list small{color:#96969E;font-size:12px}
+.of-account-page #games-panel #games-section .id-roadmap-list .planned strong{color:#B5B4BB}
+.of-account-page #games-panel #games-section .id-games-social{border-bottom:0;margin-bottom:0}
+.of-account-page #games-panel #games-section .id-games-social>section{min-width:0;padding:0 0 20px;margin:0 0 18px;border-bottom:1px solid #2b2b31}
+.of-account-page #games-panel #games-section .id-games-social>section:last-child{margin-bottom:0;padding-bottom:0;border:0}
+.of-account-page #games-panel #games-section .id-games-social h5{margin:0 0 12px}
+.of-account-page #games-panel #games-section .id-social-avatar-rail{display:flex;align-items:center;gap:8px;overflow-x:auto;max-width:100%;padding:1px 0 5px;scrollbar-width:none}
+.of-account-page #games-panel #games-section .id-social-avatar{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;overflow:hidden;border:1px solid #3a3a42;border-radius:50%;background:#222228;color:#D9A441;font-size:14px;font-weight:650}
+.of-account-page #games-panel #games-section .id-social-avatar img{width:100%;height:100%;object-fit:cover}
+.of-account-page #games-panel #games-section #id-social-friends-empty,.of-account-page #games-panel #games-section #id-social-cloud-status,.of-account-page #games-panel #games-section .id-social-note{margin:8px 0 0;color:#96969E;font-size:12px;line-height:1.4}
+.of-account-page #games-panel #games-section .id-social-invite{min-height:34px;margin-top:12px;padding:0 13px;border:1px solid #3a3428;border-radius:999px;background:#18181C;color:#D9A441;font-size:11px}
+.of-account-page #games-panel #games-section .id-social-cloud h5 span{margin-right:6px;color:#D9A441}
+.of-account-page #games-panel #games-section .id-cloud-meter{height:5px;overflow:hidden;margin-top:12px;border-radius:999px;background:#29292F}
+.of-account-page #games-panel #games-section .id-cloud-meter span{display:block;width:0;height:100%;border-radius:inherit;background:#D9A441}
+.of-account-page #games-panel #games-section .id-event-list{display:grid;gap:0}
+.of-account-page #games-panel #games-section .id-event-list>p{margin:0;color:#96969E;font-size:13px}
+.of-account-page #games-panel #games-section .id-event-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid #2b2b31}
+.of-account-page #games-panel #games-section .id-event-dot{width:7px;height:7px;border-radius:50%;background:#D9A441}
+.of-account-page #games-panel #games-section .id-event-row strong{overflow:hidden;color:#EDEDEF;font-size:13px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.of-account-page #games-panel #games-section .id-event-row small{color:#96969E;font-size:12px;white-space:nowrap}
+.of-account-page #games-panel #games-section .id-game-no-results{margin:8px 0;color:#96969E;font-size:12px}
+.of-account-page #games-panel #games-section .achievement-list{display:none!important}
+@media(max-width:560px){
+ .of-account-page #games-panel #games-section .id-games-stats{gap:16px 8px}
+ .of-account-page #games-panel #games-section .id-feature-wordmark strong{letter-spacing:.14em}
+ .of-account-page #games-panel #games-section .id-feature-actions{font-size:11px}
+ .of-account-page #games-panel #games-section .id-feature-action-group{gap:6px}
+ .of-account-page #games-panel #games-section .id-wishlist-pill{padding:0 9px;font-size:10px}
+ .of-account-page #games-panel #games-section .id-feature-details{min-width:78px;padding:0 10px}
+ .of-account-page #games-panel #games-section .id-game-card-actions{gap:5px}
+ .of-account-page #games-panel #games-section .id-game-card-actions .id-wishlist-pill{padding:0 7px;font-size:9px}
+ .of-account-page #games-panel #games-section .id-game-card-actions .id-game-open{font-size:10px}
+ .of-account-page #games-panel #games-section .id-rarity-legend{gap:12px}
+ .of-account-page #games-panel #games-section .id-rarity-legend span{font-size:11px}
+ .of-account-page #games-panel #games-section .id-screenshot-rail{width:calc(100% + 20px)}
+ .of-account-page #games-panel #games-section .id-screenshot-rail figure{flex-basis:82%}
+}

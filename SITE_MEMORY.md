@@ -1346,3 +1346,12 @@ Updated: 2026-12-29
 - 390px tarayıcı QA'sında geliştirme durumu rozetinin eski grid yerleşiminden sağa kaydığı ve başlığının büyük harf/ellipsis ile kesildiği saptandı. Eski grid-column/grid-row/justify-self etkileri kaldırıldı; rozet kapak sol üstüne sabitlendi, 11px tek satır ve tam `Geliştirme Aşamasında` metni olacak şekilde düzeltildi. Son ekran görüntüsünde tam etiket okunuyor.
 - Son kaynak commit'i: `d89cc036bc046fd5b9d5dcb94bfc76cfd0fd445f`. Cloudflare Preview başarılı. 390px QA: overflow=false; 4:3 kapak; başlık tek satır; rozet 11px, tam metin, kapak içinde; Detaylar tam genişlik; dört başarı satırı; 16:9 Son Oynanan; bölüm aralıkları 24px. Masaüstü 1440px overflow=false; tüm beş sekme açılıyor.
 - Oyunlar'a özel testler 35–42 ve 50 geçti. Genel depo testi 110/134 geçti; kalan 24 başarısız eski Profil/Güvenlik/Arkadaşlar ve kapsam dışı yerleşim beklentileridir. Bu görevde bu sekmelerin koduna dokunulmadı. `main` ve production deploy değişmedi.
+
+
+## 2027-01-01 — Oyunlar sekmesi tam yeniden tasarım
+- Kullanıcının 5 parçalı şartnamesi doğrultusunda yalnızca Ochre ID içindeki Oyunlar sekmesi yeniden kuruldu. Sıra: üst blok, Öne Çıkan, Kütüphanem, Oyun Hakkında, Yol Haritası, Sosyal ve Kayıt.
+- Öne çıkan kapak 16:9 dağ silüetli konsept tasarım; kütüphane iki sütun, 4:3 kapak, 36px aksiyon satırı ve ikinci yuvada Yeni oyun yakında. Sekiz metrik kutusuz 4×2 düzende.
+- Başarımlar dört dairesel kilit, tek açıklama ve nadirlik göstergesiyle sunuluyor; eski tekrar satırları görsel olarak gizli kalırken mevcut hesap veri kaynağı korunuyor.
+- Oyun Bilgisi altı satır; üç görsel şeridi açıkça konsept yer tutucu olarak etiketli. Gerçek günlük verisi bulunmadığından Geliştirme Günlüğü kartı gösterilmiyor.
+- Arkadaş avatarları, bulut kayıtları ve etkinlikler mevcut hesap DOM verisinden okunuyor. Eksik sayılar uydurulmuyor; bulut kayıtlarının oyun çıkışında aktif olacağı belirtiliyor.
+- CSS yalnızca Games paneli altında kapsamlandı. Main ve production değiştirilmedi. 390px Chromium QA ve Cloudflare Pages Preview sonucu commit sonrasında ayrıca doğrulanacak.

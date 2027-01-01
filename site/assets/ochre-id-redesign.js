@@ -282,80 +282,99 @@ $("#id-game-modal-action",gameModal).addEventListener("click",()=>{
 });
 if(gameSec&&gameList){
  const search=$("#id-game-search-input",gameSec),track=$("#id-recent-track",gameSec);
- const count=$("#id-games-count",gameSec),statCount=$("#id-games-stat-count",gameSec),statTime=$("#id-games-stat-time",gameSec),statAchievements=$("#id-games-stat-achievements",gameSec),statLast=$("#id-games-stat-last",gameSec);
+ const count=$("#id-games-count",gameSec),statCount=$("#id-games-stat-count",gameSec),statTime=$("#id-games-stat-time",gameSec),statAchievements=$("#id-games-stat-achievements",gameSec),statLast=$("#id-games-stat-last",gameSec),statCloud=$("#id-games-stat-cloud",gameSec),statFriends=$("#id-games-stat-friends",gameSec);
  const achievementList=$("#achievements-list",games);
  const rows=()=>Array.from(activityList?.querySelectorAll(".activity-row")||[]);
+ const friendRows=()=>Array.from(friendList?.querySelectorAll(".friend-row")||[]);
+ const saveRows=()=>Array.from(savesList?.querySelectorAll(".save-card")||[]);
  function createDefaultAchievementRows(){
   if(!achievementList)return;
   const existing=achievementList.querySelectorAll(".achievement-row").length;
   if(existing>=4)return;
   if(existing===0)achievementList.replaceChildren();
   for(let index=existing+1;index<=4;index++){
-   const row=make("article","achievement-row locked");
-   const badge=make("span","achievement-symbol");badge.setAttribute("aria-hidden","true");
-   const copy=make("div","achievement-copy"),title=make("strong","","Gizli Başarım"),description=make("p","","Kokvara Oath ile açılacak.");
-   copy.append(title,description);
-   const status=make("span","achievement-status","Kilitli");row.append(badge,copy,status);achievementList.append(row);
+   const row=make("article","achievement-row locked"),badge=make("span","achievement-symbol"),copy=make("div","achievement-copy");
+   badge.setAttribute("aria-hidden","true");copy.append(make("strong","","Gizli Başarım"),make("p","","Kokvara Oath ile açılacak."));
+   row.append(badge,copy,make("span","achievement-status","Kilitli"));achievementList.append(row);
+  }
+ }
+ function renderAchievementOrbs(earned,total){
+  const root=$("#id-achievement-orbs",gameSec);if(!root)return;root.replaceChildren();
+  const sourceRows=Array.from(achievementList?.querySelectorAll(".achievement-row")||[]);
+  for(let i=0;i<total;i++){
+   const row=sourceRows[i],unlocked=Boolean(row&&(row.classList.contains("unlocked")||row.dataset.unlocked==="true"));
+   const orb=make("span","id-achievement-orb"+(unlocked?" earned":" locked"));
+   orb.setAttribute("aria-label",unlocked?"Kazanılmış başarım":"Kilitli gizli başarım");
+   orb.innerHTML=unlocked?'<span aria-hidden="true">✓</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+   root.append(orb);
+  }
+  const description=$("#id-achievement-description",gameSec);
+  if(description)description.textContent=earned?earned+" başarım kazanıldı · "+(total-earned)+" gizli başarım kaldı.":total+" gizli başarım seni bekliyor.";
+ }
+ function syncSocial(){
+  const avatarRail=$("#id-social-avatar-rail",gameSec),friends=friendRows();
+  if(avatarRail){avatarRail.replaceChildren();friends.slice(0,12).forEach(row=>{
+   const source=row.querySelector(".friend-avatar"),avatar=make("span","id-social-avatar");
+   const img=source?.querySelector("img");
+   if(img)avatar.append(img.cloneNode(true));else avatar.textContent=(row.querySelector("strong")?.textContent?.trim()||"O").slice(0,1).toUpperCase();
+   avatar.title=row.querySelector("strong")?.textContent?.trim()||"Arkadaş";avatarRail.append(avatar);
+  });}
+  const empty=$("#id-social-friends-empty",gameSec);if(empty)empty.hidden=friends.length>0;
+  if(statFriends)statFriends.textContent=String(friends.length);
+  const saves=saveRows();if(statCloud)statCloud.textContent=String(saves.length);
+  const cloudStatus=$("#id-social-cloud-status",gameSec);if(cloudStatus)cloudStatus.textContent=saves.length?saves.length+" bulut kaydı":"Henüz bulut kaydı yok.";
+  const eventList=$("#id-event-list",gameSec);
+  if(eventList){eventList.replaceChildren();const events=rows();
+   if(!events.length)eventList.append(make("p","","Henüz oyun etkinliği yok."));
+   events.slice(0,6).forEach(row=>{const item=make("article","id-event-row"),title=make("strong","",row.querySelector("strong")?.textContent?.trim()||"Oyun oturumu"),detail=row.querySelector("span")?.textContent?.trim()||"";item.append(make("span","id-event-dot"),title,make("small","",detail));eventList.append(item);});
   }
  }
  function syncGamesView(){
   createDefaultAchievementRows();
-  const cards=Array.from(gameList.querySelectorAll(".game-card"));
-  count.textContent=cards.length+" oyun";statCount.textContent=String(cards.length);
-  const totalTime=$("#stat-playtime",document),achievementValue=$("#stat-achievements",document);
-  const reportedTime=totalTime?.textContent?.trim()||"";
-  statTime.textContent=totalTime?.dataset.available==="true"&&!/^(0(?:\s*(?:dk|min|minutes?))?)$/i.test(reportedTime)?reportedTime:"0 sa";
-  const earned=achievementValue?.dataset.available==="true"?Number(achievementValue.textContent):0;
-  const total=4;
-  statAchievements.textContent=String(earned)+"/"+total;
-  const sessionRows=rows();statLast.textContent=sessionRows[0]?.querySelector("span")?.textContent?.split(" · ").pop()||"—";
+  const cards=Array.from(gameList.querySelectorAll(".game-card")),sessionRows=rows();
+  count.textContent=cards.length+" oyun";if(statCount)statCount.textContent=String(cards.length);
+  const timeSource=$("#stat-playtime",document),achievementSource=$("#stat-achievements",document),reported=timeSource?.textContent?.trim()||"";
+  if(statTime)statTime.textContent=timeSource?.dataset.available==="true"&&reported?reported:"0 sa";
+  const earned=achievementSource?.dataset.available==="true"?Math.max(0,Number.parseInt(achievementSource.textContent,10)||0):0,total=4;
+  if(statAchievements)statAchievements.textContent=earned+"/"+total;
+  if(statLast)statLast.textContent=sessionRows[0]?.querySelector("span")?.textContent?.trim()||"—";
   cards.forEach(card=>{
-   const title=card.querySelector("h4")?.textContent?.trim()||"Oyun",platform=card.querySelector("p")?.textContent?.trim()||"—";
-   const activity=sessionRows.find(row=>row.querySelector("strong")?.textContent?.trim()===title);
-   const duration=activity?.querySelector("small")?.textContent?.trim()||"—";
-   let cover=card.querySelector(".id-game-cover");if(!cover){cover=make("div","id-game-cover");card.prepend(cover);}
-   cover.removeAttribute("aria-hidden");
-   if(!cover.querySelector(".id-gamepad-icon"))cover.innerHTML='<svg class="id-gamepad-icon" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11a3.5 3.5 0 0 1 3.35 4.5l-1.1 3.8a2 2 0 0 1-3.35.85L14.5 13h-5l-1.9 4.15a2 2 0 0 1-3.35-.85l-1.1-3.8A3.5 3.5 0 0 1 6.5 8Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M7.5 10.5v4m-2-2h4m7.5-1h.01m2 2h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-   let badge=card.querySelector(".game-state");if(!badge){badge=make("span","game-state id-game-status","Geliştirme Aşamasında");}
-   badge.textContent="Geliştirme Aşamasında";badge.classList.add("id-game-status");cover.append(badge);
-   let meta=card.querySelector(".id-game-meta");if(!meta){meta=make("span","id-game-meta");card.append(meta);}if(meta.textContent!==platform)meta.textContent=platform;
-   Array.from(card.querySelectorAll("p")).forEach(p=>p.hidden=true);
-   const titleNode=card.querySelector("h4");if(titleNode){titleNode.title=title;titleNode.textContent=title;}
-   if(!card.querySelector(".id-game-open")){const open=make("button","id-game-open","Detaylar");open.type="button";open.addEventListener("click",()=>openGameModal(card));card.append(open);}
+   const title=card.querySelector("h4")?.textContent?.trim()||"Kokvara Oath",platform=card.querySelector("p")?.textContent?.trim()||"PC · Android";
+   const cover=card.querySelector(".id-game-cover");
+   if(cover){let badge=cover.querySelector(".game-state");if(!badge){badge=make("span","game-state id-game-status","Geliştirme Aşamasında");cover.append(badge);}badge.textContent="Geliştirme Aşamasında";}
+   const meta=card.querySelector(".id-game-meta");if(meta&&meta.textContent!==platform)meta.textContent=platform;
+   const titleNode=card.querySelector("h4");if(titleNode)titleNode.title=title;
+   const progress=card.querySelector(".id-game-progress>span"),progressLabel=card.querySelector(".id-game-progress-label"),unlocked=Math.min(total,earned);
+   if(progress)progress.style.width=(unlocked/total*100)+"%";if(progressLabel)progressLabel.textContent=unlocked+"/"+total+" başarım";
+   const details=card.querySelector(".id-game-open");if(details&&!details.dataset.bound){details.dataset.bound="true";details.addEventListener("click",()=>openGameModal(card));}
+   card.querySelectorAll("p").forEach(p=>p.hidden=true);
   });
-  const query=search.value.trim().toLocaleLowerCase();let visible=0;
-  const selected=gameSec.querySelector("[data-game-filter].is-active")?.dataset.gameFilter||"all";
-  cards.forEach(card=>{
-   const platform=card.querySelector("p")?.textContent?.toLocaleLowerCase()||card.querySelector(".id-game-meta")?.textContent?.toLocaleLowerCase()||"";
-   const platformMatch=selected==="all"||(selected==="pc"&&platform.includes("pc"))||(selected==="android"&&platform.includes("android"))||(selected==="soon"&&card.querySelector(".game-state")?.textContent.includes("Geliştirme"));
-   const show=platformMatch&&(!query||card.textContent.toLocaleLowerCase().includes(query));card.hidden=!show;if(show)visible++;
-  });
+  const query=search?.value.trim().toLocaleLowerCase()||"",selected=gameSec.querySelector("[data-game-filter].is-active")?.dataset.gameFilter||"all";
+  let visible=0;
+  cards.forEach(card=>{const platform=card.querySelector(".id-game-meta")?.textContent?.toLocaleLowerCase()||"",match=selected==="all"||(selected==="pc"&&platform.includes("pc"))||(selected==="android"&&platform.includes("android"))||(selected==="soon"&&card.querySelector(".game-state")?.textContent.includes("Geliştirme"));const show=match&&(!query||card.textContent.toLocaleLowerCase().includes(query));card.hidden=!show;if(show)visible++;});
   let noResults=$("#id-game-no-results",gameSec);if(!noResults){noResults=make("p","id-game-no-results","Aramana uygun oyun bulunamadı.");gameList.after(noResults);}noResults.hidden=!query||visible>0;
-  const progress=$(".id-achievements-progress",gameSec),fill=$("#id-achievements-progress-fill",gameSec),achCount=$("#id-achievements-count",gameSec);
-  if(achCount){const value=earned===null?0:Math.min(4,earned),maximum=total;achCount.textContent=String(value)+"/"+maximum;if(progress){progress.setAttribute("aria-valuemax",String(maximum));progress.setAttribute("aria-valuenow",String(value));}if(fill)fill.style.width=(maximum?Math.min(100,value/maximum*100):0)+"%";}
+  const fill=$("#id-achievements-progress-fill",gameSec),progressRoot=$(".id-achievements-progress",gameSec),achCount=$("#id-achievements-count",gameSec);
+  if(achCount)achCount.textContent=earned+"/"+total;if(progressRoot){progressRoot.setAttribute("aria-valuemax",String(total));progressRoot.setAttribute("aria-valuenow",String(earned));}if(fill)fill.style.width=(earned/total*100)+"%";
+  renderAchievementOrbs(earned,total);syncSocial();
  }
  function syncRecentShelf(){
-  const recent=rows();track.replaceChildren();
-  const row=recent[0]||null;
-  const title=row?.querySelector("strong")?.textContent?.trim()||"Kokvara Oath";
-  const game=Array.from(gameList.querySelectorAll(".game-card")).find(card=>card.querySelector("h4")?.textContent?.trim()===title);
-  const cover=make("div","id-recent-cover");
-  cover.innerHTML='<svg class="id-recent-gamepad" width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11a3.5 3.5 0 0 1 3.35 4.5l-1.1 3.8a2 2 0 0 1-3.35.85L14.5 13h-5l-1.9 4.15a2 2 0 0 1-3.35-.85l-1.1-3.8A3.5 3.5 0 0 1 6.5 8Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M7.5 10.5v4m-2-2h4m7.5-1h.01m2 2h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-  const overlay=make("div","id-recent-overlay");
-  const name=make("strong","id-recent-name",title);
-  const status=make("span","id-recent-status",row?(game?.querySelector(".game-state")?.textContent?.trim()||"Son Oynanan"):"Yakında");
-  overlay.append(name,status);cover.append(overlay);
-  const feature=make("article","id-recent-feature");feature.append(cover);track.append(feature);
+  if(!track)return;track.replaceChildren();
+  const recent=rows()[0]||null,title=recent?.querySelector("strong")?.textContent?.trim()||"Kokvara Oath",game=Array.from(gameList.querySelectorAll(".game-card")).find(card=>card.querySelector("h4")?.textContent?.trim()===title);
+  const feature=make("article","id-recent-feature"),cover=make("div","id-recent-cover");
+  cover.innerHTML='<div class="id-recent-mountains" aria-hidden="true"><i></i><b></b><em></em></div><svg class="id-recent-gamepad" width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11a3.5 3.5 0 0 1 3.35 4.5l-1.1 3.8a2 2 0 0 1-3.35.85L14.5 13h-5l-1.9 4.15a2 2 0 0 1-3.35-.85l-1.1-3.8A3.5 3.5 0 0 1 6.5 8Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M7.5 10.5v4m-2-2h4m7.5-1h.01m2 2h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const overlay=make("div","id-recent-overlay");overlay.append(make("strong","id-recent-name",title),make("span","id-recent-status",recent?(game?.querySelector(".game-state")?.textContent?.trim()||"Son Oynanan"):"Yakında"));
+  cover.append(overlay);feature.append(cover);track.append(feature);
  }
- search.addEventListener("input",syncGamesView);
- gameSec.querySelectorAll("[data-game-filter]").forEach(button=>button.addEventListener("click",()=>{
-  gameSec.querySelectorAll("[data-game-filter]").forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
-  syncGamesView();
- }));
+ search?.addEventListener("input",syncGamesView);
+ gameSec.querySelectorAll("[data-game-filter]").forEach(button=>button.addEventListener("click",()=>{gameSec.querySelectorAll("[data-game-filter]").forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});syncGamesView();}));
+ $("[data-open-feature]",gameSec)?.addEventListener("click",()=>{const card=gameList.querySelector(".game-card");if(card)openGameModal(card);});
  new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(gameList,{childList:true});
  if(activityList)new MutationObserver(()=>{syncGamesView();syncRecentShelf();}).observe(activityList,{childList:true,subtree:true});
  if(achievementList)new MutationObserver(syncGamesView).observe(achievementList,{childList:true,subtree:true});
- ["stat-playtime","stat-achievements"].forEach(id=>{const node=$("#"+id,document);if(node)new MutationObserver(syncGamesView).observe(node,{childList:true,subtree:true,characterData:true,attributes:true});});
+ [timeSource,achievementSource].filter(Boolean).forEach(node=>new MutationObserver(syncGamesView).observe(node,{childList:true,subtree:true,characterData:true,attributes:true}));
+ if(friendList)new MutationObserver(syncSocial).observe(friendList,{childList:true,subtree:true});
+ if(savesList)new MutationObserver(syncSocial).observe(savesList,{childList:true,subtree:true});
+ $("#id-social-invite",gameSec)?.addEventListener("click",()=>buttons.get("friends")?.click());
  syncGamesView();syncRecentShelf();
 }
 if(savesList&&cloudSec){
