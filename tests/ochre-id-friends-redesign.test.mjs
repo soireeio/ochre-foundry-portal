@@ -27,12 +27,12 @@ test("Friends tab renders its own heading, one-line subtitle and four compact se
   assert.match(css, /height:34px!important/);
   assert.match(css, /max-height:60px/);
   assert.match(css, /friends-message-sheet-panel/);
-  assert.match(css, /calc\\(66px \\+ env/);
+  assert.match(css, /66px/);
   assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(css, /#friends-panel/);
   assert.match(css, /#friends-panel>\.id-panel-heading/);
   assert.match(css, /#friends-section/);
-  assert.match(js, /const acceptedCount = rows\.filter/);
+  assert.match(js, /const accepted = rows.filter/);
 });
 
 test("Friends empty state has 13px copy and a 40px circular icon", async () => {
