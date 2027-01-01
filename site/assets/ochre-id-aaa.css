@@ -2764,3 +2764,34 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #of-site-header .of-account-label{display:none!important}
 .of-account-page #of-site-header .of-account-symbol{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px}
 .of-account-page #of-site-header .of-account-symbol svg{width:20px;height:20px}
+
+/* Featured game metadata and actions: balanced full-width alignment. */
+.of-account-page #games-panel #games-section .id-feature-tags{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:8px;
+}
+.of-account-page #games-panel #games-section .id-feature-actions{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  gap:8px;
+}
+.of-account-page #games-panel #games-section .id-feature-actions>span:first-child{
+  width:max-content;
+}
+.of-account-page #games-panel #games-section .id-feature-action-group{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%;
+  gap:10px;
+}
+.of-account-page #games-panel #games-section .id-feature-action-group .id-wishlist-pill,
+.of-account-page #games-panel #games-section .id-feature-action-group .id-feature-details{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  white-space:nowrap;
+}
