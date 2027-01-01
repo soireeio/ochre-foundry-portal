@@ -20,7 +20,7 @@ test("Games tab contains one heading and no legacy purchase-license section",asy
 
 test("Games DOM has unique IDs and no duplicate legacy history containers",async()=>{
  const html=await read("site/account/index.html");
- const ids=[...html.matchAll(/\\bid="([^"]+)"/g)].map(match=>match[1]);
+ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
  assert.equal(ids.length,new Set(ids).size,"Every account DOM id must be unique");
  assert.doesNotMatch(html,/id="achievements-section"|id="history-section"/);
  assert.equal((html.match(/id="activity-list"/g)||[]).length,1);
