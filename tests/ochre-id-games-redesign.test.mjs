@@ -98,7 +98,7 @@ test("Account boot has a watchdog and Supabase requests have a bounded timeout",
  const html=await read("site/account/index.html");
  const core=await read("site/assets/ochre-id.js");
  assert.match(html,/window\.setTimeout\(\(\)=>/);
- assert.match(html,/ochre-id\.js\?v=20270101-account-boot-4/);
+ assert.match(html,/ochre-id\.js\?v=20270101-account-rollback-1/);
  assert.match(html,/12000/);
  assert.match(html,/of-account-ready/);
  assert.match(html,/of-account-skeleton/);
@@ -108,14 +108,3 @@ test("Account boot has a watchdog and Supabase requests have a bounded timeout",
 });
 
 
-test("Account startup never blocks HTML parsing on third-party scripts",async()=>{
- const html=await read("site/account/index.html");
- const core=await read("site/assets/ochre-id.js");
- assert.ok(!html.includes('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>'));
- assert.ok(html.includes('<script src="/assets/shared-layout.js?v=20270101-account-nonblocking-1" defer></script>'));
- assert.match(core, /\(async \(\) => \{/);
- assert.match(core, /loadSupabaseApi/);
- assert.match(core, /script\.async = true/);
- assert.match(core, /supabase_cdn_timeout/);
- assert.match(core, /supabase_cdn_unavailable/);
-});
