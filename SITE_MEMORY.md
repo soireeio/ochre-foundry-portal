@@ -1403,3 +1403,5 @@ Updated: 2026-12-29
 - Arkadaş davet yuvasındaki tam genişlikli artı glifi Chromium fontunda kareye dönüştüğü için ASCII + olarak değiştirildi.
 - Sosyal ve Kayıt son grubunun ek alt margin/padding'i kaldırıldı. Sabit alt navigasyon 64px kabul edilerek mobil Oyunlar içeriğinin sonu ile navigasyon üstü arasında tam 110px kalacak şekilde alt dolgu calc(110px + 64px + safe-area) olarak ayarlandı; browser QA bu mesafeyi gerçek scroll sonunda ölçüp doğrulayacak.
 - Cache anahtarı games-final-5; yalnızca Oyunlar sunumu, avatar artı glifi ve ilgili QA beklentileri değiştirildi. main ve production deploy değişmedi.
+
+- Son alt navigasyon boşluğu için browser QA, mobil alt padding değerini 174px (110px istenen açıklık + 64px sabit navigasyon) olarak kontrol ediyor; ayrıca gerçek scroll sonunda içerik/nav aralığını doğrudan 110px ölçüyor.
