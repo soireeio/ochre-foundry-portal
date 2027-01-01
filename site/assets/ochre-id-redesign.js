@@ -184,7 +184,7 @@ if(sec){
 
 if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
-if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
+if(friendSec)friends.append(friendSec);const friendsMessageSheet=$("#friends-message-sheet");if(friendsMessageSheet)document.body.append(friendsMessageSheet);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
 
 const gameList=$("#games-list",games),activityList=$("#activity-list",games);
 const savesList=$("#saves-list",cloud),friendList=$("#friends-list",friends);
