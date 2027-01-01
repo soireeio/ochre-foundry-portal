@@ -1169,3 +1169,4 @@ Updated: 2026-12-29
 - Başarımlar kataloğu yüklenmediğinde dört kilitli yer tutucu satır ve `0/4` gösterilir. Gerçek katalog satırları geldiyse ilk dört kayıt kullanılır; kazanım sayısı doğrulanmış veriye bağlıdır.
 - Yalnızca Oyunlar sekmesinin HTML/JS/CSS'i, oyun kataloğu görüntüleme akışı ve bu sekmenin regresyon testi değiştirildi. Diğer sekmelerin içerikleri/işlevleri, `main`, production ve backend şeması değiştirilmedi.
 - Kaynak düzeyi doğrulama: 11/11 hedef kontrol geçti. Gerçek Node test çalıştırması ve tarayıcı ekran görüntüsü QA henüz doğrulanmadı; Cloudflare preview'ın son commit için tamamlanması bekleniyor.
+- Başarım yer tutucusu, katalog hiç gelmediğinde veya 1–3 gerçek kayıt geldiğinde toplamı dört satıra tamamlar; katalogdan en fazla dört gerçek başarım gösterilir. Kilitli durum metni “Kilitli”, kazanılmış durum işareti yeşil tik olarak sadeleştirildi.
