@@ -1284,3 +1284,5 @@ Updated: 2026-12-29
 - Browser QA additionally needed to wait for the real account-startup completion event before forcing its signed-in fixture; otherwise the asynchronous signed-out initialization could overwrite the test state and make the profile panel appear hidden. The QA fixture now waits for of-account-ready before simulating an authenticated session.
 
 - The browser QA fixture now waits for auth initialization, and its profile-stat selectors were aligned with the actual dynamically generated profile markup. Latest run confirmed profile active, avatar SVG rendered, player ID row retained, unavailable stats shown as em dashes, and zero browser runtime errors; the next assertion exposed one remaining stale selector for the profile statistics container.
+
+- Corrected one more browser QA fixture selector: the profile statistics wrapper is a class, not an ID. The application-side profile initialization remains error-free in Chromium; final desktop/mobile tab checks are pending.
