@@ -371,9 +371,6 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
 
   function renderFriends(rows, profiles, userId) {
     const list = $("#friends-list");
-    const acceptedCount = rows.filter((relation) => relation.status === "accepted").length;
-    const count = $("#friends-count");
-    if (count) count.textContent = copy(acceptedCount + " arkadaş", acceptedCount + " friends");
     list.replaceChildren();
     if (!rows.length) {
       const empty = document.createElement("div");
