@@ -85,7 +85,7 @@ test("Games view reads existing data and keeps unsupported metrics empty",async(
  assert.match(js,/dataset\.available==="true"/);
  assert.match(js,/\|\|"Kokvara Oath"/);
  assert.match(core,/Henüz oyun oturumu kaydedilmedi\./);
- assert.match(core,/badge\.textContent = isUnlocked \? "✓" : ""/);
+ assert.match(core,/badge\.textContent = isUnlocked \? "✦" : "·"/);
 });
 
 test("Games cards use compact cover overlays and filter chips",async()=>{
