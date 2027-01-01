@@ -1,6 +1,6 @@
 import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUsername, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs?v=20261230-8";
 
-(() => {
+(async () => {
   "use strict";
 
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
@@ -1289,4 +1289,4 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
   document.querySelector(".account-layout")?.setAttribute("aria-busy", "false");
   document.body.classList.add("of-account-ready");
   console.error("Ochre ID startup failed:", error);
-});;
+});
