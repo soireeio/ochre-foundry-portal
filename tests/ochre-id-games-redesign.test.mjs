@@ -142,3 +142,11 @@ test("Games view observer ignores mutations made inside rendered game cards",asy
  assert.match(js,/new MutationObserver\(\(\)=>\{syncGamesView\(\);syncRecentShelf\(\);\}\)\.observe\(gameList,\{childList:true\}\)/);
  assert.doesNotMatch(js,/observe\(gameList,\{childList:true,subtree:true\}\)/);
 });
+
+test("Profile showcase reads game activity from the account DOM, not window.history",async()=>{
+ const js=await read("site/assets/ochre-id-redesign.js");
+ assert.match(js,/const activitySource=activityList;/);
+ assert.doesNotMatch(js,/const activitySource=history\?\.querySelector/);
+ assert.match(js,/const mobile=make\("nav","id-mobile-nav"\)/);
+ assert.match(js,/function onPassport\(\)\{mobile\.hidden=passport\.hidden/);
+});
