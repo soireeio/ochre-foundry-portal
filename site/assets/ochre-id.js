@@ -460,7 +460,8 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       row.className = "achievement-row" + (isUnlocked ? " unlocked" : " locked");
       const badge = document.createElement("span");
       badge.className = "achievement-symbol";
-      badge.textContent = isUnlocked ? "✦" : "·";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = isUnlocked ? "✓" : "";
       const text = document.createElement("div");
       text.className = "achievement-copy";
       const title = document.createElement("strong");
