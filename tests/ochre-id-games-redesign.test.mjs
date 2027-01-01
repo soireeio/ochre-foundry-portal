@@ -97,7 +97,7 @@ test("Account boot has a watchdog and Supabase requests have a bounded timeout",
  const html=await read("site/account/index.html");
  const core=await read("site/assets/ochre-id.js");
  assert.match(html,/window\.setTimeout\(\(\)=>/);
- assert.match(html,/ochre-id\.js\?v=20270101-account-boot-3/);
+ assert.match(html,/ochre-id\.js\?v=20270101-account-boot-4/);
  assert.match(html,/12000/);
  assert.match(html,/of-account-ready/);
  assert.match(html,/of-account-skeleton/);
