@@ -1,6 +1,6 @@
 import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUsername, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs?v=20261230-8";
 
-(() => {
+(async () => {
   "use strict";
 
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
@@ -26,16 +26,47 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     document.body.classList.add("of-account-ready");
   }
 
-  const supabaseApi = window.supabase;
-  if (typeof supabaseApi?.createClient !== "function") {
+  async function loadSupabaseApi() {
+    if (typeof window.supabase?.createClient === "function") return window.supabase;
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      let settled = false;
+      const finish = (error) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (error) {
+          script.remove();
+          reject(error);
+        } else if (typeof window.supabase?.createClient === "function") {
+          resolve();
+        } else {
+          script.remove();
+          reject(new Error("supabase_cdn_unavailable"));
+        }
+      };
+      const timeout = window.setTimeout(() => finish(new Error("supabase_cdn_timeout")), 10000);
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0";
+      script.async = true;
+      script.onload = () => finish();
+      script.onerror = () => finish(new Error("supabase_cdn_unavailable"));
+      document.head.append(script);
+    });
+    return window.supabase;
+  }
+  const supabaseApi = await loadSupabaseApi().catch((error) => {
     const status = $("#auth-status");
     if (status) {
-      status.textContent = locale === "en" ? "The identity service could not be loaded. Check your connection and refresh the page." : "Kimlik servisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.";
+      const message = error?.message === "supabase_cdn_timeout"
+        ? (locale === "en" ? "The identity service timed out while loading. Check your connection and refresh." : "Kimlik servisi 10 saniyede yüklenemedi. Bağlantını kontrol edip yenile.")
+        : (locale === "en" ? "The identity service could not be loaded. Check your connection and refresh the page." : "Kimlik servisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.");
+      status.textContent = message;
       status.classList.add("error");
     }
     finishAccountLoading();
-    return;
-  }
+    return null;
+  });
+  if (!supabaseApi) return;
   const fetchWithTimeout = (input, init = {}) => {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
