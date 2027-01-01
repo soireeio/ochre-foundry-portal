@@ -156,5 +156,6 @@ test("Profile showcase reads game activity from the account DOM, not window.hist
 test("Profile showcase leaves unavailable player metrics as dashes",async()=>{
  const js=await read("site/assets/ochre-id-redesign.js");
  assert.match(js,/source\?\.dataset\.available==="true"/);
+ assert.match(js,/value\.id="id-profile-stat-"\+key/);
  assert.match(js,/item\.value\.textContent=available\?/);
 });
