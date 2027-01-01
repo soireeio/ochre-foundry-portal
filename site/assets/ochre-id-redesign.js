@@ -438,6 +438,7 @@ if(playerId&&copyId){
  idRow.append(playerId,copyId,idStatus);
  copyId.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="sr-only">Kopyala</span>';
  copyId.setAttribute("aria-label","Ochre ID kimliğini kopyala");copyId.title="Ochre ID kimliğini kopyala";
+ identityCopy?.append(idRow);
 }
 const profileFormEditor=profileForm;
 const countryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EH ER ES ET FI FJ FK FM FO FR GA GD GE GF GG GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TJ TK TL TM TN TO TP TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" ");
@@ -466,8 +467,8 @@ const makeShowcase=(key,title,icon)=>{const section=make("section","id-showcase-
 const achievementShow=makeShowcase("achievements","Başarımlar","✧");
 const gamesShow=makeShowcase("games","Öne Çıkan Oyun","◈");
 const activityShow=makeShowcase("activity","Son Aktivite","◷");
-const achievementSource=achievements?.querySelector("#achievements-list");
-const activitySource=history?.querySelector("#activity-list");
+const achievementSource=gameSec?.querySelector("#achievements-list");
+const activitySource=activityList;
 const gameSource=games?.querySelector("#games-list");
 const updateProfileShowcase=()=>{
  const levelAvailable=realLevelSource?.dataset.available==="true";
