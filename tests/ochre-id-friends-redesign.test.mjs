@@ -9,9 +9,15 @@ test("Friends tab renders its own heading, one-line subtitle and four compact se
   const js = await read("../site/assets/ochre-id.js");
   const css = await read("../site/assets/ochre-id-friends.css");
   assert.match(html, /id="friends-section"/);
-  assert.match(html, /ochre-id-friends\.css\?v=20270101-friends-tools-2/);
-  assert.match(html, /ochre-id\.js\?v=20270101-friends-tools-2/);
+  assert.match(html, /ochre-id-friends\.css\?v=20270102-friends-layout-1/);
+  assert.match(html, /ochre-id\.js\?v=20270102-friends-layout-1/);
   for (const label of ["Tümü", "Mesajlar", "İstekler", "Davet Et"]) assert.ok(html.includes(label), "Missing segment: " + label);
+  assert.match(html, /data-friends-segment="all"/);
+  assert.match(html, /id="friends-messages-title"/);
+  assert.match(html, /id="friends-requests-title"/);
+  assert.match(html, /id="friends-accepted-title"/);
+  assert.match(html, /id="friends-message-sheet"/);
+  assert.match(html, /friends-stat-strip/);
   const redesign = await read("../site/assets/ochre-id-redesign.js");
   assert.match(redesign, /\["friends","Arkadaşlar","friends-panel"/);
   assert.match(redesign, /id-friends-count/);
@@ -19,6 +25,9 @@ test("Friends tab renders its own heading, one-line subtitle and four compact se
   assert.match(css, /font-size:24px!important/);
   assert.match(css, /font-size:13px!important/);
   assert.match(css, /height:34px!important/);
+  assert.match(css, /max-height:60px/);
+  assert.match(css, /friends-message-sheet-panel/);
+  assert.match(css, /bottom:66px/);
   assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(css, /#friends-panel/);
   assert.match(css, /#friends-panel>\.id-panel-heading/);
@@ -38,7 +47,7 @@ test("Add-friend flow validates locally and delegates final checks to authentica
   const html = await read("../site/account/index.html");
   const js = await read("../site/assets/ochre-id.js");
   const helper = await read("../site/assets/ochre-id-friends-validation.mjs");
-  const sql = await read("../supabase/migrations/20270101211500_ochre_friend_request_validation.sql");
+  const sql = await read("../supabase/migrations/20270101201421_ochre_friend_request_validation.sql");
   assert.match(html, /placeholder="OCHRE-XXXX-XXXX"/);
   assert.match(html, /Arkadaş Ekle/);
   assert.match(html, /ID'yi Profil sekmesinde bulabilirsin\./);
