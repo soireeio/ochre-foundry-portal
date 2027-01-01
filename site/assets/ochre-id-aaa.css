@@ -2729,7 +2729,8 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #passport-panel .passport-top :is(button,#sign-out){width:40px;height:40px;min-width:40px;min-height:40px}
 @media(max-width:560px){.of-account-page #games-panel #games-section .id-games-stats span{min-height:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.of-account-page #games-panel #games-section .id-rarity-legend{gap:12px}}
 /* 2027-01-01 Games tab — cascade and 390px final correction. */
-.of-account-page #passport-panel .id-tab-content:has(#games-panel.is-active){box-sizing:border-box;min-height:0!important;padding:18px 0 110px!important}
+.of-account-page #passport-panel .id-tab-content:has(#games-panel.is-active){box-sizing:border-box;min-height:0!important;padding:18px 0 48px!important}
+@media(max-width:760px){.of-account-page #passport-panel .id-tab-content:has(#games-panel.is-active){padding-bottom:calc(110px + 64px + env(safe-area-inset-bottom))!important}}
 .of-account-page #passport-panel #games-panel{box-sizing:border-box;width:100%;min-width:0;min-height:0!important}
 .of-account-page #games-panel #games-section{box-sizing:border-box;width:100%;min-width:0;margin:0!important;padding:0 20px!important;overflow-x:clip}
 .of-account-page #games-panel #games-section :is(h3,h4,h5){font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-style:normal!important}
@@ -2758,6 +2759,7 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #games-panel #games-section .id-social-invite{height:36px;min-height:36px;margin-top:10px}
 .of-account-page #games-panel #games-section .id-social-cloud .id-cloud-meter{height:6px!important}
 .of-account-page #games-panel #games-section .id-social-cloud .id-social-note{margin:8px 0 0;overflow:hidden;font-size:12px;line-height:1.3;text-overflow:ellipsis;white-space:nowrap!important}
+.of-account-page #games-panel #games-section .id-games-social{margin:0!important;padding:0!important;border:0!important}
 .of-account-page #of-site-header .of-global-actions>:is(.of-theme-toggle,.of-account-link,.menu-toggle){box-sizing:border-box;display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;overflow:hidden}
 .of-account-page #of-site-header .of-account-label{display:none!important}
 .of-account-page #of-site-header .of-account-symbol{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px}

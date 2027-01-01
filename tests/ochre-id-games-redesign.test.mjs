@@ -66,5 +66,5 @@ test("Final Games polish overrides parent gutters, mobile type and oversized hea
  assert.match(final,/\.id-game-filters button\{height:32px!important;min-height:32px!important/);
  assert.match(final,/\.id-feature-action-group>\*[^}]*height:36px!important/);
  assert.match(final,/\.id-games-stats span\{[^}]*white-space:nowrap!important/);
- assert.match(final,/\.of-global-actions>:is\(\.of-theme-toggle,\.of-account-link,\.menu-toggle\)[^}]*flex:0 0 40px/);
+ assert.match(final,/\.of-global-actions>:is\(\.of-theme-toggle,\.of-account-link,\.menu-toggle\)[^}]*flex:0 0 40px/);assert.match(final,/padding-bottom:calc\(110px \+ 64px \+ env\(safe-area-inset-bottom\)\)/);assert.match(final,/\.id-games-social\{margin:0!important;padding:0!important;border:0!important\}/);assert.match(await read("site/assets/ochre-id-redesign.js"),/id-social-avatar-invite","\+"/);
 });

@@ -323,7 +323,7 @@ if(gameSec&&gameList){
     avatar.title=row.querySelector("strong")?.textContent?.trim()||"Arkadaş";avatarRail.append(avatar);
    });
    while(avatarRail.children.length<3){const placeholder=make("span","id-social-avatar id-social-avatar-empty");placeholder.setAttribute("aria-hidden","true");avatarRail.append(placeholder);}
-   const inviteAvatar=make("button","id-social-avatar id-social-avatar-invite","＋");
+   const inviteAvatar=make("button","id-social-avatar id-social-avatar-invite","+");
    inviteAvatar.type="button";inviteAvatar.setAttribute("aria-label","Arkadaşlarını davet et");
    inviteAvatar.addEventListener("click",()=>buttons.get("friends")?.click());avatarRail.append(inviteAvatar);
   }

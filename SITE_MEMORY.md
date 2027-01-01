@@ -1397,3 +1397,9 @@ Updated: 2026-12-29
 - Browser QA 390px ölçümlerinde bütün Games boyut ve hizalama kontrolleri geçti. Son tek hata, testin `Görüntü` etiketini yanlışlıkla `Görünt` beklemesiydi; hem aranan hem beklenen değer `Görüntü` olacak şekilde düzeltildi. Testin yeniden çalışması bekleniyor.
 
 - Browser QA ölçüm nesnesindeki eski `topButtonSize` assertion'ı kaldırıldı; yerini üç gerçek üst kontrolün `[40,40,40]` ölçüsünü ayrı ayrı doğrulayan `topControlSizes` kontrolü aldı. Bu yalnızca test düzeltmesidir.
+
+## 2027-01-01 — Oyunlar son görsel QA rötuşu
+- 390px Chromium ekran görüntülerinde temel ölçüler doğrulandı: 20px yatay boşluk, 40px üst kontroller, 40px arama, 32px filtre, 28px etiket, 36px eylem, tek satır istatistik/açıklama, 4:3 kütüphane kapakları ve 16:9 öne çıkan kapak. Kütüphane eylem tekrarları yok; dağ kapağı/kelime işareti var; alt başlıklar system-ui sans-serif.
+- Arkadaş davet yuvasındaki tam genişlikli artı glifi Chromium fontunda kareye dönüştüğü için ASCII + olarak değiştirildi.
+- Sosyal ve Kayıt son grubunun ek alt margin/padding'i kaldırıldı. Sabit alt navigasyon 64px kabul edilerek mobil Oyunlar içeriğinin sonu ile navigasyon üstü arasında tam 110px kalacak şekilde alt dolgu calc(110px + 64px + safe-area) olarak ayarlandı; browser QA bu mesafeyi gerçek scroll sonunda ölçüp doğrulayacak.
+- Cache anahtarı games-final-5; yalnızca Oyunlar sunumu, avatar artı glifi ve ilgili QA beklentileri değiştirildi. main ve production deploy değişmedi.
