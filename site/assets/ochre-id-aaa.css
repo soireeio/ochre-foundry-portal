@@ -1660,7 +1660,7 @@ body.of-account-page .of-setting-toggle{
 }
 @media(max-width:760px){
  .of-account-page #passport-panel .id-tab-content{width:100%;max-width:none;padding:18px 14px calc(110px + env(safe-area-inset-bottom,0px))}
- .of-account-page #passport-panel .id-tab-panel{width:100%;max-width:none}
+ .of-account-page #passport-panel .id-tab-panel{width:100%;max-width:none;}
  .of-account-page #profile-panel .id-profile-header{padding:0 2px}
  .of-account-page #profile-panel .id-profile-hero{height:196px;min-height:196px;margin-bottom:12px}
  .of-account-page #profile-panel .id-profile-banner{height:124px;border-radius:10px}
@@ -2481,7 +2481,7 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 
 /* Final responsive profile width correction: remove legacy 430px tab constraints. */
 @media(min-width:761px){
- .of-account-page #passport-panel .id-tab-content{width:100%;max-width:none}
+ .of-account-page #passport-panel .id-tab-content{width:100%;max-width:none;}
  .of-account-page #passport-panel .id-tab-panel{width:100%;max-width:none}
  .of-account-page #profile-panel{width:min(100%,1040px);max-width:1040px;margin:0 auto}
 }
