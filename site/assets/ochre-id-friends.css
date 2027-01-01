@@ -348,7 +348,7 @@
  .of-account-page #friends-panel .friends-invite-content strong{font-size:11px!important}
  .of-account-page #friends-panel .friends-invite-content button{padding-inline:7px;font-size:10px!important}
 }
-@media(prefers-reduced-motion:reduce){.of-account-page .friends-message-sheet-panel{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.of-account-page .friends-message-sheet *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 @media(max-width:760px){.of-account-page #friends-panel>.id-panel-heading{width:calc(100% + 40px);margin-left:-20px!important}.of-account-page #friends-panel #friends-section{width:calc(100% + 40px);margin-left:-20px!important;padding-right:20px!important;padding-left:20px!important}}
 
