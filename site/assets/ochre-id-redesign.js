@@ -409,13 +409,81 @@ if(savesList&&cloudSec){
  syncStorageOverview();
 }
 if(friendList&&friendSec){
- const active=make("section","id-friends-active");
- const activeHeading=make("h3","","AKTİF ŞİMDİ");
- activeHeading.dataset.tr="AKTİF ŞİMDİ";activeHeading.dataset.en="ACTIVE NOW";
- const activeNote=make("p","","Çevrimiçi durumu henüz paylaşılmıyor.");
- activeNote.dataset.tr="Çevrimiçi durumu henüz paylaşılmıyor.";
- activeNote.dataset.en="Online presence is not available yet.";
- active.append(activeHeading,activeNote);friendSec.insertBefore(active,friendList);
+ const oldHeading=friendSec.querySelector(".section-heading");
+ oldHeading?.remove();
+ const friendsHeader=make("header","id-friends-header");
+ const friendsTitle=make("h2","id-friends-title","Arkadaşlar");
+ friendsTitle.dataset.tr="Arkadaşlar";friendsTitle.dataset.en="Friends";
+ const friendsCount=make("span","id-friends-count","0 arkadaş");
+ friendsCount.dataset.tr="0 arkadaş";friendsCount.dataset.en="0 friends";
+ friendsHeader.append(friendsTitle,friendsCount);
+ const friendsIntro=make("p","id-friends-intro","Ochre ID ile arkadaşlarını bul.");
+ friendsIntro.dataset.tr="Ochre ID ile arkadaşlarını bul.";
+ friendsIntro.dataset.en="Find your friends with Ochre ID.";
+ const friendsTabs=make("nav","id-friends-tabs");
+ friendsTabs.setAttribute("aria-label","Arkadaş görünümü");
+ friendsTabs.setAttribute("role","tablist");
+ const friendViews=[
+  ["all","Tümü","All"],["messages","Mesajlar","Messages"],
+  ["requests","İstekler","Requests"],["invite","Davet Et","Invite"]
+ ];
+ const friendTabButtons=new Map();
+ friendViews.forEach(([key,tr,en],index)=>{
+  const button=make("button","id-friends-tab",tr);
+  button.type="button";button.dataset.friendsView=key;
+  button.dataset.tr=tr;button.dataset.en=en;
+  button.setAttribute("role","tab");button.setAttribute("aria-pressed",String(index===0));
+  friendTabButtons.set(key,button);friendsTabs.append(button);
+ });
+ const friendsViewEmpty=make("div","id-friends-view-empty");
+ friendsViewEmpty.hidden=true;
+ const friendsViewTitle=make("strong","id-friends-view-title","");
+ const friendsViewCopy=make("p","id-friends-view-copy","");
+ friendsViewEmpty.append(friendsViewTitle,friendsViewCopy);
+ friendSec.prepend(friendsHeader,friendsIntro,friendsTabs);
+ friendList.before(friendsViewEmpty);
+ let currentFriendsView="all";
+ const locale=()=>document.documentElement.lang==="en";
+ const updateFriendsCount=()=>{
+  const accepted=Array.from(friendList.querySelectorAll(".friend-state"))
+   .filter(node=>["ARKADAŞ","FRIEND"].includes(node.textContent.trim().toLocaleUpperCase("tr-TR"))).length;
+  friendsCount.textContent=locale()?accepted+" friends":accepted+" arkadaş";
+ };
+ const applyFriendsView=()=>{
+  friendTabButtons.forEach((button,key)=>button.setAttribute("aria-pressed",String(key===currentFriendsView)));
+  const isMessages=currentFriendsView==="messages",isInvite=currentFriendsView==="invite",isRequests=currentFriendsView==="requests";
+  friendList.hidden=isMessages||isInvite;
+  friendsViewEmpty.hidden=!(isMessages||isInvite);
+  if(isMessages){
+   friendsViewTitle.textContent=locale()?"Mesajlar henüz etkin değil":"Messaging is not available yet";
+   friendsViewCopy.textContent=locale()?"Ochre ID mesajlaşma özelliği kullanıma açıldığında konuşmaların burada görünecek.":"Your conversations will appear here when Ochre ID messaging becomes available.";
+  }else if(isInvite){
+   friendsViewTitle.textContent=locale()?"Arkadaş daveti":"Invite friends";
+   friendsViewCopy.textContent=locale()?"Arkadaş davet bağlantıları henüz etkin değil.":"Friend invitation links are not available yet.";
+  }
+  friendList.querySelectorAll(".id-friend-group").forEach(group=>{
+   const pending=group.classList.contains("id-friend-group-incoming")||group.classList.contains("id-friend-group-outgoing");
+   group.hidden=isRequests?!pending:false;
+  });
+  if(isRequests){
+   const hasRequests=Array.from(friendList.querySelectorAll(".id-friend-group")).some(group=>!group.hidden);
+   if(!hasRequests){
+    friendsViewEmpty.hidden=false;friendList.hidden=true;
+    friendsViewTitle.textContent=locale()?"Bekleyen istek yok":"No pending requests";
+    friendsViewCopy.textContent=locale()?"Yeni arkadaş istekleri burada görünecek.":"New friend requests will appear here.";
+   }
+  }
+ };
+ friendTabButtons.forEach((button,key)=>button.addEventListener("click",()=>{currentFriendsView=key;applyFriendsView();}));
+ document.addEventListener("ochre-language-change",()=>{
+  friendsTitle.textContent=locale()?"Friends":"Arkadaşlar";
+  friendsTitle.textContent=locale()?"Arkadaşlar":"Friends";
+  friendsIntro.textContent=locale()?"Find your friends with Ochre ID.":"Ochre ID ile arkadaşlarını bul.";
+  friendTabButtons.forEach((button,key)=>{
+   const view=friendViews.find(item=>item[0]===key);button.textContent=locale()?view[2]:view[1];
+  });
+  updateFriendsCount();applyFriendsView();
+ });
  let grouping=false;
  function groupFriends(){
   if(grouping)return;
@@ -444,9 +512,14 @@ if(friendList&&friendSec){
    items.forEach(row=>list.append(row));section.append(title,list);friendList.append(section);
   });
   grouping=false;
+  updateFriendsCount();
+  applyFriendsView();
  }
  new MutationObserver(groupFriends).observe(friendList,{childList:true});
+ new MutationObserver(updateFriendsCount).observe(friendList,{childList:true,subtree:true});
  groupFriends();
+ updateFriendsCount();
+ applyFriendsView();
 }
 if(dash){dash.classList.add("id-status-toast");document.body.append(dash);let toastTimer;const toastObserver=new MutationObserver(()=>{dash.classList.toggle("is-visible",Boolean(dash.textContent.trim()));window.clearTimeout(toastTimer);if(dash.textContent.trim())toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);});toastObserver.observe(dash,{childList:true,characterData:true,subtree:true});if(dash.textContent.trim()){dash.classList.add("is-visible");toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);}}if(signOut&&top)top.append(signOut);
 const avatarNode=$("#passport-player-avatar"),playerName=$("#passport-player-name"),playerId=$("#player-id"),copyId=$("#copy-player-id");
