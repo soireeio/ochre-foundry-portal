@@ -85,8 +85,11 @@ test("Games view reads existing data and keeps unsupported metrics empty",async(
 test("Account boot handles missing Supabase and bounds session and passport loading",async()=>{
  const html=await read("site/account/index.html");
  const core=await read("site/assets/ochre-id.js");
- assert.match(html,/cdn.jsdelivr.net\/npm\/@supabase\/supabase-js/);
- assert.match(core,/if \(!window\.supabase\?\.createClient\)/);
+ assert.doesNotMatch(html,/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js/);
+ assert.match(core,/async function loadSupabaseApi\(\)/);
+ assert.match(core,/script\.async = true/);
+ assert.match(core,/supabase_cdn_timeout/);
+ assert.match(core,/document\.dispatchEvent\(new Event\("ochre-account-ready"\)\)/);
  assert.match(core,/withAccountTimeout/);
  assert.match(core,/account_startup_timeout/);
  assert.match(core,/withAccountTimeout\(client\.auth\.getSession\(\), 10000, "account_startup_timeout"\)\.then\([\s\S]*?\.catch\(\(error\) =>/);
