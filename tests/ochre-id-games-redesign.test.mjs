@@ -84,7 +84,7 @@ test("Games view reads existing data and keeps unsupported metrics empty",async(
  assert.match(js,/id-games-stat-time/);
  assert.match(js,/dataset\.available==="true"/);
  assert.match(js,/\|\|"Kokvara Oath"/);
- assert.match(core,/Henüz oyun geçmişi yok\./);
+ assert.match(core,/Henüz oyun oturumu kaydedilmedi\./);
  assert.match(core,/badge\.textContent = isUnlocked \? "✓" : ""/);
 });
 
