@@ -300,7 +300,21 @@
   </aside>
 </main>
 <script>
-(()=>{const passport=document.querySelector('#passport-panel');document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#auth-username')?.focus({preventScroll:true});}}));})();
+(()=>{
+ const passport=document.querySelector('#passport-panel');
+ document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#auth-username')?.focus({preventScroll:true});}}));
+ window.setTimeout(()=>{
+  if(document.body.classList.contains('of-account-ready'))return;
+  const skeleton=document.querySelector('#of-account-skeleton');
+  if(skeleton)skeleton.hidden=true;
+  document.querySelector('.account-layout')?.setAttribute('aria-busy','false');
+  document.body.classList.add('of-account-ready');
+  const status=document.querySelector('#auth-status');
+  if(status&&!status.textContent.trim())status.textContent='Hesap servisi zamanında yanıt vermedi. Bağlantını kontrol edip sayfayı yenile.';
+  const dashboard=document.querySelector('#dashboard-status');
+  if(dashboard&&!dashboard.textContent.trim())dashboard.textContent='Hesap verileri yüklenemedi. Yeniden deneyebilirsin.';
+ },12000);
+})();
 </script>
 <footer class="account-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="year"></span> · PLAYER SERVICES</span><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></footer>
 </body>
