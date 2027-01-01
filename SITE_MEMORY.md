@@ -1147,6 +1147,9 @@ Updated: 2026-12-29
 - Added an editorial recommended-next-step section with a contextual action: set up MFA, review email verification, or review recovery options. Actions reuse existing handlers and do not invent new backend capabilities.
 - Renamed the session summary metric to Bilinen Oturum to clarify that the current client can verify this session, not enumerate all account sessions.
 - Repaired malformed literal backslash-n sequences in the Security regression test and replaced stale hidden-chart expectations in the handoff test. Added assertions for dynamic posture, next-step controls, visible empty states and responsive presentation.
-- Refreshed Security asset cache keys to 20270101-security-redesign-5.
+- Refreshed Security asset cache keys to 20270101-security-redesign-6.
 - Scope remains limited to the Ochre ID Security presentation, related tests and this memory file on feat/ochre-id-security-redesign-20270101. No other account tabs, Supabase/Auth backend, main, production deployment or deployment settings were changed.
 - Verification status: source-level changes committed. Node test execution and live screenshot QA still need to be confirmed on the latest preview before calling the pass complete.
+
+- Accessibility follow-up: live posture and recommended-next-step changes are exposed through polite status announcements. The AAL1 recommendation now opens recovery options instead of focusing a potentially destructive MFA removal control when MFA is already enabled.
+- Local verification: regression test file passed `node --check`; GitHub source checks confirmed the three empty-state panels remain visible, the stale hidden-panel/cache assertions are removed, and the dynamic posture/action/CSS hooks are present. Full Node test execution and authenticated in-browser screenshot QA remain unverified.
