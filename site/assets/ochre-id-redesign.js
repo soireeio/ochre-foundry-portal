@@ -44,7 +44,7 @@ defs.forEach(([key,label,id,path],i)=>{
 const b=make("button","id-tab-button");b.type="button";b.dataset.tab=key;b.setAttribute("role","tab");b.setAttribute("aria-label",label);b.setAttribute("aria-controls",id);b.setAttribute("aria-selected",String(i===0));b.tabIndex=i===0?0:-1;
 b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+label+'</span>';nav.append(b);buttons.set(key,b);
 const p=make("section","id-tab-panel");p.id=id;p.dataset.panel=key;p.hidden=i!==0;p.setAttribute("role","tabpanel");p.tabIndex=0;p.setAttribute("aria-labelledby",id+"-heading");
-const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading";hd.append(h);p.append(hd);content.append(p);panels.set(key,p);
+const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading";if(key==="friends"){const copy=make("div","id-friends-heading-copy");copy.append(h,make("p","id-friends-subtitle","Ochre ID ile arkadaşlarını bul."));const count=make("span","id-friends-count","0 arkadaş");count.setAttribute("aria-live","polite");hd.append(copy,count);}else hd.append(h);p.append(hd);content.append(p);panels.set(key,p);
 });
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
