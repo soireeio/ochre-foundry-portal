@@ -419,7 +419,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     const verifiedCount = unlocks.filter((item) => item.verification_status === "server_verified").length;
     $("#stat-achievements").textContent = String(verifiedCount);
     $("#stat-achievements").dataset.available = "true";
-    catalogue.forEach((achievement) => {
+    catalogue.slice(0, 4).forEach((achievement) => {
       const unlock = unlocked.get(achievement.game_id + ":" + achievement.achievement_key);
       const isUnlocked = Boolean(unlock);
       const game = games.find((entry) => entry.game_id === achievement.game_id);
@@ -440,7 +440,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
       text.append(title, description, gameName);
       const status = document.createElement("span");
       status.className = "achievement-status";
-      status.textContent = !unlock ? copy("KİLİTLİ", "LOCKED") : unlock.verification_status === "server_verified" ? copy("DOĞRULANDI", "VERIFIED") : copy("BİLDİRİLDİ", "REPORTED");
+      status.textContent = !unlock ? copy("Kilitli", "Locked") : "✓";
       row.append(badge, text, status);
       list.append(row);
     });
