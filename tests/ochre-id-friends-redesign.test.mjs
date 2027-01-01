@@ -4,31 +4,58 @@ import { readFile } from "node:fs/promises";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Friends tab uses the requested compact heading and four segment pills", async () => {
+test("Friends tab renders its own heading, one-line subtitle and four compact segments", async () => {
   const html = await read("../site/account/index.html");
-  const js = await read("../site/assets/ochre-id-redesign.js");
-  assert.match(html, /id="friends-section"/);
-  assert.match(html, /ochre-id-friends\.css\?v=20270101-friends-preview-1/);
-  assert.match(html, /ochre-id\.js\?v=20270101-friends-preview-1/);
-  for (const label of ["Tümü", "Mesajlar", "İstekler", "Davet Et"]) assert.ok(html.includes(label), "Missing segment: " + label);
-  assert.doesNotMatch(html, /07 \/ OCHRE SOCIAL|Oyuncu arkadaşların\./);
-  assert.match(js, /id-friends-count/);
-  assert.match(js, /Ochre ID ile arkadaşlarını bul\./);
-});
-
-test("Friends presentation removes the obsolete active-now block and group headers", async () => {
-  const js = await read("../site/assets/ochre-id-redesign.js");
-  assert.doesNotMatch(js, /id-friends-active|AKTİF ŞİMDİ|id-friend-group-title/);
-  assert.match(js, /friend-state/);
-  assert.match(js, /total\s*\+\s*" friends"|total\s*\+\s*" arkadaş"/);
-});
-
-test("Friends-only stylesheet uses the requested Ochre palette, 20px gutters and sans typography", async () => {
+  const js = await read("../site/assets/ochre-id.js");
   const css = await read("../site/assets/ochre-id-friends.css");
-  for (const color of ["#101014", "#18181C", "#D9A441", "#EDEDEF", "#96969E"]) {
-    assert.ok(css.toLowerCase().includes(color.toLowerCase()), "Missing Friends palette color " + color);
-  }
-  assert.match(css, /padding-inline:\s*20px/);
-  assert.match(css, /system-ui/);
-  assert.doesNotMatch(css, /Georgia|font:[^;]*Georgia/i);
+  assert.match(html, /id="friends-section"/);
+  assert.match(html, /ochre-id-friends\.css\?v=20270101-friends-tools-1/);
+  assert.match(html, /ochre-id\.js\?v=20270101-friends-tools-1/);
+  for (const label of ["Tümü", "Mesajlar", "İstekler", "Davet Et"]) assert.ok(html.includes(label), "Missing segment: " + label);
+  assert.match(html, /Arkadaşların/);
+  assert.match(css, /font-size:24px!important/);
+  assert.match(css, /font-size:13px!important/);
+  assert.match(css, /height:34px!important/);
+  assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /#friends-section/);
+  assert.doesNotMatch(css, /#friends-panel/);
+  assert.match(js, /const acceptedCount = rows\.filter/);
+});
+
+test("Friends empty state has 13px copy and a 40px circular icon", async () => {
+  const css = await read("../site/assets/ochre-id-friends.css");
+  assert.match(css, /id-friends-empty-copy p\{[^}]*font-size:13px!important/);
+  assert.match(css, /id-friends-empty-mark\{[^}]*width:40px!important/);
+  assert.match(css, /id-friends-empty-mark\{[^}]*height:40px!important/);
+  assert.match(css, /border-radius:50%/);
+});
+
+test("Add-friend flow validates locally and delegates final checks to authenticated database RPC", async () => {
+  const html = await read("../site/account/index.html");
+  const js = await read("../site/assets/ochre-id.js");
+  const helper = await read("../site/assets/ochre-id-friends-validation.mjs");
+  const sql = await read("../supabase/migrations/20270101211500_ochre_friend_request_validation.sql");
+  assert.match(html, /placeholder="OCHRE-XXXX-XXXX"/);
+  assert.match(html, /Arkadaş Ekle/);
+  assert.match(html, /ID'yi Profil sekmesinde bulabilirsin\./);
+  assert.match(js, /client\.rpc\("ochre_send_friend_request"/);
+  assert.match(js, /Önce bir Ochre ID yaz\./);
+  assert.match(js, /ID formatı yanlış\./);
+  assert.match(js, /Kendine arkadaşlık isteği gönderemezsin\./);
+  assert.match(helper, /OCHRE-\[A-Z0-9\]\{4\}-\[A-Z0-9\]\{4\}/);
+  assert.match(sql, /security invoker/i);
+  assert.match(sql, /auth\.uid\(\)/);
+  assert.match(sql, /v_addressee_id = v_requester_id/);
+  assert.match(sql, /grant execute .* to authenticated/is);
+  assert.match(sql, /revoke all .* from public, anon/is);
+});
+
+test("invite control copies an account URL that pre-fills the recipient ID field", async () => {
+  const html = await read("../site/account/index.html");
+  const js = await read("../site/assets/ochre-id.js");
+  assert.match(html, /Davet bağlantını paylaş/);
+  assert.match(html, /Bağlantıyı Kopyala/);
+  assert.match(js, /new URL\("\/account\/", window\.location\.origin\)/);
+  assert.match(js, /new URLSearchParams\(window\.location\.search\)\.get\("friend"\)/);
+  assert.match(js, /navigator\.clipboard\.writeText\(inviteUrl\.toString\(\)\)/);
 });
