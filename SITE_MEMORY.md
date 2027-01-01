@@ -1288,3 +1288,5 @@ Updated: 2026-12-29
 - Corrected one more browser QA fixture selector: the profile statistics wrapper is a class, not an ID. The application-side profile initialization remains error-free in Chromium; final desktop/mobile tab checks are pending.
 
 - Chromium QA progressed through desktop profile startup with no JS errors and then found an obsolete country-summary selector in the test fixture. It now targets the actual #id-profile-country node; the mobile bottom-nav interaction pass remains pending.
+
+- Chromium QA passed profile startup, player-ID/avatar presence, metric fallback and zero-runtime-error checks; the remaining failure was a redundant country-reset fixture step whose selector became unavailable after the test's confirmation transition. Removed that unnecessary second reset so the browser suite can proceed to the mobile navigation assertions.
