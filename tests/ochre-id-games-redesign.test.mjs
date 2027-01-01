@@ -36,8 +36,9 @@ test("Kokvara Oath remains visible when the catalog is empty or unavailable",asy
 
 test("Games achievements always render four locked rows and default to 0/4",async()=>{
  const js=await read("site/assets/ochre-id-redesign.js");
- assert.match(js,/id-achievements-count/);
- assert.match(js,/0\/4/);
+ const html=await read("site/account/index.html");
+ assert.match(html,/id="id-achievements-count">0\/4</);
+ assert.match(js,/String\(value\)\+"\/"+maximum/);
  assert.match(js,/createDefaultAchievementRows/);
  assert.match(js,/achievement-row locked/);
 });
@@ -51,7 +52,7 @@ test("Games tab uses the supplied palette, dimensions and unboxed compact layout
  assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(css,/achievement-row\{[^}]*min-height:64px/);
  assert.match(css,/achievement-symbol\{[^}]*width:44px;height:44px/);
- assert.match(css,/game-card \.id-game-status\{[^}]*display:block/);
+ assert.match(css,/game-state\.id-game-status\{display:block!important/);
 });
 
 test("Games view reads existing data and keeps unsupported metrics empty",async()=>{
