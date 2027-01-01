@@ -10,7 +10,8 @@
 <link rel="icon" href="../assets/ochre-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/ochre-account.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
-<script type="module" src="../assets/ochre-id.js?v=20270101-account-boot-4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
+<script type="module" src="../assets/ochre-id.js?v=20270101-account-rollback-1"></script>
 <script type="module" src="../assets/ochre-id-redesign.js?v=20270101-games-redesign-2"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
@@ -21,7 +22,7 @@
 <body class="of-account-page">
 <div class="topline"></div>
 <div id="of-site-header"></div>
-<script src="/assets/shared-layout.js?v=20270101-account-nonblocking-1" defer></script>
+<script src="/assets/shared-layout.js?v=20261231-account-header-3"></script>
 
 <main class="account-layout" aria-busy="true"><div class="of-account-skeleton" id="of-account-skeleton" aria-hidden="true"><div class="of-account-skeleton-card"><span></span><strong></strong><i></i><i></i><i></i><b></b></div></div>
   <section class="account-card" id="auth-panel" aria-labelledby="auth-title">
@@ -302,18 +303,7 @@
 (()=>{
  const passport=document.querySelector('#passport-panel');
  document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#auth-username')?.focus({preventScroll:true});}}));
- window.setTimeout(()=>{
-  if(document.body.classList.contains('of-account-ready'))return;
-  const skeleton=document.querySelector('#of-account-skeleton');
-  if(skeleton)skeleton.hidden=true;
-  document.querySelector('.account-layout')?.setAttribute('aria-busy','false');
-  document.body.classList.add('of-account-ready');
-  const status=document.querySelector('#auth-status');
-  if(status&&!status.textContent.trim())status.textContent='Hesap servisi zamanında yanıt vermedi. Bağlantını kontrol edip sayfayı yenile.';
-  const dashboard=document.querySelector('#dashboard-status');
-  if(dashboard&&!dashboard.textContent.trim())dashboard.textContent='Hesap verileri yüklenemedi. Yeniden deneyebilirsin.';
- },12000);
-})();
+ })();
 </script>
 <footer class="account-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="year"></span> · PLAYER SERVICES</span><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></footer>
 </body>
