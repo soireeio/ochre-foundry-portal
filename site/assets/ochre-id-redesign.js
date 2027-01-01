@@ -49,7 +49,7 @@ const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading"
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
 games.querySelector(".id-panel-heading")?.remove();games.setAttribute("aria-labelledby","id-games-heading-title");
-const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
+const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
 if(identity)profile.append(identity);if(stats){stats.hidden=true;stats.classList.add("id-profile-data-source");}if(profileForm)profile.append(profileForm);
 if(sec){
  security.append(sec);
@@ -245,10 +245,10 @@ if(sec){
 }
 
 if(exportTools)security.append(exportTools);
-if(gameSec)games.append(gameSec);if(achievements)achievements.hidden=true;if(history)history.hidden=true;
+if(gameSec)games.append(gameSec);
 if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
 
-const gameList=$("#games-list",games),activityList=$("#activity-list",passport);
+const gameList=$("#games-list",games),activityList=$("#activity-list",games);
 const savesList=$("#saves-list",cloud),friendList=$("#friends-list",friends);
 let gameSearchInput=null;
 const gameModal=make("div","id-game-modal");
@@ -283,10 +283,7 @@ $("#id-game-modal-action",gameModal).addEventListener("click",()=>{
 if(gameSec&&gameList){
  const search=$("#id-game-search-input",gameSec),track=$("#id-recent-track",gameSec);
  const count=$("#id-games-count",gameSec),statCount=$("#id-games-stat-count",gameSec),statTime=$("#id-games-stat-time",gameSec),statAchievements=$("#id-games-stat-achievements",gameSec),statLast=$("#id-games-stat-last",gameSec);
- const achievementList=$("#achievements-list",passport);
- const achievementSection=$("#id-games-achievements",gameSec),historySection=$("#games-section .id-games-history",games);
- if(achievementList&&achievementSection)achievementSection.append(achievementList);
- if(activityList&&historySection)historySection.append(activityList);
+ const achievementList=$("#achievements-list",games);
  const rows=()=>Array.from(activityList?.querySelectorAll(".activity-row")||[]);
  function createDefaultAchievementRows(){
   if(!achievementList)return;
