@@ -157,6 +157,25 @@ if(sec){
   if(count)count.textContent=activeCount+" / 5 aktif";
   if(fill)fill.style.width=(activeCount/5*100)+"%";
   if(bar){bar.setAttribute("aria-valuenow",String(activeCount));bar.setAttribute("aria-valuetext",activeCount+" / 5 aktif koruma");}
+  const protectionList=$("#security-protection-list",sec);
+  if(protectionList){
+   const controls=[
+    {label:"İki Adımlı Doğrulama",active:mfaActive,known:Boolean(data.mfaAvailable)},
+    {label:"Kurtarma Kodları",active:false,known:false},
+    {label:"Parola Politikası",active:true,known:true},
+    {label:"E-posta Doğrulama",active:Boolean(data.emailApplicable&&data.emailVerified),known:Boolean(data.emailApplicable)},
+    {label:"İhlal Taraması",active:true,known:true}
+   ];
+   protectionList.replaceChildren();
+   controls.forEach(control=>{
+    const row=document.createElement("div");row.className="security-protection-item";
+    row.dataset.state=control.active?"active":control.known?"missing":"unknown";
+    const mark=document.createElement("span");mark.className="security-protection-mark";mark.setAttribute("aria-hidden","true");
+    mark.textContent=control.active?"✓":"—";
+    const label=document.createElement("span");label.textContent=control.label;
+    row.append(mark,label);protectionList.append(row);
+   });
+  }
   const current=$("#security-current-device-detail",sec);
   if(current){
    const ua=navigator.userAgent||"";
