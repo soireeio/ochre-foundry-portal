@@ -1240,6 +1240,12 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       if (sheet) { sheet.hidden = true; document.body.classList.remove("friends-sheet-open"); }
     }
   });
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-close-message-sheet]")) {
+      const sheet = $("#friends-message-sheet");
+      if (sheet) { sheet.hidden = true; document.body.classList.remove("friends-sheet-open"); }
+    }
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       const sheet = $("#friends-message-sheet");
