@@ -75,8 +75,6 @@ if(sec){
  };
  const focusMfa=()=>{
   reveal(mfaPanel,$("#mfa-enroll",sec)?.hidden?$("#mfa-remove",sec):$("#mfa-enroll",sec));
-  const target=$("#mfa-enroll",sec)?.hidden?$("#mfa-remove",sec):$("#mfa-enroll",sec);
-  target?.focus({preventScroll:true});
  };
  $("#security-manage-mfa",sec)?.addEventListener("click",focusMfa);
  $("#id-security-focus-mfa",sec)?.addEventListener("click",focusMfa);
@@ -126,7 +124,7 @@ if(sec){
   updateMetric("mfa",data.mfaAvailable?(data.mfaEnabled?100:0):null);
   updateMetric("recovery",null);
   updateMetric("session",level==="aal2"?100:level==="aal1"?0:null);
-  const score=measurable.length?Math.round(measurable.reduce((sum,value)=>sum+value,0)/measurable.length):null;
+  const score=measurable.length===4?Math.round(measurable.reduce((sum,value)=>sum+value,0)/measurable.length):null;
   const scoreValue=$("#security-score-value",sec),ring=$("#security-score-ring",sec);
   if(scoreValue)scoreValue.textContent=score===null?"—":String(score);
   if(ring){
