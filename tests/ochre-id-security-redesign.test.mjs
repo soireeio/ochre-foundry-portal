@@ -33,6 +33,10 @@ test("Security metrics are data-bound and unsupported telemetry is not fabricate
     assert.ok(html.includes(label), "Missing security metric label: " + label);
   }
   assert.match(js, /ochre-security-telemetry/);
+  assert.match(html, /Giriş geçmişi verisi henüz bulunmuyor/);
+  assert.match(html, /Cihaz geçmişi verisi henüz bulunmuyor/);
+  assert.match(html, /Uyarı geçmişi verisi henüz bulunmuyor/);
+  assert.doesNotMatch(html, /id="security-(?:login-activity|device-distribution|alert-summary)"[^>]*hidden/);
   assert.match(js, /lastSignInAt/);
   assert.match(js, /data\.assuranceLevel/);
   assert.doesNotMatch(js, /activeDeviceCount|failedLoginCount|blockedAttemptCount|suspiciousLocation|loginHistory|deviceDistribution/i);
@@ -49,7 +53,7 @@ test("Security actions reuse existing handlers and keep unsupported destructive 
   assert.match(html, /Hesabı Sil/);
   assert.match(js, /id-security-focus-mfa/);
   assert.match(js, /sign-out-others/);
-  assert.match(html, /data-security-unavailable/);
+  assert.match(html, /security-login-activity/);
 });
 
 test("Security layout uses separated rows, pill actions, fixed mobile navigation and compact spacing", async () => {
