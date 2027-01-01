@@ -1304,3 +1304,5 @@ Updated: 2026-12-29
 - The profile editor is created with the class id-profile-edit-modal, not an HTML id. Browser QA now queries that class for open/close state; no application change was needed for this fixture mismatch.
 
 - Chromium screenshot after the desktop width correction confirms the profile now spans the intended wide canvas, with banner/identity, progression, three stats, and two-column achievements/featured-game layout. Desktop tab QA passes all five tabs; the mobile bottom-nav checks also progressed through every tab before a stale Games recent-shelf selector stopped the test. The selector now targets the actual #id-recent-track element.
+
+- Chromium QA now passes desktop profile rendering, all five desktop tabs, country flag, editor open/close, and all five 390px mobile tab activations with no horizontal overflow. It then reaches the mobile avatar picker; its full-height assertion needs a measured screenshot before deciding whether the app or the threshold is wrong. The QA now captures the mobile viewport and logs the measured sheet height before that assertion.
