@@ -50,17 +50,17 @@ test("Search and platform filters remain wired without observing self-generated 
 });
 test("Cache busting changes only the account presentation assets while other tab sections remain",async()=>{
  const html=await read("site/account/index.html");
- assert.match(html,/ochre-id-redesign\.js\?v=20270101-games-final-3/);assert.match(html,/ochre-id-aaa\.css\?v=20270101-games-final-3/);
+ assert.match(html,/ochre-id-redesign\.js\?v=20270101-games-final-5/);assert.match(html,/ochre-id-aaa\.css\?v=20270101-games-final-5/);
  assert.match(html,/id="security-section"/);assert.match(html,/id="friends-section"/);assert.match(html,/id="cloud-section"/);
 });
 test("Final Games polish overrides parent gutters, mobile type and oversized header controls",async()=>{
  const html=await read("site/account/index.html"),css=await read("site/assets/ochre-id-aaa.css"),games=html.slice(html.indexOf('id="games-section"'),html.indexOf('id="connections-section"')),final=css.slice(css.lastIndexOf("/* 2027-01-01 Games tab — cascade and 390px final correction. */"));
- assert.match(html,/ochre-id-aaa\.css\?v=20270101-games-final-4/);
+ assert.match(html,/ochre-id-aaa\.css\?v=20270101-games-final-5/);
  assert.doesNotMatch(games,/id-game-card-actions|id-library-cover-mark|>KO</);
  assert.match(games,/id-library-cover-art/);assert.match(games,/id-library-wordmark/);
  assert.match(games,/>Görüntü<\/span>/);assert.match(games,/Konsept görseller, oyun içi görüntü değil\./);
  assert.doesNotMatch(games,/figcaption|<span>Konsept görsel<\/span>/);
- assert.match(final,/\.id-tab-content:has\(#games-panel\.is-active\)[^}]*padding:18px 0 110px!important/);
+ assert.match(final,/\.id-tab-content:has\(#games-panel\.is-active\)[^}]*padding:18px 0 48px!important/);
  assert.match(final,/\.id-games-info[^}]*font-family:system-ui/);
  assert.match(final,/\.id-game-search\{height:40px!important/);
  assert.match(final,/\.id-game-filters button\{height:32px!important;min-height:32px!important/);
