@@ -190,6 +190,7 @@ try {
 
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.querySelector(\'#id-mobile-nav [data-tab="profile"]\').click()');
+   await capture("MOBILE_PROFILE_390");
   await delay(250);
   const mobile = await evaluate('(() => { const nav=document.querySelector("#id-mobile-nav"); return {width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth||document.body.scrollWidth>innerWidth,navDisplay:getComputedStyle(nav).display,profileActive:document.querySelector("#passport-panel").dataset.activeTab==="profile",bodyPosition:getComputedStyle(document.body).position,menuLocked:document.body.classList.contains("of-menu-open"),settingsLocked:document.body.classList.contains("of-settings-open")}; })()');
   assert.equal(mobile.width, 390, "Mobile QA must run at exactly 390 CSS pixels.");
