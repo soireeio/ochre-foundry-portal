@@ -75,3 +75,18 @@ test("invite control copies an account URL that pre-fills the recipient ID field
   assert.match(js, /new URLSearchParams\(window\.location\.search\)\.get\("friend"\)/);
   assert.match(js, /navigator\.clipboard\.writeText\(inviteUrl\.toString\(\)\)/);
 });
+
+
+test("Friends invite cluster stays in its own column and the chat preview is centered like a modern DM", async () => {
+  const html = await read("../site/account/index.html");
+  const css = await read("../site/assets/ochre-id-friends.css");
+  assert.match(html, /friends-loading-indicator/);
+  assert.match(html, /Arkadaş listen hazırlanıyor/);
+  assert.match(css, /friends-invite-avatars\{[^}]*position:relative/s);
+  assert.match(css, /friends-invite-avatars span:nth-child\(2\)\{[^}]*left:13px/s);
+  assert.match(css, /friends-invite-avatars span:nth-child\(3\)\{[^}]*left:26px/s);
+  assert.match(css, /friends-invite-avatars i\{[^}]*left:39px/s);
+  assert.match(css, /friends-message-sheet\{[^}]*inset:0!important[^}]*align-items:center[^}]*justify-content:center/s);
+  assert.match(css, /friends-message-sheet-panel\{[^}]*width:min\(100%,560px\)/s);
+  assert.match(css, /friends-message-sheet-panel\{[^}]*margin:0 auto/s);
+});
