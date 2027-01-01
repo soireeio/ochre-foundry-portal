@@ -247,7 +247,7 @@ if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)achievements.hidden=true;if(history)history.hidden=true;
 if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
 
-const gameList=$("#games-list",games),activityList=$("#activity-list",games);
+const gameList=$("#games-list",games),activityList=$("#activity-list",passport);
 const savesList=$("#saves-list",cloud),friendList=$("#friends-list",friends);
 let gameSearchInput=null;
 const gameModal=make("div","id-game-modal");
@@ -282,7 +282,7 @@ $("#id-game-modal-action",gameModal).addEventListener("click",()=>{
 if(gameSec&&gameList){
  const search=$("#id-game-search-input",gameSec),track=$("#id-recent-track",gameSec);
  const count=$("#id-games-count",gameSec),statCount=$("#id-games-stat-count",gameSec),statTime=$("#id-games-stat-time",gameSec),statAchievements=$("#id-games-stat-achievements",gameSec),statLast=$("#id-games-stat-last",gameSec);
- const achievementList=$("#achievements-list",games);
+ const achievementList=$("#achievements-list",passport);
  const achievementSection=$("#id-games-achievements",gameSec),historySection=$("#games-section .id-games-history",games);
  if(achievementList&&achievementSection)achievementSection.append(achievementList);
  if(activityList&&historySection)historySection.append(activityList);
