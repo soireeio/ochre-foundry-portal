@@ -493,7 +493,7 @@ import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUs
     if (!sessions.length) {
       const empty = document.createElement("p");
       empty.className = "empty-state";
-      empty.textContent = copy("Henüz oyun oturumu kaydedilmedi. Oyun entegrasyonu tamamlandığında geçmişin burada görünecek.", "No game sessions have been recorded yet. Your history will appear here after game integration is complete.");
+      empty.textContent = copy("Henüz oyun geçmişi yok.", "No game history yet.");
       list.append(empty);
       return;
     }
