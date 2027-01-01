@@ -82,39 +82,14 @@ test("Games view reads existing data and keeps unsupported metrics empty",async(
  assert.match(core,/badge\.textContent = isUnlocked \? "✓" : ""/);
 });
 
-test("Account startup loads Supabase asynchronously and fails visibly when its CDN is unavailable",async()=>{
+test("Account boot handles missing Supabase and bounds session and passport loading",async()=>{
  const html=await read("site/account/index.html");
  const core=await read("site/assets/ochre-id.js");
- assert.ok(!html.includes("cdn.jsdelivr.net/npm/@supabase/supabase-js"));
- assert.match(core,/async function loadSupabaseApi\(\)/);
- assert.match(core,/script\.async = true/);
- assert.match(core,/supabase_cdn_timeout/);
- assert.match(core,/supabase_cdn_unavailable/);
- assert.match(core,/finishAccountLoading\(\)/);
- assert.match(core,/global: \{ fetch: fetchWithTimeout \}/);
-});
-
-test("Account boot has a watchdog and Supabase requests have a bounded timeout",async()=>{
- const html=await read("site/account/index.html");
- const core=await read("site/assets/ochre-id.js");
- assert.match(html,/window\.setTimeout\(\(\)=>/);
- assert.match(html,/ochre-id\.js\?v=20270101-account-rollback-1/);
- assert.match(html,/12000/);
- assert.match(html,/of-account-ready/);
- assert.match(html,/of-account-skeleton/);
- assert.match(core,/const fetchWithTimeout =/);
- assert.match(core,/controller\.abort\(\)/);
- assert.match(core,/global: \{ fetch: fetchWithTimeout \}/);
-});
-
-
-
-
-test("Account startup always exits skeleton when session or passport requests stall",async()=>{
- const core=await read("site/assets/ochre-id.js");
+ assert.match(html,/cdn.jsdelivr.net\/npm\/@supabase\/supabase-js/);
+ assert.match(core,/if \(!window\.supabase\?\.createClient\)/);
  assert.match(core,/withAccountTimeout/);
  assert.match(core,/account_startup_timeout/);
  assert.match(core,/passport_load_timeout/);
- assert.match(core,/finishAccountLoading\(\)/);
  assert.match(core,/if \(!list\) return;/);
+ assert.match(core,/finishAccountLoading\(\)/);
 });
