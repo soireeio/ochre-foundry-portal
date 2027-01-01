@@ -2468,3 +2468,12 @@ body.of-theme-light.of-account-page #security-panel .id-security-command{backgro
 .of-account-page #games-panel #games-section .activity-row small{display:block}
 .of-account-page #games-panel #games-section .id-game-no-results{margin:8px 0;color:#96969E;font-size:12px}
 @media(max-width:560px){.of-account-page #games-panel #games-section .id-games-stats{gap:6px}.of-account-page #games-panel #games-section .id-games-stats strong{font-size:19px}.of-account-page #games-panel #games-section .id-games-stats span{font-size:10px}.of-account-page #games-panel #games-section .achievement-row{gap:9px}.of-account-page #games-panel #games-section .achievement-status{font-size:11px}}
+
+/* Games tab correction: one title, compact fallbacks and visible development state. */
+.of-account-page #games-panel #games-section .id-games-heading h3,
+.of-account-page #games-panel #games-section h4{font-family:inherit;font-style:normal}
+.of-account-page #games-panel #games-section .game-card .game-state.id-game-status{display:block!important;margin:0;color:#D9A441;font-size:12px;font-weight:500;line-height:1.35}
+.of-account-page #games-panel #games-section .game-list>.empty-state,
+.of-account-page #games-panel #games-section .activity-list>.empty-state,
+.of-account-page #games-panel #games-section .loading-copy{margin:0;color:#96969E;font-size:12px;line-height:1.4}
+.of-account-page #games-panel #games-section .id-games-heading{margin-bottom:14px}
