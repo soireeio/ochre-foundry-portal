@@ -9,6 +9,7 @@ test("Friends tab uses the requested compact heading and four segment pills", as
   const js = await read("../site/assets/ochre-id-redesign.js");
   assert.match(html, /id="friends-section"/);
   assert.match(html, /ochre-id-friends\.css\?v=20270101-friends-preview-1/);
+  assert.match(html, /ochre-id\.js\?v=20270101-friends-preview-1/);
   for (const label of ["Tümü", "Mesajlar", "İstekler", "Davet Et"]) assert.ok(html.includes(label), "Missing segment: " + label);
   assert.doesNotMatch(html, /07 \/ OCHRE SOCIAL|Oyuncu arkadaşların\./);
   assert.match(js, /id-friends-count/);
