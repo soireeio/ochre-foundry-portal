@@ -22,7 +22,7 @@ test("Featured and library cards use truthful Kokvara data and clear concept pla
 test("Library metrics are unboxed and arranged as two rows of four",async()=>{
  const html=await read("site/account/index.html"),css=await read("site/assets/ochre-id-aaa.css"),games=html.slice(html.indexOf('id="games-section"'),html.indexOf('id="connections-section"'));
  for(const id of ["count","time","achievements","last","wishlist","cloud","screenshots","friends"])assert.match(games,new RegExp('id="id-games-stat-'+id+'"'));
- assert.match(css,/id-games-stats\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);assert.match(css,/id-games-stats strong\{[^}]*font-size:18px/);assert.match(css,/id-games-stats span\{[^}]*font-size:11px/);
+ assert.match(css,/id-games-stats\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);assert.match(css,/id-games-stats strong\{[^}]*font-size:18px/);assert.match(css,/id-games-stats span\{[^}]*font-size:11px/);assert.match(games,/>Görünt<\/span>/);assert.match(css,/id-games-stats span\{[^}]*white-space:nowrap/);
 });
 test("Achievements show four circular locks and rarity legend, not repeated visible rows",async()=>{
  const html=await read("site/account/index.html"),js=await read("site/assets/ochre-id-redesign.js"),css=await read("site/assets/ochre-id-aaa.css");

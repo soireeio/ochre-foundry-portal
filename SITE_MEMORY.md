@@ -1381,3 +1381,5 @@ Updated: 2026-12-29
 - Arkadaş şeridi gerçek arkadaş avatarlarını en fazla üç öğe olarak gösteriyor; kalan yuvalar boş dairelerle tamamlanıyor ve dördüncü daire davet eylemi. Açıklama ve davet hapı korunuyor. Bulut notu tek satır, depolama çubuğu 6px.
 - Oyunlar paneli yatay iç boşluğu 20px, üst bar düğmeleri 40px ve oyunlar alt boşluğu 110px olarak ayarlandı. Diğer sekmelerin görsel stilleri değiştirilmedi.
 - main değişmedi; production deploy ve Actions workflow başlatılmadı. Özellik dalı preview ve 390px Chromium görsel doğrulaması ayrıca kontrol edilecek.
+
+- Son cila commit'i `a2e13340663643971f26430a4ad2d1a226308014` özellik dalına işlendi. GitHub doğrulamasında `main` HEAD'i `120e6e937731da87b7d0b504553e2f3baee358b0` olarak değişmeden kaldı; PR #29 açık. Preview URL mevcut, ancak bu oturumun tarayıcı ortamı Cloudflare preview alan adına erişemediğinden gerçek 390px ekran görüntüsü doğrulaması yapılamadı. Browser QA betiği yeni ölçümleri kontrol edecek şekilde güncellendi; Actions workflow kullanıcı talebi dışında başlatılmadı.
