@@ -461,7 +461,7 @@ const xpFill=make("span","id-profile-xp-fill");
 xpTrack.append(xpFill);levelBlock.append(levelHead,xpTrack);
 const statsBar=make("div","id-profile-stats");
 const statSources=[["games","Oyun","#stat-games"],["achievements","Başarım","#stat-achievements"],["playtime","Oyun Süresi","#stat-playtime"]];
-const statNodes=statSources.map(([key,label,selector])=>{const cell=make("div","id-profile-stat");const value=make("strong","id-profile-stat-value","—");const caption=make("span","id-profile-stat-label",label);cell.append(value,caption);statsBar.append(cell);return {key,selector,value};});
+const statNodes=statSources.map(([key,label,selector])=>{const cell=make("div","id-profile-stat");const value=make("strong","id-profile-stat-value","—");value.id="id-profile-stat-"+key;const caption=make("span","id-profile-stat-label",label);cell.append(value,caption);statsBar.append(cell);return {key,selector,value};});
 const showcase=make("div","id-profile-showcase");
 const makeShowcase=(key,title,icon)=>{const section=make("section","id-showcase-section id-showcase-"+key),heading=make("div","id-showcase-heading"),glyph=make("span","id-showcase-glyph",icon),body=make("div","id-showcase-content");glyph.setAttribute("aria-hidden","true");heading.append(glyph,make("h3","",title));section.append(heading,body);showcase.append(section);return body;};
 const achievementShow=makeShowcase("achievements","Başarımlar","✧");
