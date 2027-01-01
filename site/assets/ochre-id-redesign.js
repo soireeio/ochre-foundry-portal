@@ -244,7 +244,7 @@ if(sec){
 }
 
 if(exportTools)security.append(exportTools);
-if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
+if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)achievements.hidden=true;if(history)history.hidden=true;
 if(friendSec)friends.append(friendSec);if(cloudSec)cloud.append(cloudSec);if(connections)cloud.append(connections);
 
 const gameList=$("#games-list",games),activityList=$("#activity-list",games);
@@ -283,6 +283,9 @@ if(gameSec&&gameList){
  const search=$("#id-game-search-input",gameSec),track=$("#id-recent-track",gameSec);
  const count=$("#id-games-count",gameSec),statCount=$("#id-games-stat-count",gameSec),statTime=$("#id-games-stat-time",gameSec),statAchievements=$("#id-games-stat-achievements",gameSec),statLast=$("#id-games-stat-last",gameSec);
  const achievementList=$("#achievements-list",games);
+ const achievementSection=$("#id-games-achievements",gameSec),historySection=$("#games-section .id-games-history",games);
+ if(achievementList&&achievementSection)achievementSection.append(achievementList);
+ if(activityList&&historySection)historySection.append(activityList);
  const rows=()=>Array.from(activityList?.querySelectorAll(".activity-row")||[]);
  function syncGamesView(){
   const cards=Array.from(gameList.querySelectorAll(".game-card"));
