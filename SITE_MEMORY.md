@@ -1247,3 +1247,5 @@ Updated: 2026-12-29
 - Bu yaklaşım, modül importu/CDN/oturum başlangıcı geciktiğinde kullanıcıya gerçek giriş formunu göstermeyerek sayfayı donmuş gibi gösteriyordu. İlk HTML artık `#of-account-skeleton` öğesini `hidden` başlatır ve `.account-layout` için `aria-busy="false"` kullanır; giriş formu JS ve ağ işlemlerinden bağımsız ilk boyamada görünür. Supabase oturum kontrolü arka planda sürer; oturum varsa Passport görünümüne geçiş mevcut kodda yapılır.
 - JS önbellek anahtarı `20270101-account-boot-8` olarak yenilendi. Bu davranış için test eklendi: ilk HTML'de iskelet gizli, giriş paneli görünür ve ana bölge meşgul değil.
 - Bu değişiklik, ilk görünümdeki sonsuz iskelet örtüsünü kaldırır; kimlik doğrulama servisinin kendisinin çalıştığını kanıtlamaz. Yeni CI ve Preview sonucu bekleniyor. `main` ve production değiştirilmedi.
+
+- Browser QA güncellendi: harici CDN'nin `load` olayını geciktirmesi testin kendisini sonsuza kadar bekletmesin diye ilk doğrulama `DOMContentLoaded` aşamasına taşındı. Gerçek ilk görünümde skeleton gizliliği, auth panelinin görünürlüğü ve `aria-busy=false` kontrol ediliyor; ardından mevcut hesap modülü/tab testleri devam ediyor.
