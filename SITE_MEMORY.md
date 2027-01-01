@@ -1273,3 +1273,8 @@ Updated: 2026-12-29
 - Fixed the achievement source to query `#achievements-list` from the existing Games panel, bound activity to the already-resolved `activityList` node, and reattached the player ID/copy control to the profile identity header.
 - Made the copy-ID event binding null-safe, refreshed the redesign script cache key, and added regression assertions for these profile initialization dependencies.
 - The fixes are isolated to `feat/ochre-id-games-redesign-20270101`. CI/browser QA must pass before this is considered complete; no production deployment or main-branch change is authorized.
+
+
+- Follow-up CI browser reproduction confirmed two independent startup blockers: an undeclared achievements reference in the profile showcase and the core script's unguarded #copy-player-id listener after the redesign detached that node. Both are corrected, and the player-ID row is restored to the rebuilt identity header.
+- Browser QA after the correction reports active: profile, a rendered avatar SVG, and BROWSER_ERRORS=[]. The browser test then exposed stale metric selectors in QA; they were aligned to the current profile DOM. Profile showcase metrics now display a dash unless the source explicitly marks its data as available.
+- Mobile bottom-navigation assertions remain in the browser QA sequence and must complete successfully before the fix is considered fully verified. Full legacy repository test suite still reports unrelated selector/markup failures; do not describe the entire suite as passing.
