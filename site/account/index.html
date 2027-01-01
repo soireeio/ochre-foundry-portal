@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
 <script type="module" src="../assets/ochre-id.js?v=20261231-profile-fix-2"></script>
-<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-redesign-5"></script>
+<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-security-redesign-6"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
-<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-5">
+<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-6">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -125,7 +125,7 @@
       <section class="id-security-command" id="security-dashboard" aria-labelledby="security-dashboard-title">
         <header class="security-dashboard-head">
           <div><span class="security-eyebrow">OCHRE ID / HESAP GÜVENLİĞİ</span><h4 id="security-dashboard-title">Güvenlik</h4></div>
-          <span class="security-protected-pill" id="security-posture-status" data-status="unknown"><i aria-hidden="true"></i><span>Durum ölçülüyor</span></span>
+          <span class="security-protected-pill" id="security-posture-status" data-status="unknown" role="status" aria-live="polite"><i aria-hidden="true"></i><span>Durum ölçülüyor</span></span>
         </header>
         <div class="security-score-area">
           <div class="security-score-ring" id="security-score-ring" role="img" aria-label="Güvenlik puanı hesaplanıyor">
@@ -134,7 +134,7 @@
           <p id="security-recommendations">Öneriler hesaplanıyor…</p>
           <small id="security-score-coverage">Doğrulanabilir kontrol verisi bekleniyor</small>
         </div>
-        <section class="security-next-step" id="security-next-step" aria-labelledby="security-next-step-title">
+        <section class="security-next-step" id="security-next-step" aria-live="polite" aria-labelledby="security-next-step-title">
           <div class="security-next-step-copy"><span class="security-next-step-kicker" data-tr="ÖNERİLEN SONRAKİ ADIM" data-en="RECOMMENDED NEXT STEP">ÖNERİLEN SONRAKİ ADIM</span><h5 id="security-next-step-title">Koruma durumun kontrol ediliyor</h5><p id="security-next-step-description">Hesabından doğrulanabilir güvenlik bilgileri alınıyor.</p></div>
           <button type="button" class="security-next-step-action" id="security-next-step-action" hidden>Şimdi incele <span aria-hidden="true">↗</span></button>
         </section>
