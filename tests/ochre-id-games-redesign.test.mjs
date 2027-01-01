@@ -89,6 +89,7 @@ test("Account boot handles missing Supabase and bounds session and passport load
  assert.match(core,/if \(!window\.supabase\?\.createClient\)/);
  assert.match(core,/withAccountTimeout/);
  assert.match(core,/account_startup_timeout/);
+ assert.match(core,/withAccountTimeout\(client\.auth\.getSession\(\), 10000, "account_startup_timeout"\)\.then\([\s\S]*?\.catch\(\(error\) =>/);
  assert.match(core,/passport_load_timeout/);
  assert.match(core,/if \(!list\) return;/);
  assert.match(core,/finishAccountLoading\(\)/);
