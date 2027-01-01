@@ -1310,3 +1310,5 @@ Updated: 2026-12-29
 - QA revealed the avatar picker is intentionally opened from the Profile Editor's dedicated avatar action (#id-sheet-avatar), not by clicking the profile avatar itself. Updated desktop/mobile browser tests to follow that real interaction path and verify the modal is actually visible before measuring it.
 
 - The first mobile-avatar QA adjustment missed one remaining direct avatar-button click in the fixture; that path opens the profile editor, not the avatar picker. Replaced it with the editor's avatar action and an explicit modal-visible assertion before measuring the sheet.
+
+- Latest browser QA run succeeds end-to-end: desktop profile and all five tabs; 390px mobile with no horizontal overflow; bottom navigation visible (display:grid); all five mobile tabs switch; avatar picker sheet measured 844px high; confirmation bar clears the bottom nav; avatar cancel/save/X, country cancel/save, and profile editor open/close all pass. Browser console errors are empty. Added a dedicated mobile-profile screenshot capture before opening the avatar sheet for visual inspection.
