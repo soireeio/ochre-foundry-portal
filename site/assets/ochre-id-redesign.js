@@ -313,7 +313,7 @@ if(gameSec&&gameList){
    const activity=sessionRows.find(row=>row.querySelector("strong")?.textContent?.trim()===title);
    const duration=activity?.querySelector("small")?.textContent?.trim()||"—";
    let cover=card.querySelector(".id-game-cover");if(!cover){cover=make("div","id-game-cover");card.prepend(cover);}
-   cover.setAttribute("aria-hidden","true");
+   cover.removeAttribute("aria-hidden");
    if(!cover.querySelector(".id-gamepad-icon"))cover.innerHTML='<svg class="id-gamepad-icon" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11a3.5 3.5 0 0 1 3.35 4.5l-1.1 3.8a2 2 0 0 1-3.35.85L14.5 13h-5l-1.9 4.15a2 2 0 0 1-3.35-.85l-1.1-3.8A3.5 3.5 0 0 1 6.5 8Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M7.5 10.5v4m-2-2h4m7.5-1h.01m2 2h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
    let badge=card.querySelector(".game-state");if(!badge){badge=make("span","game-state id-game-status","Geliştirme Aşamasında");}
    badge.textContent="Geliştirme Aşamasında";badge.classList.add("id-game-status");cover.append(badge);
@@ -338,7 +338,7 @@ if(gameSec&&gameList){
   const row=recent[0]||null;
   const title=row?.querySelector("strong")?.textContent?.trim()||"Kokvara Oath";
   const game=Array.from(gameList.querySelectorAll(".game-card")).find(card=>card.querySelector("h4")?.textContent?.trim()===title);
-  const cover=make("div","id-recent-cover");cover.setAttribute("aria-hidden","true");
+  const cover=make("div","id-recent-cover");
   cover.innerHTML='<svg class="id-recent-gamepad" width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11a3.5 3.5 0 0 1 3.35 4.5l-1.1 3.8a2 2 0 0 1-3.35.85L14.5 13h-5l-1.9 4.15a2 2 0 0 1-3.35-.85l-1.1-3.8A3.5 3.5 0 0 1 6.5 8Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M7.5 10.5v4m-2-2h4m7.5-1h.01m2 2h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   const overlay=make("div","id-recent-overlay");
   const name=make("strong","id-recent-name",title);
