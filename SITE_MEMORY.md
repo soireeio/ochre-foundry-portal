@@ -1218,3 +1218,10 @@ Updated: 2026-12-29
 - Ek kontrol sırasında başlangıç timeout catch bloğunda hata parametresinin eksik bırakıldığı tespit edilip düzeltildi; regresyon testi catch parametresini de doğruluyor. Son kod commit'i be97abe öncesinde f7007f8.
 
 - Mobilde ilk düzeltme görünmedi. Sebep: `site/account/index.html`, güncellenen `ochre-id.js` için eski `?v=20270101-account-rollback-1` URL'sini kullanmaya devam ediyordu. Böylece istemci/CDN önbelleği eski JS'i sunabiliyordu. URL `?v=20270101-account-boot-5` olarak değiştirildi; bu cache-bust değişikliği `2669e7f` commit'inde. Yeni Cloudflare Preview dağıtımı ve cihaz doğrulaması bekleniyor.
+
+
+## 2027-01-01 — Hesap ekranının CDN beklemesi nedeniyle açılmaması
+- Mevcut HTML başlangıç sırası incelendi. Supabase UMD CDN dosyası `defer` ile yükleniyordu; bu harici ertelenmiş script, aynı belgede arkasından gelen ES module hesap başlangıçlarının çalışmasını CDN yanıt verene kadar geciktirebiliyordu. CDN erişimi takıldığında `ochre-id.js` ve tasarım modülü çalışmıyor, dolayısıyla `#of-account-skeleton` temizlenmiyordu. Önceki getSession/Passport timeout düzeltmeleri bu aşamaya ulaşamadığı için etkisiz kaldı.
+- Supabase CDN etiketi HTML'den çıkarıldı. Ochre ID modülü artık async IIFE içinden UMD dosyasını asenkron yükler; 10 saniyelik CDN timeout/error yolu var. Supabase istemci fetch istekleri için 12 saniyelik abort sınırı eklendi. Beklenmeyen modül başlangıç hatasında skeleton temizlenip görünür hata yazılır.
+- Script cache anahtarı `20270101-account-boot-6` olarak yenilendi. Regresyon testi statik/defer CDN etiketinin olmadığını ve dinamik async yükleyiciyi doğrular.
+- Değişiklikler yalnızca `feat/ochre-id-games-redesign-20270101` dalında; `main` ve production değiştirilmedi. Preview ve gerçek cihaz doğrulaması bekleniyor.
