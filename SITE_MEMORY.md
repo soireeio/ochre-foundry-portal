@@ -1405,3 +1405,5 @@ Updated: 2026-12-29
 - Cache anahtarı games-final-5; yalnızca Oyunlar sunumu, avatar artı glifi ve ilgili QA beklentileri değiştirildi. main ve production deploy değişmedi.
 
 - Son alt navigasyon boşluğu için browser QA, mobil alt padding değerini 174px (110px istenen açıklık + 64px sabit navigasyon) olarak kontrol ediyor; ayrıca gerçek scroll sonunda içerik/nav aralığını doğrudan 110px ölçüyor.
+
+- 390px gerçek scroll ölçümünde önceki 174px alt dolgu 150px görünür açıklık üretti. Gerçek tarayıcı ölçümüne göre 40px azaltılarak 134px yapıldı; browser QA son durumda menü üstü açıklığın tam 110px olduğunu doğruluyor.
