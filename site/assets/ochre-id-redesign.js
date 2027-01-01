@@ -303,7 +303,8 @@ if(gameSec&&gameList){
   const cards=Array.from(gameList.querySelectorAll(".game-card"));
   count.textContent=cards.length+" oyun";statCount.textContent=String(cards.length);
   const totalTime=$("#stat-playtime",document),achievementValue=$("#stat-achievements",document);
-  statTime.textContent=totalTime?.dataset.available==="true"?totalTime.textContent:"0 sa";
+  const reportedTime=totalTime?.textContent?.trim()||"";
+  statTime.textContent=totalTime?.dataset.available==="true"&&!/^(0(?:\s*(?:dk|min|minutes?))?)$/i.test(reportedTime)?reportedTime:"0 sa";
   const earned=achievementValue?.dataset.available==="true"?Number(achievementValue.textContent):0;
   const total=4;
   statAchievements.textContent=String(earned)+"/"+total;
