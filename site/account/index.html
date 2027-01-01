@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
 <script type="module" src="../assets/ochre-id.js?v=20261231-profile-fix-2"></script>
-<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-games-redesign-1"></script>
+<script type="module" src="../assets/ochre-id-redesign.js?v=20270101-games-redesign-2"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
-<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-games-redesign-1">
+<link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-games-redesign-2">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -264,22 +264,18 @@
       <div class="mfa-setup" id="mfa-setup" hidden><p class="form-hint" data-tr="QR kodunu doğrulama uygulamanla tara. Alternatif olarak gizli anahtarı elle gir." data-en="Scan the QR code or enter the secret key manually.">QR kodunu doğrulama uygulamanla tara. Alternatif olarak gizli anahtarı elle gir.</p><img id="mfa-qr" alt="Ochre ID authenticator QR code" width="180" height="180"><label for="mfa-secret" data-tr="Gizli kurulum anahtarı" data-en="Setup secret">Gizli kurulum anahtarı</label><code id="mfa-secret"></code><form id="mfa-enroll-form"><label for="mfa-enroll-code" data-tr="6 haneli kod" data-en="6-digit code">6 haneli kod</label><input id="mfa-enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button class="button primary" type="submit" data-tr="Doğrulamayı etkinleştir" data-en="Enable verification">Doğrulamayı etkinleştir</button></form></div><p class="status-message" id="mfa-status" role="status" aria-live="polite"></p></div>
     </div>
     <div class="passport-section" id="games-section">
-      <header class="id-games-heading"><h3>Oyunlar</h3><span id="id-games-count">— oyun</span></header>
-      <label class="id-game-search" id="id-game-search"><span class="id-game-search-icon" aria-hidden="true">⌕</span><input id="id-game-search-input" type="search" autocomplete="off" placeholder="Kütüphanende ara" aria-label="Kütüphanende ara"></label><div class="id-games-stats" aria-label="Oyun istatistikleri"><div><strong id="id-games-stat-count">—</strong><span>Oyun</span></div><div><strong id="id-games-stat-time">—</strong><span>Toplam Süre</span></div><div><strong id="id-games-stat-achievements">—</strong><span>Başarım</span></div><div><strong id="id-games-stat-last">—</strong><span>Son Oynama</span></div></div>
+      <header class="id-games-heading"><h3 id="id-games-heading-title">Oyunlar</h3><span id="id-games-count">1 oyun</span></header>
+      <label class="id-game-search" id="id-game-search"><span class="id-game-search-icon" aria-hidden="true">⌕</span><input id="id-game-search-input" type="search" autocomplete="off" placeholder="Kütüphanende ara" aria-label="Kütüphanende ara"></label><div class="id-games-stats" aria-label="Oyun istatistikleri"><div><strong id="id-games-stat-count">1</strong><span>Oyun</span></div><div><strong id="id-games-stat-time">—</strong><span>Toplam Süre</span></div><div><strong id="id-games-stat-achievements">0</strong><span>Başarım</span></div><div><strong id="id-games-stat-last">—</strong><span>Son Oynama</span></div></div>
       
       <section class="id-recent-shelf" id="id-recent-shelf" aria-labelledby="id-recent-title"><h4 id="id-recent-title">Son Oynanan</h4><div id="id-recent-track"><p id="id-recent-empty">Henüz oturum kaydedilmedi.</p></div></section>
-      <section class="id-games-library" aria-labelledby="id-library-title"><h4 id="id-library-title">Kütüphanen</h4><div class="game-list" id="games-list"><p class="loading-copy">Oyunlar yükleniyor…</p></div></section>
-      <section class="id-games-achievements" aria-labelledby="id-achievements-title"><header><h4 id="id-achievements-title">Başarımlar</h4><strong id="id-achievements-count">—/—</strong></header><div class="id-achievements-progress" role="progressbar" aria-label="Kazanılan başarımlar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="id-achievements-progress-fill"></span></div></section>
+      <section class="id-games-library" aria-labelledby="id-library-title"><h4 id="id-library-title">Kütüphanen</h4><div class="game-list" id="games-list"><article class="game-card"><span class="id-game-cover" aria-hidden="true"></span><h4>Kokvara Oath</h4><p>PC · Android</p><span class="id-game-meta">PC · Android</span><span class="game-state id-game-status">Geliştirme Aşamasında</span></article></div></section>
+      <section class="id-games-achievements" aria-labelledby="id-achievements-title"><header><h4 id="id-achievements-title">Başarımlar</h4><strong id="id-achievements-count">0/4</strong></header><div class="id-achievements-progress" role="progressbar" aria-label="Kazanılan başarımlar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="id-achievements-progress-fill"></span></div></section>
       <section class="id-games-history" aria-labelledby="id-history-title"><h4 id="id-history-title">Oyun Geçmişi</h4><div class="activity-list" id="activity-list"><p class="loading-copy">Henüz oyun geçmişi yok.</p></div></section>
     </div>
     <div class="passport-section" id="connections-section">
       <div class="section-heading"><span>05 / CONNECTED PLATFORMS</span><h3 data-tr="Bağlı platform hesapların." data-en="Your connected platforms.">Bağlı platform hesapların.</h3></div>
       <div class="connection-list" id="platform-accounts-list"><p class="loading-copy" data-tr="Bağlı hesaplar yükleniyor…" data-en="Loading connected accounts…">Bağlı hesaplar yükleniyor…</p></div>
       <p class="form-hint" data-tr="Steam ve Google Play bağlantıları yalnızca sunucu tarafından doğrulandıktan sonra etkin görünür. Bu bölümde doğrulanmamış hesap bağlantısı oluşturulamaz." data-en="Steam and Google Play connections appear only after server verification. This page cannot create unverified platform links.">Steam ve Google Play bağlantıları yalnızca sunucu tarafından doğrulandıktan sonra etkin görünür. Bu bölümde doğrulanmamış hesap bağlantısı oluşturulamaz.</p>
-    </div>
-    <div class="passport-section" id="purchases-section">
-      <div class="section-heading"><span>05 / OCHRE PLAY</span><h3 data-tr="Satın aldığın oyunlar." data-en="Your owned games.">Satın aldığın oyunlar.</h3></div>
-      <div class="license-list" id="licenses-list"><p class="loading-copy" data-tr="Lisanslar yükleniyor…" data-en="Loading licenses…">Lisanslar yükleniyor…</p></div>
     </div>
     <div class="passport-section" id="cloud-section">
       <div class="section-heading"><span>06 / OCHRE CLOUD</span><h3 data-tr="Bulut kayıtların." data-en="Your cloud saves.">Bulut kayıtların.</h3></div>
