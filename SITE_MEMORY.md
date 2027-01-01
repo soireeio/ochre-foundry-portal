@@ -1153,3 +1153,11 @@ Updated: 2026-12-29
 
 - Accessibility follow-up: live posture and recommended-next-step changes are exposed through polite status announcements. The AAL1 recommendation now opens recovery options instead of focusing a potentially destructive MFA removal control when MFA is already enabled.
 - Local verification: regression test file passed `node --check`; GitHub source checks confirmed the three empty-state panels remain visible, the stale hidden-panel/cache assertions are removed, and the dynamic posture/action/CSS hooks are present. Full Node test execution and authenticated in-browser screenshot QA remain unverified.
+
+
+## 2027-01-01 — Ochre ID Oyunlar sekmesi yeniden tasarımı
+- Kullanıcının dört parçalı spesifikasyonu doğrultusunda yalnızca Oyunlar sekmesi yeniden düzenlendi: 22px başlık ve oyun sayısı hapı, tam genişlik 44px arama hapı, dört gerçek veri metriği, 16:9 son oynanan alanı, iki sütun 4:3 kütüphane, tek sütun başarım satırları ve kompakt oyun geçmişi.
+- Palet: #101014 zemin, #18181C yüzey, #D9A441 vurgu, #EDEDEF metin, #96969E ikincil metin. Kutu/kart çerçeveleri kaldırıldı; yalnızca ince satır ayraçları kullanıldı. Tüm tipografi 22px üst sınırına uyuyor.
+- Oyun sayısı, toplam süre ve kazanılmış başarım sayısı mevcut katalog/istatistik verilerinden alınır; veri yoksa çizgi gösterilir. Son oynanan alanı yalnızca gerçek oturum varsa oluşturulur. Katalogda kapak görseli alanı bulunmadığından uydurma oyun resmi eklenmedi; oranı koruyan düşük kontrastlı tema yüzeyi kullanıldı.
+- Başarımlar ve geçmiş Oyunlar sekmesi içinde sunulur. Güvenlik, Profil, Arkadaşlar, Bulut, Mağaza ve diğer hesap sekmelerinin içerik/işlevlerine dokunulmadı.
+- Değişiklikler feat/ochre-id-games-redesign-20270101 dalında tutulur; main'e commit/merge ve production deploy yapılmaz. Preview ve görsel QA doğrulaması bekleniyor.
