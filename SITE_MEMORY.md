@@ -1294,3 +1294,5 @@ Updated: 2026-12-29
 - Chromium screenshot inspection found a second visible regression: an older 430px max-width rule on the tab content and tab panel overrode the later 1040px AAA profile width, squeezing the desktop profile into a narrow column. Added a desktop-only final override to restore full-width content and the 1040px profile canvas, with a regression test and refreshed CSS cache key. The QA country summary selector was also corrected to its class.
 
 - Chromium desktop screenshot confirmed the tab navigation and profile content render; all five desktop tabs activate correctly. It also exposed that the profile country summary node was dropped when the identity row was rebuilt. The country node is now retained alongside the name and username, with a regression test and refreshed JS cache key. The 1040px desktop width override is in place; mobile bottom navigation still needs a successful end-to-end pass.
+
+- The profile country summary intentionally displays a flag glyph rather than a textual country name. Browser QA now asserts that the selected country updates the flag instead of expecting the literal label Türkiye.
