@@ -1254,3 +1254,9 @@ Updated: 2026-12-29
 - Added account tab deep-link support through the `?tab=` query parameter. Supported keys are the actual workspace tabs; invalid values safely fall back to Profile. A preview URL can now open the Cloud tab directly with `/account/?tab=cloud`.
 - Bumped account JS/CSS cache keys. Changes remain isolated to `friends-preview-20270101`; no `main` update or production deployment was made.
 - Regression coverage added for tab deep-link selection, profile DOM order and mobile normal-flow layout. Browser screenshot and live Cloudflare deployment verification remain pending; source changes alone do not prove the preview has refreshed.
+
+
+## 2027-01-02 — Root-cause correction: profile header selector mismatch
+- Re-inspection of the generated DOM helper confirmed `make("div","id-profile-header")` assigns a CSS class, not an element ID. The prior mobile layout override incorrectly targeted `#id-profile-header`, so its layout declarations never matched the actual wrapper. This was a concrete selector mismatch in the profile CSS, not a device/browser issue.
+- Corrected the profile header selectors to `.id-profile-header` and updated the regression assertion to require the class selector. Kept the existing profile form order and mobile form flow; no unrelated tabs or `main` changes.
+- The account URL supports `?tab=cloud` in the preview script, but live Cloudflare response and screenshot verification remain pending because the preview host is not reachable through the available browser/network checks.
