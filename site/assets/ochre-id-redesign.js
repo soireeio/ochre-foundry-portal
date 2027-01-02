@@ -360,9 +360,9 @@ try{if(savesList&&cloudSec){
  const platformHeading=make("div","id-cloud-section-heading");platformHeading.id="id-cloud-platform-heading";
  const platformTitle=make("h3","","Bağlı Platformlar"),platformCount=make("span","id-cloud-platform-stat","0/2");
  platformTitle.dataset.tr="Bağlı Platformlar";platformTitle.dataset.en="Connected Platforms";
- platformHeading.append(platformTitle,platformCount);
- if(connections){
-  connections.insertBefore(platformHeading,connections.firstChild);
+ platformHeading.append(platformTitle,platformCount);platformHeading.hidden=true;
+  gameSection.insertBefore(platformHeading,connections||null);
+  if(connections){
   const platformNote=connections.querySelector(".form-hint");
   if(platformNote){platformNote.textContent="Bağlantılar sunucu doğrulamasından sonra etkin görünür.";platformNote.dataset.tr="Bağlantılar sunucu doğrulamasından sonra etkin görünür.";platformNote.dataset.en="Connections become active only after server verification.";}
  }
@@ -375,16 +375,16 @@ try{if(savesList&&cloudSec){
  function updateCloudStats(){
   const rows=Array.from(savesList.querySelectorAll(".save-card"));
   const linked=Array.from(connections?.querySelectorAll(".connection-row[data-connected='true']")||[]).length;
-  statStrip.querySelector("#id-cloud-stat-saves strong").textContent=String(rows.length);
-  statStrip.querySelector("#id-cloud-stat-storage strong").textContent="0 MB";
-  statStrip.querySelector("#id-cloud-stat-platforms strong").textContent=linked+"/2";
-  statStrip.querySelector("#id-cloud-stat-sync strong").textContent="—";
+  statStrip.querySelector(".id-cloud-stat-saves strong").textContent=String(rows.length);
+  statStrip.querySelector(".id-cloud-stat-storage strong").textContent="0 MB";
+  statStrip.querySelector(".id-cloud-stat-platforms strong").textContent=linked+"/2";
+  statStrip.querySelector(".id-cloud-stat-sync strong").textContent="—";
   platformCount.textContent=linked+"/2";
  }
  function showCloudSegment(key){
   const showPlatforms=key==="platforms";
   savesList.hidden=showPlatforms;saveHeading.hidden=showPlatforms;
-  gameRow.hidden=showPlatforms;
+  gameRow.hidden=showPlatforms;platformHeading.hidden=!showPlatforms;
   if(connections)connections.hidden=!showPlatforms;
   gameSection.hidden=false;
   savesTab.classList.toggle("is-active",!showPlatforms);platformsTab.classList.toggle("is-active",showPlatforms);
