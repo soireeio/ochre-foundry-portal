@@ -1282,3 +1282,11 @@ Updated: 2026-12-29
 
 
 - Verification result for this pass: the focused account-loader unit suite ran locally with Node.js 22 and passed 5/5 tests; the new helper module passed `node --check`, and the account script passed a JavaScript syntax parse after stripping its static import declarations. Source-level integration checks confirmed the cache-busted helper import, bounded auth/profile calls, independent optional data handling, and retry marker placement. The repository-wide suite, real-account login, browser console/network E2E, screenshot QA, and Cloudflare preview publication were not run or verified.
+
+
+## 2027-01-02 — Passport profilinin sekmelerden bağımsız başlatılması
+- Kullanıcı, başarılı oturum açılışından sonra Profil alanında eski ham Passport kimliğinin ve görünen ad formunun iç içe/biçimsiz kaldığını bildirdi.
+- Kök neden adayı: `ochre-id-redesign.js` tek bir modül içinde Güvenlik, Oyunlar, Bulut ve Arkadaşlar sekmelerinin DOM kurulumunu Profil görünümünün kurulmasından önce çalıştırıyordu. Bu sekmelerden birindeki çalışma zamanı hatası, modülün kalanını durdurup Profil dönüşümünü yarıda bırakabiliyordu. Tarayıcı konsolu/gerçek hesapla henüz doğrulanmadığı için bu, kaynak akışından belirlenen hata dayanıklılığı açığıdır; kesin runtime hatası olarak sunulmaz.
+- Güvenlik, Oyunlar, Bulut ve Arkadaşlar sekmelerinin başlangıç blokları ayrı hata sınırlarına alındı. Bu alanlardan birindeki hata artık sonraki Profil başlatma kodunu durdurmamalı; hata konsola ilgili bölüm adıyla yazılır.
+- Hesap sayfasındaki redesign modülünün önbellek anahtarı `20270102-profile-isolation-1` olarak yenilendi.
+- Değişiklikler yalnızca `friends-preview-20270101` dalında. `main`/üretim dalına commit veya dağıtım yapılmadı. Gerçek tarayıcı, gerçek hesap ve ekran görüntüsü doğrulaması henüz yapılmadı.
