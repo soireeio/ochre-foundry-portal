@@ -97,7 +97,7 @@ test("Friends chat is a full-screen conversation with a disabled composer and no
   const css = await read("../site/assets/ochre-id-friends.css");
   const js = await read("../site/assets/ochre-id.js");
   const start = html.indexOf('<div class="friends-message-sheet"');
-  const end = html.indexOf("</div>", html.indexOf("</section>", start)) + 6;
+  const end = html.indexOf('<div class="passport-section" id="achievements-section">', start);
   const sheet = html.slice(start, end);
   assert.match(sheet, /friends-chat-topbar/);
   assert.match(sheet, /friends-chat-profile/);
