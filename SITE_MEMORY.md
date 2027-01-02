@@ -1202,3 +1202,9 @@ Updated: 2026-12-29
 - The plus control toggles a four-item attachment tray (Fotoğraf, GIF, Dosya, Oyun Daveti); attachment actions remain disabled. The message input and send/media actions remain disabled.
 - Back closes the overlay, restores the previous Friends scroll position and returns keyboard focus to the “Sohbet ekranı önizlemesi” opener. The opener remains in the Friends Messages section.
 - Updated Friends-only cache keys and regression assertions. Automated runtime tests and visual browser screenshot QA remain unverified; no CI or Cloudflare deployment status is claimed.
+
+
+## 2027-01-02 — Friends chat micro-polish
+- Only the Friends full-screen chat preview was adjusted on `friends-preview-20270101`; `main` and other tabs remain unchanged.
+- Restored the send control to fully opaque Ochre gold `#D9A441` while keeping its disabled behavior. Replaced the message field's camcorder/video glyph with a still-camera outline icon. Explicitly centered the messaging-soon note across the composer width.
+- Updated Friends-only asset cache keys and regression assertions. No CI, browser screenshot QA, or Cloudflare deployment status is claimed unless independently verified.
