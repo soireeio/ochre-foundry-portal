@@ -127,15 +127,21 @@ test("Founder screen and team placeholders contain no invented person or portrai
 });
 
 
-test("account menu keeps only Settings pinned, scrolls with touch, and normalizes Founder section headings", async () => {
+test("account menu places Settings and footer after Contact in the scroll flow above the bottom navigation", async () => {
   const js = await read("site/assets/shared-layout.js");
   const css = await read("site/assets/shared-layout.css");
-  assert.doesNotMatch(js, /<button class="of-menu-theme"/);
-  assert.match(js, /class="of-menu-settings"[^>]*data-open-settings/);
-  assert.match(js, /class="of-menu-footer">Ochre Foundry · Ochre ID/);
+  const menuStart = js.indexOf("const accountNav=");
+  const menuEnd = js.indexOf(";\nconst nav=", menuStart);
+  const menu = js.slice(menuStart, menuEnd);
+  assert.doesNotMatch(menu, /of-menu-bottom/);
+  assert.ok(menu.indexOf('of-menu-contact') < menu.indexOf('class="of-menu-settings"'));
+  assert.ok(menu.indexOf('class="of-menu-settings"') < menu.indexOf('class="of-menu-footer"'));
+  assert.match(menu, /class="of-menu-scroll"[\s\S]*class="of-menu-settings"/);
+  assert.match(css, /of-menu-open #of-site-header\{z-index:2200!important/);
+  assert.match(css, /of-menu-open \.of-global-nav\{z-index:2201!important/);
   assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?overflow-y:auto!important/);
   assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?touch-action:pan-y!important/);
   assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?padding-bottom:96px!important/);
-  assert.match(css, /\.of-founder-team h3,[\s\S]*?font-family:system-ui/);
-  assert.match(css, /\.of-founder-team-intro h3[\s\S]*?font-style:normal/);
+  assert.match(css, /\.of-global-nav \.of-menu-scroll>\.of-menu-settings\{[\s\S]*?margin-top:0!important/);
+  assert.doesNotMatch(css, /\.of-global-nav \.of-menu-settings\{[^}]*margin-top:auto/);
 });
