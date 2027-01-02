@@ -2451,7 +2451,7 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
 .of-account-page #cloud-panel .id-cloud-stat-item{display:grid;gap:4px;min-width:0}
 .of-account-page #cloud-panel .id-cloud-stat-item strong{color:#EDEDEF;font-size:16px!important;font-weight:650;line-height:20px}
 .of-account-page #cloud-panel .id-cloud-stat-item span{color:#96969E;font-size:11px!important;line-height:15px}
-@media(max-width:390px){.of-account-page #cloud-panel #platform-accounts-list .connection-row{grid-template-columns:36px minmax(0,1fr) auto!important;gap:8px!important}.of-account-page #cloud-panel .id-cloud-platform-icon{width:36px;height:36px}.of-account-page #cloud-panel .id-cloud-connect-disabled{grid-column:3;justify-self:end}.of-account-page #cloud-panel .id-cloud-stat-strip{gap:5px}.of-account-page #cloud-panel .id-cloud-stat-item strong{font-size:14px!important}.of-account-page #cloud-panel .id-cloud-stat-item span{font-size:10px!important}}
+@media(max-width:390px){.of-account-page #cloud-panel #platform-accounts-list .connection-row{grid-template-columns:36px minmax(0,1fr) auto!important;gap:8px!important}.of-account-page #cloud-panel .id-cloud-platform-icon{width:36px;height:36px}.of-account-page #cloud-panel .id-cloud-connect-disabled{grid-column:3;justify-self:end}.of-account-page #cloud-panel .id-cloud-stat-strip{gap:5px}}
 
 
 /* 2027-01-02 — Cloud segment div controls and exact surface palette. */
