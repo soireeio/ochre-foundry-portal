@@ -1208,3 +1208,12 @@ Updated: 2026-12-29
 - Only the Friends full-screen chat preview was adjusted on `friends-preview-20270101`; `main` and other tabs remain unchanged.
 - Restored the send control to fully opaque Ochre gold `#D9A441` while keeping its disabled behavior. Replaced the message field's camcorder/video glyph with a still-camera outline icon. Explicitly centered the messaging-soon note across the composer width.
 - Updated Friends-only asset cache keys and regression assertions. No CI, browser screenshot QA, or Cloudflare deployment status is claimed unless independently verified.
+
+
+## 2027-01-02 — Ochre Cloud tab rebuild
+- User scoped this pass to the Cloud tab only and prohibited main/production changes. Work continued on `friends-preview-20270101`.
+- Replaced the Cloud panel's oversized legacy section headings and storage counter ring with a compact “Bulut” 24px header, “0 kayıt” count pill and single-line Ochre ID subtitle.
+- Rebuilt the storage summary as a 44px amber cloud icon, “Depolama” 15px label, “Henüz kayıt yok” 13px state, right-aligned 0 MB, empty grey storage track, last-sync placeholder and muted “Eşitleme kapalı” status.
+- Added 34px “Kayıtlar” / “Platformlar” segment pills. Kayıtlar is active by default; Platformlar reveals the existing real connected-platform list. Existing save and platform data sources/actions are retained; no fake records are introduced.
+- Updated only Cloud panel dynamic markup/behavior, Cloud-scoped CSS, Cloud stylesheet/script cache keys, Cloud regression tests and this memory file. No other tab or main branch was intentionally modified.
+- Automated browser screenshot and Cloudflare deployment checks remain unverified.
