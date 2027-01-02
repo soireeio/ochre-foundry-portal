@@ -2476,3 +2476,97 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
 .of-account-page #cloud-panel #id-storage-sync{
   color:#96969E!important;font-size:13px!important;
 }
+
+
+/* 2027-01-02 — Cloud platform list and horizontal statistics. */
+.of-account-page #cloud-panel #id-cloud-game-section{
+  display:block!important;width:100%!important;margin:20px 0 0!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.of-account-page #cloud-panel #id-cloud-game-section[hidden],
+.of-account-page #cloud-panel #id-cloud-game-row[hidden],
+.of-account-page #cloud-panel #connections-section[hidden]{display:none!important}
+.of-account-page #cloud-panel #id-cloud-game-section>#id-cloud-section-heading{
+  margin:0 0 12px!important;
+}
+.of-account-page #cloud-panel #id-cloud-platform-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;margin:20px 0 8px!important;padding:0!important;
+}
+.of-account-page #cloud-panel #id-cloud-platform-heading h3{
+  margin:0!important;color:#EDEDEF!important;font-size:16px!important;font-weight:600!important;
+}
+.of-account-page #cloud-panel #id-cloud-platform-stat{
+  color:#96969E!important;font-size:13px!important;
+}
+.of-account-page #cloud-panel #connections-section{
+  display:block!important;width:100%!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.of-account-page #cloud-panel #connections-section>.section-heading{display:none!important}
+.of-account-page #cloud-panel #platform-accounts-list{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;
+  width:100%!important;margin:0!important;padding:0!important;
+}
+.of-account-page #cloud-panel #platform-accounts-list .connection-row{
+  display:grid!important;grid-template-columns:40px minmax(0,1fr) auto auto!important;
+  align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;
+  margin:0!important;padding:12px 0!important;border:0!important;
+  border-bottom:1px solid rgba(150,150,158,.16)!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;text-align:left!important;
+}
+.of-account-page #cloud-panel .id-cloud-platform-icon{
+  display:grid!important;place-items:center!important;width:40px!important;height:40px!important;
+  border:1px solid rgba(150,150,158,.2)!important;border-radius:50%!important;
+  background:#18181C!important;color:#D9A441!important;
+}
+.of-account-page #cloud-panel .id-cloud-platform-icon svg{width:20px!important;height:20px!important}
+.of-account-page #cloud-panel .connection-copy{
+  display:grid!important;gap:3px!important;min-width:0!important;text-align:left!important;
+}
+.of-account-page #cloud-panel .connection-copy strong{
+  color:#EDEDEF!important;font-size:14px!important;font-weight:600!important;
+}
+.of-account-page #cloud-panel .connection-copy small{
+  color:#96969E!important;font-size:12px!important;
+}
+.of-account-page #cloud-panel .connection-state{
+  padding:5px 9px!important;border:1px solid rgba(150,150,158,.2)!important;
+  border-radius:999px!important;background:#18181C!important;color:#96969E!important;
+  font-size:11px!important;line-height:16px!important;white-space:nowrap!important;
+}
+.of-account-page #cloud-panel .id-cloud-connect-disabled{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:27px!important;padding:0 10px!important;border:1px solid rgba(150,150,158,.16)!important;
+  border-radius:999px!important;background:#18181C!important;color:#686870!important;
+  font-size:11px!important;font-weight:550!important;white-space:nowrap!important;opacity:.65!important;
+}
+.of-account-page #cloud-panel #connections-section .form-hint{
+  margin:10px 0 0!important;color:#96969E!important;font-size:12px!important;line-height:18px!important;
+}
+.of-account-page #cloud-panel #id-cloud-stat-strip{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:start!important;gap:8px!important;width:100%!important;
+  margin:18px 0 0!important;padding:14px 0 0!important;
+  border-top:1px solid rgba(150,150,158,.2)!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.of-account-page #cloud-panel .id-cloud-stat-item{
+  display:grid!important;grid-template-rows:auto auto!important;align-content:start!important;
+  gap:4px!important;min-width:0!important;margin:0!important;padding:0!important;
+  border:0!important;background:transparent!important;text-align:left!important;
+}
+.of-account-page #cloud-panel .id-cloud-stat-item strong{
+  color:#EDEDEF!important;font-size:15px!important;font-weight:650!important;line-height:19px!important;
+}
+.of-account-page #cloud-panel .id-cloud-stat-item span{
+  color:#96969E!important;font-size:11px!important;line-height:14px!important;
+}
+@media(max-width:420px){
+ .of-account-page #cloud-panel #platform-accounts-list .connection-row{
+  grid-template-columns:40px minmax(0,1fr) auto auto!important;gap:7px!important;
+ }
+ .of-account-page #cloud-panel .connection-state,
+ .of-account-page #cloud-panel .id-cloud-connect-disabled{padding-left:7px!important;padding-right:7px!important}
+}
