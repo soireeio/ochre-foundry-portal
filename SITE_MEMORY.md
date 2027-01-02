@@ -1322,3 +1322,5 @@ Updated: 2026-12-29
 - The platform heading is now mounted in the Cloud game section regardless of whether the optional connections node exists, and its visibility is switched with the Platformlar segment. The connections note remains conditional on the actual connections section.
 - Bumped the Cloud JS and CSS file query strings in `site/account/index.html` to `20270102-cloud-audit-4` to invalidate the previous audit-3 asset URLs.
 - Changes are restricted to Cloud-related selectors/logic, the Cloud regression tests, the account page's Cloud asset cache keys, and this memory record. No main-branch change. A real Cloudflare deployment ID/preview URL and browser screenshot still require independent confirmation; do not infer them from the Git commit hash.
+
+- Follow-up verification corrected the regression test's negative assertions so they now explicitly reject the obsolete ID selectors (rather than accidentally rejecting the corrected class selectors). No deployment status was returned by GitHub for the final preview-branch commit; do not claim the Cloudflare build is complete until its deployment is independently visible.
