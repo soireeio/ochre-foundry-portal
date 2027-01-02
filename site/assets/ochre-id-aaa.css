@@ -2426,7 +2426,7 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
 }
 
 /* Cloud tab final isolation: reset global button and panel rules. */
-.of-account-page #cloud-panel{padding:0 20px 28px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.of-account-page #cloud-panel{padding:0 20px 28px!important;border:0!important;border-radius:0!important;background:#101014!important;box-shadow:none!important}
 .of-account-page #cloud-panel #cloud-section,.of-account-page #cloud-panel #connections-section{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .of-account-page #cloud-panel #id-cloud-segments{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:max-content!important;max-width:100%!important;margin:0 0 22px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .of-account-page #cloud-panel #id-cloud-segments>button[data-cloud-segment]{all:unset!important;box-sizing:border-box!important;display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0 15px!important;border:0!important;border-radius:999px!important;background:#20232A!important;color:#96969E!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px!important;font-weight:550!important;line-height:1!important;letter-spacing:0!important;text-align:center!important;text-transform:none!important;white-space:nowrap!important;box-shadow:none!important;cursor:pointer!important}
@@ -2452,3 +2452,27 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
 .of-account-page #cloud-panel .id-cloud-stat-item strong{color:#EDEDEF;font-size:16px!important;font-weight:650;line-height:20px}
 .of-account-page #cloud-panel .id-cloud-stat-item span{color:#96969E;font-size:11px!important;line-height:15px}
 @media(max-width:390px){.of-account-page #cloud-panel #platform-accounts-list .connection-row{grid-template-columns:36px minmax(0,1fr) auto!important;gap:8px!important}.of-account-page #cloud-panel .id-cloud-platform-icon{width:36px;height:36px}.of-account-page #cloud-panel .id-cloud-connect-disabled{grid-column:3;justify-self:end}.of-account-page #cloud-panel #id-cloud-stat-strip{gap:5px}.of-account-page #cloud-panel .id-cloud-stat-item strong{font-size:14px!important}.of-account-page #cloud-panel .id-cloud-stat-item span{font-size:10px!important}}
+
+
+/* 2027-01-02 — Cloud segment div controls and exact surface palette. */
+.of-account-page #cloud-panel #id-cloud-segments{
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:flex-start!important;gap:8px!important;width:max-content!important;
+  max-width:100%!important;margin:0 0 22px!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+.of-account-page #cloud-panel #id-cloud-segments>[data-cloud-segment]{
+  flex:0 0 auto!important;min-width:0!important;margin:0!important;
+  border:0!important;box-shadow:none!important;text-transform:none!important;
+}
+.of-account-page #cloud-panel #id-cloud-subtitle{
+  margin:0!important;color:#96969E!important;font-size:13px!important;line-height:18px!important;
+}
+.of-account-page #cloud-panel #id-storage-meta{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:100%!important;color:#96969E!important;font-size:13px!important;
+}
+.of-account-page #cloud-panel #id-storage-latest,
+.of-account-page #cloud-panel #id-storage-sync{
+  color:#96969E!important;font-size:13px!important;
+}
