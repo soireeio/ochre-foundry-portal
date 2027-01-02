@@ -510,7 +510,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 
 
 /* 2027-01-02 — Profile mobile flow: keep the editor below the identity header. */
-.of-account-page #profile-panel #id-profile-header{
+.of-account-page #profile-panel .id-profile-header{
   position:relative;display:flex;flex-direction:column;align-items:stretch;
   width:100%;min-width:0;overflow:visible;
 }
@@ -544,7 +544,7 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
   min-height:0;margin:0;color:#D9A441;font-size:12px;line-height:1.4;
 }
 @media(max-width:760px){
-  .of-account-page #profile-panel #id-profile-header{width:100%;max-width:100%}
+  .of-account-page #profile-panel .id-profile-header{width:100%;max-width:100%}
   .of-account-page #profile-panel .id-profile-hero{height:174px;min-height:174px}
   .of-account-page #profile-panel #profile-form{margin:16px 0 22px;padding-top:14px}
   .of-account-page #profile-panel #profile-form .profile-edit{grid-template-columns:minmax(0,1fr) auto;gap:8px}
