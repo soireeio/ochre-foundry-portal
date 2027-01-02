@@ -106,7 +106,15 @@ test("Friends chat is a full-screen conversation view with no floating sheet or 
   assert.match(sheet, /Bu, aranızdaki sohbetin başlangıcı\./);
   assert.match(sheet, />Bugün</);
   for (const suggestion of ["Selam!", "Oyuna girelim mi?", "Profiline baktım"]) assert.ok(sheet.includes(suggestion));
-  assert.doesNotMatch(sheet, /friends-sheet-compose|Mesaj yaz|İlk mesajı gönder/);
+  assert.match(sheet, /durum paylaşılmıyor/);
+  assert.match(sheet, /friends-chat-composer/);
+  assert.match(sheet, /Mesaj yaz\.\.\./);
+  assert.match(sheet, /Mesajlaşma yakında aktif olacak\./);
+  assert.match(sheet, /data-toggle-chat-attachments/);
+  for (const label of ["Fotoğraf", "GIF", "Dosya", "Oyun Daveti"]) assert.ok(sheet.includes(label));
+  assert.match(sheet, /friends-chat-attachments/);
+  assert.match(sheet, /disabled[^>]*aria-label="Mesaj yaz"/);
+  assert.match(sheet, /data-open-message-sheet/);
   assert.match(css, /\.friends-message-sheet\{[^}]*position:fixed[^}]*inset:0[^}]*background:#101014/s);
   assert.match(css, /\\.friends-message-sheet\\{[^}]*z-index:2147483000/s);
   assert.match(css, /friends-chat-topbar/);
@@ -114,4 +122,21 @@ test("Friends chat is a full-screen conversation view with no floating sheet or 
   assert.match(css, /friends-chat-suggestions/);
   assert.match(css, /body\.friends-sheet-open[^{]*\{[^}]*overflow:hidden/s);
   assert.match(js, /friends-sheet-open/);
+});
+
+
+test("Friends chat composer stays fixed, disabled, and toggles its four-item attachment tray", async () => {
+  const html = await read("../site/account/index.html");
+  const css = await read("../site/assets/ochre-id-friends.css");
+  const js = await read("../site/assets/ochre-id.js");
+  assert.match(html, /placeholder="Mesaj yaz\.\.\."/);
+  assert.match(html, /Mesajlaşma yakında aktif olacak\./);
+  for (const label of ["Fotoğraf", "GIF", "Dosya", "Oyun Daveti"]) assert.ok(html.includes(label));
+  assert.match(css, /friends-chat-composer/);
+  assert.match(css, /friends-chat-attachments/);
+  assert.match(css, /padding:40px 16px 14px/);
+  assert.match(js, /data-toggle-chat-attachments/);
+  assert.match(js, /aria-expanded/);
+  assert.match(js, /friendsChatOpener/);
+  assert.match(js, /focus\(\{ preventScroll: true \}\)/);
 });
