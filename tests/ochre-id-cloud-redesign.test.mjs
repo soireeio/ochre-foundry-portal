@@ -104,3 +104,29 @@ test("Cloud platform rows retain the requested icon, labels and disabled control
   assert.match(css, /#platform-accounts-list \.connection-row\{[\s\S]*?grid-template-columns:40px minmax\(0,1fr\) auto auto/);
   assert.match(css, /\.id-cloud-platform-icon\{[\s\S]*?width:40px!important;height:40px!important/);
 });
+
+
+test("Cloud platform heading is explicitly rendered in the redesign script", () => {
+  assert.match(js, /make\("h3","","Bağlı Platformlar"\)/);
+});
+
+test("Cloud statistics strip is an explicit four-column grid", () => {
+  assert.match(css, /#cloud-panel #id-cloud-stat-strip\{[\s\S]*?display:grid!important;grid-template-columns:repeat\(4,1fr\)!important/);
+});
+
+test("Cloud segments use an eight-pixel computed CSS gap", () => {
+  assert.match(css, /#cloud-panel #id-cloud-segments\{[\s\S]*?gap:8px!important/);
+});
+
+test("Cloud subtitle uses exact muted typography", () => {
+  assert.match(css, /#cloud-panel #id-cloud-subtitle\{[\s\S]*?color:#96969E!important;font-size:13px!important/);
+});
+
+test("Cloud sync metadata is aligned to opposite ends", () => {
+  assert.match(css, /#cloud-panel #id-storage-meta\{[\s\S]*?justify-content:space-between!important/);
+});
+
+test("Account status toast is a compact non-blocking pill and expires after three seconds", () => {
+  assert.match(css, /\.id-status-toast\{[\s\S]*?width:max-content[\s\S]*?max-width:calc\(100% - 32px\)[\s\S]*?border-radius:999px[\s\S]*?pointer-events:none/);
+  assert.match(js, /setTimeout\(\(\)=>dash\.classList\.remove\("is-visible"\),3000\)/);
+});
