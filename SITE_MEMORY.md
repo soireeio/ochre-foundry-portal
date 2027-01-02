@@ -1217,3 +1217,12 @@ Updated: 2026-12-29
 - Added 34px “Kayıtlar” / “Platformlar” segment pills. Kayıtlar is active by default; Platformlar reveals the existing real connected-platform list. Existing save and platform data sources/actions are retained; no fake records are introduced.
 - Updated only Cloud panel dynamic markup/behavior, Cloud-scoped CSS, Cloud stylesheet/script cache keys, Cloud regression tests and this memory file. No other tab or main branch was intentionally modified.
 - Automated browser screenshot and Cloudflare deployment checks remain unverified.
+
+
+## 2027-01-02 — Ochre Cloud tab second-pass refinement
+- Continued only on `friends-preview-20270101`; `main`, production and other account tabs were not changed.
+- Refined Cloud segments to two separated 34px round pills with an 8px gap. Kayıtlar is solid Ochre gold with dark text; Platformlar uses the dark surface and muted text. Removed the segment container divider/rectangular treatment.
+- Right-aligned the 0 MB value; set storage empty-state copy and both sync labels to muted 13px, with last sync left and sync-off status right. Removed the Cloud panel's enclosing border, radius and shadow so its background matches the page.
+- Replaced the previous generic green-styled empty-save message with one custom dashed rounded empty state: cloud icon, “Henüz bulut kaydı yok.” and the muted 12px supporting line. The save count is real and updates from returned save rows; no sample save records are created.
+- Added “Kayıt Alanları” with a live count and “Oyun Kayıtları” with a 44px mountain-silhouette cover, Kokvara Oath, “Bulut kaydı yakında”, lock icon and muted “Yakında” pill. This is explicitly an upcoming integration row, not a stored save.
+- Updated Cloud-only source styles, runtime markup, asset cache keys, regression contracts and this memory entry. Source assertions are included; automated Node execution, browser screenshot QA and Cloudflare preview deployment remain unverified.
