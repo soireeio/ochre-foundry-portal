@@ -1290,3 +1290,12 @@ Updated: 2026-12-29
 - Güvenlik, Oyunlar, Bulut ve Arkadaşlar sekmelerinin başlangıç blokları ayrı hata sınırlarına alındı. Bu alanlardan birindeki hata artık sonraki Profil başlatma kodunu durdurmamalı; hata konsola ilgili bölüm adıyla yazılır.
 - Hesap sayfasındaki redesign modülünün önbellek anahtarı `20270102-profile-isolation-1` olarak yenilendi.
 - Değişiklikler yalnızca `friends-preview-20270101` dalında. `main`/üretim dalına commit veya dağıtım yapılmadı. Gerçek tarayıcı, gerçek hesap ve ekran görüntüsü doğrulaması henüz yapılmadı.
+
+
+## 2027-01-02 — Ochre Cloud segment and surface correction
+- User explicitly limited this pass to the Cloud tab, prohibited main commits, and requested a preview only.
+- Root cause of the recurring grey rectangular segment appearance: the Cloud controls were still created as native button elements and therefore remained exposed to global account button styling despite the earlier CSS overrides.
+- Replaced only the two Cloud segment controls with div elements using role="button", keyboard focus (tabindex="0"), Enter/Space activation, and pressed-state semantics. Their visual properties are assigned inline and reapplied on every segment switch: border-radius:999px, height:34px, padding:0 16px, font-size:13px, display:inline-flex, align-items:center; active Kayıtlar uses background #D9A441 / text #101014, inactive Platformlar uses background #20232A / text #96969E.
+- Set the Cloud panel itself to the same #101014 page background, removed its enclosing card treatment, and retained 20px horizontal padding. Set the Cloud subtitle and both sync metadata labels to #96969E at 13px; sync metadata remains a single left/right flex row.
+- Updated only Cloud-related JavaScript/CSS cache keys, the Cloud regression test contract, and this memory entry. No auth, Profile, Security, Games, Friends, homepage, or production source behavior was intentionally changed.
+- Browser-computed style inspection and live Cloudflare preview publication still require independent verification; no CI workflow was started.
