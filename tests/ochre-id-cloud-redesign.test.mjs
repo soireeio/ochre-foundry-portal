@@ -154,3 +154,11 @@ test("Cloud platform heading is always mounted and follows the selected segment"
   assert.match(js, /gameSection\.insertBefore\(platformHeading,connections\|\|null\)/);
   assert.match(js, /platformHeading\.hidden=!showPlatforms/);
 });
+
+
+test("Cloud statistic typography remains 15px and 11px at mobile widths", () => {
+  assert.match(css, /\.id-cloud-stat-item strong\{[\s\S]*?font-size:15px!important/);
+  assert.match(css, /\.id-cloud-stat-item span\{[\s\S]*?font-size:11px!important/);
+  assert.doesNotMatch(css, /\.id-cloud-stat-item strong\{font-size:14px!important/);
+  assert.doesNotMatch(css, /\.id-cloud-stat-item span\{font-size:10px!important/);
+});
