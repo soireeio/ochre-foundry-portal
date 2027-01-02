@@ -507,3 +507,50 @@ body.of-account-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-e
 @media(prefers-reduced-motion:reduce){
   .of-account-page .id-tab-panel,.of-account-page .id-tab-button,.of-account-page .id-mobile-tab{animation:none!important;transition:none!important}
 }
+
+
+/* 2027-01-02 — Profile mobile flow: keep the editor below the identity header. */
+.of-account-page #profile-panel #id-profile-header{
+  position:relative;display:flex;flex-direction:column;align-items:stretch;
+  width:100%;min-width:0;overflow:visible;
+}
+.of-account-page #profile-panel #profile-form{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+  gap:10px;width:100%;min-width:0;margin:18px 0 24px;padding:16px 0 0;
+  border:0;border-top:1px solid rgba(255,255,255,.1);background:transparent;
+}
+.of-account-page #profile-panel #profile-form>label{
+  display:block;margin:0;color:#aaa9b0;font:550 13px/18px system-ui,sans-serif;
+  letter-spacing:0;text-transform:none;
+}
+.of-account-page #profile-panel #profile-form .profile-edit{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;
+  gap:10px;width:100%;min-width:0;margin:0;
+}
+.of-account-page #profile-panel #profile-form .profile-edit input{
+  width:100%;min-width:0;height:48px;min-height:48px;margin:0;padding:0 13px;
+  border:1px solid rgba(255,255,255,.17);border-radius:9px;background:#18181c;
+  color:#ededf0;font:500 14px/1.2 system-ui,sans-serif;
+}
+.of-account-page #profile-panel #profile-form .profile-edit .button{
+  position:static;display:inline-flex;align-items:center;justify-content:center;
+  min-width:94px;min-height:48px;margin:0;padding:0 17px;border:0;border-radius:9px;
+  background:#D9A441;color:#17130A;font:700 12px/1 system-ui,sans-serif;
+}
+.of-account-page #profile-panel #profile-form .form-hint{
+  margin:0;color:#929198;font:400 13px/1.55 system-ui,sans-serif;
+}
+.of-account-page #profile-panel #profile-form #profile-status{
+  min-height:0;margin:0;color:#D9A441;font-size:12px;line-height:1.4;
+}
+@media(max-width:760px){
+  .of-account-page #profile-panel #id-profile-header{width:100%;max-width:100%}
+  .of-account-page #profile-panel .id-profile-hero{height:174px;min-height:174px}
+  .of-account-page #profile-panel #profile-form{margin:16px 0 22px;padding-top:14px}
+  .of-account-page #profile-panel #profile-form .profile-edit{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .of-account-page #profile-panel #profile-form .profile-edit .button{min-width:86px;padding-inline:13px}
+}
+@media(max-width:360px){
+  .of-account-page #profile-panel #profile-form .profile-edit{grid-template-columns:minmax(0,1fr)}
+  .of-account-page #profile-panel #profile-form .profile-edit .button{justify-self:start;min-width:112px}
+}
