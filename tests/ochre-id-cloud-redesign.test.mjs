@@ -66,8 +66,8 @@ test("Cloud save empty state and platform section remain intact", () => {
 });
 
 test("Only Cloud asset cache keys are refreshed", () => {
-  assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-segment-div-1/);
-  assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-tab-5/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-platforms-2/);
+  assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-platforms-2/);
 });
 
 
