@@ -1,5 +1,5 @@
 import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUsername, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs?v=20261230-8";
-import { createSingleFlightLoader, settleAccountQueries, withTimeout } from "./ochre-id-account-load.mjs?v=20270102-account-stability-1";
+import { createSingleFlightLoader, settleAccountQueries, withTimeout } from "./ochre-id-account-load.mjs?v=20270102-account-stability-2";
 import { loadFriendsData } from "./ochre-id-friends-data.mjs?v=20270101-friends-loading-1";
 import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-friends-tools-1";
 
