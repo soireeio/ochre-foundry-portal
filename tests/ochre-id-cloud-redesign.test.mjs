@@ -66,20 +66,20 @@ test("Cloud save empty state and platform section remain intact", () => {
 });
 
 test("Only Cloud asset cache keys are refreshed", () => {
-  assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-platforms-2/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-platforms-3/);
   assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-platforms-2/);
 });
 
 
 test("Cloud segments keep save and platform rows visible and only scroll to the selected section", () => {
-  assert.match(js, /if\(connections\)\{connections\.hidden=true;gameSection\.append\(connections\);\}/);
+  assert.match(js, /if\(connections\)gameSection\.append\(connections\);/);
   assert.doesNotMatch(js, /platformHeading\.hidden\s*=/);
   assert.doesNotMatch(js, /connections\.hidden\s*=/);
   assert.doesNotMatch(js, /savesList\.hidden\s*=/);
   assert.doesNotMatch(js, /saveHeading\.hidden\s*=/);
   assert.doesNotMatch(js, /gameRow\.hidden\s*=/);
   assert.match(js, /if\(showPlatforms&&connections\)connections\.scrollIntoView\([\s\S]*?block:"start"/);
-  assert.match(js, /else cloudSec\.scrollIntoView\([\s\S]*?block:"start"/);
+  assert.match(js, /else savesList\.scrollIntoView\([\s\S]*?block:"start"/);
   assert.match(js, /Bağlı Platformlar/);
   assert.match(authJs, /label: "Steam", platform: "PC"/);
   assert.match(authJs, /label: "Google Play", platform: "Android"/);
@@ -153,9 +153,11 @@ test("Cloud statistics update queries use the generated item classes", () => {
   assert.match(js, /\.id-cloud-stat-sync strong/);
 });
 
-test("Cloud platform heading is always mounted and follows the selected segment", () => {
+test("Cloud platform heading and connections stay visible in every segment", () => {
   assert.match(js, /gameSection\.insertBefore\(platformHeading,connections\|\|null\)/);
-  assert.match(js, /platformHeading\.hidden=!showPlatforms/);
+  assert.doesNotMatch(js, /platformHeading\.hidden\s*=/);
+  assert.doesNotMatch(js, /connections\.hidden\s*=/);
+  assert.match(js, /if\(showPlatforms&&connections\)connections\.scrollIntoView/);
 });
 
 
