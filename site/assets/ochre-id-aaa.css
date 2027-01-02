@@ -2289,3 +2289,64 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
 @media(prefers-reduced-motion:reduce){
  .of-account-page #security-panel .id-security-command *,.of-account-page #security-panel .id-security-command *::before,.of-account-page #security-panel .id-security-command *::after{animation:none!important;transition:none!important}
 }
+
+
+/* 2027-01-02 — Ochre Cloud compact mobile-first presentation. */
+.of-account-page #cloud-panel{
+  --cloud-bg:#101014;--cloud-surface:#18181C;--cloud-accent:#D9A441;
+  --cloud-text:#EDEDEF;--cloud-muted:#96969E;
+  width:100%;min-width:0;padding:0 20px 96px!important;
+  background:var(--cloud-bg);color:var(--cloud-text);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+.of-account-page #cloud-panel *{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;box-sizing:border-box}
+.of-account-page #cloud-panel>.id-panel-heading{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  width:100%;margin:0 0 20px!important;padding:18px 0 0!important;
+}
+.of-account-page #cloud-panel>.id-panel-heading h2{
+  margin:0;color:var(--cloud-text);font-size:24px!important;font-weight:600!important;line-height:30px!important;letter-spacing:-.03em;
+}
+.of-account-page #cloud-panel #id-cloud-heading-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.of-account-page #cloud-panel #id-cloud-subtitle{margin:0;color:var(--cloud-muted);font-size:13px!important;line-height:18px!important;white-space:nowrap}
+.of-account-page #cloud-panel #id-cloud-count{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:28px;padding:0 11px;
+  border:1px solid rgba(217,164,65,.3);border-radius:999px;background:var(--cloud-surface);
+  color:var(--cloud-text);font-size:11px!important;font-weight:600;white-space:nowrap;
+}
+.of-account-page #cloud-panel #cloud-section,
+.of-account-page #cloud-panel #connections-section{width:100%;min-width:0;margin:0;padding:0;border:0;background:transparent}
+.of-account-page #cloud-panel .id-storage-overview{display:flex;flex-direction:column;gap:12px;width:100%;margin:0 0 20px;padding:0;border:0;background:transparent}
+.of-account-page #cloud-panel .id-storage-summary{display:flex;align-items:center;gap:11px;width:100%;min-width:0}
+.of-account-page #cloud-panel .id-storage-icon{
+  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid rgba(217,164,65,.38);
+  border-radius:50%;background:rgba(217,164,65,.1);color:var(--cloud-accent);
+}
+.of-account-page #cloud-panel .id-storage-icon svg{width:22px;height:22px}
+.of-account-page #cloud-panel #id-storage-copy{display:flex;flex:1 1 auto;flex-direction:column;gap:3px;min-width:0}
+.of-account-page #cloud-panel #id-storage-copy strong{color:var(--cloud-text);font-size:15px!important;font-weight:600;line-height:19px}
+.of-account-page #cloud-panel #id-storage-copy p{margin:0;color:var(--cloud-muted);font-size:13px!important;line-height:17px}
+.of-account-page #cloud-panel .id-storage-used{flex:0 0 auto;color:var(--cloud-text);font-size:13px!important;font-weight:550}
+.of-account-page #cloud-panel .id-storage-track{height:6px;width:100%;overflow:hidden;border-radius:999px;background:#34343A}
+.of-account-page #cloud-panel .id-storage-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--cloud-muted);font-size:11px!important;line-height:16px}
+.of-account-page #cloud-panel .id-storage-sync{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.of-account-page #cloud-panel .id-storage-sync:before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#66666E}
+.of-account-page #cloud-panel #id-cloud-segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid rgba(150,150,158,.16)}
+.of-account-page #cloud-panel #id-cloud-segments button{
+  display:inline-flex;align-items:center;justify-content:center;height:34px;min-height:34px;padding:0 12px;
+  border:1px solid rgba(150,150,158,.22);border-radius:999px;background:transparent;color:var(--cloud-muted);
+  font-size:13px!important;font-weight:550;line-height:1;white-space:nowrap;
+}
+.of-account-page #cloud-panel #id-cloud-segments button.is-active{border-color:rgba(217,164,65,.55);background:rgba(217,164,65,.12);color:var(--cloud-accent)}
+.of-account-page #cloud-panel .save-list,
+.of-account-page #cloud-panel .connection-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:100%;min-width:0}
+.of-account-page #cloud-panel .save-list[hidden],
+.of-account-page #cloud-panel #connections-section[hidden]{display:none!important}
+.of-account-page #cloud-panel .save-list>.loading-copy,
+.of-account-page #cloud-panel .connection-list>.loading-copy{margin:0;padding:12px 0;color:var(--cloud-muted);font-size:13px!important}
+.of-account-page #cloud-panel .save-card,
+.of-account-page #cloud-panel .connection-list>*{width:100%;margin:0;padding:13px 0;border:0;border-bottom:1px solid rgba(150,150,158,.15);border-radius:0;background:transparent;box-shadow:none}
+.of-account-page #cloud-panel .save-card h4{margin:0;color:var(--cloud-text);font-size:14px!important}
+.of-account-page #cloud-panel .save-card p{margin:4px 0 0;color:var(--cloud-muted);font-size:13px!important;line-height:18px;overflow-wrap:anywhere}
+.of-account-page #cloud-panel button:focus-visible{outline:2px solid var(--cloud-accent);outline-offset:3px}
+@media(max-width:360px){.of-account-page #cloud-panel #id-cloud-subtitle{white-space:normal}.of-account-page #cloud-panel .id-storage-meta{font-size:10px!important;gap:7px}}
