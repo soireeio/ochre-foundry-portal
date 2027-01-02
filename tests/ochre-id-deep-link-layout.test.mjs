@@ -20,9 +20,10 @@ test("profile editor is placed after the identity header and before the showcase
   assert.match(js, /profile\.append\(profileHeader,profileForm,showcase\)/);
 });
 
-test("profile mobile layout keeps form and identity content in normal document flow", async () => {
+test("profile mobile layout targets the generated header class and normal document flow", async () => {
   const css = await read("site/assets/ochre-id-redesign.css");
-  assert.match(css, /#profile-panel #id-profile-header\s*\{[^}]*position:relative/);
+  assert.match(css, /#profile-panel \.id-profile-header\s*\{[^}]*position:relative/);
+  assert.doesNotMatch(css, /#profile-panel #id-profile-header/);
   assert.match(css, /#profile-panel #profile-form\s*\{[^}]*position:relative/);
   assert.match(css, /@media\(max-width:760px\)[\s\S]*?#profile-panel #profile-form/);
 });
