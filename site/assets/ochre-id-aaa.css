@@ -2546,7 +2546,7 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
   margin:10px 0 0!important;color:#96969E!important;font-size:12px!important;line-height:18px!important;
 }
 .of-account-page #cloud-panel #id-cloud-stat-strip{
-  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  display:grid!important;grid-template-columns:repeat(4,1fr)!important;
   align-items:start!important;gap:8px!important;width:100%!important;
   margin:18px 0 0!important;padding:14px 0 0!important;
   border-top:1px solid rgba(150,150,158,.2)!important;
@@ -2569,4 +2569,12 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
  }
  .of-account-page #cloud-panel .connection-state,
  .of-account-page #cloud-panel .id-cloud-connect-disabled{padding-left:7px!important;padding-right:7px!important}
+}
+
+/* 2027-01-02 — Compact, non-blocking account confirmation toast. */
+.of-account-page .id-status-toast{
+  width:max-content!important;max-width:calc(100% - 32px)!important;min-width:0!important;
+  padding:9px 14px!important;border-radius:999px!important;
+  pointer-events:none!important;text-align:center!important;white-space:normal!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.32)!important;
 }
