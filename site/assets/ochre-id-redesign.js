@@ -50,7 +50,7 @@ shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);el
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
 const identity=$("#identity-section"),stats=$(".player-stats",passport),profileForm=$("#profile-form"),sec=$("#security-section"),gameSec=$("#games-section"),friendSec=$("#friends-section"),cloudSec=$("#cloud-section"),connections=$("#connections-section"),purchases=$("#purchases-section"),achievements=$("#achievements-section"),history=$("#history-section"),exportTools=$(".account-data-tools",passport),dash=$("#dashboard-status",passport),signOut=$("#sign-out",passport),passportTitle=$("#passport-title",passport),realLevelSource=$("#stat-level",stats||passport);
 if(identity)profile.append(identity);if(stats){stats.hidden=true;stats.classList.add("id-profile-data-source");}
-if(sec){
+try{if(sec){
  security.append(sec);
  const mfaPanel=$(".mfa-security-panel",sec);
  if(mfaPanel)mfaPanel.id="mfa-security-panel",mfaPanel.tabIndex=-1;
@@ -180,7 +180,7 @@ if(sec){
  document.addEventListener("ochre-security-telemetry",event=>{securityTelemetry=event.detail||null;renderSecurityDashboard();});
  document.addEventListener("ochre-language-change",renderSecurityDashboard);
  renderSecurityDashboard();
-}
+}}catch(error){console.error("Ochre ID security section initialization failed",error);}
 
 if(exportTools)security.append(exportTools);
 if(gameSec)games.append(gameSec);if(purchases)games.append(purchases);if(achievements)games.append(achievements);if(history)games.append(history);
@@ -218,7 +218,7 @@ $("#id-game-modal-action",gameModal).addEventListener("click",()=>{
  target?.classList.add("is-highlighted");
  window.setTimeout(()=>target?.classList.remove("is-highlighted"),1400);
 });
-if(gameSec&&gameList){
+try{if(gameSec&&gameList){
  const search=make("label","id-game-search");
  const searchTitle=make("span","","OYUN ARA");
  searchTitle.dataset.tr="OYUN ARA";searchTitle.dataset.en="SEARCH GAMES";
@@ -288,8 +288,8 @@ if(gameSec&&gameList){
  new MutationObserver(applyGameFilter).observe(gameList,{childList:true,subtree:true});
  if(activityList)new MutationObserver(syncRecentShelf).observe(activityList,{childList:true,subtree:true});
  applyGameFilter();syncRecentShelf();
-}
-if(savesList&&cloudSec){
+}}catch(error){console.error("Ochre ID games section initialization failed",error);}
+try{if(savesList&&cloudSec){
  const oldCloudHead=cloudSec.querySelector(".section-heading");oldCloudHead?.remove();
  const oldPlatformHead=connections?.querySelector(".section-heading");oldPlatformHead?.remove();
  const overview=make("section","id-storage-overview");
@@ -388,8 +388,8 @@ if(savesList&&cloudSec){
  new MutationObserver(()=>{syncStorageOverview();updateCloudStats();}).observe(savesList,{childList:true,subtree:true});
  if(connections)new MutationObserver(updateCloudStats).observe(connections,{childList:true,subtree:true});
  syncStorageOverview();updateCloudStats();
-}
-if(friendList&&friendSec){
+}}catch(error){console.error("Ochre ID cloud section initialization failed",error);}
+try{if(friendList&&friendSec){
  const heading=friends.querySelector(".id-panel-heading");
  const title=heading?.querySelector("h2");
  if(heading&&title){
@@ -413,7 +413,7 @@ if(friendList&&friendSec){
   document.addEventListener("ochre-language-change",updateFriendCount);
   updateFriendCount();
  }
-}
+}}catch(error){console.error("Ochre ID friends section initialization failed",error);}
 if(dash){dash.classList.add("id-status-toast");document.body.append(dash);let toastTimer;const toastObserver=new MutationObserver(()=>{dash.classList.toggle("is-visible",Boolean(dash.textContent.trim()));window.clearTimeout(toastTimer);if(dash.textContent.trim())toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);});toastObserver.observe(dash,{childList:true,characterData:true,subtree:true});if(dash.textContent.trim()){dash.classList.add("is-visible");toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);}}if(signOut&&top)top.append(signOut);
 const avatarNode=$("#passport-player-avatar"),playerName=$("#passport-player-name"),playerId=$("#player-id"),copyId=$("#copy-player-id");
 const identityCopy=$(".identity-copy",identity);
