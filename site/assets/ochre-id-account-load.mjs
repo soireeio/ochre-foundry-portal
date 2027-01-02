@@ -34,3 +34,13 @@ export async function settleAccountQueries(queries, fallbacks = {}) {
   }));
   return Object.fromEntries(settled);
 }
+
+export function withTimeout(value, timeoutMs, label = "request_timeout") {
+  let timer;
+  return Promise.race([
+    Promise.resolve(value),
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(label)), timeoutMs);
+    })
+  ]).finally(() => clearTimeout(timer));
+}
