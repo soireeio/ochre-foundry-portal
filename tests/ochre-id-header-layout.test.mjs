@@ -109,6 +109,7 @@ test("Settings opens as a separate screen, returns to the menu, and reads the re
   assert.match(js, /data-account-theme/);
   assert.match(css, /\.of-account-screen\[hidden\]\{display:none!important\}/);
   assert.match(css, /\.of-account-screen\{[\s\S]*?z-index:1600!important/);
+  assert.match(css, /of-account-screen-open #of-site-header\{z-index:2100!important\}/);
 });
 
 test("Founder screen and team placeholders contain no invented person or portrait", async () => {
