@@ -11,13 +11,13 @@ test("account deep links select the requested tab instead of always opening Prof
   const js = await read("site/assets/ochre-id-redesign.js");
   assert.match(js, /URLSearchParams\(window\.location\.search\)/);
   assert.match(js, /requestedTab/);
-  assert.match(js, /activate\(requestedTab\)/);
+  assert.match(js, /activate\(initialTab\)/);
 });
 
-test("profile editor is placed after the identity header and showcase", async () => {
+test("profile editor is placed after the identity header and before the showcase", async () => {
   const js = await read("site/assets/ochre-id-redesign.js");
   assert.doesNotMatch(js, /if\(profileForm\)profile\.append\(profileForm\)/);
-  assert.match(js, /profile\.append\(profileHeader,showcase,profileForm\)/);
+  assert.match(js, /profile\.append\(profileHeader,profileForm,showcase\)/);
 });
 
 test("profile mobile layout keeps form and identity content in normal document flow", async () => {
