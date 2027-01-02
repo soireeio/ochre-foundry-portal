@@ -1324,3 +1324,5 @@ Updated: 2026-12-29
 - Changes are restricted to Cloud-related selectors/logic, the Cloud regression tests, the account page's Cloud asset cache keys, and this memory record. No main-branch change. A real Cloudflare deployment ID/preview URL and browser screenshot still require independent confirmation; do not infer them from the Git commit hash.
 
 - Follow-up verification corrected the regression test's negative assertions so they now explicitly reject the obsolete ID selectors (rather than accidentally rejecting the corrected class selectors). No deployment status was returned by GitHub for the final preview-branch commit; do not claim the Cloudflare build is complete until its deployment is independently visible.
+
+- Final mobile cascade audit also removed narrow-viewport overrides that had reduced the requested Cloud statistic type scale from 15px/11px to 14px/10px. The four-column grid remains intact at mobile widths.
