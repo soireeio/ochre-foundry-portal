@@ -135,7 +135,7 @@ test("account menu keeps only Settings pinned, scrolls with touch, and normalize
   assert.match(js, /class="of-menu-footer">Ochre Foundry · Ochre ID/);
   assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?overflow-y:auto!important/);
   assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?touch-action:pan-y!important/);
-  assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?padding:[^;]*96px!important/);
+  assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?padding-bottom:96px!important/);
   assert.match(css, /\.of-founder-team h3,[\s\S]*?font-family:system-ui/);
   assert.match(css, /\.of-founder-team-intro h3[\s\S]*?font-style:normal/);
 });
