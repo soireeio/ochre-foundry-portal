@@ -71,17 +71,20 @@ test("Only Cloud asset cache keys are refreshed", () => {
 });
 
 
-test("Cloud platform segment reveals connected platforms below game saves", () => {
+test("Cloud segments keep save and platform rows visible and only scroll to the selected section", () => {
   assert.match(js, /if\(connections\)\{connections\.hidden=true;gameSection\.append\(connections\);\}/);
-  assert.match(js, /gameRow\.hidden=showPlatforms/);
-  assert.match(js, /if\(connections\)connections\.hidden=!showPlatforms/);
-  assert.match(js, /connections\.scrollIntoView\([\s\S]*?block:"start"/);
+  assert.doesNotMatch(js, /platformHeading\.hidden\s*=/);
+  assert.doesNotMatch(js, /connections\.hidden\s*=/);
+  assert.doesNotMatch(js, /savesList\.hidden\s*=/);
+  assert.doesNotMatch(js, /saveHeading\.hidden\s*=/);
+  assert.doesNotMatch(js, /gameRow\.hidden\s*=/);
+  assert.match(js, /if\(showPlatforms&&connections\)connections\.scrollIntoView\([\s\S]*?block:"start"/);
   assert.match(js, /else cloudSec\.scrollIntoView\([\s\S]*?block:"start"/);
   assert.match(js, /Bağlı Platformlar/);
-  assert.match(authJs, /Steam/);
-  assert.match(authJs, /Google Play/);
-  assert.match(authJs, /PC/);
-  assert.match(authJs, /Android/);
+  assert.match(authJs, /label: "Steam", platform: "PC"/);
+  assert.match(authJs, /label: "Google Play", platform: "Android"/);
+  assert.match(authJs, /Bağlı değil/);
+  assert.match(authJs, /id-cloud-connect-disabled/);
   assert.match(js, /Bağlantılar sunucu doğrulamasından sonra etkin görünür\./);
 });
 
