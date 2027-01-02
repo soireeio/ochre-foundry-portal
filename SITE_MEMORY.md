@@ -1193,3 +1193,12 @@ Updated: 2026-12-29
 - Added scroll locking that preserves and restores the Friends page prior scroll position when the chat opens/closes. Escape and the back control close the view; the overlay itself covers the bottom navigation for the full viewport.
 - Updated Friends regression assertions and cache-busted the Friends CSS and account JS. Only Friends chat markup/styles/interaction/tests and this memory entry were changed; main remains untouched.
 - GitHub content-level assertions were checked after the updates. Automated test execution, browser screenshot QA and Cloudflare deployment status remain unverified; no CI/deployment success is claimed.
+
+
+## 2027-01-02 — Friends chat composer preview
+- Continued only on `friends-preview-20270101`; no changes to `main`, other account tabs, or production deployment.
+- Shortened the top-bar status to “durum paylaşılmıyor”. Moved the profile block to the top of the conversation body with a 40px gap below the header.
+- Added a persistent bottom composer preview: 36px amber plus control, disabled rounded message field with emoji/microphone/camera icons, disabled 40px amber send control, and the centered “Mesajlaşma yakında aktif olacak.” note.
+- The plus control toggles a four-item attachment tray (Fotoğraf, GIF, Dosya, Oyun Daveti); attachment actions remain disabled. The message input and send/media actions remain disabled.
+- Back closes the overlay, restores the previous Friends scroll position and returns keyboard focus to the “Sohbet ekranı önizlemesi” opener. The opener remains in the Friends Messages section.
+- Updated Friends-only cache keys and regression assertions. Automated runtime tests and visual browser screenshot QA remain unverified; no CI or Cloudflare deployment status is claimed.
