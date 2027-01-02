@@ -1,5 +1,5 @@
 import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUsername, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs?v=20261230-8";
-import { createSingleFlightLoader, settleAccountQueries, withTimeout } from "./ochre-id-account-load.mjs?v=20270102-account-stability-2";
+import { createSingleFlightLoader, settleAccountQueries, withTimeout } from "./ochre-id-account-load.mjs?v=20270102-account-stability-3";
 import { loadFriendsData } from "./ochre-id-friends-data.mjs?v=20270101-friends-loading-1";
 import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-friends-tools-1";
 
@@ -647,7 +647,7 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     renderActivity(sessionsResult.data || [], games, statsResult.data || null);
     setAuthStep(3);
     if (optionalFailures || securityCheckUnavailable || !mfaTelemetry.available) {
-      setStatus("#dashboard-status", "Profilin açıldı; bazı hesap veya güvenlik verileri şu anda alınamadı. İlgili bölümü daha sonra yenileyebilirsin.", "Your profile is open; some account or security data could not be loaded. You can retry the affected section later.");
+      setStatus("#dashboard-status", "Profilin açıldı; bazı hesap veya güvenlik verileri şu anda alınamadı. Temel profilin kullanılabilir.", "Your profile is open; some account or security data could not be loaded. Your core profile remains available.");
     } else {
       setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
     }
