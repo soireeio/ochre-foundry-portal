@@ -133,6 +133,9 @@ test("Friends chat composer stays fixed, disabled, and toggles its four-item att
   assert.match(html, /Mesajlaşma yakında aktif olacak\./);
   for (const label of ["Fotoğraf", "GIF", "Dosya", "Oyun Daveti"]) assert.ok(html.includes(label));
   assert.match(css, /friends-chat-composer/);
+  assert.match(css, /friends-chat-send\{width:40px!important;height:40px!important;opacity:1!important\}/);
+  assert.match(css, /friends-chat-soon[^{]*\{[^}]*text-align:center!important/s);
+  assert.match(html, /aria-label="Kamera"><svg[^>]*><path d="M4 8\.5h3l1\.5-2/);
   assert.match(css, /friends-chat-attachments/);
   assert.match(css, /padding:40px 16px 14px/);
   assert.match(js, /data-toggle-chat-attachments/);
