@@ -609,7 +609,7 @@ $("#id-sheet-avatar",profileSheet).addEventListener("click",()=>{returnToProfile
 profileSheet.querySelectorAll("[data-profile-edit-close]").forEach(button=>button.addEventListener("click",closeProfileSheet));
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!profileSheet.hidden)closeProfileSheet();});
 const profileHeader=make("div","id-profile-header");profileHeader.append(identity,levelBlock,statsBar);
-if(profile){profile.append(profileHeader,profileForm,showcase);}
+if(profile){profile.append(profileHeader,showcase);}
 updateProfileShowcase();
 [achievementSource,activitySource,gameSource].filter(Boolean).forEach(source=>new MutationObserver(updateProfileShowcase).observe(source,{childList:true,subtree:true,characterData:true,attributes:true}));
 if(realLevelSource)new MutationObserver(updateProfileShowcase).observe(realLevelSource,{characterData:true,attributes:true,childList:true});
