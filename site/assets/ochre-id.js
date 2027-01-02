@@ -1,4 +1,5 @@
 import { getPasswordStrength, validatePassword, validateNewPassword, normalizeUsername, normalizeRecoveryCode, isRecoveryCode } from "./ochre-id-auth-core.mjs?v=20261230-8";
+import { createSingleFlightLoader, settleAccountQueries, withTimeout } from "./ochre-id-account-load.mjs?v=20270102-account-stability-1";
 import { loadFriendsData } from "./ochre-id-friends-data.mjs?v=20270101-friends-loading-1";
 import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-friends-tools-1";
 
@@ -80,10 +81,10 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     if (node) node.textContent = copy(tr, en);
   };
   async function invokeAuth(action, payload = {}, requireSession = false) {
-    const { data, error } = await client.auth.getSession();
+    const { data, error } = await withTimeout(client.auth.getSession(), 10000, "session_read_timeout");
     if (error) return { data: null, error };
     if (requireSession && !data.session) return { data: null, error: new Error("session_required") };
-    return client.functions.invoke("ochre-id-auth", { body: { action, ...payload } });
+    return withTimeout(client.functions.invoke("ochre-id-auth", { body: { action, ...payload } }), 15000, "identity_request_timeout");
   }
   async function authErrorCode(error) {
     if (error?.context && typeof error.context.clone === "function") {
@@ -112,14 +113,18 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       mfa_status_unavailable: ["İki adımlı doğrulama durumu doğrulanamadı. Güvenlik için işlem durduruldu; daha sonra tekrar dene.", "Could not verify your two-factor status. The operation was stopped for safety; try again later."],
       trusted_client_ip_unavailable: ["Güvenli bağlantı doğrulanamadı. Bir süre sonra tekrar dene.", "The trusted connection could not be verified. Try again later."],
       rate_limit_store_unavailable: ["Güvenlik servisi şu anda yanıt vermiyor. İşlem güvenlik için durduruldu.", "The security service is unavailable. The operation was stopped for safety."],
-      service_unavailable: ["Kimlik servisine şu anda ulaşılamıyor. Daha sonra tekrar dene.", "The identity service is temporarily unavailable. Try again later."]
+      identity_request_timeout: ["Kimlik servisi zamanında yanıt vermedi. Oturumunu kontrol edip tekrar deneyebilirsin.", "The identity service did not respond in time. Check your session and try again."],
+      session_read_timeout: ["Oturum bilgisi zamanında alınamadı. Tekrar dene.", "The session could not be read in time. Try again."],
+      profile_timeout: ["Oyuncu profili zamanında yüklenemedi. Tekrar deneyebilirsin.", "The player profile did not load in time. You can retry."],
+      security_check_timeout: ["Güvenlik kontrolü zamanında yanıt vermedi. Profil açılıyor; güvenlik gerektiren işlemler ayrıca doğrulanır.", "The security check timed out. Your profile will open; sensitive actions still require verification."],
+      service_unavailable: ["Kimlik servisine şu anda ulaşılamıyor. Daha sonra tekrar dene.", "The identity service is temporarily unavailable. Try again."]
     };
     const message = messages[code] || messages.service_unavailable;
     return copy(message[0], message[1]);
   }
   async function applyAuthSession(session) {
     if (!session?.access_token || !session?.refresh_token) throw new Error("service_unavailable");
-    const { data, error } = await client.auth.setSession({ access_token: session.access_token, refresh_token: session.refresh_token });
+    const { data, error } = await withTimeout(client.auth.setSession({ access_token: session.access_token, refresh_token: session.refresh_token }), 15000, "identity_request_timeout");
     if (error) throw error;
     if (data.session?.user) await loadPassport(data.session.user, true);
   }
@@ -513,12 +518,21 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     });
   }
 
-  async function loadPassport(user, force = false) {
+  async function loadPassportInternal(user, force = false) {
     if (!user) { finishAccountLoading(); return; }
-    const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assurance.error) { setStatus("#auth-status", "Hesap güvenlik seviyesi doğrulanamadı. Giriş durduruldu.", "Could not verify account security level. Sign-in paused."); finishAccountLoading(); return; }
-    if (assurance.data.nextLevel === "aal2" && assurance.data.currentLevel !== "aal2") { await beginLoginMfa(user); finishAccountLoading(); return; }
     if (activeUserId === user.id && !force) return;
+    let assurance = { data: null, error: null };
+    try {
+      assurance = await withTimeout(client.auth.mfa.getAuthenticatorAssuranceLevel(), 12000, "security_check_timeout");
+    } catch (error) {
+      assurance = { data: null, error };
+    }
+    const securityCheckUnavailable = Boolean(assurance.error);
+    if (!securityCheckUnavailable && assurance.data?.nextLevel === "aal2" && assurance.data?.currentLevel !== "aal2") {
+      await beginLoginMfa(user);
+      finishAccountLoading();
+      return;
+    }
     activeUserId = user.id;
     currentUser = user;
     document.documentElement.dataset.ochreUserId = user.id;
@@ -535,16 +549,27 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     $("#recovery-code-panel").hidden = !usernameAuth;
     setStatus("#dashboard-status", "Oyuncu profilin yükleniyor…", "Loading your player profile…");
 
-    let profileResult = await client.from("ochre_profiles")
-      .select("user_id,player_id,display_name,created_at")
-      .eq("user_id", user.id).maybeSingle();
-    if (!profileResult.error && !profileResult.data) {
-      profileResult = await client.from("ochre_profiles")
-        .insert({ user_id: user.id })
-        .select("user_id,player_id,display_name,created_at").single();
+    let profileResult;
+    try {
+      profileResult = await withTimeout(client.from("ochre_profiles")
+        .select("user_id,player_id,display_name,created_at")
+        .eq("user_id", user.id).maybeSingle(), 12000, "profile_timeout");
+      if (!profileResult.error && !profileResult.data) {
+        profileResult = await withTimeout(client.from("ochre_profiles")
+          .insert({ user_id: user.id })
+          .select("user_id,player_id,display_name,created_at").single(), 12000, "profile_timeout");
+      }
+    } catch (error) {
+      profileResult = { data: null, error };
     }
     if (profileResult.error || !profileResult.data) {
-      setStatus("#dashboard-status", "Oyuncu profili alınamadı. Veritabanı erişim ilkelerini kontrol etmek gerekiyor.", "Could not load the player profile. Database access policies need to be checked.");
+      const fallbackName = user.user_metadata?.username || copy("Oyuncu", "Player");
+      $("#player-id").textContent = "—";
+      $("#display-name").value = fallbackName;
+      $("#passport-player-name").textContent = fallbackName;
+      const avatar = $("#passport-player-avatar");
+      if (avatar && !avatar.classList.contains("id-avatar-button")) avatar.textContent = initialsFor(fallbackName) || "O";
+      setStatus("#dashboard-status", authErrorText(profileResult.error?.message === "profile_timeout" ? "profile_timeout" : "service_unavailable"), authErrorText(profileResult.error?.message === "profile_timeout" ? "profile_timeout" : "service_unavailable"));
       finishAccountLoading();
       return;
     }
@@ -566,28 +591,32 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       .catch(() => renderFriends([], [], user.id))
       .finally(() => window.clearTimeout(friendsLoadingFallback));
 
-    const [gamesResult, savesResult, entitlementsResult, sessionsResult, catalogueResult, unlocksResult, statsResult, platformAccountsResult] = await Promise.all([
-      client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
-      client.from("ochre_cloud_saves").select("id,game_id,slot_key,revision,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
-      client.from("ochre_entitlements").select("game_id,platform,status,granted_at,expires_at").eq("user_id", user.id).order("granted_at", { ascending: false }),
-      client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(10),
-      client.from("ochre_achievements").select("game_id,achievement_key,title,description,title_en,description_en,points,is_secret,is_active").eq("is_active", true).order("game_id"),
-      client.from("ochre_user_achievements").select("game_id,achievement_key,verification_status,unlocked_at").eq("user_id", user.id).order("unlocked_at", { ascending: false }),
-      client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked,reported_xp,reported_level").eq("user_id", user.id).maybeSingle(),
-      client.from("ochre_platform_accounts").select("platform,platform_account_id,linked_at,last_verified_at").eq("user_id", user.id).order("linked_at", { ascending: false })
-    ]);
-    if ([gamesResult,savesResult,entitlementsResult,sessionsResult,catalogueResult,unlocksResult,statsResult,platformAccountsResult].some((result) => result.error)) {
-      setStatus("#dashboard-status", "Oyuncu ağı verileri alınamadı. Veritabanı izinlerini kontrol etmek gerekiyor.", "Could not load player-network data. Database permissions need to be checked.");
-      finishAccountLoading();
-      return;
-    }
+    const accountResults = await settleAccountQueries({
+      games: client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
+      saves: client.from("ochre_cloud_saves").select("id,game_id,slot_key,revision,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
+      entitlements: client.from("ochre_entitlements").select("game_id,platform,status,granted_at,expires_at").eq("user_id", user.id).order("granted_at", { ascending: false }),
+      sessions: client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(10),
+      catalogue: client.from("ochre_achievements").select("game_id,achievement_key,title,description,title_en,description_en,points,is_secret,is_active").eq("is_active", true).order("game_id"),
+      unlocks: client.from("ochre_user_achievements").select("game_id,achievement_key,verification_status,unlocked_at").eq("user_id", user.id).order("unlocked_at", { ascending: false }),
+      stats: client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked,reported_xp,reported_level").eq("user_id", user.id).maybeSingle(),
+      platformAccounts: client.from("ochre_platform_accounts").select("platform,platform_account_id,linked_at,last_verified_at").eq("user_id", user.id).order("linked_at", { ascending: false })
+    }, { games: [], saves: [], entitlements: [], sessions: [], catalogue: [], unlocks: [], stats: null, platformAccounts: [] }, 12000);
+    const gamesResult = accountResults.games;
+    const savesResult = accountResults.saves;
+    const entitlementsResult = accountResults.entitlements;
+    const sessionsResult = accountResults.sessions;
+    const catalogueResult = accountResults.catalogue;
+    const unlocksResult = accountResults.unlocks;
+    const statsResult = accountResults.stats;
+    const platformAccountsResult = accountResults.platformAccounts;
+    const optionalFailures = Object.values(accountResults).filter((result) => result.error).length;
 
     const games = gamesResult.data || [];
     const saves = savesResult.data || [];
     renderGames(games, saves);
     renderSaves(saves, games);
     renderPlatformAccounts(platformAccountsResult.data || []);
-    const mfaTelemetry = await refreshMfaStatus();
+    const mfaTelemetry = await withTimeout(refreshMfaStatus(), 12000, "security_check_timeout").catch(() => ({ available: false, verifiedCount: 0 }));
     const emailApplicable = !syntheticEmail && Boolean(user.email);
     const emailVerified = emailApplicable && Boolean(user.email_confirmed_at || user.confirmed_at);
     const baselineChecks = [];
@@ -611,9 +640,15 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
     renderActivity(sessionsResult.data || [], games, statsResult.data || null);
     setAuthStep(3);
-    setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
+    if (optionalFailures || securityCheckUnavailable || !mfaTelemetry.available) {
+      setStatus("#dashboard-status", "Profilin açıldı; bazı hesap veya güvenlik verileri şu anda alınamadı. İlgili bölümü daha sonra yenileyebilirsin.", "Your profile is open; some account or security data could not be loaded. You can retry the affected section later.");
+    } else {
+      setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
+    }
     finishAccountLoading();
   }
+
+  const loadPassport = createSingleFlightLoader(loadPassportInternal);
 
   async function refreshPassport() {
     if (currentUser) await loadPassport(currentUser, true);
