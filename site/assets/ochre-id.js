@@ -558,6 +558,11 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
         profileResult = await withTimeout(client.from("ochre_profiles")
           .insert({ user_id: user.id })
           .select("user_id,player_id,display_name,created_at").single(), 12000, "profile_timeout");
+        if (profileResult.error?.code === "23505") {
+          profileResult = await withTimeout(client.from("ochre_profiles")
+            .select("user_id,player_id,display_name,created_at")
+            .eq("user_id", user.id).maybeSingle(), 12000, "profile_timeout");
+        }
       }
     } catch (error) {
       profileResult = { data: null, error };
@@ -631,7 +636,7 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       verifiedMfaFactors: mfaTelemetry.verifiedCount,
       emailApplicable,
       emailVerified,
-      assuranceLevel: assurance.data.currentLevel || null,
+      assuranceLevel: assurance.data?.currentLevel || null,
       lastSignInAt: user.last_sign_in_at || null,
       accountCreatedAt: user.created_at || null,
       checkedCount,
