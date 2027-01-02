@@ -9,8 +9,8 @@ test("Friends tab renders its own heading, one-line subtitle and four compact se
   const js = await read("../site/assets/ochre-id.js");
   const css = await read("../site/assets/ochre-id-friends.css");
   assert.match(html, /id="friends-section"/);
-  assert.match(html, /ochre-id-friends\.css\?v=20270102-fullscreen-chat-2/);
-  assert.match(html, /ochre-id\.js\?v=20270102-friends-polish-1/);
+  assert.match(html, /ochre-id-friends\.css\?v=20270102-chat-composer-1/);
+  assert.match(html, /ochre-id\.js\?v=20270102-chat-composer-1/);
   for (const label of ["Tümü", "Mesajlar", "İstekler", "Davet Et"]) assert.ok(html.includes(label), "Missing segment: " + label);
   assert.match(html, /data-friends-segment="all"/);
   assert.match(html, /id="friends-messages-title"/);
