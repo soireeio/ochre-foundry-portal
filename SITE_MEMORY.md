@@ -1349,3 +1349,9 @@ Updated: 2026-12-29
 
 - Follow-up overlay audit: the account mobile tab bar is fixed at z-index 1450 and account confirmation UI can reach z-index 2000. Raised the shared header stacking context to z-index 2100 while the menu or either full-screen view is open, ensuring the pinned Settings row and full-screen Settings/Founder views stay above the bottom navigation. Settings trigger expanded state is synchronized on open/back.
 - Final shared asset cache key: `20270102-menu-settings-founder-2`.
+
+## 2027-01-02 — Hamburger menu final spacing and Founder typography
+- On `friends-preview-20270101` only, removed the separate Koyu Tema row from the account hamburger menu. The top-bar theme button and the Koyu Tema preference inside the full-screen Settings view remain unchanged.
+- Kept the Settings action and the small “Ochre Foundry · Ochre ID” footer in the pinned menu-bottom area. The menu's content scroller explicitly uses `overflow-y:auto`, `touch-action:pan-y`, momentum scrolling and `padding-bottom:96px`, so long menu content remains scrollable while Settings/footer stay above the account bottom navigation.
+- Normalized the “Ekip” and “Ekip Tanıtımı” headings on the Founder screen to the same system sans-serif heading family and normal font style as the rest of that screen.
+- Updated source regression assertions and account shared-asset cache key to `20270102-menu-settings-founder-3`. Only the shared header JS/CSS, account cache-key HTML, tests and this memory record changed. The Node/browser test workflow was not run in this environment; source files were re-read and checked, but live preview rendering was not independently verified.
