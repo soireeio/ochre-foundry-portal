@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createSingleFlightLoader, settleAccountQueries } from "../site/assets/ochre-id-account-load.mjs";
+import { createSingleFlightLoader, settleAccountQueries, withTimeout } from "../site/assets/ochre-id-account-load.mjs";
 
 test("concurrent auth events for the same user share one passport load", async () => {
   let calls = 0;
@@ -41,4 +41,14 @@ test("a rejected passport load can be retried after the pending request clears",
   await assert.rejects(loader({ id: "user-2" }), /temporary/);
   assert.equal(await loader({ id: "user-2" }), "recovered");
   assert.equal(calls, 2);
+});
+
+test("a stalled optional query times out and leaves its section recoverable", async () => {
+  const result = await settleAccountQueries({ saves: new Promise(() => {}) }, { saves: [] }, 5);
+  assert.deepEqual(result.saves.data, []);
+  assert.match(result.saves.error.message, /timeout/i);
+});
+
+test("withTimeout rejects a stalled authentication request with a stable error code", async () => {
+  await assert.rejects(withTimeout(new Promise(() => {}), 5, "identity_request_timeout"), /identity_request_timeout/);
 });
