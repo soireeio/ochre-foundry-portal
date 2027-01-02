@@ -82,6 +82,7 @@ test("Cloud platform panel includes scroll navigation and four statistics", () =
   assert.match(js, /id-cloud-stat-storage/);
   assert.match(js, /id-cloud-stat-platforms/);
   assert.match(js, /id-cloud-stat-sync/);
+  assert.match(js, /cloud\.append\(statStrip\)/);
   assert.match(platformJs, /id-cloud-platform-icon/);
   assert.match(platformJs, /id-cloud-connect-disabled/);
   assert.match(platformJs, /row\.dataset\.connected=account\?"true":"false"/);

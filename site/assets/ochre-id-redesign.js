@@ -364,7 +364,7 @@ if(savesList&&cloudSec){
   const item=make("div","id-cloud-stat-item id-cloud-stat-"+key),metric=make("strong","",value),label=make("span","",tr);
   label.dataset.tr=tr;label.dataset.en=en;item.append(metric,label);statStrip.append(item);
  });
- cloudSec.append(statStrip);
+ cloud.append(statStrip);
  function updateCloudStats(){
   const rows=Array.from(savesList.querySelectorAll(".save-card"));
   const linked=Array.from(connections?.querySelectorAll(".connection-row[data-connected='true']")||[]).length;
@@ -377,7 +377,7 @@ if(savesList&&cloudSec){
  function showCloudSegment(key){
   const showPlatforms=key==="platforms";
   savesList.hidden=showPlatforms;if(connections)connections.hidden=!showPlatforms;
-  gameSection.hidden=showPlatforms;saveHeading.hidden=showPlatforms;statStrip.hidden=showPlatforms;
+  gameSection.hidden=showPlatforms;saveHeading.hidden=showPlatforms;
   savesTab.classList.toggle("is-active",!showPlatforms);platformsTab.classList.toggle("is-active",showPlatforms);
   savesTab.setAttribute("aria-selected",String(!showPlatforms));platformsTab.setAttribute("aria-selected",String(showPlatforms));
   if(showPlatforms&&connections)connections.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});

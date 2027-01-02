@@ -1244,3 +1244,5 @@ Updated: 2026-12-29
 - Added the Cloud “Bağlı Platformlar” heading and live 0/2 count, Steam/Google Play rows with circular icons, PC/Android labels, server-verified connection state and visibly disabled “Bağla” labels. Existing server-provided account data remains authoritative; no client-side linking action was introduced.
 - Added the server-verification note and bottom statistics (records, storage, platform count, sync). Platform segment scrolls to the platform section. Removed the enclosing Cloud panel card treatment without changing other account tabs.
 - Updated Cloud-only JS/CSS cache keys, regression tests and this memory entry. Browser screenshot and Cloudflare deployment are not claimed until independently checked.
+
+- Layout follow-up: moved the statistics strip after the platform section in the Cloud panel so the four metrics remain at the bottom when Platformlar is selected; it is no longer hidden in that view.
