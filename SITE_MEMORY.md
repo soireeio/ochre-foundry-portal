@@ -1326,3 +1326,9 @@ Updated: 2026-12-29
 - Follow-up verification corrected the regression test's negative assertions so they now explicitly reject the obsolete ID selectors (rather than accidentally rejecting the corrected class selectors). No deployment status was returned by GitHub for the final preview-branch commit; do not claim the Cloudflare build is complete until its deployment is independently visible.
 
 - Final mobile cascade audit also removed narrow-viewport overrides that had reduced the requested Cloud statistic type scale from 15px/11px to 14px/10px. The four-column grid remains intact at mobile widths.
+
+## 2027-01-02 — Cloud platform rows remain visible
+- On the isolated `friends-preview-20270101` branch, removed Cloud segment-driven hiding of the platform heading, connections section, save list, and game row. Both save and platform content remain visible; the Platformlar segment scrolls to the connected-platform section, while Kayıtlar scrolls back to the save list.
+- The existing `renderPlatformAccounts` implementation already creates Steam (PC) and Google Play (Android) rows with 40px circular icons, “Bağlı değil” state, and disabled “Bağla” control when no verified account exists. Kept that server-verification boundary unchanged.
+- The Cloud note remains “Bağlantılar sunucu doğrulamasından sonra etkin görünür.” The Cloud JS asset cache key was bumped to `20270102-cloud-platforms-3`.
+- Updated Cloud regression assertions to reject hidden-state assignments and preserve the always-visible behavior. Test execution and live Cloudflare preview deployment/browser screenshot remain unverified; no other tabs or `main` were changed.
