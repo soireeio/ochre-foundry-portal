@@ -83,25 +83,25 @@ test("Cloud platform panel includes scroll navigation and four statistics", () =
   assert.match(js, /id-cloud-stat-platforms/);
   assert.match(js, /id-cloud-stat-sync/);
   assert.match(js, /cloud\.append\(statStrip\)/);
-  assert.match(platformJs, /id-cloud-platform-icon/);
-  assert.match(platformJs, /id-cloud-connect-disabled/);
-  assert.match(platformJs, /row\.dataset\.connected=account\?"true":"false"/);
+  assert.match(js, /id-cloud-platform-icon/);
+  assert.match(js, /id-cloud-connect-disabled/);
+  assert.match(js, /row\.dataset\.connected=account\?"true":"false"/);
 });
 
 test("Cloud segments use isolated div role-buttons with exact inline styles and keyboard activation", () => {
-  assert.match(js, /make\("div","", "Kayıtlar"\)/);
+  assert.match(js, /make\("div","","Kayıtlar"\)/);
   assert.match(js, /setAttribute\("role","button"\)/);
   assert.match(js, /setAttribute\("tabindex","0"\)/);
-  assert.match(js, /borderRadius="999px"/);
-  assert.match(js, /height="34px"/);
-  assert.match(js, /padding="0 16px"/);
-  assert.match(js, /fontSize="13px"/);
-  assert.match(js, /display="inline-flex"/);
-  assert.match(js, /alignItems="center"/);
-  assert.match(js, /background="#D9A441"/);
-  assert.match(js, /color="#101014"/);
-  assert.match(js, /background="#20232A"/);
-  assert.match(js, /color="#96969E"/);
+  assert.match(js, /borderRadius:\s*"999px"/);
+  assert.match(js, /height:\s*"34px"/);
+  assert.match(js, /padding:\s*"0 16px"/);
+  assert.match(js, /fontSize:\s*"13px"/);
+  assert.match(js, /display:\s*"inline-flex"/);
+  assert.match(js, /alignItems:\s*"center"/);
+  assert.match(js, /background:\s*active\?"#D9A441":"#20232A"/);
+  assert.match(js, /color:\s*active\?"#101014":"#96969E"/);
+  assert.match(js, /background:\s*active\?"#D9A441":"#20232A"/);
+  assert.match(js, /color:\s*active\?"#101014":"#96969E"/);
   assert.match(js, /addEventListener\("keydown"/);
 });
 
