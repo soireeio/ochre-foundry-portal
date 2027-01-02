@@ -554,7 +554,7 @@ body.of-account-page .of-global-nav .of-menu-settings{
  border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;
 }
 body.of-account-page .of-global-nav .of-mobile-account-link{display:flex!important;border-top:1px solid rgba(233,223,207,.13)!important}
-body.of-account-page .of-global-nav .of-menu-settings{display:flex!important;align-items:center;gap:14px;width:100%;min-height:70px!important;margin-top:auto!important;padding:14px 8px 8px!important;border:0!important;border-top:1px solid rgba(233,223,207,.2)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#eeeae2;text-align:left;font:inherit;cursor:pointer}
+body.of-account-page .of-global-nav .of-menu-settings{display:flex!important;align-items:center;gap:14px;width:100%;min-height:70px!important;margin-top:0!important;padding:14px 8px 8px!important;border:0!important;border-top:1px solid rgba(233,223,207,.2)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#eeeae2;text-align:left;font:inherit;cursor:pointer}
 body.of-account-page .of-global-nav .of-menu-item:hover,
 body.of-account-page .of-global-nav .of-mobile-account-link:hover,
 body.of-account-page .of-global-nav .of-menu-settings:hover{
@@ -772,4 +772,21 @@ body.of-account-page .of-founder-team-intro h3{
  font-weight:600!important;
  letter-spacing:normal!important;
  text-transform:none!important;
+}
+
+
+/* 2027-01-02 — keep Settings directly after Contact in the same scroll flow. */
+body.of-account-page.of-menu-open #of-site-header{z-index:2200!important}
+body.of-account-page.of-menu-open .of-global-nav{z-index:2201!important}
+body.of-account-page .of-global-nav .of-menu-scroll{
+ overflow-y:auto!important;
+ touch-action:pan-y!important;
+ -webkit-overflow-scrolling:touch!important;
+ padding-bottom:96px!important;
+}
+body.of-account-page .of-global-nav .of-menu-scroll>.of-menu-settings{
+ margin-top:0!important;
+}
+body.of-account-page .of-global-nav .of-menu-scroll>.of-menu-footer{
+ margin-top:0!important;
 }
