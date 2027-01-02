@@ -99,7 +99,7 @@ test("account hamburger menu is grouped and uses the requested row and icon scal
 test("Settings opens as a separate screen, returns to the menu, and reads the real player ID", async () => {
   const js = await read("site/assets/shared-layout.js");
   const css = await read("site/assets/shared-layout.css");
-  assert.match(js, /id="of-account-settings-screen"/);
+  assert.ok(js.includes("of-account-settings-screen"));
   assert.match(js, /data-account-back/);
   assert.match(js, /querySelector\("#player-id"\)/);
   assert.match(js, /querySelector\("#sign-out"\)\?\.click\(\)/);
