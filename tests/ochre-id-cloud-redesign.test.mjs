@@ -41,3 +41,26 @@ test("Cloud styling is isolated and uses system sans typography", () => {
   assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-tab-1/);
   assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-tab-1/);
 });
+
+test("Cloud segments are separated round pills with a solid gold active state", () => {
+  assert.match(css, /#id-cloud-segments\{[\s\S]*?gap:8px/);
+  assert.match(css, /#id-cloud-segments button\{[\s\S]*?height:34px[\s\S]*?border-radius:999px/);
+  assert.match(css, /#id-cloud-segments button\.is-active\{[\s\S]*?background:var\(--cloud-accent\);color:#17130a/);
+  assert.match(css, /#id-cloud-segments button\{[\s\S]*?background:var\(--cloud-surface\);color:var\(--cloud-muted\)/);
+});
+
+test("Cloud save area has a single custom empty state and an honest upcoming game row", () => {
+  assert.match(js, /id-cloud-save-heading/);
+  assert.match(js, /id-cloud-save-count/);
+  assert.match(js, /Henüz bulut kaydı yok\./);
+  assert.match(js, /Desteklenen oyunların kayıtları burada görünür\./);
+  assert.match(js, /id-cloud-empty-icon/);
+  assert.match(js, /id-cloud-game-row/);
+  assert.match(js, /Kokvara Oath/);
+  assert.match(js, /Bulut kaydı yakında/);
+  assert.match(js, /id-cloud-game-lock/);
+  assert.match(js, /Yakında/);
+  assert.match(css, /id-cloud-empty-state[\s\S]*?border:1px dashed/);
+  assert.match(css, /id-cloud-game-cover[\s\S]*?44px/);
+  assert.match(css, /id-cloud-coming-pill[\s\S]*?border-radius:999px/);
+});
