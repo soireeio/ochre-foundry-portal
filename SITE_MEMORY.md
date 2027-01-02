@@ -1332,3 +1332,8 @@ Updated: 2026-12-29
 - The existing `renderPlatformAccounts` implementation already creates Steam (PC) and Google Play (Android) rows with 40px circular icons, “Bağlı değil” state, and disabled “Bağla” control when no verified account exists. Kept that server-verification boundary unchanged.
 - The Cloud note remains “Bağlantılar sunucu doğrulamasından sonra etkin görünür.” The Cloud JS asset cache key was bumped to `20270102-cloud-platforms-3`.
 - Updated Cloud regression assertions to reject hidden-state assignments and preserve the always-visible behavior. Test execution and live Cloudflare preview deployment/browser screenshot remain unverified; no other tabs or `main` were changed.
+
+## 2027-01-02 — Cloud final pill alignment
+- Added Cloud-only CSS overrides so platform status and disabled Connect pills remain in adjacent columns on one row, including narrow mobile widths. Both controls use 30px height, 12px text, and normal letter spacing; the narrow-width override clears the earlier third-column placement.
+- Reduced the account notification toast to 13px and retained centered fixed positioning immediately above the mobile bottom navigation with pointer events disabled so it cannot block interaction.
+- Bumped only the account stylesheet cache key to `20270102-cloud-finish-1`. Added regression assertions for inline pills and toast placement. No other tabs or `main` were changed. Test execution and live preview rendering remain unverified.
