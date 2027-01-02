@@ -305,9 +305,15 @@ try{if(savesList&&cloudSec){
  const meta=make("div","id-storage-meta"),latest=make("span","id-storage-latest","Son eşitleme: —"),sync=make("span","id-storage-sync","Eşitleme kapalı");
  latest.dataset.tr="Son eşitleme: —";latest.dataset.en="Last sync: —";sync.dataset.tr="Eşitleme kapalı";sync.dataset.en="Sync off";
  meta.append(latest,sync);overview.append(summary,track,meta);cloudSec.insertBefore(overview,savesList);
- const segments=make("div","id-cloud-segments");segments.setAttribute("role","tablist");segments.setAttribute("aria-label","Bulut görünümleri");
- const savesTab=make("button","","Kayıtlar");savesTab.type="button";savesTab.dataset.cloudSegment="saves";savesTab.setAttribute("role","tab");savesTab.setAttribute("aria-selected","true");savesTab.classList.add("is-active");
- const platformsTab=make("button","","Platformlar");platformsTab.type="button";platformsTab.dataset.cloudSegment="platforms";platformsTab.setAttribute("role","tab");platformsTab.setAttribute("aria-selected","false");
+ const segments=make("div","id-cloud-segments");segments.setAttribute("role","group");segments.setAttribute("aria-label","Bulut görünümleri");
+ const styleCloudSegment=(node,active)=>Object.assign(node.style,{
+  borderRadius:"999px",height:"34px",padding:"0 16px",fontSize:"13px",
+  display:"inline-flex",alignItems:"center",justifyContent:"center",
+  background:active?"#D9A441":"#20232A",color:active?"#101014":"#96969E",
+  border:"0",boxSizing:"border-box",cursor:"pointer",whiteSpace:"nowrap",flex:"0 0 auto"
+ });
+ const savesTab=make("div","","Kayıtlar");savesTab.dataset.cloudSegment="saves";savesTab.setAttribute("role","button");savesTab.setAttribute("tabindex","0");savesTab.setAttribute("aria-pressed","true");savesTab.classList.add("is-active");styleCloudSegment(savesTab,true);
+ const platformsTab=make("div","","Platformlar");platformsTab.dataset.cloudSegment="platforms";platformsTab.setAttribute("role","button");platformsTab.setAttribute("tabindex","0");platformsTab.setAttribute("aria-pressed","false");styleCloudSegment(platformsTab,false);
  segments.append(savesTab,platformsTab);cloudSec.insertBefore(segments,savesList);
  const saveHeading=make("div","id-cloud-section-heading");saveHeading.id="id-cloud-save-heading";
  const saveTitle=make("h3","","Kayıt Alanları"),saveCount=make("span","id-cloud-save-count","0");
@@ -379,12 +385,18 @@ try{if(savesList&&cloudSec){
   savesList.hidden=showPlatforms;if(connections)connections.hidden=!showPlatforms;
   gameSection.hidden=showPlatforms;saveHeading.hidden=showPlatforms;
   savesTab.classList.toggle("is-active",!showPlatforms);platformsTab.classList.toggle("is-active",showPlatforms);
-  savesTab.setAttribute("aria-selected",String(!showPlatforms));platformsTab.setAttribute("aria-selected",String(showPlatforms));
+  savesTab.setAttribute("aria-pressed",String(!showPlatforms));platformsTab.setAttribute("aria-pressed",String(showPlatforms));
+  styleCloudSegment(savesTab,!showPlatforms);styleCloudSegment(platformsTab,showPlatforms);
   if(showPlatforms&&connections)connections.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
   else segments.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"nearest"});
  }
- savesTab.addEventListener("click",()=>showCloudSegment("saves"));
- platformsTab.addEventListener("click",()=>showCloudSegment("platforms"));
+ const bindCloudSegment=(node,key)=>{
+  node.addEventListener("click",()=>showCloudSegment(key));
+  node.addEventListener("keydown",event=>{
+   if(event.key==="Enter"||event.key===" "){event.preventDefault();showCloudSegment(key);}
+  });
+ };
+ bindCloudSegment(savesTab,"saves");bindCloudSegment(platformsTab,"platforms");
  new MutationObserver(()=>{syncStorageOverview();updateCloudStats();}).observe(savesList,{childList:true,subtree:true});
  if(connections)new MutationObserver(updateCloudStats).observe(connections,{childList:true,subtree:true});
  syncStorageOverview();updateCloudStats();
