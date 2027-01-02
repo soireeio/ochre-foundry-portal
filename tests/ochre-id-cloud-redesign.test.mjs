@@ -29,9 +29,10 @@ test("Cloud segments are div role-buttons with exact inline geometry and colors"
   assert.match(css, /#cloud-panel .id-cloud-segments\{[\s\S]*?gap:8px!important/);
 });
 
-test("Cloud segments switch content, pressed state and keyboard activation", () => {
-  assert.match(js, /savesList\.hidden=showPlatforms/);
-  assert.match(js, /if\(connections\)connections\.hidden=!showPlatforms/);
+test("Cloud segments change only active state and retain keyboard activation", () => {
+  assert.doesNotMatch(js, /savesList\.hidden\s*=/);
+  assert.doesNotMatch(js, /connections\.hidden\s*=/);
+  assert.doesNotMatch(js, /platformHeading\.hidden\s*=/);
   assert.match(js, /savesTab\.setAttribute\("aria-pressed",String\(!showPlatforms\)\)/);
   assert.match(js, /platformsTab\.setAttribute\("aria-pressed",String\(showPlatforms\)\)/);
   assert.match(js, /styleCloudSegment\(savesTab,!showPlatforms\)/);
