@@ -1221,9 +1221,15 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
   });
 
   let friendsChatScrollY = 0;
-  const openFriendsChat = () => {
+  let friendsChatOpener = null;
+  const openFriendsChat = (opener) => {
     const sheet = $("#friends-message-sheet");
     if (!sheet || !sheet.hidden) return;
+    friendsChatOpener = opener || null;
+    const attachmentTray = sheet.querySelector("#friends-chat-attachments");
+    const attachmentToggle = sheet.querySelector("[data-toggle-chat-attachments]");
+    if (attachmentTray) attachmentTray.hidden = true;
+    attachmentToggle?.setAttribute("aria-expanded", "false");
     friendsChatScrollY = window.scrollY;
     document.body.style.top = `-${friendsChatScrollY}px`;
     sheet.hidden = false;
@@ -1237,6 +1243,8 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     document.body.classList.remove("friends-sheet-open");
     document.body.style.top = "";
     window.scrollTo(0, friendsChatScrollY);
+    friendsChatOpener?.focus({ preventScroll: true });
+    friendsChatOpener = null;
   };
 
   $("#friends-section").addEventListener("click", (event) => {
@@ -1250,10 +1258,21 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       const targets = { all: "#friends-add-form", messages: ".friends-messages", requests: ".friends-requests", invite: ".friends-invite-row" };
       $(targets[segment.dataset.friendsSegment], $("#friends-section"))?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    if (event.target.closest("[data-open-message-sheet]")) openFriendsChat();
+    const openButton = event.target.closest("[data-open-message-sheet]");
+    if (openButton) openFriendsChat(openButton);
   });
   document.addEventListener("click", (event) => {
-    if (event.target.closest("[data-close-message-sheet]")) closeFriendsChat();
+    if (event.target.closest("[data-close-message-sheet]")) {
+      closeFriendsChat();
+      return;
+    }
+    const attachmentToggle = event.target.closest("[data-toggle-chat-attachments]");
+    if (attachmentToggle) {
+      const tray = $("#friends-chat-attachments");
+      if (!tray) return;
+      tray.hidden = !tray.hidden;
+      attachmentToggle.setAttribute("aria-expanded", String(!tray.hidden));
+    }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeFriendsChat();
