@@ -60,13 +60,14 @@ test("settings category and preference rows are line-separated and unboxed", asy
 });
 
 
-test("account menu pins a working Settings action at the bottom", async () => {
+test("account menu pins the new Settings action and routes into its full-screen view", async () => {
   const js = await read("site/assets/shared-layout.js");
   const css = await read("site/assets/shared-layout.css");
   assert.match(js, /class="of-menu-settings"[^>]*data-open-settings/);
-  assert.match(js, /data-tr="Ayarlar" data-en="Settings"/);
-  assert.match(css, /\.of-global-nav \.of-menu-settings\{[^}]*margin-top:auto/);
-  assert.match(js, /closest\("#"\+globalNavId\)\?menu:activeSettingsTrigger/);
+  assert.match(js, /id="of-account-settings-screen"/);
+  assert.match(js, /openAccountScreen\(accountSettingsScreen,trigger\)/);
+  assert.match(css, /\.of-global-nav \.of-menu-bottom\{[^}]*flex:0 0 auto/);
+  assert.match(css, /\.of-global-nav \.of-menu-bottom \.of-menu-settings\{[^}]*height:60px/);
 });
 
 test("theme tree ornament stays compact and inside the theme control", async () => {
@@ -81,4 +82,45 @@ test("profile stats and achievements have clear dividers while activity ends at 
   assert.match(css, /\.id-showcase-achievements\{[^}]*border-bottom:1px solid #2E313A/);
   assert.match(css, /\.id-showcase-activity\{[^}]*padding-bottom:0/);
   assert.match(css, /\.id-profile-activity-empty\{[^}]*padding:0/);
+});
+
+
+test("account hamburger menu is grouped and uses the requested row and icon scale", async () => {
+  const js = await read("site/assets/shared-layout.js");
+  const css = await read("site/assets/shared-layout.css");
+  for (const label of ["HESAP", "KEŞFET", "STÜDYO", "Oyuncu Hesabı", "Profilini ve oyun kimliğini yönet", "Geliştirme Günlüğü", "Yeni notlar ve gelişmeler", "Ochre Foundry · Ochre ID"]) assert.ok(js.includes(label), label);
+  assert.match(js, /data-open-founder/);
+  assert.match(css, /\.of-global-nav \.of-menu-item,[\s\S]*?height:60px!important/);
+  assert.match(css, /\.of-global-nav \.of-menu-item>svg,[\s\S]*?width:36px!important;height:36px!important/);
+  assert.match(css, /\.of-global-nav \.of-menu-copy strong[\s\S]*?font-size:15px!important/);
+  assert.match(css, /\.of-global-nav \.of-menu-copy small[\s\S]*?font-size:12px!important/);
+});
+
+test("Settings opens as a separate screen, returns to the menu, and reads the real player ID", async () => {
+  const js = await read("site/assets/shared-layout.js");
+  const css = await read("site/assets/shared-layout.css");
+  assert.match(js, /id="of-account-settings-screen"/);
+  assert.match(js, /data-account-back/);
+  assert.match(js, /querySelector\("#player-id"\)/);
+  assert.match(js, /querySelector\("#sign-out"\)\?\.click\(\)/);
+  assert.match(js, /href="\/account\/\?tab=security"/);
+  assert.match(js, /data-pref-toggle="notifications"/);
+  assert.match(js, /data-pref-toggle="sounds"/);
+  assert.match(js, /data-account-theme/);
+  assert.match(css, /\.of-account-screen\[hidden\]\{display:none!important\}/);
+  assert.match(css, /\.of-account-screen\{[\s\S]*?z-index:1600!important/);
+});
+
+test("Founder screen and team placeholders contain no invented person or portrait", async () => {
+  const js = await read("site/assets/shared-layout.js");
+  const css = await read("site/assets/shared-layout.css");
+  const start = js.indexOf('id="of-account-founder-screen"');
+  const end = js.indexOf('</section>', js.indexOf('class="of-founder-content"', start));
+  const founder = js.slice(start, end);
+  for (const label of ["Kurucu", "Kurucu ve yaratıcı ekip", "Ochre Foundry Kurucusu", "Tanıtım yazısı buraya gelecek.", "1", "2026", "Ekip", "Geliştirme", "Tasarım", "Müzik ve Ses", "Ekip tanıtımı yakında.", "Ekip üyeleri tanıtıldığında burada görünür."]) assert.ok(founder.includes(label), label);
+  assert.doesNotMatch(founder, /<img\b|Ufuk Yusuf|Bükük/);
+  assert.match(js, /openAccountScreen\(accountFounderScreen,event\.currentTarget\)/);
+  assert.match(js, /closeAccountScreen\(true\)/);
+  assert.match(css, /\.of-founder-avatar[\s\S]*?width:80px!important;height:80px!important/);
+  assert.match(css, /\.of-founder-team-avatar[\s\S]*?width:44px!important;height:44px!important/);
 });
