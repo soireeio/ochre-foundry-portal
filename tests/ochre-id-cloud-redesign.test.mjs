@@ -30,8 +30,8 @@ test("Cloud segments toggle real save and connected-platform content", () => {
   assert.match(js, /platformsTab\.dataset\.cloudSegment="platforms"/);
   assert.match(js, /savesList\.hidden=showPlatforms/);
   assert.match(js, /if\(connections\)connections\.hidden=!showPlatforms/);
-  assert.match(css, /#id-cloud-segments button[\s\S]*?height:34px/);
-  assert.match(css, /#id-cloud-segments button\.is-active[\s\S]*?color:var\(--cloud-accent\)/);
+  assert.match(css, /#id-cloud-segments [data-cloud-segment][\s\S]*?height:34px/);
+  assert.match(css, /#id-cloud-segments [data-cloud-segment]\.is-active[\s\S]*?color:var\(--cloud-accent\)/);
 });
 
 test("Cloud styling is isolated and uses system sans typography", () => {
@@ -44,9 +44,9 @@ test("Cloud styling is isolated and uses system sans typography", () => {
 
 test("Cloud segments are separated round pills with a solid gold active state", () => {
   assert.match(css, /#cloud-panel #id-cloud-segments\{display:flex!important;[\s\S]*?gap:8px/);
-  assert.match(css, /#cloud-panel #id-cloud-segments button\{[\s\S]*?height:34px[\s\S]*?border-radius:999px!important/);
-  assert.match(css, /#cloud-panel #id-cloud-segments button\{[\s\S]*?background:#18181C!important;color:#96969E!important/);
-  assert.match(css, /#cloud-panel #id-cloud-segments button\.is-active\{[\s\S]*?background:#D9A441!important;color:#17130a!important/);
+  assert.match(css, /#cloud-panel #id-cloud-segments [data-cloud-segment]\{[\s\S]*?height:34px[\s\S]*?border-radius:999px!important/);
+  assert.match(css, /#cloud-panel #id-cloud-segments [data-cloud-segment]\{[\s\S]*?background:#18181C!important;color:#96969E!important/);
+  assert.match(css, /#cloud-panel #id-cloud-segments [data-cloud-segment]\.is-active\{[\s\S]*?background:#D9A441!important;color:#17130a!important/);
 });
 
 test("Cloud save area has a single custom empty state and an honest upcoming game row", () => {
