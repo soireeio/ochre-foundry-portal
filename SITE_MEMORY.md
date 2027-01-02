@@ -1260,3 +1260,9 @@ Updated: 2026-12-29
 - Re-inspection of the generated DOM helper confirmed `make("div","id-profile-header")` assigns a CSS class, not an element ID. The prior mobile layout override incorrectly targeted `#id-profile-header`, so its layout declarations never matched the actual wrapper. This was a concrete selector mismatch in the profile CSS, not a device/browser issue.
 - Corrected the profile header selectors to `.id-profile-header` and updated the regression assertion to require the class selector. Kept the existing profile form order and mobile form flow; no unrelated tabs or `main` changes.
 - The account URL supports `?tab=cloud` in the preview script, but live Cloudflare response and screenshot verification remain pending because the preview host is not reachable through the available browser/network checks.
+
+
+## 2027-01-02 — Root cause: profile editor was reparented out of its dialog
+- Confirmed the profile form and `profileFormEditor` are the exact same DOM node (`const profileFormEditor=profileForm`). The redesign first appends that node into `.id-profile-edit-name` inside the edit dialog, then the later `profile.append(profileHeader,profileForm,showcase)` call moves the same node straight back into the visible profile panel. This DOM reparenting—not a CSS selector or URL issue—left the dialog empty and the profile editor in the wrong place, producing the broken/overlapping account layout.
+- Removed the second append of `profileForm`; the editor now remains owned by the edit dialog, while the profile panel contains only the identity header and showcase. Added a regression assertion that requires this single-parent arrangement and rejects the old append sequence.
+- Bumped the account redesign script cache key. Scope remains the account profile DOM fix on `friends-preview-20270101`; no other tabs or `main` were changed. Browser screenshot and Cloudflare publication still require independent verification.
