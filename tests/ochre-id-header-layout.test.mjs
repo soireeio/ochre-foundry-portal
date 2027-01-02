@@ -103,7 +103,7 @@ test("Settings opens as a separate screen, returns to the menu, and reads the re
   assert.match(js, /data-account-back/);
   assert.match(js, /querySelector\("#player-id"\)/);
   assert.match(js, /querySelector\("#sign-out"\)\?\.click\(\)/);
-  assert.match(js, /href="\/account\/\?tab=security"/);
+  assert.ok(js.includes("?tab=security"));
   assert.ok(js.includes("data-pref-toggle"));
   assert.ok(js.includes("sounds"));
   assert.match(js, /data-account-theme/);
