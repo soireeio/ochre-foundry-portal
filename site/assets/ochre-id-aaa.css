@@ -2350,3 +2350,76 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
 .of-account-page #cloud-panel .save-card p{margin:4px 0 0;color:var(--cloud-muted);font-size:13px!important;line-height:18px;overflow-wrap:anywhere}
 .of-account-page #cloud-panel button:focus-visible{outline:2px solid var(--cloud-accent);outline-offset:3px}
 @media(max-width:360px){.of-account-page #cloud-panel #id-cloud-subtitle{white-space:normal}.of-account-page #cloud-panel .id-storage-meta{font-size:10px!important;gap:7px}}
+
+/* 2027-01-02 — Cloud tab second-pass layout and truthful save placeholders. */
+.of-account-page #cloud-panel,
+.of-account-page #cloud-panel.id-tab-panel{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:#101014!important;
+}
+.of-account-page #cloud-panel>.id-panel-heading{background:transparent!important;box-shadow:none!important}
+.of-account-page #cloud-panel .id-storage-summary{width:100%}
+.of-account-page #cloud-panel .id-storage-used{margin-left:auto;text-align:right}
+.of-account-page #cloud-panel #id-storage-copy p{color:var(--cloud-muted);font-size:13px!important}
+.of-account-page #cloud-panel .id-storage-meta{font-size:13px!important;line-height:18px}
+.of-account-page #cloud-panel #id-cloud-segments{gap:8px;border:0;padding:0;margin:0 0 22px}
+.of-account-page #cloud-panel #id-cloud-segments button{
+  height:34px;min-height:34px;border:0;border-radius:999px;
+  background:var(--cloud-surface);color:var(--cloud-muted);
+  font-size:13px!important;font-weight:550;
+}
+.of-account-page #cloud-panel #id-cloud-segments button.is-active{
+  border:0;background:var(--cloud-accent);color:#17130a;font-weight:650;
+}
+.of-account-page #cloud-panel #id-cloud-save-heading{margin-top:0}
+.of-account-page #cloud-panel .id-cloud-section-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;margin:0 0 10px;padding:0;
+}
+.of-account-page #cloud-panel .id-cloud-section-heading h3{
+  margin:0;color:var(--cloud-text);font-size:16px!important;font-weight:620;line-height:22px;
+}
+.of-account-page #cloud-panel #id-cloud-save-count{
+  color:var(--cloud-muted);font-size:13px!important;font-weight:550;
+}
+.of-account-page #cloud-panel .save-list{display:block}
+.of-account-page #cloud-panel .id-cloud-empty-state{
+  display:flex;align-items:center;gap:13px;width:100%;min-height:88px;
+  margin:0 0 22px;padding:15px 14px;border:1px dashed rgba(150,150,158,.35);
+  border-radius:14px;background:transparent;
+}
+.of-account-page #cloud-panel .id-cloud-empty-icon{
+  display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+  border:1px dashed rgba(217,164,65,.48);border-radius:50%;color:var(--cloud-accent);
+}
+.of-account-page #cloud-panel .id-cloud-empty-icon svg{width:21px;height:21px}
+.of-account-page #cloud-panel .id-cloud-empty-copy{display:grid;gap:4px;min-width:0}
+.of-account-page #cloud-panel .id-cloud-empty-copy strong{
+  color:var(--cloud-muted);font-size:13px!important;font-weight:550;line-height:18px;
+}
+.of-account-page #cloud-panel .id-cloud-empty-copy span{
+  color:var(--cloud-muted);font-size:12px!important;line-height:17px;
+}
+.of-account-page #cloud-panel .id-cloud-game-section{width:100%;margin:0;padding:0;background:transparent}
+.of-account-page #cloud-panel .id-cloud-game-row{
+  display:flex;align-items:center;gap:11px;width:100%;min-width:0;
+  padding:12px 0;border-bottom:1px solid rgba(150,150,158,.15);background:transparent;
+}
+.of-account-page #cloud-panel .id-cloud-game-cover{
+  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+  overflow:hidden;border:1px solid rgba(150,150,158,.2);border-radius:9px;
+  background:linear-gradient(145deg,#292a30,#17171b);color:#b4a58a;
+}
+.of-account-page #cloud-panel .id-cloud-game-cover svg{width:25px;height:25px}
+.of-account-page #cloud-panel .id-cloud-game-copy{display:grid;gap:3px;flex:1 1 auto;min-width:0}
+.of-account-page #cloud-panel .id-cloud-game-copy strong{
+  overflow:hidden;color:var(--cloud-text);font-size:14px!important;font-weight:600;text-overflow:ellipsis;white-space:nowrap;
+}
+.of-account-page #cloud-panel .id-cloud-game-copy span{color:var(--cloud-muted);font-size:12px!important;line-height:16px}
+.of-account-page #cloud-panel .id-cloud-game-lock{display:grid;place-items:center;flex:0 0 18px;width:18px;height:18px;color:var(--cloud-muted)}
+.of-account-page #cloud-panel .id-cloud-game-lock svg{width:17px;height:17px}
+.of-account-page #cloud-panel .id-cloud-coming-pill{
+  display:inline-flex;align-items:center;justify-content:center;min-height:24px;
+  padding:0 9px;border:1px solid rgba(150,150,158,.22);border-radius:999px;
+  color:var(--cloud-muted);font-size:11px!important;font-weight:550;white-space:nowrap;
+}
