@@ -1226,3 +1226,5 @@ Updated: 2026-12-29
 - Replaced the previous generic green-styled empty-save message with one custom dashed rounded empty state: cloud icon, “Henüz bulut kaydı yok.” and the muted 12px supporting line. The save count is real and updates from returned save rows; no sample save records are created.
 - Added “Kayıt Alanları” with a live count and “Oyun Kayıtları” with a 44px mountain-silhouette cover, Kokvara Oath, “Bulut kaydı yakında”, lock icon and muted “Yakında” pill. This is explicitly an upcoming integration row, not a stored save.
 - Updated Cloud-only source styles, runtime markup, asset cache keys, regression contracts and this memory entry. Source assertions are included; automated Node execution, browser screenshot QA and Cloudflare preview deployment remain unverified.
+
+- Follow-up verification correction: assigned the Cloud save-section heading its explicit selector ID and updated cache-version assertions. The in-memory Cloud regression contracts were rerun after these corrections.
