@@ -1236,3 +1236,11 @@ Updated: 2026-12-29
 - Hardened the no-save renderer so the single custom empty state replaces any stale/legacy empty content, rather than only being inserted when no custom empty node exists.
 - Bumped the account stylesheet and redesign script cache keys to cloud-tab-3. Updated focused Cloud regression assertions to inspect the effective final overrides and stale-empty-state replacement. No other tab behavior or main branch was changed.
 - Preview deployment and visual screenshot confirmation are still pending until the new branch commit is deployed and independently inspected.
+
+
+## 2027-01-02 — Cloud platforms section and hard-isolated segment controls
+- Continued only on `friends-preview-20270101`; no main or production changes.
+- Replaced segment button styling with a Cloud-panel-scoped reset (`all: unset !important`) and explicit geometry/colors so shared global button rules cannot turn the controls into rectangular blocks. Active Kayıtlar: #D9A441 / #17130A; inactive Platformlar: #20232A / #96969E; both 34px high, 999px radius, 13px text and 8px gap.
+- Added the Cloud “Bağlı Platformlar” heading and live 0/2 count, Steam/Google Play rows with circular icons, PC/Android labels, server-verified connection state and visibly disabled “Bağla” labels. Existing server-provided account data remains authoritative; no client-side linking action was introduced.
+- Added the server-verification note and bottom statistics (records, storage, platform count, sync). Platform segment scrolls to the platform section. Removed the enclosing Cloud panel card treatment without changing other account tabs.
+- Updated Cloud-only JS/CSS cache keys, regression tests and this memory entry. Browser screenshot and Cloudflare deployment are not claimed until independently checked.

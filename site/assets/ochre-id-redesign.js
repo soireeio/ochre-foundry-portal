@@ -350,16 +350,44 @@ if(savesList&&cloudSec){
    if(savesList.children.length!==1||savesList.firstElementChild!==empty)savesList.replaceChildren(empty);
   }else{savesList.querySelector(".id-cloud-empty-state")?.remove();}
  }
+ const platformHeading=make("div","id-cloud-section-heading");platformHeading.id="id-cloud-platform-heading";
+ const platformTitle=make("h3","","Bağlı Platformlar"),platformCount=make("span","id-cloud-platform-stat","0/2");
+ platformTitle.dataset.tr="Bağlı Platformlar";platformTitle.dataset.en="Connected Platforms";
+ platformHeading.append(platformTitle,platformCount);
+ if(connections){
+  connections.insertBefore(platformHeading,connections.firstChild);
+  const platformNote=connections.querySelector(".form-hint");
+  if(platformNote){platformNote.textContent="Bağlantılar sunucu doğrulamasından sonra etkin görünür.";platformNote.dataset.tr="Bağlantılar sunucu doğrulamasından sonra etkin görünür.";platformNote.dataset.en="Connections become active only after server verification.";}
+ }
+ const statStrip=make("div","id-cloud-stat-strip");statStrip.setAttribute("aria-label","Bulut istatistikleri");
+ [["saves","0","Kayıt","Saves"],["storage","0 MB","Depolama","Storage"],["platforms","0/2","Platform","Platforms"],["sync","—","Eşitleme","Sync"]].forEach(([key,value,tr,en])=>{
+  const item=make("div","id-cloud-stat-item id-cloud-stat-"+key),metric=make("strong","",value),label=make("span","",tr);
+  label.dataset.tr=tr;label.dataset.en=en;item.append(metric,label);statStrip.append(item);
+ });
+ cloudSec.append(statStrip);
+ function updateCloudStats(){
+  const rows=Array.from(savesList.querySelectorAll(".save-card"));
+  const linked=Array.from(connections?.querySelectorAll(".connection-row[data-connected='true']")||[]).length;
+  statStrip.querySelector("#id-cloud-stat-saves strong").textContent=String(rows.length);
+  statStrip.querySelector("#id-cloud-stat-storage strong").textContent="0 MB";
+  statStrip.querySelector("#id-cloud-stat-platforms strong").textContent=linked+"/2";
+  statStrip.querySelector("#id-cloud-stat-sync strong").textContent="—";
+  platformCount.textContent=linked+"/2";
+ }
  function showCloudSegment(key){
   const showPlatforms=key==="platforms";
   savesList.hidden=showPlatforms;if(connections)connections.hidden=!showPlatforms;
+  gameSection.hidden=showPlatforms;saveHeading.hidden=showPlatforms;statStrip.hidden=showPlatforms;
   savesTab.classList.toggle("is-active",!showPlatforms);platformsTab.classList.toggle("is-active",showPlatforms);
   savesTab.setAttribute("aria-selected",String(!showPlatforms));platformsTab.setAttribute("aria-selected",String(showPlatforms));
+  if(showPlatforms&&connections)connections.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
+  else segments.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"nearest"});
  }
  savesTab.addEventListener("click",()=>showCloudSegment("saves"));
  platformsTab.addEventListener("click",()=>showCloudSegment("platforms"));
- new MutationObserver(syncStorageOverview).observe(savesList,{childList:true,subtree:true});
- syncStorageOverview();
+ new MutationObserver(()=>{syncStorageOverview();updateCloudStats();}).observe(savesList,{childList:true,subtree:true});
+ if(connections)new MutationObserver(updateCloudStats).observe(connections,{childList:true,subtree:true});
+ syncStorageOverview();updateCloudStats();
 }
 if(friendList&&friendSec){
  const heading=friends.querySelector(".id-panel-heading");

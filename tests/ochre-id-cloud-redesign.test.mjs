@@ -65,3 +65,24 @@ test("Cloud save area has a single custom empty state and an honest upcoming gam
   assert.match(css, /id-cloud-game-cover[\s\S]*?44px/);
   assert.match(css, /id-cloud-coming-pill[\s\S]*?border-radius:999px/);
 });
+
+
+test("Cloud pill buttons reset inherited styles and use the exact requested geometry and colors", () => {
+  assert.match(css, /#cloud-panel #id-cloud-segments>button\[data-cloud-segment\][\s\S]*?all:unset!important[\s\S]*?border-radius:999px!important[\s\S]*?height:34px!important/);
+  assert.match(css, /#cloud-panel #id-cloud-segments>button\[data-cloud-segment\][\s\S]*?background:#20232A!important;color:#96969E!important/);
+  assert.match(css, /#cloud-panel #id-cloud-segments>button\[data-cloud-segment\]\.is-active[\s\S]*?background:#D9A441!important;color:#17130A!important/);
+});
+
+test("Cloud platform panel includes scroll navigation and four statistics", () => {
+  assert.match(js, /id-cloud-platform-heading/);
+  assert.match(js, /id-cloud-platform-stat/);
+  assert.match(js, /connections\.scrollIntoView\(\{behavior:motionOK\?"smooth":"auto",block:"start"\}\)/);
+  assert.match(js, /id-cloud-stat-strip/);
+  assert.match(js, /id-cloud-stat-saves/);
+  assert.match(js, /id-cloud-stat-storage/);
+  assert.match(js, /id-cloud-stat-platforms/);
+  assert.match(js, /id-cloud-stat-sync/);
+  assert.match(platformJs, /id-cloud-platform-icon/);
+  assert.match(platformJs, /id-cloud-connect-disabled/);
+  assert.match(platformJs, /row\.dataset\.connected=account\?"true":"false"/);
+});

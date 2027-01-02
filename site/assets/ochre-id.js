@@ -345,13 +345,18 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     const list = $("#platform-accounts-list");
     list.replaceChildren();
     const providers = [
-      { key: "steam", label: "Steam", platform: "PC" },
-      { key: "google_play", label: "Google Play", platform: "Android" }
+      { key: "steam", label: "Steam", platform: "PC", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3a2.5 2.5 0 0 1-4.2 1l-1.2-1.2H9.6L8.4 16a2.5 2.5 0 0 1-4.2-1l-1-3A4 4 0 0 1 7 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 10v4m-2-2h4m6-1h.01m2 2h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' },
+      { key: "google_play", label: "Google Play", platform: "Android", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' }
     ];
     providers.forEach((provider) => {
       const account = accounts.find((entry) => entry.platform === provider.key);
       const row = document.createElement("article");
       row.className = "connection-row";
+      row.dataset.connected = account ? "true" : "false";
+      const icon = document.createElement("span");
+      icon.className = "id-cloud-platform-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = provider.icon;
       const identity = document.createElement("div");
       identity.className = "connection-copy";
       const title = document.createElement("strong");
@@ -359,12 +364,17 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       const detail = document.createElement("small");
       detail.textContent = account
         ? copy(provider.platform + " · Son doğrulama: " + formatDate(account.last_verified_at), provider.platform + " · Last verified: " + formatDate(account.last_verified_at))
-        : copy(provider.platform + " · Bağlı değil", provider.platform + " · Not connected");
+        : provider.platform;
       identity.append(title, detail);
       const state = document.createElement("span");
       state.className = account ? "connection-state connected" : "connection-state";
-      state.textContent = account ? copy("DOĞRULANDI", "VERIFIED") : copy("BAĞLI DEĞİL", "NOT LINKED");
-      row.append(identity, state);
+      state.textContent = account ? copy("Bağlı", "Connected") : copy("Bağlı değil", "Not connected");
+      const connect = document.createElement("span");
+      connect.className = "id-cloud-connect-disabled";
+      connect.textContent = copy("Bağla", "Connect");
+      connect.setAttribute("aria-disabled", "true");
+      connect.title = copy("Sunucu doğrulaması henüz etkin değil.", "Server verification is not enabled yet.");
+      row.append(icon, identity, state, connect);
       list.append(row);
     });
   }
