@@ -126,7 +126,8 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     if (!session?.access_token || !session?.refresh_token) throw new Error("service_unavailable");
     const { data, error } = await withTimeout(client.auth.setSession({ access_token: session.access_token, refresh_token: session.refresh_token }), 15000, "identity_request_timeout");
     if (error) throw error;
-    if (data.session?.user) await loadPassport(data.session.user, true);
+    if (!data.session?.user) throw new Error("session_required");
+    await loadPassport(data.session.user, true);
   }
   function renderRecoveryCodes(codes) {
     recoveryCodes = Array.isArray(codes) ? codes.slice(0, 10) : [];
@@ -533,7 +534,6 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
       finishAccountLoading();
       return;
     }
-    activeUserId = user.id;
     currentUser = user;
     document.documentElement.dataset.ochreUserId = user.id;
     document.documentElement.dataset.ochreUsername = user.user_metadata?.username || "";
@@ -584,6 +584,7 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     const passportAvatar = $("#passport-player-avatar");
     if (passportAvatar && !passportAvatar.classList.contains("id-avatar-button")) passportAvatar.textContent = initialsFor(passportName) || "O";
     document.dispatchEvent(new CustomEvent("ochre-profile-loaded"));
+    finishAccountLoading();
 
     const friendsLoadingFallback = window.setTimeout(() => renderFriends([], [], user.id), 4000);
     void loadFriendsData(client, user.id, 8000)
@@ -645,10 +646,20 @@ import { validateFriendId } from "./ochre-id-friends-validation.mjs?v=20270101-f
     } else {
       setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
     }
+    activeUserId = user.id;
     finishAccountLoading();
   }
 
-  const loadPassport = createSingleFlightLoader(loadPassportInternal);
+  const loadPassport = createSingleFlightLoader(async (user, force = false) => {
+    try {
+      return await loadPassportInternal(user, force);
+    } catch (error) {
+      const message = authErrorText(error?.message === "security_check_timeout" ? "security_check_timeout" : "service_unavailable");
+      setStatus("#dashboard-status", message, message);
+      finishAccountLoading();
+      throw error;
+    }
+  });
 
   async function refreshPassport() {
     if (currentUser) await loadPassport(currentUser, true);
