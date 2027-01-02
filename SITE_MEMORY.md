@@ -1246,3 +1246,11 @@ Updated: 2026-12-29
 - Updated Cloud-only JS/CSS cache keys, regression tests and this memory entry. Browser screenshot and Cloudflare deployment are not claimed until independently checked.
 
 - Layout follow-up: moved the statistics strip after the platform section in the Cloud panel so the four metrics remain at the bottom when Platformlar is selected; it is no longer hidden in that view.
+
+
+## 2027-01-02 — Account profile layout and direct tab preview routing
+- Fixed the account workspace DOM order: the profile identity header now precedes the display-name editor and profile showcase. The editor no longer remains ahead of the identity hero after the account redesign moves the original profile nodes.
+- Added a mobile-first, normal-flow profile editor layout with a bounded input/action row, muted helper text and responsive narrow-screen stacking; this prevents the form and passport identity copy from occupying the same visual area.
+- Added account tab deep-link support through the `?tab=` query parameter. Supported keys are the actual workspace tabs; invalid values safely fall back to Profile. A preview URL can now open the Cloud tab directly with `/account/?tab=cloud`.
+- Bumped account JS/CSS cache keys. Changes remain isolated to `friends-preview-20270101`; no `main` update or production deployment was made.
+- Regression coverage added for tab deep-link selection, profile DOM order and mobile normal-flow layout. Browser screenshot and live Cloudflare deployment verification remain pending; source changes alone do not prove the preview has refreshed.
