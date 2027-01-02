@@ -429,7 +429,7 @@ try{if(friendList&&friendSec){
   updateFriendCount();
  }
 }}catch(error){console.error("Ochre ID friends section initialization failed",error);}
-if(dash){dash.classList.add("id-status-toast");document.body.append(dash);let toastTimer;const toastObserver=new MutationObserver(()=>{dash.classList.toggle("is-visible",Boolean(dash.textContent.trim()));window.clearTimeout(toastTimer);if(dash.textContent.trim())toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);});toastObserver.observe(dash,{childList:true,characterData:true,subtree:true});if(dash.textContent.trim()){dash.classList.add("is-visible");toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3200);}}if(signOut&&top)top.append(signOut);
+if(dash){dash.classList.add("id-status-toast");document.body.append(dash);let toastTimer;const toastObserver=new MutationObserver(()=>{const hasMessage=Boolean(dash.textContent.trim());dash.classList.toggle("is-visible",hasMessage);window.clearTimeout(toastTimer);if(hasMessage)toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3000);});toastObserver.observe(dash,{childList:true,characterData:true,subtree:true});if(dash.textContent.trim()){dash.classList.add("is-visible");toastTimer=window.setTimeout(()=>dash.classList.remove("is-visible"),3000);}}if(signOut&&top)top.append(signOut);
 const avatarNode=$("#passport-player-avatar"),playerName=$("#passport-player-name"),playerId=$("#player-id"),copyId=$("#copy-player-id");
 const identityCopy=$(".identity-copy",identity);
 const displayInput=$("#display-name");
