@@ -1276,3 +1276,6 @@ Updated: 2026-12-29
 - The profile identity shell now remains usable if its profile row cannot be fetched within the timeout, using the authenticated username as a temporary display fallback and showing an explicit warning. Sensitive server operations retain their existing server-side MFA enforcement.
 - Added focused tests for duplicate auth-event suppression, partial query failures, retry after failure, and timeout behavior. Cache keys were updated to force the new account code to load.
 - Source changes and isolated unit tests are being validated. Real-account browser E2E, console/network inspection, screenshot QA and Cloudflare preview deployment are not claimed until independently verified.
+
+
+- Follow-up hardening: the authenticated-user completion marker is now set only after the profile and account sections have settled, so a failed profile fetch does not suppress later retries. The profile shell is revealed as soon as the core identity row loads, without waiting for optional account sections. Concurrent profile creation handles a duplicate-row race by re-reading the existing row. MFA telemetry now safely handles an unavailable assurance response. Main account and helper module cache keys were bumped after these final corrections.
