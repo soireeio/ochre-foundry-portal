@@ -678,7 +678,7 @@ body.friends-sheet-open{position:fixed!important;inset:0!important;width:100%!im
   color:#101014!important;
 }
 .of-account-page .friends-chat-plus{width:36px!important;height:36px!important}
-.of-account-page .friends-chat-send{width:40px!important;height:40px!important;opacity:.52!important}
+.of-account-page .friends-chat-send{width:40px!important;height:40px!important;opacity:1!important}
 .of-account-page .friends-chat-plus svg,
 .of-account-page .friends-chat-send svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .of-account-page .friends-chat-input-pill{
