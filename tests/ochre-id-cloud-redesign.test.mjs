@@ -168,3 +168,16 @@ test("Cloud statistic typography remains 15px and 11px at mobile widths", () => 
   assert.doesNotMatch(css, /\.id-cloud-stat-item strong\{font-size:14px!important/);
   assert.doesNotMatch(css, /\.id-cloud-stat-item span\{font-size:10px!important/);
 });
+
+
+test("Cloud platform status and connect pills stay on one row at all mobile widths", () => {
+  assert.match(css, /#platform-accounts-list \.connection-row\{[\s\S]*?grid-template-columns:40px minmax\(0,1fr\) auto auto!important/);
+  assert.match(css, /#cloud-panel \.connection-state,[\s\S]*?height:30px!important[\s\S]*?font-size:12px!important[\s\S]*?letter-spacing:normal!important/);
+  assert.match(css, /#cloud-panel \.id-cloud-connect-disabled\{[\s\S]*?height:30px!important[\s\S]*?font-size:12px!important[\s\S]*?letter-spacing:normal!important/);
+  assert.match(css, /#cloud-panel \.id-cloud-connect-disabled\{[\s\S]*?grid-column:auto!important/);
+});
+
+test("Account notification pill is centered just above the mobile navigation", () => {
+  assert.match(css, /\.of-account-page \.id-status-toast\{[\s\S]*?left:50%[\s\S]*?bottom:calc\(72px \+ env\(safe-area-inset-bottom\)\)[\s\S]*?font-size:13px!important/);
+  assert.match(css, /\.of-account-page \.id-status-toast\{[\s\S]*?pointer-events:none!important/);
+});
