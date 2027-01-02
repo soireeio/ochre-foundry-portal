@@ -309,13 +309,42 @@ if(savesList&&cloudSec){
  const savesTab=make("button","","Kayıtlar");savesTab.type="button";savesTab.dataset.cloudSegment="saves";savesTab.setAttribute("role","tab");savesTab.setAttribute("aria-selected","true");savesTab.classList.add("is-active");
  const platformsTab=make("button","","Platformlar");platformsTab.type="button";platformsTab.dataset.cloudSegment="platforms";platformsTab.setAttribute("role","tab");platformsTab.setAttribute("aria-selected","false");
  segments.append(savesTab,platformsTab);cloudSec.insertBefore(segments,savesList);
+ const saveHeading=make("div","id-cloud-section-heading");
+ const saveTitle=make("h3","","Kayıt Alanları"),saveCount=make("span","id-cloud-save-count","0");
+ saveTitle.dataset.tr="Kayıt Alanları";saveTitle.dataset.en="Save Slots";
+ saveHeading.append(saveTitle,saveCount);cloudSec.insertBefore(saveHeading,savesList);
+ const gameSection=make("section","id-cloud-game-section");
+ const gameHeading=make("div","id-cloud-section-heading"),gameTitle=make("h3","","Oyun Kayıtları");
+ gameTitle.dataset.tr="Oyun Kayıtları";gameTitle.dataset.en="Game Saves";
+ gameHeading.append(gameTitle);
+ const gameRow=make("div","id-cloud-game-row");
+ const gameCover=make("span","id-cloud-game-cover");gameCover.setAttribute("aria-hidden","true");
+ gameCover.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="m2 20 7-12 4 6 3-5 6 11H2Zm7-12 2-4 3 5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const gameCopy=make("div","id-cloud-game-copy"),gameName=make("strong","","Kokvara Oath"),gameStatus=make("span","","Bulut kaydı yakında");
+ gameName.dataset.tr="Kokvara Oath";gameName.dataset.en="Kokvara Oath";
+ gameStatus.dataset.tr="Bulut kaydı yakında";gameStatus.dataset.en="Cloud saves coming soon";
+ gameCopy.append(gameName,gameStatus);
+ const gameLock=make("span","id-cloud-game-lock");gameLock.setAttribute("aria-label","Kilitli");
+ gameLock.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+ const gamePill=make("span","id-cloud-coming-pill","Yakında");gamePill.dataset.tr="Yakında";gamePill.dataset.en="Coming soon";
+ gameRow.append(gameCover,gameCopy,gameLock,gamePill);gameSection.append(gameHeading,gameRow);cloudSec.insertBefore(gameSection,savesList.nextSibling);
  if(connections)connections.hidden=true;
  function syncStorageOverview(){
   const rows=Array.from(savesList.querySelectorAll(".save-card"));
   const count=rows.length,countLabel=document.querySelector("#id-cloud-count");
   if(countLabel)countLabel.textContent=count+(document.documentElement.lang==="en"?" saves":" kayıt");
+  saveCount.textContent=String(count);
   detail.textContent=count?(document.documentElement.lang==="en"?count+" cloud save(s)":count+" kayıt"):(document.documentElement.lang==="en"?"No saves yet":"Henüz kayıt yok");
   used.textContent="0 MB";track.setAttribute("aria-valuenow","0");
+  if(!count&&!savesList.querySelector(".id-cloud-empty-state")){
+   const empty=make("div","id-cloud-empty-state");
+   const mark=make("span","id-cloud-empty-icon");mark.setAttribute("aria-hidden","true");
+   mark.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+   const copy=make("div","id-cloud-empty-copy"),label=make("strong","","Henüz bulut kaydı yok."),hint=make("span","","Desteklenen oyunların kayıtları burada görünür.");
+   label.dataset.tr="Henüz bulut kaydı yok.";label.dataset.en="No cloud saves yet.";
+   hint.dataset.tr="Desteklenen oyunların kayıtları burada görünür.";hint.dataset.en="Saves from supported games will appear here.";
+   copy.append(label,hint);empty.append(mark,copy);savesList.replaceChildren(empty);
+  }else if(count){savesList.querySelector(".id-cloud-empty-state")?.remove();}
  }
  function showCloudSegment(key){
   const showPlatforms=key==="platforms";
