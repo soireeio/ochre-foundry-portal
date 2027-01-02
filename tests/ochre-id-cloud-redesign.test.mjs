@@ -39,7 +39,7 @@ test("Cloud styling is isolated and uses system sans typography", () => {
   assert.match(css, /#cloud-panel \*\{font-family:system-ui/);
   assert.doesNotMatch(css, /#cloud-panel[^}]*font-family:[^;}]*(Georgia|Times New Roman)/i);
   assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-tab-4/);
-  assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-tab-4/);
+  assert.match(html, /ochre-id-redesign\\.js\\?v=20270102-profile-deeplink-1/);
 });
 
 test("Cloud segments are separated round pills with a solid gold active state", () => {
