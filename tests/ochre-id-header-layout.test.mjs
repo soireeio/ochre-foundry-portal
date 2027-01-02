@@ -125,3 +125,17 @@ test("Founder screen and team placeholders contain no invented person or portrai
   assert.match(css, /\.of-founder-avatar[\s\S]*?width:80px!important;height:80px!important/);
   assert.match(css, /\.of-founder-team-avatar[\s\S]*?width:44px!important;height:44px!important/);
 });
+
+
+test("account menu keeps only Settings pinned, scrolls with touch, and normalizes Founder section headings", async () => {
+  const js = await read("site/assets/shared-layout.js");
+  const css = await read("site/assets/shared-layout.css");
+  assert.doesNotMatch(js, /<button class="of-menu-theme"/);
+  assert.match(js, /class="of-menu-settings"[^>]*data-open-settings/);
+  assert.match(js, /class="of-menu-footer">Ochre Foundry · Ochre ID/);
+  assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?overflow-y:auto!important/);
+  assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?touch-action:pan-y!important/);
+  assert.match(css, /\.of-global-nav \.of-menu-scroll\{[\s\S]*?padding:[^;]*96px!important/);
+  assert.match(css, /\.of-founder-team h3,[\s\S]*?font-family:system-ui/);
+  assert.match(css, /\.of-founder-team-intro h3[\s\S]*?font-style:normal/);
+});
