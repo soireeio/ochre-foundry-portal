@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../site/account/index.html", import.meta.url), "utf8");
 const js = readFileSync(new URL("../site/assets/ochre-id-redesign.js", import.meta.url), "utf8");
+const authJs = readFileSync(new URL("../site/assets/ochre-id.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../site/assets/ochre-id-aaa.css", import.meta.url), "utf8");
 
 test("Cloud panel keeps its compact heading and storage summary", () => {
@@ -60,8 +61,8 @@ test("Cloud save empty state and platform section remain intact", () => {
   assert.match(js, /Kokvara Oath/);
   assert.match(js, /id-cloud-platform-heading/);
   assert.match(js, /id-cloud-platform-stat/);
-  assert.match(js, /id-cloud-platform-icon/);
-  assert.match(js, /id-cloud-connect-disabled/);
+  assert.match(authJs, /id-cloud-platform-icon/);
+  assert.match(authJs, /id-cloud-connect-disabled/);
 });
 
 test("Only Cloud asset cache keys are refreshed", () => {
