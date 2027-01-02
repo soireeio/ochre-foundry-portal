@@ -749,3 +749,10 @@ body.of-account-page .of-founder-team-intro small{color:#96969E!important;font-s
  body.of-account-page .of-global-nav .of-menu-switch i,
  body.of-account-page .of-pref-switch i{transition:none!important}
 }
+/* Keep the menu and its full-screen child above the account bottom navigation and transient bars. */
+body.of-account-page.of-menu-open #of-site-header,
+body.of-account-page.of-account-screen-open #of-site-header{z-index:2100!important}
+body.of-account-page .of-global-nav .of-menu-item>svg,
+body.of-account-page .of-global-nav .of-mobile-account-link>svg,
+body.of-account-page .of-global-nav .of-menu-settings>svg,
+body.of-account-page .of-global-nav .of-menu-theme>svg{display:block!important}
