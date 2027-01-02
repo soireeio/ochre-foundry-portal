@@ -92,7 +92,7 @@ test("Friends invite cluster stays in its own column and the chat preview is cen
 });
 
 
-test("Friends chat is a full-screen conversation view with no floating sheet or fake messages", async () => {
+test("Friends chat is a full-screen conversation with a disabled composer and no fake messages", async () => {
   const html = await read("../site/account/index.html");
   const css = await read("../site/assets/ochre-id-friends.css");
   const js = await read("../site/assets/ochre-id.js");
@@ -113,8 +113,8 @@ test("Friends chat is a full-screen conversation view with no floating sheet or 
   assert.match(sheet, /data-toggle-chat-attachments/);
   for (const label of ["Fotoğraf", "GIF", "Dosya", "Oyun Daveti"]) assert.ok(sheet.includes(label));
   assert.match(sheet, /friends-chat-attachments/);
-  assert.match(sheet, /disabled[^>]*aria-label="Mesaj yaz"/);
-  assert.match(sheet, /data-open-message-sheet/);
+  assert.match(sheet, /aria-label="Mesaj yaz" disabled/);
+  assert.match(html, /class="friends-chat-preview"[^>]*data-open-message-sheet>Sohbet ekranı önizlemesi/);
   assert.match(css, /\.friends-message-sheet\{[^}]*position:fixed[^}]*inset:0[^}]*background:#101014/s);
   assert.match(css, /\\.friends-message-sheet\\{[^}]*z-index:2147483000/s);
   assert.match(css, /friends-chat-topbar/);
