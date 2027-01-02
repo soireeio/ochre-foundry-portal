@@ -44,7 +44,7 @@ defs.forEach(([key,label,id,path],i)=>{
 const b=make("button","id-tab-button");b.type="button";b.dataset.tab=key;b.setAttribute("role","tab");b.setAttribute("aria-label",label);b.setAttribute("aria-controls",id);b.setAttribute("aria-selected",String(i===0));b.tabIndex=i===0?0:-1;
 b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+label+'</span>';nav.append(b);buttons.set(key,b);
 const p=make("section","id-tab-panel");p.id=id;p.dataset.panel=key;p.hidden=i!==0;p.setAttribute("role","tabpanel");p.tabIndex=0;p.setAttribute("aria-labelledby",id+"-heading");
-const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading";if(key==="friends"){const copy=make("div","id-friends-heading-copy");copy.append(h,make("p","id-friends-subtitle","Ochre ID ile arkadaşlarını bul."));const count=make("span","id-friends-count","0 arkadaş");count.setAttribute("aria-live","polite");hd.append(copy,count);}else hd.append(h);p.append(hd);content.append(p);panels.set(key,p);
+const hd=make("div","id-panel-heading"),h=make("h2","",label);h.id=id+"-heading";if(key==="friends"){const copy=make("div","id-friends-heading-copy");copy.append(h,make("p","id-friends-subtitle","Ochre ID ile arkadaşlarını bul."));const count=make("span","id-friends-count","0 arkadaş");count.setAttribute("aria-live","polite");hd.append(copy,count);}else if(key==="cloud"){const copy=make("div","id-cloud-heading-copy");const subtitle=make("p","id-cloud-subtitle","Kayıtların Ochre ID ile eşleşir.");subtitle.dataset.tr="Kayıtların Ochre ID ile eşleşir.";subtitle.dataset.en="Your saves are linked to your Ochre ID.";const count=make("span","id-cloud-count","0 kayıt");count.id="id-cloud-count";count.setAttribute("aria-live","polite");copy.append(h,subtitle);hd.append(copy,count);}else hd.append(h);p.append(hd);content.append(p);panels.set(key,p);
 });
 shell.append(nav,content);if(top)passport.insertBefore(shell,top.nextSibling);else passport.append(shell);
 const profile=panels.get("profile"),security=panels.get("security"),games=panels.get("games"),friends=panels.get("friends"),cloud=panels.get("cloud");
@@ -290,24 +290,41 @@ if(gameSec&&gameList){
  applyGameFilter();syncRecentShelf();
 }
 if(savesList&&cloudSec){
+ const oldCloudHead=cloudSec.querySelector(".section-heading");oldCloudHead?.remove();
+ const oldPlatformHead=connections?.querySelector(".section-heading");oldPlatformHead?.remove();
  const overview=make("section","id-storage-overview");
- const ring=make("div","id-storage-ring"),count=make("strong","","0");
- ring.append(count);
- const copy=make("div","id-storage-copy"),heading=make("strong","","KAYIT ALANLARI");
- heading.dataset.tr="KAYIT ALANLARI";heading.dataset.en="SAVE SLOTS";
- const detail=make("p","","Henüz bulut kaydı yok.");
- detail.dataset.tr="Henüz bulut kaydı yok.";detail.dataset.en="No cloud saves yet.";
- const latest=make("small","","");
- copy.append(heading,detail,latest);overview.append(ring,copy);
- cloudSec.insertBefore(overview,savesList);
+ const summary=make("div","id-storage-summary");
+ const cloudIcon=make("span","id-storage-icon");cloudIcon.setAttribute("aria-hidden","true");
+ cloudIcon.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const copy=make("div","id-storage-copy"),heading=make("strong","","Depolama"),detail=make("p","","Henüz kayıt yok");
+ heading.dataset.tr="Depolama";heading.dataset.en="Storage";
+ detail.dataset.tr="Henüz kayıt yok";detail.dataset.en="No saves yet";
+ copy.append(heading,detail);
+ const used=make("strong","id-storage-used","0 MB");summary.append(cloudIcon,copy,used);
+ const track=make("div","id-storage-track");track.setAttribute("role","progressbar");track.setAttribute("aria-label","Bulut depolama kullanımı");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.setAttribute("aria-valuenow","0");
+ const meta=make("div","id-storage-meta"),latest=make("span","id-storage-latest","Son eşitleme: —"),sync=make("span","id-storage-sync","Eşitleme kapalı");
+ latest.dataset.tr="Son eşitleme: —";latest.dataset.en="Last sync: —";sync.dataset.tr="Eşitleme kapalı";sync.dataset.en="Sync off";
+ meta.append(latest,sync);overview.append(summary,track,meta);cloudSec.insertBefore(overview,savesList);
+ const segments=make("div","id-cloud-segments");segments.setAttribute("role","tablist");segments.setAttribute("aria-label","Bulut görünümleri");
+ const savesTab=make("button","","Kayıtlar");savesTab.type="button";savesTab.dataset.cloudSegment="saves";savesTab.setAttribute("role","tab");savesTab.setAttribute("aria-selected","true");savesTab.classList.add("is-active");
+ const platformsTab=make("button","","Platformlar");platformsTab.type="button";platformsTab.dataset.cloudSegment="platforms";platformsTab.setAttribute("role","tab");platformsTab.setAttribute("aria-selected","false");
+ segments.append(savesTab,platformsTab);cloudSec.insertBefore(segments,savesList);
+ if(connections)connections.hidden=true;
  function syncStorageOverview(){
   const rows=Array.from(savesList.querySelectorAll(".save-card"));
-  count.textContent=String(rows.length);
-  detail.textContent=rows.length
-   ? (document.documentElement.lang==="en"?rows.length+" cloud save slot(s) are stored in this account.":rows.length+" bulut kayıt alanı bu hesapta kayıtlı.")
-   : (document.documentElement.lang==="en"?"No cloud saves yet.":"Henüz bulut kaydı yok.");
-  latest.textContent=rows[0]?.querySelector("p:last-of-type")?.textContent||"";
+  const count=rows.length,countLabel=document.querySelector("#id-cloud-count");
+  if(countLabel)countLabel.textContent=count+(document.documentElement.lang==="en"?" saves":" kayıt");
+  detail.textContent=count?(document.documentElement.lang==="en"?count+" cloud save(s)":" "+count+" kayıt"):(document.documentElement.lang==="en"?"No saves yet":"Henüz kayıt yok");
+  used.textContent="0 MB";track.setAttribute("aria-valuenow","0");
  }
+ function showCloudSegment(key){
+  const showPlatforms=key==="platforms";
+  savesList.hidden=showPlatforms;if(connections)connections.hidden=!showPlatforms;
+  savesTab.classList.toggle("is-active",!showPlatforms);platformsTab.classList.toggle("is-active",showPlatforms);
+  savesTab.setAttribute("aria-selected",String(!showPlatforms));platformsTab.setAttribute("aria-selected",String(showPlatforms));
+ }
+ savesTab.addEventListener("click",()=>showCloudSegment("saves"));
+ platformsTab.addEventListener("click",()=>showCloudSegment("platforms"));
  new MutationObserver(syncStorageOverview).observe(savesList,{childList:true,subtree:true});
  syncStorageOverview();
 }
