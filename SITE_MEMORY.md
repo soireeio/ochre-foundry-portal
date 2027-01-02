@@ -1299,3 +1299,11 @@ Updated: 2026-12-29
 - Set the Cloud panel itself to the same #101014 page background, removed its enclosing card treatment, and retained 20px horizontal padding. Set the Cloud subtitle and both sync metadata labels to #96969E at 13px; sync metadata remains a single left/right flex row.
 - Updated only Cloud-related JavaScript/CSS cache keys, the Cloud regression test contract, and this memory entry. No auth, Profile, Security, Games, Friends, homepage, or production source behavior was intentionally changed.
 - Browser-computed style inspection and live Cloudflare preview publication still require independent verification; no CI workflow was started.
+
+
+## 2027-01-02 — Ochre Cloud platform section and statistics layout
+- Continued only the Cloud tab on `friends-preview-20270101`; no `main` or production branch commit.
+- Moved the existing platform-connections section into the Cloud game-saves section directly below the Kokvara Oath game-save row. The Platformlar segment now hides the save list/game row and reveals the Steam + Google Play connection rows; Kayıtlar hides platform connections and scrolls the Cloud panel back to its top. Platformlar scrolls the connection section into view.
+- Kept existing server-fed connection state and disabled connect affordance; did not invent working account-link actions. Existing renderer supplies Steam / PC and Google Play / Android rows, 40px circular icons, Bağlı değil state and disabled Bağla control. Added/retained the requested 16px section heading, 0/2 count and muted server-verification note.
+- Added a four-column single-row statistics strip with top divider, 15px values and 11px muted labels for Kayıt, Depolama, Platform and Eşitleme. Refined platform rows and Cloud layout CSS without changing other tabs.
+- Updated only Cloud JavaScript/CSS cache keys, Cloud regression tests and this memory entry. Browser screenshot, computed browser styles and live Cloudflare preview deployment still require independent verification; no CI workflow was started.
