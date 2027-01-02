@@ -69,3 +69,37 @@ test("Only Cloud asset cache keys are refreshed", () => {
   assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-segment-div-1/);
   assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-tab-5/);
 });
+
+
+test("Cloud platform segment reveals connected platforms below game saves", () => {
+  assert.match(js, /if\(connections\)\{connections\.hidden=true;gameSection\.append\(connections\);\}/);
+  assert.match(js, /gameRow\.hidden=showPlatforms/);
+  assert.match(js, /if\(connections\)connections\.hidden=!showPlatforms/);
+  assert.match(js, /connections\.scrollIntoView\([\s\S]*?block:"start"/);
+  assert.match(js, /else cloudSec\.scrollIntoView\([\s\S]*?block:"start"/);
+  assert.match(js, /Bağlı Platformlar/);
+  assert.match(js, /Steam/);
+  assert.match(js, /Google Play/);
+  assert.match(js, /PC/);
+  assert.match(js, /Android/);
+  assert.match(js, /Bağlantılar sunucu doğrulamasından sonra etkin görünür\./);
+});
+
+test("Cloud statistics use a four-column row with a top divider", () => {
+  assert.match(js, /\["saves","0","Kayıt","Saves"\]/);
+  assert.match(js, /\["storage","0 MB","Depolama","Storage"\]/);
+  assert.match(js, /\["platforms","0\/2","Platform","Platforms"\]/);
+  assert.match(js, /\["sync","—","Eşitleme","Sync"\]/);
+  assert.match(css, /#id-cloud-stat-strip\{[\s\S]*?grid-template-columns:repeat\(4,minmax\(0,1fr\))!important[\s\S]*?border-top:1px solid/);
+  assert.match(css, /\.id-cloud-stat-item strong\{[\s\S]*?font-size:15px!important/);
+  assert.match(css, /\.id-cloud-stat-item span\{[\s\S]*?font-size:11px!important/);
+});
+
+test("Cloud platform rows retain the requested icon, labels and disabled controls", () => {
+  assert.match(authJs, /label: "Steam", platform: "PC"/);
+  assert.match(authJs, /label: "Google Play", platform: "Android"/);
+  assert.match(authJs, /id-cloud-platform-icon/);
+  assert.match(authJs, /id-cloud-connect-disabled/);
+  assert.match(css, /#platform-accounts-list \.connection-row\{[\s\S]*?grid-template-columns:40px minmax\(0,1fr\) auto auto/);
+  assert.match(css, /\.id-cloud-platform-icon\{[\s\S]*?width:40px!important;height:40px!important/);
+});
