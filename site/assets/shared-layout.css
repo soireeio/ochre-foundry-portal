@@ -756,3 +756,20 @@ body.of-account-page .of-global-nav .of-menu-item>svg,
 body.of-account-page .of-global-nav .of-mobile-account-link>svg,
 body.of-account-page .of-global-nav .of-menu-settings>svg,
 body.of-account-page .of-global-nav .of-menu-theme>svg{display:block!important}
+
+
+/* 2027-01-02 — keep the menu scrollable with only Settings pinned; normalize Founder section headings. */
+body.of-account-page .of-global-nav .of-menu-scroll{
+ overflow-y:auto!important;
+ touch-action:pan-y!important;
+ -webkit-overflow-scrolling:touch!important;
+ padding-bottom:96px!important;
+}
+body.of-account-page .of-founder-team h3,
+body.of-account-page .of-founder-team-intro h3{
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ font-style:normal!important;
+ font-weight:600!important;
+ letter-spacing:normal!important;
+ text-transform:none!important;
+}
