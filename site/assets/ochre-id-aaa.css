@@ -2578,3 +2578,32 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
   pointer-events:none!important;text-align:center!important;white-space:normal!important;
   box-shadow:0 8px 28px rgba(0,0,0,.32)!important;
 }
+
+/* 2027-01-02 — Final Cloud pill alignment and compact notification. */
+.of-account-page #cloud-panel #platform-accounts-list .connection-row{
+  grid-template-columns:40px minmax(0,1fr) auto auto!important;
+  align-items:center!important;
+}
+.of-account-page #cloud-panel .connection-state,
+.of-account-page #cloud-panel .id-cloud-connect-disabled{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  grid-column:auto!important;justify-self:end!important;
+  height:30px!important;min-height:30px!important;box-sizing:border-box!important;
+  padding:0 9px!important;font-size:12px!important;line-height:28px!important;
+  letter-spacing:normal!important;white-space:nowrap!important;
+}
+.of-account-page .id-status-toast{
+  left:50%!important;bottom:calc(72px + env(safe-area-inset-bottom))!important;
+  width:max-content!important;max-width:calc(100% - 32px)!important;
+  padding:8px 13px!important;font-size:13px!important;line-height:18px!important;
+  text-align:center!important;pointer-events:none!important;
+}
+@media(max-width:390px){
+  .of-account-page #cloud-panel #platform-accounts-list .connection-row{
+    grid-template-columns:40px minmax(0,1fr) auto auto!important;gap:6px!important;
+  }
+  .of-account-page #cloud-panel .connection-state,
+  .of-account-page #cloud-panel .id-cloud-connect-disabled{
+    grid-column:auto!important;padding:0 7px!important;
+  }
+}
