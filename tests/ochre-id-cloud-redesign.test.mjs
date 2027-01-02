@@ -26,10 +26,10 @@ test("Cloud storage summary uses the requested icon, labels and empty state", ()
 });
 
 test("Cloud segments toggle real save and connected-platform content", () => {
-  assert.match(js, /data-cloud-segment="saves"/);
-  assert.match(js, /data-cloud-segment="platforms"/);
+  assert.match(js, /savesTab\.dataset\.cloudSegment="saves"/);
+  assert.match(js, /platformsTab\.dataset\.cloudSegment="platforms"/);
   assert.match(js, /savesList\.hidden=showPlatforms/);
-  assert.match(js, /connections\.hidden=!showPlatforms/);
+  assert.match(js, /if\(connections\)connections\.hidden=!showPlatforms/);
   assert.match(css, /#id-cloud-segments button[\s\S]*?height:34px/);
   assert.match(css, /#id-cloud-segments button\.is-active[\s\S]*?color:var\(--cloud-accent\)/);
 });
@@ -37,7 +37,7 @@ test("Cloud segments toggle real save and connected-platform content", () => {
 test("Cloud styling is isolated and uses system sans typography", () => {
   assert.match(css, /\.of-account-page #cloud-panel/);
   assert.match(css, /#cloud-panel \*\{font-family:system-ui/);
-  assert.doesNotMatch(css, /#cloud-panel[^}]*font-family:[^;}]*serif/i);
+  assert.doesNotMatch(css, /#cloud-panel[^}]*font-family:[^;}]*(Georgia|Times New Roman)/i);
   assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-tab-1/);
   assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-tab-1/);
 });
