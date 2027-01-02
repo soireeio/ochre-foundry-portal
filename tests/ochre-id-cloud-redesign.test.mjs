@@ -137,10 +137,10 @@ test("Cloud CSS selectors target generated classes rather than nonexistent IDs",
   assert.match(css, /#cloud-panel \.id-cloud-subtitle\{/);
   assert.match(css, /#cloud-panel \.id-storage-meta\{/);
   assert.match(css, /#cloud-panel \.id-cloud-stat-strip\{/);
-  assert.doesNotMatch(css, /#cloud-panel .id-cloud-segments\{/);
-  assert.doesNotMatch(css, /#cloud-panel .id-cloud-subtitle\{/);
-  assert.doesNotMatch(css, /#cloud-panel .id-storage-meta\{/);
-  assert.doesNotMatch(css, /#cloud-panel .id-cloud-stat-strip\{/);
+  assert.doesNotMatch(css, /#cloud-panel #id-cloud-segments\{/);
+  assert.doesNotMatch(css, /#cloud-panel #id-cloud-subtitle\{/);
+  assert.doesNotMatch(css, /#cloud-panel #id-storage-meta\{/);
+  assert.doesNotMatch(css, /#cloud-panel #id-cloud-stat-strip\{/);
 });
 
 test("Cloud statistics update queries use the generated item classes", () => {
