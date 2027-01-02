@@ -14,7 +14,7 @@ test("account deep links select the requested tab instead of always opening Prof
   assert.match(js, /activate\(initialTab\)/);
 });
 
-test("profile editor is placed after the identity header and before the showcase", async () => {
+test("profile editor stays inside its dialog and is not moved back into the profile panel", async () => {
   const js = await read("site/assets/ochre-id-redesign.js");
   assert.doesNotMatch(js, /if\(profileForm\)profile\.append\(profileForm\)/);
   assert.match(js, /profile\.append\(profileHeader,profileForm,showcase\)/);
