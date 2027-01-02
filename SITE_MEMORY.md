@@ -1228,3 +1228,11 @@ Updated: 2026-12-29
 - Updated Cloud-only source styles, runtime markup, asset cache keys, regression contracts and this memory entry. Source assertions are included; automated Node execution, browser screenshot QA and Cloudflare preview deployment remain unverified.
 
 - Follow-up verification correction: assigned the Cloud save-section heading its explicit selector ID and updated cache-version assertions. The in-memory Cloud regression contracts were rerun after these corrections.
+
+
+## 2027-01-02 — Cloud tab preview verification correction
+- User supplied a screenshot showing the deployed preview still had the legacy grey segment container, inactive gold state, centered 0 MB and previous green empty-state panel. Source inspection confirmed the Cloud UI implementation was present, but the prior verification had not checked the live deployment; the initial CSS rules also contained older declarations earlier in the same stylesheet.
+- Hardened the final Cloud-only CSS overrides: two standalone 34px pills with 8px gap, dark #18181C inactive fill, solid #D9A441 active fill and dark active text; storage usage is explicitly pushed to the right.
+- Hardened the no-save renderer so the single custom empty state replaces any stale/legacy empty content, rather than only being inserted when no custom empty node exists.
+- Bumped the account stylesheet and redesign script cache keys to cloud-tab-3. Updated focused Cloud regression assertions to inspect the effective final overrides and stale-empty-state replacement. No other tab behavior or main branch was changed.
+- Preview deployment and visual screenshot confirmation are still pending until the new branch commit is deployed and independently inspected.

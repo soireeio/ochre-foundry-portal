@@ -2358,18 +2358,19 @@ body.of-theme-light.of-account-page #security-panel .security-dashboard-head h4,
   background:#101014!important;
 }
 .of-account-page #cloud-panel>.id-panel-heading{background:transparent!important;box-shadow:none!important}
-.of-account-page #cloud-panel .id-storage-summary{width:100%}
-.of-account-page #cloud-panel .id-storage-used{margin-left:auto;text-align:right}
+.of-account-page #cloud-panel .id-storage-summary{display:flex!important;align-items:center;width:100%}
+.of-account-page #cloud-panel .id-storage-used{display:block;flex:0 0 auto;margin-left:auto!important;text-align:right!important}
 .of-account-page #cloud-panel #id-storage-copy p{color:var(--cloud-muted);font-size:13px!important}
 .of-account-page #cloud-panel .id-storage-meta{font-size:13px!important;line-height:18px}
-.of-account-page #cloud-panel #id-cloud-segments{gap:8px;border:0;padding:0;margin:0 0 22px}
+.of-account-page #cloud-panel #id-cloud-segments{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:max-content;max-width:100%;border:0;padding:0;margin:0 0 22px;background:transparent!important;box-shadow:none!important}
 .of-account-page #cloud-panel #id-cloud-segments button{
-  height:34px;min-height:34px;border:0;border-radius:999px;
-  background:var(--cloud-surface);color:var(--cloud-muted);
-  font-size:13px!important;font-weight:550;
+  display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;
+  height:34px;min-height:34px;padding:0 15px;border:0!important;border-radius:999px!important;
+  background:#18181C!important;color:#96969E!important;
+  font-size:13px!important;font-weight:550;line-height:1;white-space:nowrap;
 }
 .of-account-page #cloud-panel #id-cloud-segments button.is-active{
-  border:0;background:var(--cloud-accent);color:#17130a;font-weight:650;
+  border:0!important;border-radius:999px!important;background:#D9A441!important;color:#17130a!important;font-weight:650;
 }
 .of-account-page #cloud-panel #id-cloud-save-heading{margin-top:0}
 .of-account-page #cloud-panel .id-cloud-section-heading{

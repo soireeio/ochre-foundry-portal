@@ -38,21 +38,22 @@ test("Cloud styling is isolated and uses system sans typography", () => {
   assert.match(css, /\.of-account-page #cloud-panel/);
   assert.match(css, /#cloud-panel \*\{font-family:system-ui/);
   assert.doesNotMatch(css, /#cloud-panel[^}]*font-family:[^;}]*(Georgia|Times New Roman)/i);
-  assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-tab-2/);
-  assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-tab-2/);
+  assert.match(html, /ochre-id-aaa\.css\?v=20270102-cloud-tab-3/);
+  assert.match(html, /ochre-id-redesign\.js\?v=20270102-cloud-tab-3/);
 });
 
 test("Cloud segments are separated round pills with a solid gold active state", () => {
-  assert.match(css, /#id-cloud-segments\{[\s\S]*?gap:8px/);
-  assert.match(css, /#id-cloud-segments button\{[\s\S]*?height:34px[\s\S]*?border-radius:999px/);
-  assert.match(css, /#id-cloud-segments button\.is-active\{[\s\S]*?background:var\(--cloud-accent\);color:#17130a/);
-  assert.match(css, /#id-cloud-segments button\{[\s\S]*?background:var\(--cloud-surface\);color:var\(--cloud-muted\)/);
+  assert.match(css, /#cloud-panel #id-cloud-segments\{display:flex!important;[\s\S]*?gap:8px/);
+  assert.match(css, /#cloud-panel #id-cloud-segments button\{[\s\S]*?height:34px[\s\S]*?border-radius:999px!important/);
+  assert.match(css, /#cloud-panel #id-cloud-segments button\{[\s\S]*?background:#18181C!important;color:#96969E!important/);
+  assert.match(css, /#cloud-panel #id-cloud-segments button\.is-active\{[\s\S]*?background:#D9A441!important;color:#17130a!important/);
 });
 
 test("Cloud save area has a single custom empty state and an honest upcoming game row", () => {
   assert.match(js, /id-cloud-save-heading/);
   assert.match(js, /id-cloud-save-count/);
   assert.match(js, /Henüz bulut kaydı yok\./);
+  assert.match(js, /savesList\.children\.length!==1\|\|savesList\.firstElementChild!==empty\)savesList\.replaceChildren\(empty\)/);
   assert.match(js, /Desteklenen oyunların kayıtları burada görünür\./);
   assert.match(js, /id-cloud-empty-icon/);
   assert.match(js, /id-cloud-game-row/);

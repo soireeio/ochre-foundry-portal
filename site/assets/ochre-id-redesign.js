@@ -336,15 +336,19 @@ if(savesList&&cloudSec){
   saveCount.textContent=String(count);
   detail.textContent=count?(document.documentElement.lang==="en"?count+" cloud save(s)":count+" kayıt"):(document.documentElement.lang==="en"?"No saves yet":"Henüz kayıt yok");
   used.textContent="0 MB";track.setAttribute("aria-valuenow","0");
-  if(!count&&!savesList.querySelector(".id-cloud-empty-state")){
-   const empty=make("div","id-cloud-empty-state");
-   const mark=make("span","id-cloud-empty-icon");mark.setAttribute("aria-hidden","true");
-   mark.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-   const copy=make("div","id-cloud-empty-copy"),label=make("strong","","Henüz bulut kaydı yok."),hint=make("span","","Desteklenen oyunların kayıtları burada görünür.");
-   label.dataset.tr="Henüz bulut kaydı yok.";label.dataset.en="No cloud saves yet.";
-   hint.dataset.tr="Desteklenen oyunların kayıtları burada görünür.";hint.dataset.en="Saves from supported games will appear here.";
-   copy.append(label,hint);empty.append(mark,copy);savesList.replaceChildren(empty);
-  }else if(count){savesList.querySelector(".id-cloud-empty-state")?.remove();}
+  if(!count){
+   let empty=savesList.querySelector(".id-cloud-empty-state");
+   if(!empty){
+    empty=make("div","id-cloud-empty-state");
+    const mark=make("span","id-cloud-empty-icon");mark.setAttribute("aria-hidden","true");
+    mark.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const copy=make("div","id-cloud-empty-copy"),label=make("strong","","Henüz bulut kaydı yok."),hint=make("span","","Desteklenen oyunların kayıtları burada görünür.");
+    label.dataset.tr="Henüz bulut kaydı yok.";label.dataset.en="No cloud saves yet.";
+    hint.dataset.tr="Desteklenen oyunların kayıtları burada görünür.";hint.dataset.en="Saves from supported games will appear here.";
+    copy.append(label,hint);empty.append(mark,copy);
+   }
+   if(savesList.children.length!==1||savesList.firstElementChild!==empty)savesList.replaceChildren(empty);
+  }else{savesList.querySelector(".id-cloud-empty-state")?.remove();}
  }
  function showCloudSegment(key){
   const showPlatforms=key==="platforms";
