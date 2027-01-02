@@ -78,10 +78,10 @@ test("Cloud platform segment reveals connected platforms below game saves", () =
   assert.match(js, /connections\.scrollIntoView\([\s\S]*?block:"start"/);
   assert.match(js, /else cloudSec\.scrollIntoView\([\s\S]*?block:"start"/);
   assert.match(js, /Bağlı Platformlar/);
-  assert.match(js, /Steam/);
-  assert.match(js, /Google Play/);
-  assert.match(js, /PC/);
-  assert.match(js, /Android/);
+  assert.match(authJs, /Steam/);
+  assert.match(authJs, /Google Play/);
+  assert.match(authJs, /PC/);
+  assert.match(authJs, /Android/);
   assert.match(js, /Bağlantılar sunucu doğrulamasından sonra etkin görünür\./);
 });
 
