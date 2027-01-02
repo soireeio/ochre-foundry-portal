@@ -314,7 +314,7 @@ if(savesList&&cloudSec){
   const rows=Array.from(savesList.querySelectorAll(".save-card"));
   const count=rows.length,countLabel=document.querySelector("#id-cloud-count");
   if(countLabel)countLabel.textContent=count+(document.documentElement.lang==="en"?" saves":" kayıt");
-  detail.textContent=count?(document.documentElement.lang==="en"?count+" cloud save(s)":" "+count+" kayıt"):(document.documentElement.lang==="en"?"No saves yet":"Henüz kayıt yok");
+  detail.textContent=count?(document.documentElement.lang==="en"?count+" cloud save(s)":count+" kayıt"):(document.documentElement.lang==="en"?"No saves yet":"Henüz kayıt yok");
   used.textContent="0 MB";track.setAttribute("aria-valuenow","0");
  }
  function showCloudSegment(key){
