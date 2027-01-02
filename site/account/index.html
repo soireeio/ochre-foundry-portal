@@ -11,14 +11,14 @@
 <link rel="stylesheet" href="../assets/ochre-account.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-portal.css?v=20261230-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
-<script type="module" src="../assets/ochre-id.js?v=20270102-fullscreen-chat-1"></script>
+<script type="module" src="../assets/ochre-id.js?v=20270102-chat-composer-1"></script>
 <script type="module" src="../assets/ochre-id-redesign.js?v=20270102-friends-polish-1"></script>
 <link rel="stylesheet" href="/assets/shared-layout.css?v=20261231-account-header-3">
 <link rel="stylesheet" href="/assets/design-tokens.css?v=20261230-8">
 <link rel="stylesheet" href="/assets/ochre-global-theme.css?v=20261230-8">
 <link rel="stylesheet" href="../assets/ochre-id-redesign.css?v=20261231-profile-11">
 <link rel="stylesheet" href="../assets/ochre-id-aaa.css?v=20270101-security-redesign-1">
-<link rel="stylesheet" href="../assets/ochre-id-friends.css?v=20270102-fullscreen-chat-2">
+<link rel="stylesheet" href="../assets/ochre-id-friends.css?v=20270102-chat-composer-1">
 </head>
 <body class="of-account-page">
 <div class="topline"></div>
@@ -342,7 +342,7 @@
           <span class="friends-chat-avatar friends-chat-avatar-small" aria-hidden="true"></span>
           <div class="friends-chat-recipient">
             <strong id="friends-message-sheet-title">Arkadaşın</strong>
-            <small>çevrimiçi durumu paylaşılmıyor</small>
+            <small>durum paylaşılmıyor</small>
           </div>
           <div class="friends-chat-actions" aria-label="Sohbet seçenekleri">
             <button type="button" disabled aria-label="Sesli arama">
@@ -371,6 +371,39 @@
             <button type="button" disabled>Profiline baktım</button>
           </div>
         </main>
+        <footer class="friends-chat-composer">
+          <div class="friends-chat-attachments" id="friends-chat-attachments" hidden aria-label="Ekler">
+            <button type="button" disabled aria-label="Fotoğraf">
+              <span class="friends-chat-attachment-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg></span><span>Fotoğraf</span>
+            </button>
+            <button type="button" disabled aria-label="GIF">
+              <span class="friends-chat-attachment-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M10 9H8a2 2 0 1 0 0 4h2v-2H8m6-2v4m3-4h3m-3 0v4m0-2h2"/></svg></span><span>GIF</span>
+            </button>
+            <button type="button" disabled aria-label="Dosya">
+              <span class="friends-chat-attachment-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8m-8 3h6"/></svg></span><span>Dosya</span>
+            </button>
+            <button type="button" disabled aria-label="Oyun Daveti">
+              <span class="friends-chat-attachment-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3a2.5 2.5 0 0 1-4.2 1l-1.2-1.2H9.6L8.4 16a2.5 2.5 0 0 1-4.2-1l-1-3A4 4 0 0 1 7 8Z"/><path d="M8 10v4m-2-2h4m6-1h.01m2 2h.01"/></svg></span><span>Oyun Daveti</span>
+            </button>
+          </div>
+          <p class="friends-chat-soon">Mesajlaşma yakında aktif olacak.</p>
+          <div class="friends-chat-compose-row">
+            <button class="friends-chat-plus" type="button" data-toggle-chat-attachments aria-controls="friends-chat-attachments" aria-expanded="false" aria-label="Ekleri göster">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="friends-chat-input-pill">
+              <button type="button" class="friends-chat-emoji" disabled aria-label="Emoji">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.4 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+              </button>
+              <input type="text" placeholder="Mesaj yaz..." aria-label="Mesaj yaz" disabled>
+              <button type="button" disabled aria-label="Mikrofon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></svg></button>
+              <button type="button" disabled aria-label="Kamera"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3z"/></svg></button>
+            </div>
+            <button class="friends-chat-send" type="button" disabled aria-label="Gönder">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+            </button>
+          </div>
+        </footer>
       </div>
     </div>
     <div class="passport-section" id="achievements-section">
