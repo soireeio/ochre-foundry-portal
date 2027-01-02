@@ -87,3 +87,27 @@ test("Cloud platform panel includes scroll navigation and four statistics", () =
   assert.match(platformJs, /id-cloud-connect-disabled/);
   assert.match(platformJs, /row\.dataset\.connected=account\?"true":"false"/);
 });
+
+test("Cloud segments use isolated div role-buttons with exact inline styles and keyboard activation", () => {
+  assert.match(js, /make\("div","", "Kayıtlar"\)/);
+  assert.match(js, /setAttribute\("role","button"\)/);
+  assert.match(js, /setAttribute\("tabindex","0"\)/);
+  assert.match(js, /borderRadius="999px"/);
+  assert.match(js, /height="34px"/);
+  assert.match(js, /padding="0 16px"/);
+  assert.match(js, /fontSize="13px"/);
+  assert.match(js, /display="inline-flex"/);
+  assert.match(js, /alignItems="center"/);
+  assert.match(js, /background="#D9A441"/);
+  assert.match(js, /color="#101014"/);
+  assert.match(js, /background="#20232A"/);
+  assert.match(js, /color="#96969E"/);
+  assert.match(js, /addEventListener\("keydown"/);
+});
+
+test("Cloud surface is unboxed on the page background with exact muted metadata", () => {
+  assert.match(css, /#cloud-panel[^}]*padding:0 20px/);
+  assert.match(css, /#cloud-panel[^}]*background:#101014/);
+  assert.match(css, /#id-cloud-subtitle[^}]*color:#96969E[^}]*font-size:13px/);
+  assert.match(css, /#id-storage-meta[^}]*justify-content:space-between/);
+});
