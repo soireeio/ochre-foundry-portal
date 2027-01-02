@@ -130,3 +130,27 @@ test("Account status toast is a compact non-blocking pill and expires after thre
   assert.match(css, /\.id-status-toast\{[\s\S]*?width:max-content[\s\S]*?max-width:calc\(100% - 32px\)[\s\S]*?border-radius:999px[\s\S]*?pointer-events:none/);
   assert.match(js, /setTimeout\(\(\)=>dash\.classList\.remove\("is-visible"\),3000\)/);
 });
+
+
+test("Cloud CSS selectors target generated classes rather than nonexistent IDs", () => {
+  assert.match(css, /#cloud-panel \.id-cloud-segments\{/);
+  assert.match(css, /#cloud-panel \.id-cloud-subtitle\{/);
+  assert.match(css, /#cloud-panel \.id-storage-meta\{/);
+  assert.match(css, /#cloud-panel \.id-cloud-stat-strip\{/);
+  assert.doesNotMatch(css, /#cloud-panel #id-cloud-segments\{/);
+  assert.doesNotMatch(css, /#cloud-panel #id-cloud-subtitle\{/);
+  assert.doesNotMatch(css, /#cloud-panel #id-storage-meta\{/);
+  assert.doesNotMatch(css, /#cloud-panel #id-cloud-stat-strip\{/);
+});
+
+test("Cloud statistics update queries use the generated item classes", () => {
+  assert.match(js, /\.id-cloud-stat-saves strong/);
+  assert.match(js, /\.id-cloud-stat-storage strong/);
+  assert.match(js, /\.id-cloud-stat-platforms strong/);
+  assert.match(js, /\.id-cloud-stat-sync strong/);
+});
+
+test("Cloud platform heading is always mounted and follows the selected segment", () => {
+  assert.match(js, /gameSection\.insertBefore\(platformHeading,connections\|\|null\)/);
+  assert.match(js, /platformHeading\.hidden=!showPlatforms/);
+});
