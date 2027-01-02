@@ -1279,3 +1279,6 @@ Updated: 2026-12-29
 
 
 - Follow-up hardening: the authenticated-user completion marker is now set only after the profile and account sections have settled, so a failed profile fetch does not suppress later retries. The profile shell is revealed as soon as the core identity row loads, without waiting for optional account sections. Concurrent profile creation handles a duplicate-row race by re-reading the existing row. MFA telemetry now safely handles an unavailable assurance response. Main account and helper module cache keys were bumped after these final corrections.
+
+
+- Verification result for this pass: the focused account-loader unit suite ran locally with Node.js 22 and passed 5/5 tests; the new helper module passed `node --check`, and the account script passed a JavaScript syntax parse after stripping its static import declarations. Source-level integration checks confirmed the cache-busted helper import, bounded auth/profile calls, independent optional data handling, and retry marker placement. The repository-wide suite, real-account login, browser console/network E2E, screenshot QA, and Cloudflare preview publication were not run or verified.
