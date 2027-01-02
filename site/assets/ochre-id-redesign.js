@@ -309,7 +309,7 @@ if(savesList&&cloudSec){
  const savesTab=make("button","","Kayıtlar");savesTab.type="button";savesTab.dataset.cloudSegment="saves";savesTab.setAttribute("role","tab");savesTab.setAttribute("aria-selected","true");savesTab.classList.add("is-active");
  const platformsTab=make("button","","Platformlar");platformsTab.type="button";platformsTab.dataset.cloudSegment="platforms";platformsTab.setAttribute("role","tab");platformsTab.setAttribute("aria-selected","false");
  segments.append(savesTab,platformsTab);cloudSec.insertBefore(segments,savesList);
- const saveHeading=make("div","id-cloud-section-heading");
+ const saveHeading=make("div","id-cloud-section-heading");saveHeading.id="id-cloud-save-heading";
  const saveTitle=make("h3","","Kayıt Alanları"),saveCount=make("span","id-cloud-save-count","0");
  saveTitle.dataset.tr="Kayıt Alanları";saveTitle.dataset.en="Save Slots";
  saveHeading.append(saveTitle,saveCount);cloudSec.insertBefore(saveHeading,savesList);
