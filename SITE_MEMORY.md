@@ -1355,3 +1355,10 @@ Updated: 2026-12-29
 - Kept the Settings action and the small “Ochre Foundry · Ochre ID” footer in the pinned menu-bottom area. The menu's content scroller explicitly uses `overflow-y:auto`, `touch-action:pan-y`, momentum scrolling and `padding-bottom:96px`, so long menu content remains scrollable while Settings/footer stay above the account bottom navigation.
 - Normalized the “Ekip” and “Ekip Tanıtımı” headings on the Founder screen to the same system sans-serif heading family and normal font style as the rest of that screen.
 - Updated source regression assertions and account shared-asset cache key to `20270102-menu-settings-founder-3`. Only the shared header JS/CSS, account cache-key HTML, tests and this memory record changed. The Node/browser test workflow was not run in this environment; source files were re-read and checked, but live preview rendering was not independently verified.
+
+
+## 2027-01-02 — Hamburger Settings moved into normal menu flow
+- On `friends-preview-20270101` only, removed the separate `.of-menu-bottom` wrapper that pinned Settings away from the navigation content. The Settings button now follows the STÜDYO group (immediately after the İletişim row) inside `.of-menu-scroll`, with “Ochre Foundry · Ochre ID” directly beneath it.
+- Removed the previous `margin-top:auto` declaration and explicitly kept Settings/footer top margins at zero. The menu scroller retains `overflow-y:auto`, `touch-action:pan-y`, momentum scrolling and at least 96px bottom padding.
+- Raised the open account header stacking context to z-index 2200 and its mobile navigation to 2201, above the account bottom navigation, so menu rows remain reachable. Bumped the account shared-layout cache key to `20270102-menu-flow-4`.
+- Updated the source regression test to assert normal-flow order, removal of the pinned wrapper, scroll behavior and stacking order. No other tab content was intentionally changed. Browser interaction and screenshot QA remain unverified; the user should confirm the Settings tap in the preview.
