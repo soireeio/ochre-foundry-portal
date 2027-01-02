@@ -26,7 +26,7 @@ test("Cloud segments are div role-buttons with exact inline geometry and colors"
   assert.match(js, /borderRadius:"999px",height:"34px",padding:"0 16px",fontSize:"13px"/);
   assert.match(js, /display:"inline-flex",alignItems:"center"/);
   assert.match(js, /background:active\?"#D9A441":"#20232A",color:active\?"#101014":"#96969E"/);
-  assert.match(css, /#cloud-panel #id-cloud-segments\{[\s\S]*?gap:8px!important/);
+  assert.match(css, /#cloud-panel .id-cloud-segments\{[\s\S]*?gap:8px!important/);
 });
 
 test("Cloud segments switch content, pressed state and keyboard activation", () => {
@@ -46,8 +46,8 @@ test("Cloud panel is unboxed on #101014 with 20px horizontal padding", () => {
 });
 
 test("Cloud subtitle and sync metadata use muted 13px text on one two-ended row", () => {
-  assert.match(css, /#cloud-panel #id-cloud-subtitle\{[\s\S]*?color:#96969E!important;font-size:13px!important/);
-  assert.match(css, /#cloud-panel #id-storage-meta\{[\s\S]*?justify-content:space-between!important/);
+  assert.match(css, /#cloud-panel .id-cloud-subtitle\{[\s\S]*?color:#96969E!important;font-size:13px!important/);
+  assert.match(css, /#cloud-panel .id-storage-meta\{[\s\S]*?justify-content:space-between!important/);
   assert.match(css, /#cloud-panel #id-storage-latest,[\s\S]*?#id-storage-sync\{[\s\S]*?color:#96969E!important;font-size:13px!important/);
   assert.match(js, /Son eşitleme: —/);
   assert.match(js, /Eşitleme kapalı/);
@@ -111,19 +111,19 @@ test("Cloud platform heading is explicitly rendered in the redesign script", () 
 });
 
 test("Cloud statistics strip is an explicit four-column grid", () => {
-  assert.match(css, /#cloud-panel #id-cloud-stat-strip\{[\s\S]*?display:grid!important;grid-template-columns:repeat\(4,1fr\)!important/);
+  assert.match(css, /#cloud-panel .id-cloud-stat-strip\{[\s\S]*?display:grid!important;grid-template-columns:repeat\(4,1fr\)!important/);
 });
 
 test("Cloud segments use an eight-pixel computed CSS gap", () => {
-  assert.match(css, /#cloud-panel #id-cloud-segments\{[\s\S]*?gap:8px!important/);
+  assert.match(css, /#cloud-panel .id-cloud-segments\{[\s\S]*?gap:8px!important/);
 });
 
 test("Cloud subtitle uses exact muted typography", () => {
-  assert.match(css, /#cloud-panel #id-cloud-subtitle\{[\s\S]*?color:#96969E!important;font-size:13px!important/);
+  assert.match(css, /#cloud-panel .id-cloud-subtitle\{[\s\S]*?color:#96969E!important;font-size:13px!important/);
 });
 
 test("Cloud sync metadata is aligned to opposite ends", () => {
-  assert.match(css, /#cloud-panel #id-storage-meta\{[\s\S]*?justify-content:space-between!important/);
+  assert.match(css, /#cloud-panel .id-storage-meta\{[\s\S]*?justify-content:space-between!important/);
 });
 
 test("Account status toast is a compact non-blocking pill and expires after three seconds", () => {
@@ -137,10 +137,10 @@ test("Cloud CSS selectors target generated classes rather than nonexistent IDs",
   assert.match(css, /#cloud-panel \.id-cloud-subtitle\{/);
   assert.match(css, /#cloud-panel \.id-storage-meta\{/);
   assert.match(css, /#cloud-panel \.id-cloud-stat-strip\{/);
-  assert.doesNotMatch(css, /#cloud-panel #id-cloud-segments\{/);
-  assert.doesNotMatch(css, /#cloud-panel #id-cloud-subtitle\{/);
-  assert.doesNotMatch(css, /#cloud-panel #id-storage-meta\{/);
-  assert.doesNotMatch(css, /#cloud-panel #id-cloud-stat-strip\{/);
+  assert.doesNotMatch(css, /#cloud-panel .id-cloud-segments\{/);
+  assert.doesNotMatch(css, /#cloud-panel .id-cloud-subtitle\{/);
+  assert.doesNotMatch(css, /#cloud-panel .id-storage-meta\{/);
+  assert.doesNotMatch(css, /#cloud-panel .id-cloud-stat-strip\{/);
 });
 
 test("Cloud statistics update queries use the generated item classes", () => {
