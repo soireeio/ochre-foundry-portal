@@ -333,8 +333,9 @@ try{if(savesList&&cloudSec){
  const gameLock=make("span","id-cloud-game-lock");gameLock.setAttribute("aria-label","Kilitli");
  gameLock.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
  const gamePill=make("span","id-cloud-coming-pill","Yakında");gamePill.dataset.tr="Yakında";gamePill.dataset.en="Coming soon";
- gameRow.append(gameCover,gameCopy,gameLock,gamePill);gameSection.append(gameHeading,gameRow);cloudSec.insertBefore(gameSection,savesList.nextSibling);
- if(connections)connections.hidden=true;
+ gameRow.append(gameCover,gameCopy,gameLock,gamePill);gameSection.append(gameHeading,gameRow);
+ if(connections){connections.hidden=true;gameSection.append(connections);}
+ cloudSec.insertBefore(gameSection,savesList.nextSibling);
  function syncStorageOverview(){
   const rows=Array.from(savesList.querySelectorAll(".save-card"));
   const count=rows.length,countLabel=document.querySelector("#id-cloud-count");
@@ -382,13 +383,15 @@ try{if(savesList&&cloudSec){
  }
  function showCloudSegment(key){
   const showPlatforms=key==="platforms";
-  savesList.hidden=showPlatforms;if(connections)connections.hidden=!showPlatforms;
-  gameSection.hidden=showPlatforms;saveHeading.hidden=showPlatforms;
+  savesList.hidden=showPlatforms;saveHeading.hidden=showPlatforms;
+  gameRow.hidden=showPlatforms;
+  if(connections)connections.hidden=!showPlatforms;
+  gameSection.hidden=false;
   savesTab.classList.toggle("is-active",!showPlatforms);platformsTab.classList.toggle("is-active",showPlatforms);
   savesTab.setAttribute("aria-pressed",String(!showPlatforms));platformsTab.setAttribute("aria-pressed",String(showPlatforms));
   styleCloudSegment(savesTab,!showPlatforms);styleCloudSegment(platformsTab,showPlatforms);
   if(showPlatforms&&connections)connections.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
-  else segments.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"nearest"});
+  else cloudSec.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
  }
  const bindCloudSegment=(node,key)=>{
   node.addEventListener("click",()=>showCloudSegment(key));
